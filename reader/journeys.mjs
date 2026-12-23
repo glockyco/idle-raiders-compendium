@@ -143,6 +143,7 @@ for (const [engine, width] of [
     await page.getByText("Drops after both bosses fall").waitFor();
     await page.locator(".drops a").first().waitFor();
     for (const [query, path, text, file] of [
+      ["quest tracking", "/quests/", "Missing the quest tracker?", "tracker"],
       [
         "protective shield drop",
         "/skills/SkillbookProtectiveShield/",
@@ -241,6 +242,13 @@ for (const [engine, width] of [
       if (width < 600) await page.locator('[role="option"]').first().tap();
       else await input.press("Enter");
       await check(path, text, file);
+      if (file === "tracker") {
+        await page.getByText("Missing the quest tracker?").click();
+        await page
+          .getByText("Show the quest tracker", { exact: true })
+          .waitFor();
+        await capture("tracker-open");
+      }
       if (file === "artifact") {
         await page.getByText("Show all", { exact: true }).first().click();
         const all = page.locator(".artifactRoutes");

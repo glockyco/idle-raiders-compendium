@@ -443,6 +443,18 @@ export function Directory({
           />
         </nav>
       )}
+      {section === "Quests" && (
+        <details>
+          <summary>Missing the quest tracker?</summary>
+          <p>
+            Open <strong>Options → Interface → Numbers and quests</strong> and
+            turn on <strong>Show the quest tracker</strong>. Select{" "}
+            <strong>Track</strong> in the Quest Log for individual quests, or
+            turn on <strong>Auto-track new quests</strong>. You can track up to
+            10 at once.
+          </p>
+        </details>
+      )}
       {section === "Classes" && <Link page={get("Mechanics", "Roster")} />}
       {section === "Farms" && (
         <>

@@ -543,3 +543,13 @@ test("Exact book ranks and matching recipes come before longer names", () => {
     ["Skills", "Recipes"],
   );
 });
+
+test("Quest tracker help leaves the general quest directory first for browsing", () => {
+  assert.equal(searchPages("quests")[0].name, "Quests");
+  for (const q of [
+    "quest tracker disappeared",
+    "quest tracking",
+    "auto-track new quests",
+  ])
+    assert.equal(searchPages(q)[0]?.path, "/quests/", q);
+});

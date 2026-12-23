@@ -188,6 +188,19 @@ export function createSearch(
       ...(directoryAliases[name] ?? []),
     );
   destination(
+    "Missing the quest tracker?",
+    "/quests/",
+    "ui-book",
+    "quest tracker",
+    "quest tracking",
+    "quest tracker disappeared",
+    "quest tracking disappeared",
+    "auto track quests",
+    "auto track new quests",
+    "track quests",
+    "show quest tracker",
+  );
+  destination(
     "Save library",
     "/library/",
     "ui-party",

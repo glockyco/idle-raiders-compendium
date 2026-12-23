@@ -29,6 +29,7 @@ try {
       "/buildings/Leatherworker/",
       "/mercenary-books/MercBookQuickShotUncommon/",
       "/skills/SkillbookProtectiveShield/",
+      "/quests/",
       "/skills/SkillbookInnerCombustion/",
       "/library/",
       "/party/",
