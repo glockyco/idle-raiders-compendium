@@ -428,6 +428,8 @@ test("Heist searches open the reward explanation", () => {
 
 test("rarity and currency can both be found from a broad artifact search", () => {
   for (const q of [
+    "artifacts by tier",
+    "all artifacts by tiers",
     "legendary artifact farming",
     "artifact gear",
     "how to get legendary artifacts",
