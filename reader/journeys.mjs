@@ -23,8 +23,16 @@ for (const [engine, width] of [
     const errors = [];
     page.on("pageerror", (error) => errors.push(String(error)));
     page.on("response", (response) => {
-      if (response.status() >= 400 && new URL(response.url()).origin === origin)
-        errors.push(response.url());
+      if (response.status() < 400 || new URL(response.url()).origin !== origin)
+        return;
+      // Cloudflare can refuse speculative requests while serving navigations.
+      if (
+        response.status() === 503 &&
+        response.request().headers()["sec-purpose"] === "prefetch" &&
+        "cf-speculation-refused" in response.headers()
+      )
+        return;
+      errors.push(response.status() + " " + response.url());
     });
     await page.route("**/*", (route) =>
       new URL(route.request().url()).origin === origin
@@ -63,6 +71,13 @@ for (const [engine, width] of [
       await page.screenshot({
         path: output + "/" + file + "-" + width + ".png",
       });
+      const direct = await page.reload();
+      assert.equal(direct?.status(), 200, path);
+      await page
+        .locator("main")
+        .getByText(text, { exact: false })
+        .first()
+        .waitFor();
       console.log(width, path);
     }
     for (const [query, path, text, file] of [
