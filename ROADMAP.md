@@ -8,9 +8,9 @@ The developer plans 2.2 before the end of 2026. The test build is public, and it
 
 1. **Check save import with a real 2.2 save.** The site accepts Steam and web saves from any version that uses the same save format, and lists what it leaves out. The test build doesn't allow exports, so only edited saves have been tried.
    Done when a save exported from the released 2.2 imports.
-2. **Have the 2.2 data ready on release day.** Run the extraction against the test build and correct the pages the audit lists. Find the game's functions by their structure in place of their minified names, keep the build number in one file, and report changed counts together. Support more than one item layout for shared links.
-   Done when a new build produces a report of differences and the updated site can go live on the day of the release.
-3. **Correct the wrong and missing rules.** Fix the mine's hourly wages and add its Obsidian output. Remove Cartographer. Add a Boss Enrage page and link it from every raid boss. Fix the Ancient Wisdom and WAIR cost tables on phones.
+2. **Publish the 2.2 data on release day.** The latest test build extracts without open checks, and the pages it changes are ready. Extract the released build, compare it with the test build, and review what still differs.
+   Done when the updated site is live on the day of the release.
+3. **Remove Cartographer.** The guild lists this upgrade, but the game hides it and refuses the purchase. The fix ships with the 2.2 data.
 4. **Get listed.** Google already has the sitemap. Submit it to Bing, name it in `robots.txt`, and put "Idle Raiders: Second Run" in every page title. Ask the developer for a link from the game's website and the Discord FAQ.
 
 ## 2. The largest gains
