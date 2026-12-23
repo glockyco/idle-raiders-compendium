@@ -420,3 +420,8 @@ test("mastery switches lead to Eternal Archive", () => {
   for (const q of ["mastery bonus", "raid knowledge", "guard mastery"])
     assert.equal(searchPages(q)[0]?.path, "/buildings/EternalArchive/", q);
 });
+
+test("Heist searches open the reward explanation", () => {
+  for (const q of ["Heist", "Heist talent", "adventure profit"])
+    assert.equal(searchPages(q)[0]?.path, "/mechanics/Adventures/#heist", q);
+});

@@ -17,6 +17,7 @@ import {
   extra,
   summon,
   adventurePlans,
+  adventureTalent,
   pelts,
   routeTo,
   resetCost,
@@ -169,4 +170,26 @@ test("Adventure hides distinguish victories, stage rewards and map choices", () 
       assert.equal(page?.section, "Enemies");
     else assert.equal(page?.id, "Adventures");
   }
+});
+
+test("adventure specialties use each mercenary's own Expertise milestones", () => {
+  for (const id of Object.keys(data.mercNames)) {
+    const start = adventureTalent(id, 1);
+    assert.equal(start.gold, 30);
+    assert.equal(adventureTalent(id, 100).rank, 10);
+    assert.equal(adventureTalent(id, 100).next, undefined);
+    assert.ok(milestones[id].some((m) => m.title === start.name + " 10"));
+  }
+  assert.deepEqual(adventureTalent("Bandit", 9), {
+    name: "Heist",
+    rank: 1,
+    gold: 30,
+    next: 12,
+  });
+  assert.deepEqual(adventureTalent("ExperiencedBandit", 9), {
+    name: "Heist",
+    rank: 2,
+    gold: 35,
+    next: 23,
+  });
 });

@@ -7,7 +7,7 @@ import { bookStatLabel, displayedBookValue } from "./skillComparison.ts";
 import { useRef } from "react";
 import { bookStatValue, data } from "./rules.ts";
 import { product, get } from "./index.ts";
-import { milestones, config } from "./progression.ts";
+import { adventureTalent, milestones, config } from "./progression.ts";
 import { Icon, Link, useSite } from "./ui";
 import "./expertise.css";
 
@@ -419,6 +419,7 @@ export function MilestoneEffects({
 }
 
 export function Expertise({ id, level }: { id: string; level: number }) {
+  const talent = adventureTalent(id, level);
   const [{ tab }, change] = useReferenceView("expertise-" + id, {
     tab: "levels",
   });
@@ -453,6 +454,15 @@ export function Expertise({ id, level }: { id: string; level: number }) {
       </div>
       {tab === "adventure" && (
         <>
+          <h3>
+            {talent.name} · Rank {talent.rank}
+          </h3>
+          <p>
+            +{talent.gold}% gold from {talent.name} events.
+            {["Heist", "Infiltration"].includes(talent.name) &&
+              " +1 on adventure dice rolls, up to 20."}
+            {talent.next && " Next rank at Expertise " + talent.next + "."}
+          </p>
           <p>
             You pay for each trip at departure. Running out of gold can prevent
             the next trip, but the current one continues.{" "}

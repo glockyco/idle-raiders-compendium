@@ -1,8 +1,9 @@
+import { specialties, eventGold } from "../../../src/adventureTalents.ts";
 import { inspect } from "../runtime.js";
 import assert from "node:assert/strict";
 
 const result = await inspect((page) =>
-  page.evaluate(() => {
+  page.evaluate((ids) => {
     const scene = lab.scene;
     const r = new scene.raidSystem.constructor();
     const events = [];
@@ -69,8 +70,30 @@ const result = await inspect((page) =>
       speed: [Br(1), Br(150)],
       cap: [Lr("damage", boss, 1000), Lr("damage", guard, 4000)],
     };
-    return { timer, events, mastery };
-  }),
+    const { uS, AS, kS, HYe, zYe, sXe, SS, JS } = lab.adventure;
+    const talents = ids.map((id) => {
+      const type = uS(id);
+      const bonus = zYe(type);
+      return {
+        name: AS("own", type),
+        bonus,
+        rolls: [0, 0.9, 0.99].map(
+          (value) => sXe(10, 0, value, SS(), bonus).roll,
+        ),
+        ranks: [1, 100].map((level) => kS("own", type, level, SS(), id).level),
+      };
+    });
+    const payouts = Array.from({ length: 10 }, (_, i) => {
+      const talentGoldPct = HYe(i + 1, SS(), "own");
+      return JS(
+        { gold: 10 },
+        { deepPct: 0, lootX: 1, luckPct: 0, hourPrice: 1000, talentGoldPct },
+        SS(),
+        () => 0,
+      ).gold;
+    });
+    return { timer, events, mastery, talents, payouts };
+  }, Object.keys(specialties)),
 );
 assert.deepEqual(result.timer, [
   [3600, false, false],
@@ -94,3 +117,14 @@ assert.deepEqual(result.mastery, {
   speed: [1, 100],
   cap: [25, 250],
 });
+assert.deepEqual(
+  result.talents,
+  Object.values(specialties).map((name) => {
+    const bonus = ["Heist", "Infiltration"].includes(name) ? 1 : 0;
+    return { name, bonus, rolls: [1 + bonus, 19 + bonus, 20], ranks: [1, 10] };
+  }),
+);
+assert.deepEqual(
+  result.payouts,
+  Array.from({ length: 10 }, (_, i) => 100 + eventGold(i + 1)),
+);

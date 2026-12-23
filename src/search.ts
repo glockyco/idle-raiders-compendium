@@ -274,6 +274,18 @@ export function createSearch(
     "find mercenary skill books",
     "mercenary book drops",
   );
+  destination(
+    "Heist and adventure gold",
+    "/mechanics/Adventures/#heist",
+    get("Mercenaries", "Bandit").icon,
+    "heist",
+    "heist talent",
+    "adventure gold",
+    "adventures gold",
+    "adventure profit",
+    "adventure income",
+    "mercenary heist",
+  );
   for (const t of topics) add(get("Mechanics", t.id), ...t.aliases);
   add(
     get("Raider Upgrades", "AvoidAOEUpgrade"),

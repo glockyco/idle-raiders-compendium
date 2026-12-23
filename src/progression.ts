@@ -1,3 +1,4 @@
+import { eventGold, specialties } from "./adventureTalents.ts";
 import { smite } from "./smite.ts";
 import verified from "./verified.json" with { type: "json" };
 import { data, raids } from "./rules.ts";
@@ -31,6 +32,35 @@ export const milestones: Record<
     return text ? { ...m, text } : m;
   }),
 };
+
+const talentLevels: Record<string, number[]> = {};
+for (const [id, name] of Object.entries(specialties)) {
+  const levels = milestones[id]
+    .filter((m) => m.title === "Special adventure talent")
+    .map((m) => m.level)
+    .sort((a, b) => a - b);
+  talentLevels[id] = levels;
+  milestones[id] = milestones[id].map((m) => {
+    if (m.title !== "Special adventure talent") return m;
+    const rank = levels.indexOf(m.level) + 2;
+    return {
+      ...m,
+      title: name + " " + rank,
+      text: "+" + eventGold(rank) + "% gold from " + name + " events",
+    };
+  });
+}
+
+export function adventureTalent(id: string, level: number) {
+  const levels = talentLevels[id];
+  const rank = 1 + levels.filter((l) => l <= level).length;
+  return {
+    name: specialties[id],
+    rank,
+    gold: eventGold(rank),
+    next: levels[rank - 1],
+  };
+}
 
 function smiteExplanation(level: number) {
   switch (level) {

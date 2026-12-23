@@ -48,6 +48,21 @@ export function Mechanic({ id }: { id: string }) {
               With a 1,000 gold reserve, you need 1,500 gold to start a 500 gold
               trip. You spend only 500.
             </p>
+            <h2 id="heist" tabIndex={-1}>
+              Heist and adventure gold
+            </h2>
+            <p>
+              <Link page={get("Mercenaries", "Bandit")} /> and{" "}
+              <Link page={get("Mercenaries", "ExperiencedBandit")} /> both have
+              Heist. It increases the gold from Heist events by 30% at rank 1
+              and 75% at rank 10. Other events on the trip use their own
+              talents.
+            </p>
+            <p>
+              Both brothers also get +1 on adventure dice rolls, up to 20. A
+              trip can still cost more than it pays. Check the Adventures tab on
+              a mercenary’s page for their current bonus and next rank.
+            </p>
             <h2>Skillbooks</h2>
             <TowerBooks />
             <a href="/mercenary-books/">Compare books by mercenary&nbsp;→</a>

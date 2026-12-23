@@ -60,6 +60,7 @@ export function focusFragment(hash: string) {
     hash === "#mercenaries" ||
     hash === "#raid-effects" ||
     hash === "#guides" ||
+    hash === "#heist" ||
     hash === "#spiked-slimes" ||
     hash === "#progression" ||
     hash === "#raider-books" ||
