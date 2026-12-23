@@ -122,9 +122,9 @@ export function Mechanic({ id }: { id: string }) {
           left, it reopens in five minutes too.
         </p>
         <p>
-          Time away counts when the game awards{" "}
-          <Link page={get("Mechanics", "Offline")} label="offline rewards" />{" "}
-          (at least 30 seconds away).
+          The timer also advances if you’re{" "}
+          <Link plain page={get("Mechanics", "Offline")} label="offline" /> for
+          at least 30 seconds.
         </p>
         <h2>What resets?</h2>
         <p>

@@ -5,9 +5,8 @@ export function Mastery() {
     <>
       <h2>Mastery bonuses</h2>
       <p>
-        Leave the bonuses on for normal runs. Switch one off if you want to test
-        a fight without it. You keep your mastery and new defeats still count.
-        Turn it back on to use the full bonus again.
+        Switching off a bonus keeps your mastery intact. New kills still count,
+        and you get the full bonus when you switch it back on.
       </p>
       <div className="split guideColumns">
         <section>

@@ -106,7 +106,12 @@ export function RaidProgress({ id }: { id: string }) {
         Progression
       </h2>
       <RaidEntry id={id} unlocked />
-      <Link page={get("Mechanics", "RaidCooldown")} label="When raids reopen" />
+      <p>
+        <Link
+          page={get("Mechanics", "RaidCooldown")}
+          label="When raids reopen"
+        />
+      </p>
       {(before.length > 0 || row.unlocks.length > 0) && (
         <div className="raidSteps">
           {before.map((r) => (
