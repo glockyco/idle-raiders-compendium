@@ -1,3 +1,4 @@
+import { nextCopyName } from "./library.ts";
 import { GoalDock, useGoalDock } from "./GoalDock";
 import { LinkPreview } from "./LinkPreview";
 import { GoalsButton, Goals, useGoals } from "./GoalControls";
@@ -139,11 +140,10 @@ export default function App({
         : { party: v.party, loadouts: v.loadouts }),
       stock: v.stock,
       id: crypto.randomUUID(),
+      savedAt: Date.now(),
       snapshot,
       version: data.version,
-      name:
-        name.trim() ||
-        (snapshot ? "Save" : "Draft") + " " + (entries.length + 1),
+      name: name.trim() || nextCopyName(entries, snapshot),
     };
     try {
       await saveEntry(e);
@@ -409,6 +409,8 @@ export default function App({
               </div>
             ) : path === "/library/" ? (
               <SaveLibrary
+                sourceId={session.entryId}
+                inventoryId={inventory?.id}
                 {...{
                   entries,
                   problem,

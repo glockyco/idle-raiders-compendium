@@ -33,6 +33,7 @@ export type Plan = {
   loadouts: Record<string, Party>;
 };
 export type Entry = Plan & {
+  savedAt?: number;
   stock?: Stock;
   name: string;
   version: string;

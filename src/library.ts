@@ -60,6 +60,25 @@ function repairDraft(entry: Entry) {
   if (entry.stock) Object.assign(entry, syncTower(entry, entry.stock));
   return true;
 }
+// IndexedDB returns random UUID order. Keep older copies without timestamps
+// in a predictable order too.
+const names = new Intl.Collator("en", { numeric: true });
+export function orderCopies(
+  a: Pick<Entry, "name" | "savedAt">,
+  b: Pick<Entry, "name" | "savedAt">,
+) {
+  return (b.savedAt ?? 0) - (a.savedAt ?? 0) || names.compare(a.name, b.name);
+}
+export function nextCopyName(
+  entries: Pick<Entry, "name">[],
+  snapshot: boolean,
+) {
+  const used = new Set(entries.map((e) => e.name));
+  const prefix = snapshot ? "Save " : "Draft ";
+  let n = entries.length + 1;
+  while (used.has(prefix + n)) n++;
+  return prefix + n;
+}
 export type LibraryRead = { entries: Entry[]; skipped: number };
 function readCopies(records: Entry[], added?: Entry): LibraryRead {
   const entries = records.filter((record) => {
@@ -72,7 +91,10 @@ function readCopies(records: Entry[], added?: Entry): LibraryRead {
   });
   if (added && !entries.some((e) => e.id === added.id))
     throw Error("The new copy could not be read.");
-  return { entries, skipped: records.length - entries.length };
+  return {
+    entries: entries.sort(orderCopies),
+    skipped: records.length - entries.length,
+  };
 }
 
 export async function library(entry?: Entry, remove?: string) {

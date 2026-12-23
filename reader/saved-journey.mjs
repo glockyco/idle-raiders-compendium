@@ -124,5 +124,42 @@ export async function savedJourney(page, origin, ready, capture) {
     .locator(".goalControl button[aria-pressed=true]")
     .first()
     .waitFor();
+  await visit("/library/");
+  const copies = page.locator(".libraryEntry");
+  const mid = page.getByRole("article", { name: "Save 2", exact: true });
+  await mid.waitFor();
+  assert.match(await copies.first().innerText(), /Draft source/);
+  const compare = mid.getByRole("button", { name: "Compare" });
+  await compare.click();
+  await page.getByRole("dialog").waitFor();
+  await capture("compare-saves");
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "hidden" });
+  await mid.getByRole("button", { name: "Open copy" }).click();
+  await page.waitForURL("**/party/");
+  await visit(set);
+  await context(50, 3);
+  await visit("/library/");
+  await mid.getByText(/Draft source/).waitFor();
+  await mid.scrollIntoViewIfNeeded();
+  await capture("library-copies");
+  await copies.first().getByRole("button", { name: "Compare" }).click();
+  await button("Keep my draft and use this inventory").click();
+  await page.waitForURL("**/party/");
+  if (page.viewportSize().width < 600) {
+    await button("Menu").tap();
+    await page.getByRole("link", { name: "My saves", exact: true }).tap();
+  } else
+    await page.getByRole("link", { name: "My saves", exact: true }).click();
+  await page.waitForURL("**/library/");
+  await copies
+    .first()
+    .getByText(/Inventory source/)
+    .waitFor();
+  await mid.getByText(/Draft source/).waitFor();
+  await page.reload();
+  await ready();
+  await mid.getByText(/Draft source/).waitFor();
+  assert.equal(await copies.getByText(/Inventory source/).count(), 0);
   console.log("Save transitions passed", page.viewportSize().width);
 }

@@ -22,6 +22,8 @@ export function Lineup({ party }: { party: Party }) {
   );
 }
 type Props = {
+  sourceId?: string;
+  inventoryId?: string;
   entries: Entry[];
   problem: string | null;
   retryLibrary: () => void;
@@ -116,6 +118,8 @@ function ImportPanel({ ready, inspect }: Pick<Props, "ready" | "inspect">) {
 }
 
 export function SaveLibrary({
+  sourceId,
+  inventoryId,
   entries,
   problem,
   retryLibrary,
@@ -198,6 +202,8 @@ export function SaveLibrary({
           <article aria-label={e.name} key={e.id} className="libraryEntry">
             <div>
               <strong>{e.name}</strong>
+              {sourceId === e.id && <span> · Draft source</span>}
+              {inventoryId === e.id && <span> · Inventory source</span>}
               <Lineup party={e.party} />
               <small>
                 {e.stock ? "Party" : "Party only"} · Lv {e.party.level} · WAIR{" "}
