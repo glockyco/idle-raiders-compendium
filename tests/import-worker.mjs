@@ -1,3 +1,4 @@
+import { sample } from "../reader/saved-journey.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 // Test the actual production transform against the full catalog parser.
@@ -42,6 +43,28 @@ function read(data) {
   self.onmessage({ data });
   assert(response);
   return response;
+}
+for (const stage of ["mid", "reset"]) {
+  const encoded = Buffer.from(
+    lz.compressToUint8Array(JSON.stringify(sample(stage))),
+  ).toString("base64");
+  const imported = read(encoded).result;
+  const restored = read(
+    backup({ ...imported, version: data.version, snapshot: true }),
+  ).result;
+  for (const { party, stock } of [imported, restored]) {
+    if (stage === "reset") {
+      assert(stock.progress.everCleared.includes("DawnFortress"));
+      assert.equal(party.wair, 0);
+      continue;
+    }
+    assert.deepEqual(party.roster[0].variants[0].enchants, [
+      "EnchantmentBlessing",
+    ]);
+    assert.equal(stock.counts.AncientSword, 2);
+    assert.deepEqual(party.mercs, ["Bandit"]);
+    assert.deepEqual(party.towerPieces, ["SetOfTheSealerArcherBowString"]);
+  }
 }
 const save = fixture();
 save.s_subsystems.clickerEquipment = [
