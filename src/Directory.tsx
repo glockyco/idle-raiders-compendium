@@ -597,8 +597,7 @@ export function Directory({
         <details className="artifactSources">
           <summary>Where do Artifact items drop?</summary>
           <p>
-            Open an item to see which enemies drop it. Any kill, even on a farm,
-            can also give you gear from your current{" "}
+            Any kill, even on a farm, can give you gear from your current{" "}
             <a href="/loot/">raid tier pool</a>. Before bonuses, the chance is 1
             in 500,000 per kill, shared by all Artifacts in that pool.
           </p>
@@ -689,6 +688,7 @@ export function Directory({
         </Table>
       ) : (
         <CatalogRows
+          artifacts={equipment && rarity === "artifact"}
           rank={rank}
           section={section}
           list={visible}

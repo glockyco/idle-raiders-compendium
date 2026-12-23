@@ -24,7 +24,9 @@ import { itemSummary, bookStats, bookDescription } from "./ItemSummary";
 import { numericColumn, Table, type Column } from "./Table";
 import { ritualUnavailable } from "./crafting.ts";
 import { SaveStatus } from "./ReferenceStatus";
-import { finding, availabilityLabel } from "./acquisition.ts";
+import { summon, woodRaid } from "./progression";
+import { sources } from "./index.ts";
+import { acquisition, finding, availabilityLabel } from "./acquisition.ts";
 
 function columnsFor(section: string, wair: number): Column[] {
   const headers: Record<string, (string | Column)[]> = {
@@ -78,7 +80,40 @@ function columnsFor(section: string, wair: number): Column[] {
     typeof c === "string" ? { label: c } : c,
   );
 }
+function ArtifactSources({ id }: { id: string }) {
+  const tier = gearTiers.get(id);
+  const pool = acquisition.get(id)?.has("Raid tier pools");
+  return (
+    <div className="linkList artifactRoutes">
+      {tier !== undefined &&
+        (pool ? (
+          <Link
+            plain
+            page={get("Loot", String(tier))}
+            label={`Tier ${tier} pool`}
+          />
+        ) : (
+          <span>Tier {tier}</span>
+        ))}
+      {sources.get(id)?.map(({ boss }) => (
+        <Link plain key={boss.path} page={boss} />
+      ))}
+      {summon.some((row) => row.id === id) && (
+        <Link
+          plain
+          page={enemy(woodRaid, "raid_woodLog")}
+          label="Wood Log’s summon"
+        />
+      )}
+      {id === "BurningSeal" && (
+        <Link plain page={get("Quests", "ReigniteTheSeal")} />
+      )}
+    </div>
+  );
+}
+
 export function CatalogRows({
+  artifacts,
   rank,
   section,
   list,
@@ -86,6 +121,7 @@ export function CatalogRows({
   pins,
   toggle,
 }: {
+  artifacts: boolean;
   rank: number;
   section: string;
   list: Page[];
@@ -97,13 +133,14 @@ export function CatalogRows({
   const showStock =
     !!stock && ["Equipment", "Items", "Mercenary books"].includes(section);
   const cols = columnsFor(section, rank);
+  if (artifacts) cols[1] = { label: "Source" };
   if (showStock) cols.push(numericColumn("Owned"));
   function cells({ id, name, path }: Page): React.ReactNode[] {
     switch (section) {
       case "Equipment": {
         const i = items[id];
         return [
-          gearTiers.get(id) ?? "—",
+          artifacts ? <ArtifactSources id={id} /> : (gearTiers.get(id) ?? "—"),
           i.allowed.length === 4 ? (
             "All classes"
           ) : (

@@ -1979,6 +1979,13 @@ p a.entityLink img.icon {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+@media (min-width: 701px) {
+  .linkList.artifactRoutes {
+    display: grid;
+    justify-items: start;
+    gap: var(--icon-gap);
+  }
+}
 table:has(.gearName) .linkList a {
   white-space: nowrap;
 }

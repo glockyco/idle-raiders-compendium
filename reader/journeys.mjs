@@ -145,6 +145,18 @@ for (const [engine, width] of [
       if (width < 600) await page.locator('[role="option"]').first().tap();
       else await input.press("Enter");
       await check(path, text, file);
+      if (file === "artifact") {
+        await page.getByText("Show all", { exact: true }).first().click();
+        const all = page.locator(".artifactRoutes");
+        assert.equal(await all.count(), 107);
+        assert.equal(await all.locator('a[href^="/loot/"]').count(), 83);
+        assert.equal(await all.locator('a[href^="/enemies/"]').count(), 36);
+        assert.equal(await all.locator('a[href^="/quests/"]').count(), 1);
+        assert.equal(
+          await all.filter({ hasNot: page.locator("a") }).count(),
+          0,
+        );
+      }
       if (file === "cooldown") {
         await page.locator("main details summary").first().click();
         await capture("timer-expanded");
@@ -161,6 +173,8 @@ for (const [engine, width] of [
     await ready();
     await page.getByText("Compare all tier 1 Artifact gear").click();
     await page.getByText("3 of 558", { exact: true }).first().waitFor();
+    const routes = page.locator(".artifactRoutes");
+    assert.equal(await routes.locator('a[href="/loot/1/"]').count(), 3);
     await page.locator(".filterToggle").click();
     await page
       .locator("select[aria-label='Maximum raid tier']")
@@ -171,6 +185,11 @@ for (const [engine, width] of [
     await page.getByText("35 of 558", { exact: true }).first().waitFor();
     await page.getByText("Where do Artifact items drop?").click();
     await capture("filtered");
+    await routes
+      .locator('a[href^="/enemies/"]')
+      .first()
+      .evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await capture("artifact-enemies");
     const source = page.locator("select[aria-label='Acquisition source']");
     await source.selectOption("Raid tier pools");
     await page.getByText("83 of 558", { exact: true }).first().waitFor();
@@ -185,8 +204,10 @@ for (const [engine, width] of [
       .locator('main a[href="/equipment/BurningSeal/"]')
       .last()
       .waitFor();
+    await routes.locator('a[href="/quests/ReigniteTheSeal/"]').waitFor();
     await page.getByText("Clear filters", { exact: true }).first().click();
     await page.getByText("1–25 of 558", { exact: true }).first().waitFor();
+    assert.equal(await routes.count(), 0);
     for (const [id, level] of [
       ["Bandit", "12"],
       ["ExperiencedBandit", "9"],
