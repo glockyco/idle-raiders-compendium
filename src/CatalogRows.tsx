@@ -133,6 +133,9 @@ export function CatalogRows({
   const showStock =
     !!stock && ["Equipment", "Items", "Mercenary books"].includes(section);
   const cols = columnsFor(section, rank);
+  const grouped = section === "Equipment" && !keys.length;
+  const hideTier = grouped && !artifacts;
+  if (hideTier) cols.splice(1, 1);
   if (artifacts) cols[1] = { label: "Source" };
   if (showStock) cols.push(numericColumn("Owned"));
   function cells({ id, name, path }: Page): React.ReactNode[] {
@@ -140,7 +143,15 @@ export function CatalogRows({
       case "Equipment": {
         const i = items[id];
         return [
-          artifacts ? <ArtifactSources id={id} /> : (gearTiers.get(id) ?? "—"),
+          ...(hideTier
+            ? []
+            : [
+                artifacts ? (
+                  <ArtifactSources id={id} />
+                ) : (
+                  (gearTiers.get(id) ?? "—")
+                ),
+              ]),
           i.allowed.length === 4 ? (
             "All classes"
           ) : (
@@ -333,52 +344,64 @@ export function CatalogRows({
   }
   return (
     <Table directory cols={cols}>
-      {list.map((t) => (
-        <tr key={t.path}>
-          <td>
-            {section === "Equipment" ? (
-              <div className="gearName" data-gear-rank={rank}>
-                <label className="comparePick">
-                  <input
-                    type="checkbox"
-                    checked={pins.includes(t.id)}
-                    disabled={pins.length >= 3 && !pins.includes(t.id)}
-                    aria-label={"Compare " + t.name}
-                    title="Compare equipment"
-                    onChange={() => toggle(t.id)}
-                  />
-                </label>
-                <GearLink id={t.id} rank={rank} />
-              </div>
-            ) : (
-              <>
-                <Link page={t} />
-                <SaveStatus page={t} />
-                {section === "Recipes" && ritualUnavailable(t.id, stock) && (
-                  <small>Recipe source unconfirmed</small>
-                )}
-                {section === "Items" && finding(t.id) && (
-                  <small>{availabilityLabel(t.id)}</small>
-                )}
-              </>
+      {list.flatMap((t, index) => {
+        const tier = gearTiers.get(t.id);
+        const start =
+          grouped && (!index || tier !== gearTiers.get(list[index - 1].id));
+        return [
+          start && (
+            <tr key={"tier-" + tier} className="gearTier">
+              <th colSpan={cols.length}>
+                <h2>{tier == null ? "No raid tier" : "Tier " + tier}</h2>
+              </th>
+            </tr>
+          ),
+          <tr key={t.path}>
+            <td>
+              {section === "Equipment" ? (
+                <div className="gearName" data-gear-rank={rank}>
+                  <label className="comparePick">
+                    <input
+                      type="checkbox"
+                      checked={pins.includes(t.id)}
+                      disabled={pins.length >= 3 && !pins.includes(t.id)}
+                      aria-label={"Compare " + t.name}
+                      title="Compare equipment"
+                      onChange={() => toggle(t.id)}
+                    />
+                  </label>
+                  <GearLink id={t.id} rank={rank} />
+                </div>
+              ) : (
+                <>
+                  <Link page={t} />
+                  <SaveStatus page={t} />
+                  {section === "Recipes" && ritualUnavailable(t.id, stock) && (
+                    <small>Recipe source unconfirmed</small>
+                  )}
+                  {section === "Items" && finding(t.id) && (
+                    <small>{availabilityLabel(t.id)}</small>
+                  )}
+                </>
+              )}
+            </td>
+            {cells(t).map((value, k) => (
+              <td
+                key={k}
+                className={cols[k + 1].kind}
+                data-label={cols[k + 1].label}
+              >
+                {value}
+              </td>
+            ))}
+            {showStock && (
+              <td className="numericCell" data-label="Owned">
+                {ownedCopies(stock, t.id)}
+              </td>
             )}
-          </td>
-          {cells(t).map((value, k) => (
-            <td
-              key={k}
-              className={cols[k + 1].kind}
-              data-label={cols[k + 1].label}
-            >
-              {value}
-            </td>
-          ))}
-          {showStock && (
-            <td className="numericCell" data-label="Owned">
-              {ownedCopies(stock, t.id)}
-            </td>
-          )}
-        </tr>
-      ))}
+          </tr>,
+        ];
+      })}
     </Table>
   );
 }

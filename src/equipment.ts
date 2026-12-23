@@ -75,6 +75,12 @@ for (const [id, item] of Object.entries(items)) {
 export const tierOptions = [...new Set(gearTiers.values())].sort(
   (a, b) => a - b,
 );
+export function tierOrder(a: string, b: string) {
+  return (
+    (gearTiers.get(a) ?? Infinity) - (gearTiers.get(b) ?? Infinity) ||
+    items[a].name.localeCompare(items[b].name)
+  );
+}
 export function matchesGear(i: Item, keys: string[]) {
   return keys.every((k) => i.mods.some((m) => m[0] === k));
 }

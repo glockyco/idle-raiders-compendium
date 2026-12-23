@@ -29,6 +29,7 @@ import {
   tierOptions,
   matchesGear,
   gearOrder,
+  tierOrder,
 } from "./equipment.ts";
 import { hasTrigger, categories } from "./triggers.ts";
 import { questStates } from "./save-progress.ts";
@@ -220,8 +221,12 @@ export function Directory({
           !stock ||
           ownedCopies(stock, t.id) > 0 === (ownership === "owned")),
     );
-  if (equipment && keys.length)
-    list.sort((a, b) => gearOrder(a.id, b.id, keys[0], rank));
+  if (equipment)
+    list.sort((a, b) =>
+      keys.length
+        ? gearOrder(a.id, b.id, keys[0], rank)
+        : tierOrder(a.id, b.id),
+    );
   if (books) list.sort((a, b) => a.name.localeCompare(b.name));
   const filterValues = [
     q,
