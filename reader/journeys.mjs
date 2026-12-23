@@ -253,6 +253,10 @@ for (const [engine, width] of [
         await page.getByText("Show all", { exact: true }).first().click();
         const all = page.locator(".artifactRoutes");
         assert.equal(await all.count(), 107);
+        assert.deepEqual(await page.locator(".gearTier h2").allTextContents(), [
+          ...Array.from({ length: 16 }, (_, i) => "Tier " + (i + 1)),
+          "No raid tier",
+        ]);
         assert.equal(await all.locator('a[href^="/loot/"]').count(), 83);
         assert.equal(await all.locator('a[href^="/enemies/"]').count(), 36);
         assert.equal(await all.locator('a[href^="/quests/"]').count(), 1);
@@ -260,6 +264,18 @@ for (const [engine, width] of [
           await all.filter({ hasNot: page.locator("a") }).count(),
           0,
         );
+        const picker = page.locator(".gearTierPicker");
+        await picker.selectOption("10");
+        assert.equal(await page.locator(".artifactRoutes").count(), 12);
+        assert.equal(
+          new URL(page.url()).search,
+          "?rarity=artifact&minTier=10&maxTier=10",
+        );
+        await picker.selectOption("none");
+        await page.reload();
+        await ready();
+        assert.equal(await page.locator(".gearName").count(), 1);
+        await page.locator('.artifactRoutes a[href^="/quests/"]').waitFor();
       }
       if (file === "cooldown") {
         await page.locator("main details summary").first().click();
@@ -312,6 +328,19 @@ for (const [engine, width] of [
     await page.getByText("Clear filters", { exact: true }).first().click();
     await page.getByText("1–25 of 558", { exact: true }).first().waitFor();
     assert.equal(await routes.count(), 0);
+    const tierPicker = page.locator(".gearTierPicker");
+    await tierPicker.selectOption("1");
+    const pin = page.locator(".comparePick input").first();
+    await pin.check();
+    await tierPicker.selectOption("none");
+    assert.equal(await page.locator(".gearName").count(), 18);
+    await tierPicker.selectOption("1");
+    assert(await pin.isChecked());
+    await pin.uncheck();
+    await tierPicker.selectOption("");
+    await page.getByLabel("Filter by stat").selectOption("ATTACK_SPEED");
+    assert.equal(await page.locator(".gearTier").count(), 0);
+    await page.locator(".gearBonuses .matched").first().waitFor();
     for (const [id, level] of [
       ["Bandit", "12"],
       ["ExperiencedBandit", "9"],

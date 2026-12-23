@@ -202,3 +202,26 @@ fieldset.filters {
 .catalogFilters select {
   height: max(42px, 2.65em);
 }
+
+@media (width > 57rem) {
+  .filterMain:has(.gearTierPicker) {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) auto;
+  }
+}
+@media (40rem < width <= 57rem) {
+  .filterMain:has(.gearTierPicker) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    grid-auto-flow: row;
+  }
+  .filterMain:has(.gearTierPicker) select {
+    padding-inline: var(--icon-gap);
+  }
+}
+@media (max-width: 57rem) {
+  .filterMain:has(.gearTierPicker) input {
+    grid-column: 1 / -1;
+  }
+  .filterMain:has(.gearTierPicker) .filterToggle {
+    grid-area: auto;
+  }
+}

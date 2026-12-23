@@ -6,6 +6,7 @@ type Filters = {
   role: string;
   filter: string;
   rarity: string;
+  tier?: string;
   minTier: string;
   maxTier: string;
   enchantment: string;
@@ -24,6 +25,13 @@ export function catalogUrl(
   if (state.filter) q.set("q", state.filter);
   if (state.enchantment) q.set("enchantment", state.enchantment);
   if (section === "Equipment" && state.rarity) q.set("rarity", state.rarity);
+  if (
+    section === "Equipment" &&
+    state.tier === "none" &&
+    !state.minTier &&
+    !state.maxTier
+  )
+    q.set("tier", "none");
   if (state.minTier) q.set("minTier", state.minTier);
   if (state.maxTier) q.set("maxTier", state.maxTier);
   return url.pathname + url.search;
@@ -59,6 +67,12 @@ export function catalogFilters(section: string, search: string): Filters {
             .find((r) => r.toLowerCase() === q.get("rarity"))
             ?.toLowerCase() ?? "")
         : "",
+    ...(section === "Equipment" &&
+    !minTier &&
+    !maxTier &&
+    q.get("tier") === "none"
+      ? { tier: "none" }
+      : {}),
     minTier,
     maxTier: maxTier && Number(maxTier) < Number(minTier) ? minTier : maxTier,
     enchantment:

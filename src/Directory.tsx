@@ -214,7 +214,10 @@ export function Directory({
         (!skills || matchesSkillEffect(items[t.id], effectFilter)) &&
         (!type || (items[t.id] && skillType(items[t.id]) === type)) &&
         (!(books || skills) || matchesRank(t.id, bookTier)) &&
-        (!tier || raids.find((r) => r.id === t.id)?.tier === Number(tier)) &&
+        (!tier ||
+          (equipment
+            ? tier === "none" && !gearTiers.has(t.id)
+            : raids.find((r) => r.id === t.id)?.tier === Number(tier))) &&
         (!role ||
           (books ? eligible.has(t.id) : items[t.id]?.allowed.includes(role))) &&
         (!ownership ||
@@ -304,8 +307,10 @@ export function Directory({
         label: "Minimum raid tier",
         value: minTier,
         options: tiers,
+        shownInMain: true,
         change: (v) =>
           update({
+            tier: "",
             minTier: v,
             maxTier: maxTier && Number(v) > Number(maxTier) ? v : maxTier,
           }),
@@ -314,8 +319,10 @@ export function Directory({
         label: "Maximum raid tier",
         value: maxTier,
         options: tiers,
+        shownInMain: true,
         change: (v) =>
           update({
+            tier: "",
             maxTier: v,
             minTier: v && Number(v) < Number(minTier) ? v : minTier,
           }),
@@ -534,6 +541,39 @@ export function Directory({
         {books && <FilterSelect choice={bookLevel} empty="All ranks" />}
         {section === "Items" && options.length > 1 && (
           <FilterSelect choice={sourceChoice} empty="All sources" />
+        )}
+        {equipment && (
+          <select
+            className="gearTierPicker"
+            aria-label="Raid tier"
+            value={tier || (minTier === maxTier ? minTier : "range")}
+            onChange={(e) => {
+              const choice = e.target.value;
+              const bound = choice === "none" ? "" : choice;
+              update({
+                tier: choice === "none" ? "none" : "",
+                minTier: bound,
+                maxTier: bound,
+              });
+            }}
+          >
+            <option value="">All tiers</option>
+            {minTier !== maxTier && (
+              <option disabled value="range">
+                {minTier && maxTier
+                  ? `Tiers ${minTier}–${maxTier}`
+                  : minTier
+                    ? `Tier ${minTier}+`
+                    : `Up to tier ${maxTier}`}
+              </option>
+            )}
+            {tierOptions.map((n) => (
+              <option key={n} value={n}>
+                Tier {n}
+              </option>
+            ))}
+            <option value="none">No raid tier</option>
+          </select>
         )}
         {equipment && <StatPicker {...statFilter} />}
         {section === "Raids" && (

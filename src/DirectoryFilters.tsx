@@ -5,6 +5,7 @@ import { ClearFilters } from "./ClearFilters";
 export type FilterChoice = {
   label: string;
   name?: string;
+  shownInMain?: boolean;
   value: string;
   options: readonly (string | readonly [string, string])[];
   change: (v: string) => void;
@@ -59,7 +60,7 @@ export function DirectoryFilters({
   });
   const button = useRef<HTMLButtonElement>(null);
   const id = useId();
-  const selected = extra.filter((c) => c.value);
+  const selected = extra.filter((c) => c.value && !c.shownInMain);
   return (
     <fieldset
       className="filters catalogFilters"

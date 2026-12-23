@@ -67,3 +67,14 @@ test("equipment rarity combines with tiers, class and stat and ignores invalid l
   assert.equal(catalogFilters("Equipment", "?rarity=made-up").rarity, "");
   assert.equal(catalogFilters("Skills", "?rarity=artifact").rarity, "");
 });
+
+test("gear without a raid tier has a shareable filter separate from ranges", () => {
+  const url = catalogUrl("Equipment", { tier: "none", rarity: "artifact" });
+  assert.equal(url, "/equipment/?rarity=artifact&tier=none");
+  assert.equal(catalogFilters("Equipment", url.split("?")[1]).tier, "none");
+  assert.equal(
+    catalogFilters("Equipment", "?minTier=1&tier=none").tier,
+    undefined,
+  );
+  assert.equal(catalogFilters("Skills", "?tier=none").tier, undefined);
+});
