@@ -1,6 +1,6 @@
 # Player review for Steam 2.1.2
 
-The starting point was the public release at `697aa33`. The follow-up tests ran against a local production build. These were task walkthroughs with synthetic saves. No players were recruited or observed.
+The starting point was the public release at `697aa33`. We repeated the browser walkthroughs locally and on the public site after deploying `63fb346`. These were task walkthroughs with synthetic saves. No players were recruited or observed.
 
 ## Where players got stuck
 
