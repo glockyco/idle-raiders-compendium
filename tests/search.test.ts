@@ -384,3 +384,23 @@ test("Directory search icons ship even when the homepage uses different art", as
     assert.ok(link && existsSync("public/art/" + link.icon + ".png"), section);
   }
 });
+
+test("player questions lead to the relevant source, unlock or mechanic", () => {
+  for (const [q, path] of Object.entries({
+    "mysterious stones": "/items/MysteryStone/",
+    "where can I get mysterious stones?": "/items/MysteryStone/",
+    "Various metals": "/items/VariousMetals/",
+    "unlock mining": "/items/BuildingPlanMiningCave/",
+    "how to start mining": "/items/BuildingPlanMiningCave/",
+    "how to unlock the mine": "/items/BuildingPlanMiningCave/",
+    "Lucky Strike": "/buildings/MiningCave/",
+    "Golden Sword drop chance": "/equipment/GoldenSword/",
+    "drop odds for Golden Sword": "/equipment/GoldenSword/",
+    "adventure cost": "/mechanics/Adventures/",
+    "what carries over": "/mechanics/Reset/",
+    "Anubis autoheal":
+      "/enemies/TombOfThePharao-anubis/#ability-life-steal-aoe",
+    "spell casting speed": "/mechanics/Stats/?stat=ATTACK_SPEED",
+  }))
+    assert.equal(searchPages(q)[0]?.path, path, q);
+});

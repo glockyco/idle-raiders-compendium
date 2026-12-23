@@ -24,9 +24,10 @@ export function searchSubject(
   const subject = task
     .replace(/^(?:where|what|who) drops? /, "")
     .replace(/^(?:find|get|farm|obtain|buy|craft) /, "")
+    .replace(/^drop (?:chances?|odds|rates?) (?:for|of) /, "")
     .replace(/^(?:sources?|drops?|loot) (?:for|from|of) /, "")
     .replace(
-      / (?:drop locations?|drop rates?|drops?|sources?|loot|locations?)$/,
+      / (?:drop locations?|drop (?:rates?|chances?|odds)|drops?|sources?|loot|locations?)$/,
       "",
     );
   if (known(subject)) return subject;
@@ -35,5 +36,9 @@ export function searchSubject(
     "",
   );
   if (known(goal)) return goal;
-  return subject.replace(/^(?:a|an|the) /, "");
+  const bare = subject.replace(/^(?:a|an|the) /, "");
+  if (known(bare)) return bare;
+  // Only fold a plural if it resolves to an indexed name.
+  const singular = bare.replace(/([^s])s$/, "$1");
+  return known(singular) ? singular : bare;
 }

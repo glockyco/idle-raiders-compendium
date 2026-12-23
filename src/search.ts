@@ -185,6 +185,21 @@ export function createSearch(
     "more ai slots",
     "automation",
   );
+  add(
+    get("Items", "BuildingPlanMiningCave"),
+    "unlock mining",
+    "start mining",
+    "unlock mine",
+    "unlock the mine",
+    "mine blueprint",
+  );
+  add(
+    get("Buildings", "MiningCave"),
+    "mining",
+    "mine upgrades",
+    "lucky strike",
+    "prospecting",
+  );
   add(get("Buildings", templeId), "temple");
   const woods = get("Farms", "woods2");
   add(
@@ -276,6 +291,9 @@ export function createSearch(
       name,
       ...(statAliases[stat] ?? []),
       // Keep mechanic questions out of the equipment filter's stat synonyms.
+      ...(stat === "ATTACK_SPEED"
+        ? ["cast speed", "casting speed", "spell casting speed"]
+        : []),
       ...(stat === "CRITICAL_HIT_CHANCE"
         ? [
             "crit cap",
@@ -345,7 +363,15 @@ export function createSearch(
         }
         if (move.drain) clues.add("energy drain");
         if (type === "anubis" && move.title === "Life Steal AOE") {
-          for (const term of ["heals", "healing", "life steal", "lifesteal"])
+          for (const term of [
+            "heals",
+            "healing",
+            "life steal",
+            "lifesteal",
+            "autoheal",
+            "auto heal",
+            "self heal",
+          ])
             clues.add(term);
         }
         // For a partial or ineffective dispel the enemy explains the limitation.

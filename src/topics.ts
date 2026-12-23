@@ -29,6 +29,8 @@ export const topics = [
     aliases: [
       "adventures",
       "adventure rewards",
+      "adventure cost",
+      "adventure costs",
       "mercenary adventures",
       "mercenary expertise",
       "gain expertise",
@@ -107,6 +109,8 @@ export const topics = [
       "raid unlocks",
       "unlock raids",
       "what do i keep after reset",
+      "what carries over",
+      "what carries over after reset",
       "reset cost",
       "reset fee",
       "soft reset cost",
