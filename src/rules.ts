@@ -288,15 +288,7 @@ export function value(mod: Mod, wair: number) {
   const n = researchModifier(mod, wair);
   return mod[0] === "ALL_DEFENSE_MODIFIER" ? Math.max(damageTakenFloor, n) : n;
 }
-export function cost(rank: number) {
-  const g = rank ** 1.5;
-  return {
-    Gold: 10000 + Math.floor((10000 * g) / 100) * 100,
-    Wisdom: 9000 + Math.floor((2000 * g) / 100) * 100,
-    "Various Metals": 20 * (1 + Math.floor(g)),
-    Obsidian: 5 * (1 + Math.floor(g)),
-  };
-}
+export { cost } from "./researchCost.ts";
 export const worn = (p: Party) =>
   p.roster.flatMap((a) => [...a.gear, ...a.skills]).filter(Boolean);
 // Set definitions are intentionally omitted from the import worker.

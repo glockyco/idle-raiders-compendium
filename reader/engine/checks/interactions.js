@@ -1,3 +1,4 @@
+import { cost } from "../../../src/researchCost.ts";
 import { inspect } from "../runtime.js";
 import assert from "node:assert/strict";
 import { contractPrice } from "../../../src/contractPrice.ts";
@@ -59,6 +60,10 @@ const result = await inspect((page) =>
       };
     };
     return {
+      prices: [0, 1, 2, 12].map((rank) => [
+        rank,
+        lab.scene.craftingSystem.getEquipmentStatImprovementPrice(rank),
+      ]),
       shots,
       contracts: [
         contract(false, false, 0),
@@ -83,3 +88,15 @@ const waits = {
 };
 const auto = { ...waits, status: "rejoined", paid: rates.fee, remaining: true };
 assert.deepEqual(result.contracts, [waits, auto, waits, { ...auto, paid: 0 }]);
+
+for (const [rank, price] of result.prices) {
+  const c = cost(rank);
+  assert.deepEqual(price, {
+    gold: c.Gold,
+    artifacts: c.Wisdom,
+    items: [
+      { item: "VariousMetals", count: c["Various Metals"] },
+      { item: "Obsidian", count: c.Obsidian },
+    ],
+  });
+}
