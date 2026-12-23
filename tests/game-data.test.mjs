@@ -13,8 +13,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import {
   generated,
-  artwork,
-  reviewed,
+  supplemental,
   install,
   digest,
   inventory,
@@ -41,7 +40,7 @@ test("install only approved files from a pinned, complete release", (t) => {
   );
   const art = { "demo.png": put("public/art/demo.png", "demo") };
   put("release.json", JSON.stringify({ ...meta, ...hashes, art }));
-  for (const name of [...reviewed, ...artwork]) put(name, "fixture");
+  for (const name of supplemental) put(name, "fixture");
   put("private.txt", "omit");
   const pin = put("manifest.json", JSON.stringify(inventory(base)));
   const dest = join(base, "copy");

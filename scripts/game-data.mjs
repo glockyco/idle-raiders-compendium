@@ -23,20 +23,11 @@ export const generated = [
   "fightOrder",
   "routing",
 ];
-// These inputs are reviewed separately. They do not all come from the current patch.
-export const reviewed = [
+// These files have independent generators and no fields in release.json.
+export const supplemental = [
   "src/build-index.json",
   "src/dropRequirements.json",
   "src/extraction.json",
-];
-export const artwork = [
-  "public/compendium.png",
-  "public/dragon-16.png",
-  "public/dragon-book.png",
-  "src/wow-much.webp",
-  ...["afallon", "ancient-kingdoms", "erenshor", "the-bloodline"].map(
-    (id) => "src/partners/" + id + ".webp",
-  ),
 ];
 
 function regular(dir, path) {
@@ -63,7 +54,7 @@ export function inventory(dir) {
   }
   add("release.json");
   for (const name of generated) add("src/" + name + ".json", release[name]);
-  for (const name of [...reviewed, ...artwork]) add(name);
+  for (const name of supplemental) add(name);
   const art = Object.keys(release.art).sort();
   assert(art.length > 0);
   assert.deepEqual(
@@ -75,7 +66,7 @@ export function inventory(dir) {
     assert.match(name, /^[a-zA-Z0-9_-]+\.(webp|png)$/);
     add("public/art/" + name, release.art[name]);
   }
-  return { schema: 1, build: release.build, files };
+  return { schema: 2, build: release.build, files };
 }
 
 export function install(dir, dest, pin) {

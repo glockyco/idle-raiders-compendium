@@ -2,6 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "extract": "node reader/generate.mjs",
     "dev": "bun --bun astro dev",
     "example": "bun --bun astro dev --config example/astro.config.mjs",
     "example:build": "bun --bun astro build --config example/astro.config.mjs",
