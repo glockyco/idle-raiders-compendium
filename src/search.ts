@@ -122,6 +122,20 @@ export function createSearch(
   );
   for (const id of ["Armory", "WarTent"])
     add(get("Buildings", id), "armory and war tent", "upgrade buildings");
+  add(
+    get("Buildings", "MercenaryGuild"),
+    "rehire",
+    "re hire",
+    "rehire mercenary",
+    "mercenary rehire",
+    "mercenary death",
+    "what happens if a mercenary dies",
+    "fallen mercenary",
+    "mercenary contracts",
+    "auto extend",
+    "mercenary wages",
+    "mercenary gold reserve",
+  );
   const navigation: Page[] = [];
   function destination(
     name: string,

@@ -372,7 +372,13 @@ function Detail({ page }: { page: Page }) {
     if (structure && !b)
       return (
         <>
-          {id === "Graveyard" ? (
+          {id === "MercenaryGuild" ? (
+            <p>
+              Hire <a href="/mercenaries/">mercenaries</a> by the hour. Select{" "}
+              <strong>Extend</strong> to pay for another hour when the current
+              one ends.
+            </p>
+          ) : id === "Graveyard" ? (
             <p>
               Click the Graveyard to turn Halloween on or off. While it's on,{" "}
               <Link page={get("Raids", "HalloweenSpecial")} /> appears in the
@@ -425,6 +431,28 @@ function Detail({ page }: { page: Page }) {
               />
               .
             </p>
+          )}
+          {id === "MercenaryGuild" && (
+            <>
+              <h2>What happens when a mercenary dies?</h2>
+              <p>
+                In training, they return for free. Otherwise, choose{" "}
+                <strong>Re-hire</strong> at the Guild while there’s still time
+                on the contract. You need a free slot and 10% of the hourly
+                price, less any rehire discount.
+              </p>
+              <p>
+                The clock keeps running while they wait. Once the hour runs out,
+                you’ll need a new contract at the full hourly price.
+              </p>
+              <h3>Automatic rehiring</h3>
+              <p>
+                Tick <strong>Re-hire</strong> before a fight to pay
+                automatically. If that would dip into your gold reserve, you can
+                still pay manually. Automatic extension also respects the
+                reserve.
+              </p>
+            </>
           )}
           {id === "Leatherworker" && <Leather />}
           {get("Traders", id) && (

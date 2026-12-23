@@ -1,4 +1,5 @@
-import { useSite, Num } from "./ui";
+import { get } from "./index.ts";
+import { useSite, Num, Link } from "./ui";
 import { usePreview } from "./usePreview";
 import { contractPrice } from "./hiring.ts";
 import { fmt, data, pretty } from "./rules.ts";
@@ -28,6 +29,14 @@ export function Contract({ id }: { id: string }) {
           </span>
         </output>
       </div>
+      <p>
+        Rehiring keeps the time left on the contract.{" "}
+        <Link
+          plain
+          page={get("Buildings", "MercenaryGuild")}
+          label="Rehire and auto-extend rules"
+        />
+      </p>
       {data.kits
         .filter((k) => k.id === id)
         .map((k) => {
