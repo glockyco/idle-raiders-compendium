@@ -177,7 +177,7 @@ export function EncounterSummary({
         <div className="raidMoves">
           <strong>
             {pair
-              ? "Drops after both bosses fall"
+              ? "Pair drops"
               : spawn === loot
                 ? "Drops"
                 : "Second phase drops"}

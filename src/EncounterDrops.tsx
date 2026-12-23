@@ -79,9 +79,11 @@ export function Drops({
               })}
           </Table>
           <p className="muted">
-            {s.draws === 1
-              ? "One regular loot roll per kill."
-              : s.draws + " regular loot rolls per kill."}{" "}
+            {pair
+              ? "One regular loot roll for the pair."
+              : s.draws === 1
+                ? "One regular loot roll per kill."
+                : s.draws + " regular loot rolls per kill."}{" "}
             {s.loot.length > 1 &&
               s.loot.some((l) => dropRequirement(l.id)) &&
               "Chances assume all listed items can drop."}{" "}
