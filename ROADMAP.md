@@ -4,10 +4,10 @@ The wiki covers New Adventures on Steam. A visitor should be able to look up a d
 
 ## Next up
 
-1. **Find gaps before someone reports them.** Try a batch of questions from [Steam discussions](https://steamcommunity.com/app/5267090/discussions/), [guides](https://steamcommunity.com/app/5267090/guides/) and older browser references. Use old guides for vocabulary. Check each answer against the supported Steam build. Prioritize questions where a search returns a familiar term but misses the player’s intent.
-2. **Follow the answer through the site.** Test finding the source, checking prerequisites and choosing the next action on a phone and desktop. Include an empty inventory, a partially completed save and a return visit. Check whether farm names on the Golden Sword page are recognizable in game. Extend the [browser journeys](reader/journeys.mjs) when fixing a failure.
-3. **Check progress against the game.** Start with synthetic saves. Compare first WAIR costs, equipped duplicates, enchantments and mercenary assignments after a reload. Check that reimporting preserves draft choices and goals where intended. Independently supplied saves can supplement these tests. Keep them private.
-4. **Review acquisition exceptions at each patch.** Six skillbooks and eleven other items still lack confirmed acquisition routes. Keep a distinction between an item having an effect and a player being able to get it. Recheck when an award, save or code change supplies new evidence.
+1. **Answer questions that cross pages.** Verify where to upgrade the Armory and War Tent, what God’s Finger contributes to sets, how instant Fireballs interact with speed and how to rehire a mercenary. Follow the Golden Sword from its drop list to a recognizable farm. Test natural questions and direct entry on a phone and desktop.
+2. **Check saved progress.** Exercise early, middle, late and post-reset synthetic parties in the browser. Check WAIR costs, duplicate gear, enchantments, assignments and goals before and after reload, replacement, keeping a draft and recovering from a bad import. Compare with the game. Keep player saves private.
+3. **Review usability independently.** Repeat tasks as a first-time visitor, a returning player and a collector. Check keyboard navigation, focus, accessible names, contrast, zoom, touch and maps. Measure cold loading, search readiness, history and large filtered lists. Include an open tab during an update.
+4. **Rehearse a patch.** Compare builds locally for changes in names, drops, abilities, save fields and reader bindings. Identify affected explanations and retest them before release. Keep the report out of the public site.
 
 ## How to decide what to work on
 
@@ -16,6 +16,9 @@ Fix incorrect answers, broken links and lost progress first. A reproducible fail
 Use aggregate traffic and Search Console to choose pages to inspect. Page views alone cannot tell us whether someone understood a mechanic. Keep raw site searches, saves and builds out of analytics. Review unsolicited reports when they arrive. A quiet week is still a good time to test another task.
 
 ## Maintenance
+
+Every few weeks, sample questions from [Steam discussions](https://steamcommunity.com/app/5267090/discussions/), [guides](https://steamcommunity.com/app/5267090/guides/) and community conversations. Use browser-era guides for terminology and verify answers against Steam. Follow each question through to the next in-game action. Check the six skillbooks and eleven other unconfirmed routes when new evidence appears.
+
 
 Keep the [game checks](reader/engine/checks/reference.js) for raid timers, adventure talents, mastery bonuses and Artifact rolls in sync with the [browser journeys](reader/journeys.mjs). When a patch changes an item’s rarity or source, review the [acquisition checks](tests/artifact.test.ts) before updating the expected counts.
 
