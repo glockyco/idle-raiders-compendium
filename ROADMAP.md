@@ -4,10 +4,15 @@ The wiki covers New Adventures on Steam. A visitor should be able to look up a d
 
 ## Next up
 
-1. **Answer questions that cross pages.** Verify where to upgrade the Armory and War Tent, what God’s Finger contributes to sets, how instant Fireballs interact with speed and how to rehire a mercenary. Follow the Golden Sword from its drop list to a recognizable farm. Test natural questions and direct entry on a phone and desktop.
-2. **Check saved progress.** Exercise early, middle, late and post-reset synthetic parties in the browser. Check WAIR costs, duplicate gear, enchantments, assignments and goals before and after reload, replacement, keeping a draft and recovering from a bad import. Compare with the game. Keep player saves private.
-3. **Review usability independently.** Repeat tasks as a first-time visitor, a returning player and a collector. Check keyboard navigation, focus, accessible names, contrast, zoom, touch and maps. Measure cold loading, search readiness, history and large filtered lists. Include an open tab during an update.
-4. **Rehearse a patch.** Compare builds locally for changes in names, drops, abilities, save fields and reader bindings. Identify affected explanations and retest them before release. Keep the report out of the public site.
+1. **Check the release on the public site after deployment.** Start on the tower, set and mercenary pages from a direct link. Repeat the Golden Sword search and saved-party journeys on desktop and phone. Confirm that an older tab can still open the save reader.
+2. **Follow a different set of player questions.** Use the next sample of guide questions and aggregate search results to pick fresh tasks. Include a keyboard-only trip from search through a map to a drop, a long session with multiple saved parties, and a collector looking for one of the unconfirmed drops. Check zoom and touch on a physical phone.
+3. **Run the next Steam update through the [patch review](docs/maintenance.md).** We’ve compared two fresh outputs of the same build and tested simulated changes. The first different build still needs a review of the real changes, including older links and saves.
+
+## Checks to keep
+
+- [Game checks](reader/engine/checks/interactions.js) cover Fireball critical hits, rehire costs, reserve limits and WAIR prices. [Set checks](reader/engine/checks/reference.js) include gear split between a raider and God’s Finger.
+- [Browser journeys](reader/journeys.mjs) cover building upgrades, farm levels, mercenaries and skills. [Synthetic saves](reader/saved-journey.mjs) exercise imports, keeping a draft, replacing inventory, goals and a soft reset. Repeat them when search, saved progress or item data changes.
+- Run the [accessibility scan](reader/accessibility.mjs) and [loading and recovery checks](reader/readiness.mjs) when changing navigation, controls or release packaging. Check the screenshots and try the controls by hand as well.
 
 ## How to decide what to work on
 
@@ -18,7 +23,6 @@ Use aggregate traffic and Search Console to choose pages to inspect. Page views 
 ## Maintenance
 
 Every few weeks, sample questions from [Steam discussions](https://steamcommunity.com/app/5267090/discussions/), [guides](https://steamcommunity.com/app/5267090/guides/) and community conversations. Use browser-era guides for terminology and verify answers against Steam. Follow each question through to the next in-game action. Check the six skillbooks and eleven other unconfirmed routes when new evidence appears.
-
 
 Keep the [game checks](reader/engine/checks/reference.js) for raid timers, adventure talents, mastery bonuses and Artifact rolls in sync with the [browser journeys](reader/journeys.mjs). When a patch changes an item’s rarity or source, review the [acquisition checks](tests/artifact.test.ts) before updating the expected counts.
 
