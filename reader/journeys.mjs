@@ -1,3 +1,4 @@
+import { savedJourney } from "./saved-journey.mjs";
 import { chromium, webkit } from "playwright-core";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -92,6 +93,32 @@ for (const [engine, width] of [
       console.log(width, path);
     }
     for (const [query, path, text, file] of [
+      [
+        "how to upgrade war tent",
+        "/buildings/WarTent/",
+        "Click the building",
+        "war-tent",
+      ],
+      ["upgrade armory", "/buildings/Armory/", "Click the building", "armory"],
+      [
+        "tower set bonus",
+        "/buildings/GodsFingerTower/",
+        "give all raiders",
+        "finger",
+      ],
+      [
+        "mercenary death",
+        "/buildings/MercenaryGuild/",
+        "Automatic rehiring",
+        "rehire",
+      ],
+      [
+        "instant fireball",
+        "/skills/SkillbookInnerCombustion/",
+        "cast itself",
+        "fireball",
+      ],
+      ["farm 12", "/farms/ruthlessClan1/", "Level 12", "farm12"],
       [
         "raid cooldown",
         "/mechanics/RaidCooldown/",
@@ -230,6 +257,7 @@ for (const [engine, width] of [
         await page.getByText("When raids reopen").scrollIntoViewIfNeeded();
       await capture(route.replace("/", "-"));
     }
+    await savedJourney(page, origin, ready, capture);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
