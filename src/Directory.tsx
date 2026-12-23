@@ -409,6 +409,15 @@ export function Directory({
             ))}
         </nav>
       )}
+      {section === "Raids" && (
+        <nav className="bookNav" aria-label="Raid mechanics">
+          <Link page={get("Mechanics", "RaidCooldown")} />
+          <Link
+            page={get("Buildings", "EternalArchive")}
+            label="Mastery bonuses"
+          />
+        </nav>
+      )}
       {section === "Classes" && <Link page={get("Mechanics", "Roster")} />}
       {section === "Farms" && <FarmComparison ready={ready} />}
       {equipment && pins.length > 0 && (

@@ -147,7 +147,8 @@ export function ResetGuide() {
       <h2>Raid unlocks</h2>
       <p>
         Clear each raid again to unlock the next. If you've opened the Crypt
-        before, you won't need another key.
+        before, you won't need another key. For repeat runs without a soft
+        reset, see <Link page={get("Mechanics", "RaidCooldown")} />.
       </p>
       <Table cols={["Clear this raid", "Unlocks"]}>
         {data.chain

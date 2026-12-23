@@ -404,3 +404,14 @@ test("player questions lead to the relevant source, unlock or mechanic", () => {
   }))
     assert.equal(searchPages(q)[0]?.path, path, q);
 });
+
+test("repeat raids and soft resets lead to separate timers", () => {
+  for (const q of [
+    "raid cooldown",
+    "when do raids reset?",
+    "raid timer",
+    "raid lockout",
+  ])
+    assert.equal(searchPages(q)[0]?.path, "/mechanics/RaidCooldown/", q);
+  assert.equal(searchPages("soft reset")[0]?.path, "/mechanics/Reset/");
+});

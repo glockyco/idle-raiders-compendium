@@ -91,6 +91,46 @@ export function Mechanic({ id }: { id: string }) {
         </div>
       </>
     );
+  if (id === "RaidCooldown")
+    return (
+      <>
+        <p>
+          All <a href="/raids/">raids</a> share a{" "}
+          <strong>one-hour timer</strong>. The first boss you kill starts it,
+          even if other bosses in that raid are still alive. Later kills don’t
+          restart the clock.
+        </p>
+        <h2>When can I run a raid again?</h2>
+        <p>
+          Clearing a raid locks it until the timer expires. You can run other
+          unlocked raids while you wait. If you clear one with five minutes
+          left, it reopens in five minutes too.
+        </p>
+        <p>
+          Time away counts when the game awards{" "}
+          <Link page={get("Mechanics", "Offline")} label="offline rewards" />{" "}
+          (at least 30 seconds away).
+        </p>
+        <h2>What resets?</h2>
+        <p>
+          Defeated enemies return and cleared raids reopen together. A manual
+          raid in progress starts over. With automatic raids and farming, the
+          party goes back to town to rest.
+        </p>
+        <p>
+          First clears still count. To earn a boss’s Ancient Artifact bounty
+          again, you need a{" "}
+          <Link page={get("Mechanics", "Reset")} label="soft reset" />.
+        </p>
+        <details>
+          <summary>Why did my raid restart before I killed a boss?</summary>
+          <p>
+            If the shared timer isn’t running, a separate one-hour limit
+            restarts a raid that hasn’t had a boss kill. Only that raid resets.
+          </p>
+        </details>
+      </>
+    );
   if (id === "Workers")
     return (
       <>
