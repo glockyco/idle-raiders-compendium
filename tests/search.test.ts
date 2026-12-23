@@ -520,3 +520,11 @@ test("Short tier searches include the raid maps alongside the rewards", () => {
     4,
   );
 });
+
+test("Bartering searches include each workshop that sells to visitors", () => {
+  assert.deepEqual(
+    searchPages("bartering").map((p) => p.id),
+    ["WeaponForge", "ArmorForge", "Leatherworker"],
+  );
+  assert.equal(searchPages("bartering armor smith")[0].id, "ArmorForge");
+});

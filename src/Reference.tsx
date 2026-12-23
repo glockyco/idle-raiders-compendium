@@ -339,6 +339,7 @@ function Detail({ page }: { page: Page }) {
             <Icon id="ui-coin" /> {fmt(smith.cost)} gold · Limit {smith.max}
           </p>
           <BuildingBonus id={id} />
+          <Bartering />
         </>
       );
     const recipe = data.recipes.find((t) => t.id === id),
@@ -461,7 +462,12 @@ function Detail({ page }: { page: Page }) {
               </p>
             </>
           )}
-          {id === "Leatherworker" && <Leather />}
+          {id === "Leatherworker" && (
+            <>
+              <Leather />
+              <Bartering />
+            </>
+          )}
           {get("Traders", id) && (
             <p>
               <Link
@@ -650,6 +656,15 @@ function Detail({ page }: { page: Page }) {
     );
   }
   return <ClassDetail id={id} />;
+}
+function Bartering() {
+  return (
+    <p>
+      <strong>Bartering</strong> raises sale prices by 5% per rank. The range
+      shown in town already includes that bonus. A visitor can pay up to 20%
+      more or less, so a sale can fall outside the range.
+    </p>
+  );
 }
 export function Reference({ page }: { page: Page }) {
   const { goals } = useSite();

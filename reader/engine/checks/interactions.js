@@ -5,7 +5,10 @@ import { contractPrice } from "../../../src/contractPrice.ts";
 
 const result = await inspect((page) =>
   page.evaluate(() => {
-    const { Wy, oYe } = lab.interaction;
+    const { Wy, oYe, bae, Zie, vae, Jr } = lab.interaction;
+    const rarity = Jr.at(-1);
+    const sale = (skill) =>
+      bae([{ rarity }], { ...vae(() => skill), gold: 10000 }, 6, () => 0).price;
     function costs(id, level, family, skill) {
       const s = lab.scene,
         x = s.mercExpertise();
@@ -95,6 +98,7 @@ const result = await inspect((page) =>
         "ExplosionArrow",
       ),
       focus: costs("Ranger", 1, "MercBookLightDraw", "FocusedShot"),
+      barter: [Zie(rarity, 0), Zie(rarity, 6), sale(0), sale(1)],
       shots,
       contracts: [
         contract(false, false, 0),
@@ -134,3 +138,5 @@ for (const [rank, price] of result.prices) {
 
 assert.deepEqual(result.mana, [75, 85, 75, 60]);
 assert.deepEqual(result.focus, [100, 80, 65, 50]);
+
+assert.deepEqual(result.barter, [[5000, 7500], [6500, 9750], 5200, 7800]);

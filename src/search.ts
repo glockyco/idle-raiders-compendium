@@ -81,6 +81,17 @@ export function createSearch(
       shortcuts.set(key, links);
     }
   }
+  for (const id of ["WeaponForge", "ArmorForge", "Leatherworker"]) {
+    const shop = get("Buildings", id);
+    add(
+      shop,
+      "bartering",
+      "haggle",
+      "sale prices",
+      shop.name + " bartering",
+      "bartering " + shop.name,
+    );
+  }
   const key = get("Items", "KeyToCrypt");
   const firstRaid = { ...key, name: firstRaidGuide };
   add(
