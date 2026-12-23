@@ -296,12 +296,6 @@ export function Directory({
     const tiers = tierOptions.map((n) => String(n));
     extra.push(
       {
-        label: "Rarity",
-        value: rarity,
-        options: rarities.map((name) => [name.toLowerCase(), name] as const),
-        change: (rarity) => update({ rarity }),
-      },
-      {
         label: "Minimum raid tier",
         value: minTier,
         options: tiers,
@@ -320,6 +314,12 @@ export function Directory({
             maxTier: v,
             minTier: v && Number(v) < Number(minTier) ? v : minTier,
           }),
+      },
+      {
+        label: "Rarity",
+        value: rarity,
+        options: rarities.map((name) => [name.toLowerCase(), name] as const),
+        change: (rarity) => update({ rarity }),
       },
     );
   }
@@ -368,7 +368,10 @@ export function Directory({
       </h1>
       {section === "Loot" && (
         <nav className="bookNav" aria-label="Artifact sources">
-          <a href="/equipment/?rarity=artifact">Artifact equipment</a>
+          <a href="/equipment/?rarity=artifact">
+            <Icon id={symbols.Equipment} />
+            Artifact equipment
+          </a>
           <Link page={get("Mechanics", "Reset")} label="Ancient Artifacts" />
         </nav>
       )}
@@ -591,13 +594,13 @@ export function Directory({
         )}
       </DirectoryFilters>
       {equipment && rarity === "artifact" && (
-        <details>
+        <details className="artifactSources">
           <summary>Where do Artifact items drop?</summary>
           <p>
-            Check the item for a specific enemy first. You can also get gear
-            from your current <a href="/loot/">raid tier pool</a> on any kill,
-            even on a farm. The base chance is 1 in 500,000 for any Artifact
-            from that pool.
+            Open an item to see which enemies drop it. Any kill, even on a farm,
+            can also give you gear from your current{" "}
+            <a href="/loot/">raid tier pool</a>. Before bonuses, the chance is 1
+            in 500,000 per kill, shared by all Artifacts in that pool.
           </p>
           <p>
             Bosses from earlier tiers get a second roll for their own tier. Use

@@ -150,10 +150,16 @@ fieldset.filters {
   gap: var(--icon-gap) var(--block-gap);
   font-size: var(--type-label);
 }
+.artifactSources[open] {
+  margin-bottom: var(--block-gap);
+}
 .gearOptions .gearRank {
   margin: 0;
 }
 @media (max-width: 55rem) {
+  .filterExtra label:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .filterExtra:not([hidden]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
