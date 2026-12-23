@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeLayout } from "./layout.mjs";
+import { verifyArchive } from "./read.mjs";
 import { cover } from "./cover.mjs";
 import { inventory, digest, install } from "../scripts/game-data.mjs";
 const jobs = [
@@ -28,6 +29,7 @@ const jobs = [
 ];
 process.umask(0o077);
 const repo = fileURLToPath(new URL("../", import.meta.url));
+if (process.argv[2]) verifyArchive(fs.readFileSync(process.argv[2]));
 const dir = join(repo, ".local");
 fs.mkdirSync(dir, { recursive: true });
 const pin = fs.readFileSync(join(repo, "game-data.sha256"), "utf8").trim();

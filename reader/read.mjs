@@ -20,12 +20,16 @@ const expected =
   "27506961f626762af52354a7c5c91f5a74422e9aaa4582b69bae61f4d14a2794";
 
 // Inspect only the reviewed archive. Never load the game's JavaScript as code.
-export function readWebFiles(bytes) {
+export function verifyArchive(bytes) {
   assert.equal(
     sha(bytes),
     expected,
     "Unreviewed app.asar. Expected Steam build " + build,
   );
+}
+
+export function readWebFiles(bytes) {
+  verifyArchive(bytes);
   const base = 8 + bytes.readUInt32LE(4);
   const root = JSON.parse(
     bytes.toString("utf8", 16, 16 + bytes.readUInt32LE(12)),
