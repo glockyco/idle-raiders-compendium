@@ -435,9 +435,20 @@ function Detail({ page }: { page: Page }) {
             </p>
           )}
           {id === "MiningCave" && (
-            <p>
-              <Link page={get("Mechanics", "Workers")} />
-            </p>
+            <>
+              <p><Link page={get("Mechanics", "Workers")} /></p>
+              <h2>Mine upgrades</h2>
+              <p>
+                Each rank of <strong>Prospecting</strong> adds 10 <ItemLink id="VariousMetals" /> per working miner per hour.
+              </p>
+              <p>
+                <strong>Lucky Strike</strong> gives a 1% chance per rank to find <ItemLink id="MysteryStone" />.
+                At rank 5, that’s a 5% chance to find 1–5 stones.
+              </p>
+              <p>
+                Miners pool their time. You get one roll per hour with one working miner, or one every 12 minutes with five.
+              </p>
+            </>
           )}
         </>
       );

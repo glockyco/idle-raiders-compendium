@@ -469,6 +469,14 @@ export function Product({ id }: { id: string }) {
               the Merchant can offer this item or enemies can drop it.
             </p>
           )}
+          {(id === "MysteryStone" || id === "VariousMetals") && (
+            <p>
+              {id === "MysteryStone"
+                ? "Lucky Strike gives miners a chance to find stones in the "
+                : "Prospecting lets miners dig up metals in the "}
+              <Link page={get("Buildings", "MiningCave")} />.
+            </p>
+          )}
           <ExtractionSources key={id} id={id} />
           {wisdom[id]?.known && (
             <p>

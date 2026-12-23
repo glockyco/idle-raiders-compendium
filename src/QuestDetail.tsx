@@ -32,6 +32,10 @@ export function QuestDetail({ id }: { id: string }) {
           {questObjective(q)}{" "}
           <Link page={get("Mechanics", "Reset")} label="Check reset costs" />
         </p>
+      ) : id === "FindMineBlueprint" ? (
+        <p>
+          {questObjective(q)} <ItemLink id="BuildingPlanMiningCave" />
+        </p>
       ) : id === "FindDawnFortress" ? (
         <p>
           {questObjective(q)} <ItemLink id="MapToDawnFortress" />
