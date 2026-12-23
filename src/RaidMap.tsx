@@ -229,9 +229,7 @@ export function MapView({ r }: { r: Raid }) {
                   )}
                   <div className={current.type === s.type ? "activeenc" : ""}>
                     <button
-                      aria-label={
-                        "Show " + label(s) + " drops, " + fmt(s.maxHp) + " HP"
-                      }
+                      aria-description="Show this enemy on the map and view its drops"
                       aria-pressed={current.type === s.type}
                       onClick={() => select(s)}
                     >
@@ -240,7 +238,7 @@ export function MapView({ r }: { r: Raid }) {
                         <strong>
                           {label(s)}
                           {n > 1 ? " ×" + n : ""}
-                        </strong>
+                        </strong>{" "}
                         <small>
                           {fmt(s.maxHp)} HP · {fmt(s.damage)} damage
                         </small>

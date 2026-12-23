@@ -275,7 +275,7 @@ export default function App({
             <a className="brand" href="/" aria-label="Idle Raiders Compendium">
               <img src="/dragon-book.png" alt="" width="40" height="40" />
               <span>
-                Idle Raiders<small>Compendium</small>
+                Idle Raiders <small>Compendium</small>
               </span>
             </a>
             {["Raids", "Equipment", "Skills"].map((k) => (

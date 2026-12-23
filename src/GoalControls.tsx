@@ -664,7 +664,18 @@ export function TrackGoal({
     <div className="goalControl">
       <button
         ref={control}
-        aria-label={action}
+        aria-label={
+          embedded || batch !== undefined
+            ? action
+            : (active ? "✓ " : "+ ") + label + " · " + page.name
+        }
+        aria-description={
+          batch === undefined && !embedded
+            ? active
+              ? "Remove from goals"
+              : "Add to goals"
+            : undefined
+        }
         aria-pressed={batch === undefined ? active : undefined}
         disabled={batch === null}
         onClick={() => {

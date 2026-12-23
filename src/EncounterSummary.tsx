@@ -148,7 +148,7 @@ export function EncounterSummary({
             encounter={spawn.kind === "boss" ? "Boss" : "Guard"}
           />
           <a
-            aria-label={"View " + page.name + " guide"}
+            aria-label={"View guide · " + page.name}
             href={page.path}
             data-no-preview=""
           >

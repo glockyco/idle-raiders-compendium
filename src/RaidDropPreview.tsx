@@ -27,7 +27,12 @@ export function RaidDropPreview({ raid }: { raid: Raid }) {
         <button
           type="button"
           aria-expanded={open}
-          aria-label={raid.name + " · " + ids.length + " possible drops"}
+          aria-label={
+            ids.length +
+            (ids.length === 1 ? " drop" : " drops") +
+            " · " +
+            raid.name
+          }
           onClick={() => change({ open: !open })}
         >
           <span aria-hidden="true">{open ? "▾" : "▸"}</span> {ids.length}{" "}
