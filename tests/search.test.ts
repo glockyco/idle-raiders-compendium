@@ -528,3 +528,18 @@ test("Bartering searches include each workshop that sells to visitors", () => {
   );
   assert.equal(searchPages("bartering armor smith")[0].id, "ArmorForge");
 });
+
+test("Exact book ranks and matching recipes come before longer names", () => {
+  assert.deepEqual(
+    searchPages("Brothers' Share I")
+      .slice(0, 2)
+      .map((p) => p.id),
+    ["MercBookBrothersShareCommon", "MercBookBrothersShareBrotherCommon"],
+  );
+  assert.deepEqual(
+    searchPages("Sacred Rite")
+      .slice(0, 2)
+      .map((p) => p.section),
+    ["Skills", "Recipes"],
+  );
+});

@@ -570,6 +570,10 @@ export function createSearch(
     }
   }
   for (const page of pages) {
+    if (page.section === "Mercenary books")
+      subject(page, page.name.replace(/^Mercenary skill: /, ""));
+    if (page.section === "Recipes" && page.name.startsWith("Skillbook: "))
+      subject(page, skillName(page.name));
     if (page.section !== "Skills" || !page.name.startsWith("Skillbook: "))
       continue;
     const name = skillName(page.name);
