@@ -147,13 +147,22 @@ test("Summons describe limits per type and the nest’s pre-wave check", () => {
   }
 });
 
-import { linkedBoss } from "../src/enemyGuide.ts";
+import { linkedBoss, pairTable } from "../src/enemyGuide.ts";
 import { searchPages } from "../src/index.ts";
 test("Only linked partners share damage, including no link on the Icy Caverns copy", () => {
   const pairs = raids.flatMap((r) =>
     r.spawns.flatMap((s) => {
       const partner = linkedBoss(r.id, s.type);
-      if (!partner) return [];
+      if (!partner) {
+        assert.equal(pairTable(r, s), undefined);
+        return [];
+      }
+      const table = pairTable(r, s);
+      assert(table?.loot.length);
+      assert.equal(
+        table,
+        pairTable(r, r.spawns.find((other) => other.type === partner)!),
+      );
       assert.ok(r.spawns.some((v) => v.type === partner));
       assert.equal(linkedBoss(r.id, partner), s.type);
       return [s.type];

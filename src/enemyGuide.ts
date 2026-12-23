@@ -1,6 +1,6 @@
 import { combatDescriptions, testedEffects } from "./encounterEffects.ts";
 import raw from "./enemyGuide.json" with { type: "json" };
-import type { Spawn } from "./rules.ts";
+import type { Raid, Spawn } from "./rules.ts";
 export interface Ability {
   secondPhase?: { amount: number; cooldown: number };
   title: string;
@@ -103,4 +103,19 @@ export function linkedBoss(raid: string, type: string) {
     if (type === a) return b;
     if (type === b) return a;
   }
+}
+
+// The game rolls each member's table once the whole encounter is dead.
+// The linked pairs each have a single table. Never merge unrelated bosses.
+export function pairTable(raid: Raid, spawn: Spawn) {
+  const partner = linkedBoss(raid.id, spawn.type);
+  if (
+    !partner ||
+    !raid.groups.some((g) => g.includes(partner) && g.includes(spawn.type))
+  )
+    return;
+  const other = raid.spawns.find((s) => s.type === partner);
+  if (!other || Boolean(other.loot.length) === Boolean(spawn.loot.length))
+    return;
+  return spawn.loot.length ? spawn : other;
 }

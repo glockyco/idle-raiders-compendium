@@ -3,7 +3,7 @@ import { GoalLootLink } from "./GoalContext";
 import { TrackGoal } from "./GoalControls";
 import { encounterRoute, plannerUrl } from "./encounterRoute.ts";
 import { abilityDetails } from "./abilityPresentation.ts";
-import { encounterLayout, linkedBoss } from "./enemyGuide.ts";
+import { encounterLayout, linkedBoss, pairTable } from "./enemyGuide.ts";
 import { enemy, product } from "./index.ts";
 import { data, fmt, items, type Raid, type Spawn } from "./rules.ts";
 import { Icon, ItemLink, Link, useSite } from "./ui";
@@ -136,6 +136,8 @@ export function EncounterSummary({
 }) {
   const page = enemy(raid.id, spawn.type);
   const abilities = abilityDetails(spawn);
+  const pair = pairTable(raid, spawn);
+  const table = pair ?? loot;
   const special = abilities.filter((a) => !a.basic);
   return (
     <aside className="raidSelection" aria-live="polite">
@@ -171,11 +173,17 @@ export function EncounterSummary({
           ))}
         </div>
       </div>
-      {loot.loot.length > 0 && (
+      {table.loot.length > 0 && (
         <div className="raidMoves">
-          <strong>{spawn === loot ? "Drops" : "Second phase drops"}</strong>
+          <strong>
+            {pair
+              ? "Drops after both bosses fall"
+              : spawn === loot
+                ? "Drops"
+                : "Second phase drops"}
+          </strong>
           <div>
-            {loot.loot.map((l) => (
+            {table.loot.map((l) => (
               <ItemLink key={l.id} id={l.id} />
             ))}
           </div>

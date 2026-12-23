@@ -6,12 +6,24 @@ import { numericColumn, Table } from "./Table";
 import { get } from "./index.ts";
 import { plans, bonus, bonusReaders } from "./progression.ts";
 
-export function Drops({ s, secondPhase }: { s: Spawn; secondPhase: boolean }) {
+export function Drops({
+  s,
+  secondPhase,
+  pair,
+}: {
+  s: Spawn;
+  pair?: boolean;
+  secondPhase: boolean;
+}) {
   const { p, stock } = useSite();
   return (
     <div className="drops">
       <h2 id="drops" tabIndex={-1}>
-        {secondPhase ? "Second phase drops" : "Drops"}
+        {pair
+          ? "Drops after both bosses fall"
+          : secondPhase
+            ? "Second phase drops"
+            : "Drops"}
       </h2>
       {s.loot.length ? (
         <>

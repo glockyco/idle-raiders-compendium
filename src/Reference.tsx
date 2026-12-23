@@ -28,7 +28,7 @@ import {
 import { Trader } from "./Trader";
 import { Loot } from "./Loot";
 import { MapView } from "./RaidMap";
-import { encounterLayout } from "./enemyGuide.ts";
+import { encounterLayout, pairTable } from "./enemyGuide.ts";
 import { EnemyFacts } from "./EncounterSummary";
 import { EncounterGuide } from "./EncounterGuide";
 import { Brian } from "./RecruitBrian";
@@ -59,13 +59,18 @@ function Detail({ page }: { page: Page }) {
     const r = raids.find((r) => id.startsWith(r.id + "-"))!;
     const { markers, replacement } = encounterLayout(r.spawns);
     const spawn = markers.find((s) => enemy(r.id, s.type) === page)!;
+    const pair = pairTable(r, spawn);
     const second = replacement?.type === spawn.type ? replacement : undefined;
     return (
       <>
         <EnemyFacts raid={r} spawn={spawn} />
         <EncounterGuide spawn={spawn} replacement={second} />
         {spawn.type === "pharao" && <Brian />}
-        <Drops s={second ?? spawn} secondPhase={!!second} />
+        <Drops
+          s={pair ?? second ?? spawn}
+          pair={!!pair}
+          secondPhase={!!second}
+        />
       </>
     );
   }
