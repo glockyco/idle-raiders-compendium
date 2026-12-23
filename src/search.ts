@@ -200,6 +200,17 @@ export function createSearch(
     "lucky strike",
     "prospecting",
   );
+  add(
+    get("Buildings", "EternalArchive"),
+    "mastery",
+    "mastery bonus",
+    "mastery bonuses",
+    "boss mastery",
+    "guard mastery",
+    "turn off mastery",
+    "raid knowledge",
+    "archive bonuses",
+  );
   add(get("Buildings", templeId), "temple");
   const woods = get("Farms", "woods2");
   add(

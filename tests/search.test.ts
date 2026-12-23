@@ -415,3 +415,8 @@ test("repeat raids and soft resets lead to separate timers", () => {
     assert.equal(searchPages(q)[0]?.path, "/mechanics/RaidCooldown/", q);
   assert.equal(searchPages("soft reset")[0]?.path, "/mechanics/Reset/");
 });
+
+test("mastery switches lead to Eternal Archive", () => {
+  for (const q of ["mastery bonus", "raid knowledge", "guard mastery"])
+    assert.equal(searchPages(q)[0]?.path, "/buildings/EternalArchive/", q);
+});

@@ -1,3 +1,4 @@
+import { Mastery } from "./Mastery";
 import { CompatibleSkills } from "./CompatibleSkills";
 import { RitualAlternative } from "./AvailabilityNote";
 import { ritualUnavailable } from "./crafting.ts";
@@ -434,6 +435,7 @@ function Detail({ page }: { page: Page }) {
               />
             </p>
           )}
+          {id === "EternalArchive" && <Mastery />}
           {id === "MiningCave" && (
             <>
               <p>

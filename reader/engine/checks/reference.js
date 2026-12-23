@@ -34,7 +34,42 @@ const result = await inspect((page) =>
     r.getTimer().changeTime(0.1);
     tick();
     timer.push(state());
-    return { timer, events };
+    const { Br, Lr, Rr, Fr, Pr, jr, Ur } = lab.mastery;
+    const archive = scene.eternalArchive;
+    const boss = { key: "Crypt", type: "skeletor", kind: "boss", count: 1 };
+    const guard = { ...boss, kind: "guard", count: 4 };
+    scene.buildingCounts.set(Ur, 1);
+    for (let i = 0; i < 50; i++) archive.recordDefeat(boss.key, boss.type);
+    const read = () => [
+      archive.defeats(boss.key, boss.type),
+      scene.archiveLevelBonus(boss, "damage"),
+      scene.archiveLevelBonus(boss, "gold"),
+    ];
+    const switches = [read()];
+    archive.setBonusOn(boss.key, boss.type, "damage", false);
+    archive.recordDefeat(boss.key, boss.type);
+    switches.push(read());
+    archive.setBonusOn(boss.key, boss.type, "damage", true);
+    switches.push(read());
+    const mastery = {
+      switches,
+      max: jr().atMax,
+      levels: [
+        Fr(guard, 3),
+        Fr(guard, 4),
+        Pr(guard),
+        Pr({ ...boss, count: 2 }),
+      ],
+      steps: [
+        Rr(boss, 49),
+        Rr(boss, 50),
+        Rr({ ...boss, count: 2 }, 99),
+        Rr(boss, 2000),
+      ],
+      speed: [Br(1), Br(150)],
+      cap: [Lr("damage", boss, 1000), Lr("damage", guard, 4000)],
+    };
+    return { timer, events, mastery };
   }),
 );
 assert.deepEqual(result.timer, [
@@ -44,3 +79,18 @@ assert.deepEqual(result.timer, [
   [-1, false, false],
 ]);
 assert.deepEqual(result.events, ["refresh", "restart"]);
+assert.deepEqual(result.mastery, {
+  switches: [
+    [50, 1.25, 5],
+    [51, 0, 5.1],
+    [51, 1.275, 5.1],
+  ],
+  max: {
+    boss: { damage: 25, gold: 100, xp: 100, drops: 1 },
+    guard: { damage: 250, gold: 500, xp: 1000 },
+  },
+  levels: [0, 1, 1000, 2000],
+  steps: [0, 5, 0, 100],
+  speed: [1, 100],
+  cap: [25, 250],
+});
