@@ -144,6 +144,7 @@ fieldset.filters {
   max-width: 100%;
 }
 .gearOptions {
+  margin-bottom: var(--row-gap);
   display: flex;
   align-items: center;
   flex-wrap: wrap;

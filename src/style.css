@@ -2992,10 +2992,15 @@ table:has(.gearName) .linkList a {
 .scroll.directoryTable .gearTier td {
   flex: 1;
   text-align: left;
-  padding: var(--icon-gap) 16px;
+  padding-block: var(--icon-gap);
 }
 .gearTier h2 {
   margin: 0;
   font-size: var(--type-body);
   color: #ffe09a;
+}
+@media (max-width: 700px) {
+  .scroll.directoryTable .gearTier td {
+    padding-inline: var(--row-gap);
+  }
 }
