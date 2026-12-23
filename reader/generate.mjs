@@ -22,6 +22,7 @@ const jobs = [
   "checks/mining",
   "checks/locks",
   "checks/reference",
+  "checks/interactions",
   "checks/aislotraid",
   "checks/tankmaps",
   "checks/merc-books",

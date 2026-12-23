@@ -1,0 +1,85 @@
+import { inspect } from "../runtime.js";
+import assert from "node:assert/strict";
+import { contractPrice } from "../../../src/contractPrice.ts";
+
+const result = await inspect((page) =>
+  page.evaluate(() => {
+    const { Wy, oYe } = lab.interaction;
+    const caster = lab.scene.raiders[0].creature;
+    const fire = Wy.createActive("FireballProjectile", caster, {});
+    const shots = [1, 2].map((speed) => {
+      caster.attackSpeed = speed;
+      caster.passivesList.push({ name: "InnerCombustion" });
+      lab.startCooldown(fire, caster);
+      const before = fire.cooldownTimer.getElapsedTime();
+      fire.executeOnCrits(caster, caster, null, 0);
+      const after = fire.cooldownTimer.getElapsedTime();
+      const row = [
+        Math.round(-before),
+        after - before,
+        fire.isFree(),
+        fire.getDuration(),
+        fire.getSpeed(),
+      ];
+      fire.setNotFree();
+      caster.passivesList.pop();
+      fire.executeOnCrits(caster, caster, null, 0);
+      return [...row, fire.isFree()];
+    });
+    const contract = (auto, training, reserve) => {
+      let gold = 1000;
+      const c = new oYe(
+        {
+          expertise: () => ({ level: () => 12 }),
+          gold: () => gold,
+          changeGold: (v) => (gold += v),
+          hiredMercs: () => [],
+          guildBuilt: () => true,
+          mercName: (id) => id,
+          flash: () => {},
+        },
+        () => ({ rehireDiscountPct: 20 }),
+      );
+      const id = "Bandit";
+      c.grant(id);
+      c.setReserve(true, reserve);
+      c.setRehire(id, auto);
+      c.advance(600_000);
+      const status = c.onDeath(id, training);
+      const kept = c.paidLeft(id);
+      const paid = 1000 - gold;
+      if (c.waits(id)) c.advance(3_000_001);
+      return {
+        status,
+        kept,
+        paid,
+        remaining: c.has(id),
+        hourly: c.hourly(id),
+        fee: c.fee(id),
+      };
+    };
+    return {
+      shots,
+      contracts: [
+        contract(false, false, 0),
+        contract(true, false, 0),
+        contract(true, false, 999),
+        contract(false, true, 999),
+      ],
+    };
+  }),
+);
+assert.deepEqual(result.shots, [
+  [30, 30, true, 2, 1, false],
+  [15, 30, true, 2, 2, false],
+]);
+const rates = contractPrice(12, 20);
+const waits = {
+  ...rates,
+  status: "waits",
+  kept: 3_000_000,
+  paid: 0,
+  remaining: false,
+};
+const auto = { ...waits, status: "rejoined", paid: rates.fee, remaining: true };
+assert.deepEqual(result.contracts, [waits, auto, waits, { ...auto, paid: 0 }]);
