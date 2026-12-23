@@ -1,0 +1,187 @@
+/* Standalone tables own their frame. Embedded tables and stacked lists
+   use their parent surface and keep the full width for content. */
+.scroll {
+  overflow: auto;
+  border: 1px solid var(--edge);
+  border-radius: var(--panel-radius);
+}
+:where(section, dialog) .scroll {
+  border: 0;
+  border-radius: 0;
+}
+details + .scroll,
+.scroll + .entityLink {
+  margin-block-start: var(--block-gap);
+}
+.scroll > table > tbody > tr:last-child > :is(td, th) {
+  border-bottom: 0;
+}
+.numericTable :is(th, td):not(:first-child),
+:is(th, td).numericCell {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+th,
+td {
+  border-bottom: 1px solid var(--edge);
+  padding: 12px 16px;
+}
+thead th {
+  font-size: var(--type-label);
+  color: #c4c5df;
+  font-weight: var(--weight-action);
+  background: var(--panel);
+}
+tbody th[scope="row"],
+td:first-child {
+  font-weight: var(--weight-medium);
+}
+td > a + a {
+  margin-left: 14px;
+}
+td {
+  min-width: 105px;
+}
+td:first-child:has(img) {
+  min-width: 205px;
+}
+tbody tr:hover {
+  background: #1b1c32;
+}
+section td,
+section th {
+  padding: 10px 6px;
+  min-width: auto;
+}
+section thead th {
+  background: none;
+}
+@media (max-width: 700px) {
+  th,
+  td {
+    padding: 10px 9px;
+    font-size: var(--type-label);
+  }
+  td:first-child:has(img) {
+    min-width: 170px;
+  }
+  .scroll {
+    max-width: 100%;
+  }
+}
+
+td.rewardOdds {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+td:first-child:has(+ .rewardOdds) {
+  min-width: 0;
+}
+
+.historyTable td:not(:first-child) {
+  min-width: 0;
+}
+.scroll:has(> .bonuses) {
+  container-type: inline-size;
+}
+@container (max-width: 24rem) {
+  .bonuses,
+  .bonuses tbody {
+    display: block;
+  }
+  .bonuses thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .bonuses tbody tr {
+    display: grid;
+    gap: var(--icon-gap);
+    padding: var(--row-gap);
+  }
+  .bonuses tbody tr + tr {
+    border-top: 1px solid var(--edge);
+  }
+  .bonuses tbody td {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .bonuses td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--icon-gap);
+  }
+  .bonuses td[data-label]::before {
+    content: attr(data-label);
+    color: var(--mute);
+  }
+}
+
+.resultStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pageTools,
+.pageActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--icon-gap);
+}
+.pageTools {
+  container-type: inline-size;
+  margin-block: var(--block-gap);
+  scroll-margin-top: var(--row-gap);
+}
+.pageTools > span {
+  margin-inline-end: auto;
+  color: var(--mute);
+}
+.pageTools .returnFilters {
+  background: transparent;
+  color: var(--accent);
+  border-color: transparent;
+}
+.pageTools :is(button, select) {
+  padding: var(--field-gap) var(--icon-gap);
+  font-size: var(--type-body);
+}
+.expandRows {
+  margin-block: var(--icon-gap) var(--block-gap);
+}
+@container (max-width: 24rem) {
+  .pageActions:has(select) {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    width: 100%;
+  }
+  .pageActions > :is(button, select) {
+    padding-inline: var(--field-gap);
+  }
+  .pageActions:has(select) > button:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.pageTools[aria-label="Results"] {
+  margin-block: var(--icon-gap);
+}
+@media (min-width: 701px) and (max-width: 880px) {
+  .directoryTable :is(th, td) {
+    padding-inline: var(--icon-gap);
+  }
+}

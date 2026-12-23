@@ -1,0 +1,46 @@
+.mechanicsIndex {
+  display: grid;
+  column-gap: var(--section-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mechanicsIndex h2 {
+  font-size: var(--type-subhead);
+  margin: 0 0 var(--field-gap);
+}
+.mechanicsIndex a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--field-gap) var(--icon-gap);
+  align-items: center;
+  align-content: start;
+  padding-block: var(--row-gap);
+}
+.mechanicsIndex a + a {
+  border-top: 1px solid var(--edge);
+}
+.mechanicsIndex small {
+  grid-column: 2;
+  font-weight: var(--weight-regular);
+  color: var(--mute);
+}
+.mechanicsIndex a:hover {
+  text-decoration: none;
+}
+.mechanicsIndex a:hover span {
+  text-decoration: underline;
+}
+.mechanicsIndex > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+}
+@media (max-width: 56rem) {
+  .mechanicsIndex > div {
+    display: block;
+  }
+
+  .mechanicsIndex {
+    row-gap: var(--block-gap);
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,29 @@
+.questRewards,
+.questChoice {
+  display: grid;
+  gap: var(--row-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  text-align: left;
+}
+.questRewards li {
+  margin: 0;
+  display: flex;
+  gap: var(--icon-gap);
+  align-items: center;
+}
+.questRewards li > img.icon {
+  width: 24px;
+  height: 24px;
+}
+.questRewards + .questChoice {
+  margin-top: var(--block-gap);
+}
+.compactRewards,
+.questChoice {
+  gap: var(--icon-gap);
+}
+.questChoice strong {
+  font-size: var(--type-label);
+}

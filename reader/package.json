@@ -1,0 +1,9 @@
+{
+  "name": "idle-raiders-local-reader",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "acorn": "8.19.0",
+    "sharp": "0.35.6"
+  }
+}

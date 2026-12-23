@@ -1,0 +1,72 @@
+.raidSteps {
+  margin-bottom: var(--row-gap);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--row-gap);
+}
+.raidStep {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  background: var(--panel);
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+}
+.raidStep img {
+  width: 32%;
+  height: 86px;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.raidStep span {
+  padding: 8px 8px 8px 0;
+}
+.raidStep small {
+  display: block;
+  color: var(--mute);
+  font-weight: var(--weight-medium);
+}
+.raidOutcome {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  border-top: 1px solid var(--edge);
+  padding-block: 12px;
+}
+.raidOutcome > strong {
+  min-width: 80px;
+  color: var(--mute);
+}
+.raidOutcome .linkList {
+  margin: 0;
+  flex: 1 1 230px;
+}
+.raidProgress details {
+  margin-bottom: var(--block-gap);
+}
+
+.raidSteps + .raidOutcome {
+  border-top: 0;
+}
+.raidKey {
+  display: grid;
+  gap: var(--icon-gap);
+  background: var(--panel);
+  border-radius: var(--panel-radius);
+  margin-bottom: var(--row-gap);
+  padding: var(--row-gap) var(--block-gap);
+}
+.raidKey .linkList {
+  margin: 0;
+}
+.keySource {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--icon-gap) var(--block-gap);
+}
+.keySource > span {
+  color: var(--mute);
+  font-size: var(--type-compact);
+}

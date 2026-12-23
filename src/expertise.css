@@ -1,0 +1,153 @@
+.expertise {
+  margin-top: var(--section-gap);
+  container-type: inline-size;
+}
+@container (max-width: 32rem) {
+  .expertise > .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .expertise > .tabs button {
+    padding-inline: 2px;
+  }
+}
+@container (max-width: 18rem) {
+  .expertise > .tabs {
+    grid-template-columns: 1fr;
+    border-bottom: 0;
+  }
+  .expertise > .tabs button {
+    padding-inline: var(--row-gap);
+    text-align: left;
+    border: 0;
+    border-left: 3px solid transparent;
+  }
+  .expertise > .tabs button[aria-pressed="true"] {
+    border-color: var(--focus);
+    background: var(--base);
+  }
+}
+.families:not(:empty) {
+  margin-top: var(--row-gap);
+}
+.milestone,
+.milestoneEffects > div {
+  display: grid;
+  align-items: baseline;
+  gap: var(--row-gap);
+}
+.milestone {
+  grid-template-columns: 58px 1fr;
+  border-top: 1px solid var(--edge);
+  padding: 10px;
+}
+.milestone > strong {
+  font-size: var(--type-label);
+  color: #ceb6fb;
+}
+.milestone.here {
+  background: #24223c;
+  border-left: 3px solid #ba94ff;
+}
+.milestoneEffects > div {
+  grid-template-columns: minmax(155px, 26%) 1fr;
+  padding-block: 4px;
+}
+.milestoneEffects span {
+  color: #cccce1;
+}
+.families {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
+  gap: var(--block-gap);
+}
+.families article {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+  padding-bottom: 7px;
+}
+.familyHeader,
+.families article > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+}
+.familyHeader {
+  background: #24243e;
+  flex-wrap: wrap;
+  padding-block: 10px;
+  margin-bottom: 5px;
+}
+.familyHeader small,
+.families small {
+  margin-left: auto;
+}
+.families article > a {
+  font-size: var(--type-label);
+  color: var(--ink);
+  font-weight: var(--weight-regular);
+}
+.families article > a:hover {
+  background: #32314a;
+}
+.families a span:first-child {
+  width: 30px;
+  text-align: center;
+  flex: none;
+  color: var(--accent);
+  font-weight: var(--weight-heading);
+}
+@media (max-width: 700px) {
+  .milestoneEffects > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .milestone {
+    grid-template-columns: 45px 1fr;
+    padding: 8px 4px;
+    gap: 6px;
+  }
+}
+.bookOdds {
+  display: flex;
+  gap: var(--block-gap);
+  flex-wrap: wrap;
+  color: var(--mute);
+}
+.bookOdds strong {
+  display: block;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.levelGains {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.levelGains .milestoneEffects {
+  margin-top: var(--icon-gap);
+}
+.gainNames {
+  display: block;
+  color: var(--mute);
+  font-size: var(--type-label);
+}
+.levelGains[open] .gainNames {
+  display: none;
+}
+.smitePreview {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px var(--icon-gap);
+}
+.smitePreview small {
+  flex-basis: 100%;
+  color: var(--mute);
+}

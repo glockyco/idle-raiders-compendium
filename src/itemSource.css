@@ -1,0 +1,75 @@
+.itemSource {
+  container-type: inline-size;
+  background: var(--panel);
+  border-radius: var(--panel-radius);
+  margin-block: var(--row-gap);
+  padding-inline: var(--block-gap);
+}
+.itemSource :is(.sourceHeading, .sourceRow, .sourceNote) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--icon-gap) var(--row-gap);
+  padding-block: var(--row-gap);
+}
+.itemSource .sourceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  border-top: 1px solid var(--edge);
+}
+.itemSource .sourceNote {
+  padding-top: 0;
+  justify-content: flex-start;
+}
+.itemSource
+  :is(.sourceHeading > span, .sourceNote, .sourceRow > span:last-child span) {
+  font-size: var(--type-compact);
+  color: var(--mute);
+}
+.itemSource .sourceRow span {
+  font-variant-numeric: tabular-nums;
+}
+
+.itemSource .sourceRow a {
+  justify-self: start;
+}
+.itemSource .sourceRow > span:last-child {
+  font-size: var(--type-compact);
+  text-align: right;
+}
+@container (max-width: 22rem) {
+  .itemSource .sourceRow span span {
+    display: block;
+    font-size: var(--type-label);
+  }
+  .itemSource .sourceHeading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.farmSource img.icon {
+  width: 54px;
+  height: 34px;
+  object-fit: cover;
+}
+
+.itemSource .peltEvents {
+  margin: 0;
+  padding-block: var(--icon-gap);
+  border-top: 1px solid var(--edge);
+}
+.peltEvents summary {
+  font-weight: var(--weight-action);
+}
+.peltEvents .hideGroup > div {
+  padding-block: var(--row-gap);
+}
+.peltEvents .hideGroup > div + div,
+.peltEvents .hideGroup + .hideGroup {
+  border-top: 1px solid var(--edge);
+}
+.peltEvents small {
+  color: var(--mute);
+  font-size: var(--type-compact);
+}

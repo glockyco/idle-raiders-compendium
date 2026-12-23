@@ -1,0 +1,202 @@
+.calculatorRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  max-width: 34rem;
+  gap: var(--row-gap);
+  margin-block: var(--block-gap);
+}
+.calculatorRow > .numberField:only-of-type {
+  grid-column: 1/-1;
+}
+.calculatorRow .numberField input {
+  width: 100%;
+  min-width: 0;
+  min-height: max(40px, 2.5rem);
+}
+.calculatorRow > :is(strong, output) {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+}
+.calculatorRow > strong {
+  display: flex;
+  align-items: center;
+}
+.contractRates {
+  display: grid;
+  gap: var(--icon-gap);
+}
+.contractRates > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--field-gap) var(--row-gap);
+}
+.contractRates strong {
+  white-space: nowrap;
+}
+.costPanel {
+  max-width: 34rem;
+}
+.costFields,
+.craftAmount {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--row-gap);
+  align-items: end;
+  margin-bottom: var(--row-gap);
+}
+.costFields > * {
+  flex: 1 1 6rem;
+}
+.costFields select {
+  width: 100%;
+}
+.savedField {
+  color: var(--mute);
+  font-size: var(--type-label);
+}
+.savedField strong {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: var(--field-gap);
+  color: var(--ink);
+  font-size: var(--type-body);
+}
+.craftAmount input[type="number"] {
+  width: 9rem;
+}
+.craftBudget p {
+  margin: 0 0 var(--row-gap);
+}
+.resourceCost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  align-items: center;
+  gap: var(--field-gap) var(--row-gap);
+  overflow-wrap: anywhere;
+}
+.resourceCost + .resourceCost {
+  margin-top: var(--row-gap);
+  padding-top: var(--row-gap);
+  border-top: 1px solid var(--edge);
+}
+.resourceCost > a {
+  justify-self: start;
+}
+.resourceCost strong {
+  text-align: end;
+}
+.resourceCost small {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px var(--icon-gap);
+}
+.resourceStatus {
+  margin-inline-start: auto;
+  text-align: end;
+}
+.resourceCost small b {
+  color: #ffd681;
+}
+.volleyInputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--row-gap);
+}
+.volleyInputs label {
+  display: grid;
+  min-width: 0;
+  align-content: end;
+}
+.volleyInputs :is(select, input) {
+  width: 100%;
+  min-width: 0;
+}
+.volleyResult {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  align-items: baseline;
+  background: #302943;
+  border-left: 3px solid #cfaaff;
+  padding: 10px 12px;
+  margin: var(--block-gap) 0 var(--row-gap);
+}
+.volleyResult strong {
+  color: #e0c6ff;
+  font-size: var(--type-subhead);
+}
+.volley p {
+  margin-block: var(--row-gap);
+}
+.volley small {
+  color: var(--mute);
+}
+
+.materialOptions {
+  margin-top: 0;
+  grid-column: 1 / -1;
+}
+.extractPanel > .materialOptions {
+  margin-bottom: var(--row-gap);
+}
+.materialOptions > summary {
+  font-size: var(--type-compact);
+  font-weight: var(--weight-action);
+}
+.materialComparison {
+  container-type: inline-size;
+  font-size: var(--type-compact);
+  margin-block: var(--row-gap);
+}
+.materialOptions .materialComparison {
+  margin-block: var(--field-gap) 0;
+}
+.materialComparison > div {
+  padding-block: var(--row-gap);
+  border-top: 1px solid var(--edge);
+}
+.materialComparison > div:last-child {
+  padding-bottom: 0;
+}
+.materialComparison > div:has(> b) {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: var(--field-gap);
+}
+.materialComparison > div > div {
+  display: flex;
+  align-items: center;
+  gap: var(--field-gap) var(--row-gap);
+  flex-wrap: wrap;
+}
+.materialComparison > div > div > span {
+  flex-basis: 100%;
+}
+.materialComparison > div > div > span + span {
+  color: var(--mute);
+}
+@container (max-width: 24rem) {
+  .materialComparison > div:has(> b) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.guideColumns {
+  gap: var(--section-gap);
+}
+.guideColumns > section > h2:first-child {
+  margin-top: 0;
+}
+.guideColumns > section > :last-child {
+  margin-bottom: 0;
+}
+.guideColumns > section > .referenceAction {
+  padding: 0;
+}

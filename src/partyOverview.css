@@ -1,0 +1,248 @@
+.partyOverview {
+  margin-top: 1rem;
+  container-type: inline-size;
+}
+.partyOverview .between {
+  margin-bottom: 0.5rem;
+}
+.partyOverview h2 {
+  margin: 0;
+}
+.squadHead,
+.squadRow {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 1.3fr minmax(6rem, 0.8fr) minmax(
+      6rem,
+      0.8fr
+    );
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--edge);
+}
+.squadHead {
+  font-size: var(--type-label);
+  color: var(--mute);
+  background: var(--panel);
+  font-weight: var(--weight-action);
+}
+.squadHead span:nth-last-child(-n + 2),
+.squadStat {
+  text-align: right;
+}
+.squadStat small {
+  display: none;
+}
+.squadStat {
+  overflow-wrap: anywhere;
+}
+.squadRow .squadActor {
+  background: transparent;
+  border-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.2rem;
+  justify-content: start;
+  width: fit-content;
+  white-space: nowrap;
+}
+.squadActor img.icon {
+  width: 2rem;
+  height: 2rem;
+}
+.squadSlots {
+  display: flex;
+  gap: 0.32rem;
+}
+.squadSlots button {
+  width: 2.5rem;
+  height: 2.5rem;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+}
+.squadSlots img.icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+}
+.squadSlots button:not([data-product]) {
+  background: transparent;
+  color: var(--mute);
+  font-size: var(--type-subhead);
+  font-weight: var(--weight-regular);
+}
+.squadSlots button:hover {
+  border-color: var(--focus);
+  color: var(--ink);
+}
+.partyOverview .muted {
+  font-size: var(--type-label);
+  margin-top: 0.75rem;
+}
+@container (max-width: 49rem) {
+  .squadHead {
+    display: none;
+  }
+  .squadRow {
+    grid-template-columns: 1fr auto auto;
+    gap: 0.4rem 0.8rem;
+    padding: 0.65rem 0;
+  }
+  .squadStat small {
+    display: inline;
+  }
+  .squadSlots {
+    grid-row: 2;
+  }
+  .squadSlots:nth-child(3) {
+    grid-column: 2/4;
+    justify-content: end;
+  }
+  .squadSlots:before {
+    content: "Gear";
+    font-size: var(--type-caption);
+    color: var(--mute);
+    align-self: center;
+    margin-right: 0.3rem;
+  }
+  .squadSlots:nth-child(3):before {
+    content: "Skills";
+  }
+}
+@container (max-width: 31rem) {
+  .squadRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+  }
+  .squadRow .squadActor {
+    grid-column: 1/3;
+    grid-row: 1;
+  }
+  .squadSlots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+  .squadSlots:nth-child(3) {
+    grid-column: 2;
+  }
+  .squadSlots:before {
+    grid-column: 1/-1;
+  }
+  .squadSlots button {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .squadSlots img.icon {
+    width: 82%;
+    height: auto;
+    max-height: 2rem;
+    object-fit: contain;
+  }
+  .squadStat {
+    text-align: left;
+    font-size: var(--type-label);
+  }
+}
+
+.squadRow:hover {
+  background: var(--panel);
+}
+.squadSlots button[data-product] {
+  background: #0b0c19;
+}
+.squadSlots button:not([data-product]) {
+  border-style: dashed;
+}
+.squadRow .squadActor {
+  padding-left: 0;
+}
+
+.missingSkills {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border-left: 3px solid var(--focus);
+}
+.missingSkills summary {
+  color: var(--focus);
+  font-weight: var(--weight-action);
+}
+.missingSkills .entry {
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.missingSkills .entry > div {
+  flex: 1 1 16rem;
+}
+.mercBookField {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.mercBookField small {
+  color: #ffda89;
+}
+.rosterEdit > .row:first-child {
+  align-items: end;
+  margin-bottom: 8px;
+}
+.rosterEdit > small {
+  display: block;
+  max-width: 52ch;
+}
+.recruits.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--icon-gap);
+  margin-block: var(--row-gap) var(--block-gap);
+}
+.recruits.row > * {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--icon-gap);
+  align-items: center;
+  text-align: left;
+  padding: var(--field-gap) var(--icon-gap);
+  font-size: var(--type-compact);
+}
+.recruits > div {
+  color: var(--mute);
+}
+.recruits small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.recruits img.icon {
+  width: 30px;
+  height: 30px;
+}
+.rosterEdit .recruits button span::before {
+  content: "+ ";
+}
+.loadoutRules,
+.setGranted {
+  margin-bottom: 12px;
+  font-size: var(--type-label);
+}
+.loadoutRules p {
+  max-width: 60ch;
+}
+.setGranted {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: var(--base);
+  border-radius: 6px;
+}
+.setGranted small {
+  display: block;
+  margin-left: 38px;
+}

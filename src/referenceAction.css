@@ -1,0 +1,395 @@
+.referenceAction {
+  display: grid;
+  gap: var(--icon-gap);
+  padding: var(--block-gap);
+  background: var(--panel);
+  border-radius: var(--panel-radius);
+  margin-block: var(--block-gap);
+}
+.referenceAction > div {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--field-gap) var(--block-gap);
+}
+.referenceAction > p {
+  margin: 0;
+}
+.referenceAction > .wairImpact {
+  margin-block: var(--icon-gap) 0;
+}
+:where(.referenceAction) b {
+  color: var(--accent);
+}
+.referenceAction a {
+  justify-self: start;
+}
+.brian {
+  scroll-margin-top: 10rem;
+}
+.brian li + li {
+  margin-top: var(--icon-gap);
+}
+:is(h2, h3)[id][tabindex="-1"] {
+  scroll-margin-top: var(--section-gap);
+}
+.goalStep {
+  display: block;
+  width: fit-content;
+  font-size: var(--type-label);
+}
+.referenceHeading ~ .goalStep {
+  margin-bottom: var(--block-gap);
+}
+.goalsAccess,
+.goalRow,
+.goalRow [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--icon-gap);
+}
+.goalsAccess button,
+.goalRow button {
+  min-height: 34px;
+  font-size: var(--type-label);
+  padding: var(--field-gap) var(--icon-gap);
+  margin: 0;
+}
+.goalsAccess strong {
+  color: var(--accent);
+  margin-left: var(--icon-gap);
+}
+.goalList {
+  overflow-wrap: anywhere;
+}
+.goalStart {
+  container-type: inline-size;
+}
+@container (max-width: 32rem) {
+  .goalStart .linkList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--row-gap);
+  }
+}
+.goalList small {
+  display: block;
+}
+.goalRow,
+.goalGroup,
+.goalList > details {
+  border-top: 1px solid var(--edge);
+  margin-top: var(--row-gap);
+  padding-top: var(--row-gap);
+}
+.goalRow {
+  justify-content: space-between;
+}
+.goalRow > div:first-child {
+  display: grid;
+  gap: var(--field-gap);
+  flex: 1 1 17rem;
+  min-width: 0;
+}
+.goalRow [role="group"] {
+  gap: var(--field-gap);
+}
+.goalRow .goalStep {
+  color: inherit;
+}
+.goalList .srOnly {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.goalGroup {
+  display: grid;
+  gap: var(--icon-gap);
+}
+.goalGroup > div {
+  display: grid;
+  gap: var(--field-gap);
+  padding-inline-start: var(--row-gap);
+  border-inline-start: 2px solid var(--edge);
+}
+.goalGroup .goalName {
+  font-size: var(--type-label);
+  color: inherit;
+}
+.goalList .toggle {
+  margin-top: var(--icon-gap);
+  flex-wrap: wrap;
+}
+.goalList .toggle button {
+  margin: 0;
+}
+.goalAmount,
+.goalAmount label {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  flex-wrap: wrap;
+  margin: 0;
+}
+.goalAmount input[type="number"] {
+  width: 7rem;
+}
+.goalBudget summary {
+  font-weight: var(--weight-action);
+}
+.goalBudget > small,
+.goalBudget > div,
+.goalAllocation {
+  margin-top: var(--icon-gap);
+}
+.goalBudget .resourceCost > small {
+  display: flex;
+}
+.goalPlaces summary {
+  font-weight: var(--weight-action);
+}
+.goalPlaces > small {
+  margin-top: var(--icon-gap);
+}
+.brianLoadout {
+  display: grid;
+  gap: var(--icon-gap);
+  margin-block: var(--block-gap);
+  border-top: 1px solid var(--edge);
+  padding-top: var(--block-gap);
+}
+.brianLoadout > p {
+  margin: 0;
+}
+.brianLoadout > a {
+  justify-self: start;
+}
+.goalPage .goalList {
+  border-radius: var(--panel-radius);
+  background: var(--panel);
+  padding: var(--panel-inset);
+}
+.goalPage .goalRow {
+  gap: var(--row-gap);
+}
+.goalPage .goalAmount input {
+  margin: 0;
+}
+.quickGoals .goalRow,
+.removedGoal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--icon-gap);
+}
+.removedGoal {
+  align-items: center;
+  margin-top: var(--row-gap);
+  font-size: var(--type-label);
+}
+.quickGoals .goalRow .removeGoal,
+.removedGoal button {
+  margin: 0;
+  min-height: 40px;
+  padding: var(--field-gap) var(--icon-gap);
+  font-size: var(--type-label);
+}
+.quickGoals .goalRow > div {
+  gap: var(--icon-gap);
+}
+.quickGoals .goalStep {
+  color: var(--mute);
+  font-size: var(--type-label);
+}
+.manageGoals {
+  display: inline-block;
+  margin-block: var(--field-gap);
+}
+dialog.goalsDialog {
+  width: min(27rem, 94vw);
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+  padding: var(--panel-inset);
+}
+@media (max-width: 700px) {
+  dialog.goalsDialog {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: none;
+    border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+    padding-bottom: max(var(--panel-inset), env(safe-area-inset-bottom));
+  }
+}
+.goalControl {
+  flex: none;
+  max-width: 35%;
+}
+.goalControl > button {
+  min-height: 44px;
+  padding: var(--icon-gap);
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--edge);
+}
+.goalControl > button[aria-pressed="true"] {
+  color: #ffda8d;
+}
+.brian .goalControl {
+  max-width: 100%;
+}
+.goalControl small {
+  display: block;
+}
+.goalFeedback {
+  position: fixed;
+  inset: auto 0 var(--block-gap);
+  margin: auto;
+  width: fit-content;
+  max-width: 94%;
+  display: flex;
+  align-items: center;
+  gap: var(--block-gap);
+  z-index: 20;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: var(--panel-radius);
+  box-shadow: 0 6px 24px #0006;
+  padding: var(--field-gap) var(--row-gap);
+}
+.goalFeedback button {
+  color: var(--accent);
+  margin: 0;
+}
+.withGoals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  width: min(calc(1240px + 20rem + var(--section-gap)), 94%);
+  margin-inline: auto;
+  align-items: start;
+  gap: var(--section-gap);
+}
+.withGoals main {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+.goalDock {
+  position: sticky;
+  top: var(--block-gap);
+  max-height: calc(100dvh - 2 * var(--block-gap));
+  margin-block: var(--section-gap);
+  overflow: auto;
+  background: var(--panel);
+  border-radius: var(--panel-radius);
+  padding: var(--block-gap);
+}
+.dockTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dockTitle h2,
+.dockTitle button {
+  margin: 0;
+}
+.dockTitle button,
+.pinGoals,
+.dockPreference {
+  font-size: var(--type-label);
+}
+.quickActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--icon-gap);
+}
+.quickGoals .goalName[aria-current="page"] {
+  color: #ffda8d;
+}
+.goalsDialog .pinGoals {
+  margin: 0;
+}
+.goalPage .dockPreference {
+  margin-bottom: var(--block-gap);
+}
+.goalPage .goalRow > div:first-child {
+  gap: var(--row-gap);
+}
+.goalPage .goalRow [role="group"] {
+  gap: var(--icon-gap);
+}
+.goalPage .goalRow button {
+  min-height: 40px;
+}
+.goalPage .goalList {
+  border: 1px solid var(--edge);
+}
+.goalContext {
+  display: grid;
+  gap: var(--row-gap);
+  margin-block: var(--section-gap);
+  padding: var(--block-gap);
+  border-radius: var(--panel-radius);
+  background: var(--panel);
+}
+.goalContextTitle,
+.goalMatches,
+.goalUse {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap) var(--block-gap);
+  flex-wrap: wrap;
+}
+.goalContextTitle,
+.goalUse {
+  justify-content: space-between;
+}
+.goalContextTitle > a,
+.goalContext > span {
+  font-size: var(--type-label);
+}
+.goalContext > span {
+  color: var(--mute);
+}
+.goalUse {
+  flex-wrap: nowrap;
+}
+.goalUse a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recipeSplit {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.resourceCost > .recipeUses {
+  grid-column: 1 / -1;
+  font-size: var(--type-label);
+  padding: var(--field-gap);
+  background: var(--base);
+  border-radius: var(--panel-radius);
+}
+.recipeUses {
+  display: grid;
+  gap: var(--field-gap);
+}
+.goalUse > span {
+  flex: none;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.goalUse > span small {
+  display: block;
+  color: var(--mute);
+}
+.materialTarget {
+  color: var(--mute);
+}

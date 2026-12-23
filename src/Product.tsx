@@ -1,0 +1,902 @@
+import { CompatibleSkills } from "./CompatibleSkills";
+import { ritualUnavailable } from "./crafting.ts";
+import { bonusBookChance, bonusBooks } from "./tower.ts";
+import { ownedCopies, reservedCopies } from "./inventory.ts";
+import { draftCopies } from "./upgradeBooks.ts";
+import { PeltSource } from "./PeltSource";
+import { ItemSource, SourceRow } from "./ItemSource";
+import { RaidDrops } from "./RaidDrops";
+import { armorReward, farmGuidance } from "./productSources.ts";
+import { raidForKey, caneDrop } from "./raidKeys.ts";
+import { mercRequirement, mercSkillTitles } from "./mercRequirements.ts";
+import { smiteBookNote } from "./smite.ts";
+import { stockHint, shopMaterials } from "./traderStock.ts";
+import {
+  rewardsFor,
+  rewardBlock,
+  tierAccess,
+  baseOdds,
+  dropRequirement,
+  dropNeedsShop,
+} from "./rewardOdds.ts";
+import { AvailabilityNote, RitualAlternative } from "./AvailabilityNote";
+import { construction } from "./buildingRequirements.ts";
+import { productSources } from "./productSources.ts";
+import { InlineItemCard } from "./ItemCard";
+import { BookCard } from "./BookCard";
+import { finding } from "./acquisition.ts";
+import {
+  items,
+  data,
+  raiderLabel,
+  skillType,
+  fmt,
+  pretty,
+  rewardListName,
+  parameterLabel,
+  parameterValue,
+  value,
+  damageTakenFloor,
+  raids,
+  enemyName,
+} from "./rules.ts";
+import { get, product, enemy, cleaver, sources } from "./index.ts";
+import {
+  Link,
+  ItemLink,
+  useSite,
+  Icon,
+  StatLink,
+  gearBonus,
+  Wair,
+  pct,
+} from "./ui";
+import { useItemRank, WairPreview } from "./WairPreview";
+import { wisdom } from "./wisdom.ts";
+import { RelatedFights } from "./EncounterCounters";
+import { MissileExample } from "./Volley";
+import { CombatExample } from "./CombatExample";
+import { SkillLinks } from "./SkillLinks";
+import { WisdomPanel } from "./WisdomPanel";
+import { bookStats } from "./ItemSummary";
+import { categories, triggerDescription } from "./triggers.ts";
+import { equipmentUrl } from "./equipment.ts";
+import { Table } from "./Table";
+import {
+  recruitment,
+  directPlans,
+  basic,
+  books,
+  adventurePlans,
+  pelts,
+  plans,
+  starting,
+  grants,
+  bonus,
+  bonusReaders,
+  summon,
+  woodRaid,
+} from "./progression.ts";
+import { ExtractionSources, Extraction } from "./ExtractionPanel";
+import { BuildingAccess, Leather } from "./BuildingAccess";
+import { TowerBooks } from "./Expertise";
+import { TryItem } from "./PartyPreview";
+import { Brian } from "./RecruitBrian";
+
+export function Product({ id }: { id: string }) {
+  const { p, stock } = useSite(),
+    [rank, set] = useItemRank(p.wair),
+    bonusRanks = rank === 0 ? [0, 1] : [0, rank, rank + 1],
+    bonusColumns = [
+      "Attribute",
+      ...bonusRanks.map((n) => (n === 0 ? "Base" : "Rank " + n)),
+    ],
+    { traders, quests, readyChoices, farms } = productSources(id, stock),
+    sharedShop =
+      shopMaterials.has(id) &&
+      dropNeedsShop(id) &&
+      traders.some((t) => t.id === "Merchant"),
+    status = finding(id),
+    guidance = farmGuidance(id, stock),
+    unlockedRaid = raidForKey(id),
+    i = items[id],
+    t = i ?? data.resources[id],
+    pelt = pelts.find((b) => b.item === id),
+    book = !!i?.skill || id.startsWith("MercBook"),
+    recipes = data.recipes.filter(
+      (r) => r.id === id || r.items.some((k) => k.item === id),
+    ),
+    structure = data.structures.find((s) => s.id === id);
+  return (
+    <>
+      <div className="productPage">
+        {book ? <BookCard id={id} /> : <InlineItemCard key={id} id={id} />}
+        <div>
+          <div className="row">
+            {i && (
+              <>
+                {book && <strong>{skillType(i)}</strong>}
+                {i.allowed.map((c) => (
+                  <Link key={c} page={get("Classes", c)} />
+                ))}
+                {i.set && <Link page={get("Sets", i.set)} />}
+              </>
+            )}
+            {traders.some((t) => !t.shipment.length) &&
+              !wisdom[id] &&
+              t.price != null &&
+              t.price > 0 && (
+                <span>
+                  <Icon id="ui-coin" />
+                  {traders.some((t) => t.shipment.length)
+                    ? "Tower base price"
+                    : "Base price"}{" "}
+                  · {fmt(t.price)} gold
+                </span>
+              )}
+          </div>
+          {book && status && <AvailabilityNote id={id} />}
+          <RelatedFights id={id} />
+          {i?.skill && <MissileExample id={id} />}
+          {i?.skill && <CombatExample book={id} />}
+          {i?.skill && <SkillLinks id={id} />}
+          {wisdom[id] && (
+            <WisdomPanel key={id + stock?.discoveries?.[id]?.rank} id={id} />
+          )}
+          {unlockedRaid && (
+            <p>
+              Use this item to unlock <Link page={get("Raids", unlockedRaid)} />
+              . The item is consumed.
+              {id === "OldCane" && " Equipping the cane won’t open the raid."}
+            </p>
+          )}
+          {status !== "hiddenContract" &&
+            status !== "raidUnlock" &&
+            status !== "defaultRecipe" &&
+            status !== "ritual" &&
+            !wisdom[id] &&
+            !unlockedRaid &&
+            !book &&
+            (id === "HalloweenSoulOfGirl" ? (
+              <p>
+                Double-click to enter{" "}
+                <Link page={get("Raids", "HalloweenSpecial")} />. This does not
+                unlock the raid permanently.
+              </p>
+            ) : pelt ? (
+              <p>
+                The <Link page={get("Buildings", "Leatherworker")} /> turns{" "}
+                {pelt.pelts} × {t.name} into {pelt.leather} ×{" "}
+                <ItemLink id="Leather" />.
+                {id === "OxHide" &&
+                  " By default, the Leatherworker keeps one Warox Hide in your bags."}
+              </p>
+            ) : null)}
+          {!book && status && <AvailabilityNote id={id} />}
+          {id === "FarmMapSkipToken" && (
+            <p>
+              If your highest farm is 19 and you’re back at 4, the first token
+              takes you to 14 and the second to 19. At 19 the token stays in
+              your inventory. <a href="/farms/">Browse farms</a>
+            </p>
+          )}
+          {id === "RecipeSkillbookSacredRite" && (
+            <p>
+              You can skip this scroll. Extract 100 items at the runesmith to
+              learn the recipe automatically.
+            </p>
+          )}
+          {id.startsWith("Recipe") &&
+            data.recipes.some((r) => r.id === id.slice(6)) && (
+              <p>
+                See ingredients and costs for{" "}
+                <Link page={get("Recipes", id.slice(6))} />.
+              </p>
+            )}
+          {/^(Gold|XP)Boost(Normal|Rare|Artifact)$/.test(id) && (
+            <>
+              <p>
+                Each boost expires separately. If you start all three together,
+                the first expires after one hour of play, the second after four
+                hours and the last after twelve.
+              </p>
+              <div className="linkList">
+                {["Normal", "Rare", "Artifact"]
+                  .map((s) => id.split("Boost")[0] + "Boost" + s)
+                  .filter((other) => other !== id)
+                  .map((other) => (
+                    <ItemLink key={other} id={other} />
+                  ))}
+              </div>
+            </>
+          )}
+          {id === "EssenceOfRage" && (
+            <Link page={get("Raids", "ChamberOfTheSeal")} />
+          )}
+          {id === "SummonMerchant" && (
+            <Link
+              page={get("Traders", "Merchant")}
+              label="Browse the merchant’s stock"
+            />
+          )}
+          {id === "EquipmentStatUpgrade" && (
+            <Link
+              page={get("Mechanics", "WAIR")}
+              label="Calculate upgrade costs&nbsp;→"
+            />
+          )}
+          {id.startsWith("MercBook") && (
+            <>
+              <h2>Compatible mercenaries</h2>
+              <div className="compatibilityList">
+                {data.mercBooks
+                  .filter((b) => b.id === id)
+                  .map((b) => (
+                    <div key={b.owner} className="entry">
+                      <Link page={get("Mercenaries", b.owner)} />
+                      <span>
+                        {b.first
+                          ? "Expertise " +
+                            b.first +
+                            (b.skill ? " · " + mercSkillTitles[b.skill] : "")
+                          : mercRequirement(
+                              b.owner,
+                              { level: 1, books: [] },
+                              id,
+                            )}
+                      </span>
+                    </div>
+                  ))}
+              </div>
+              {data.mercBooks
+                .filter((b) => b.id === id)
+                .slice(0, 1)
+                .map((b) => (
+                  <div key={id}>
+                    {!bookStats(id).length &&
+                      b.effects.map((effect, k) => (
+                        <p key={k}>
+                          {parameterLabel(effect.key)} ·{" "}
+                          {parameterValue(effect.key, effect.value)}
+                        </p>
+                      ))}
+                    {b.family === "MercBookStunCry" && (
+                      <>
+                        <h2>How the stun works</h2>
+                        <p>
+                          Götz rolls once each time he casts Earth Shatter. If
+                          the roll succeeds, he stuns every guard in range.
+                          Bosses are immune to this stun.
+                        </p>
+                        <p>
+                          At Expertise 85, Earth Shatter deals double damage on
+                          hits that land while the enemy is stunned. Against
+                          bosses, a Warrior can trigger this bonus with{" "}
+                          <Link
+                            page={product("SkillbookStunCry")}
+                            label="Stun Cry"
+                          />{" "}
+                          or{" "}
+                          <Link
+                            page={product("SkillbookSavingThrow")}
+                            label="Saving Throw"
+                          />
+                          .
+                        </p>
+                      </>
+                    )}
+                    {smiteBookNote(id) && <p>{smiteBookNote(id)}</p>}
+                    {b.requires && (
+                      <Link
+                        page={product(b.requires)}
+                        label={"View " + data.cards[b.requires][0].text + " →"}
+                      />
+                    )}
+                    {data.mercBooks.some(
+                      (v) => v.family === b.family && v.id !== id,
+                    ) && <h2>Other ranks</h2>}
+                    {[
+                      ...new Set(
+                        data.mercBooks
+                          .filter((v) => v.family === b.family && v.id !== id)
+                          .map((v) => v.id),
+                      ),
+                    ]
+                      .sort((a, b) =>
+                        product(a).name.localeCompare(product(b).name),
+                      )
+                      .map((k) => (
+                        <p key={k}>
+                          <ItemLink id={k} />
+                        </p>
+                      ))}
+                  </div>
+                ))}
+            </>
+          )}
+          {id.startsWith("ProphecyScroll") && (
+            <p>
+              Activates <Link page={get("Quests", id.slice(14))} />
+            </p>
+          )}
+          {i?.variantOf && (
+            <p>
+              Variant of <ItemLink id={i.variantOf} />
+            </p>
+          )}
+          {structure && (
+            <p>
+              Building{" "}
+              <Link
+                page={get(
+                  "Buildings",
+                  data.buildings.some((b) => b.name === structure.name)
+                    ? structure.name.replaceAll(" ", "")
+                    : structure.id.slice(12),
+                )}
+              />
+            </p>
+          )}
+          {i?.procs?.map((e) => (
+            <div key={e.kind}>
+              <h2>{e.buff ?? categories[e.kind]}</h2>
+              <p>{triggerDescription(e, rank)}</p>
+              <p className="muted">
+                Attacks and heals can trigger this effect. Passive skills can’t.
+              </p>
+              <a href={equipmentUrl([], e.kind)} data-no-preview="">
+                Find equipment with this effect type&nbsp;→
+              </a>
+            </div>
+          ))}
+          {i?.mods.length > 0 && (
+            <>
+              <h2>Equipment bonuses</h2>
+              <WairPreview rank={rank} setRank={set} />
+              <Table variant="bonuses" numeric cols={bonusColumns}>
+                {i.mods.map((m, k) => (
+                  <tr key={k}>
+                    <td>
+                      <StatLink stat={m[0]} />
+                    </td>
+                    {bonusRanks.map((n, j) => (
+                      <td key={j} data-label={bonusColumns[j + 1]}>
+                        {gearBonus(m[0], value(m, n))}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </Table>
+              {i.mods.some(
+                (m) =>
+                  m[0] === "ALL_DEFENSE_MODIFIER" &&
+                  value(m, rank + 1) === damageTakenFloor,
+              ) && (
+                <p className="muted">
+                  You always take at least 10% of the original damage. More WAIR
+                  ranks won’t reduce it further.
+                </p>
+              )}
+              <p>
+                <Wair /> ·{" "}
+                <Link
+                  page={get("Mechanics", "WAIR")}
+                  plain
+                  label="Next upgrade cost&nbsp;→"
+                />
+              </p>
+            </>
+          )}
+          {data.enchants
+            .filter((e) => e.id === id)
+            .map((e) => (
+              <div key={id}>
+                {ritualUnavailable(id, stock) && <RitualAlternative />}
+
+                <p>
+                  Each skillbook holds one enchantment. Applying another
+                  replaces it.
+                </p>
+                {e.mods.map((m) => (
+                  <p key={m.attribute}>
+                    {pretty(m.attribute)} · {pct(m.value)}
+                  </p>
+                ))}
+                <CompatibleSkills enchant={e} />
+              </div>
+            ))}
+          {i?.skill && (
+            <>
+              {data.enchants.some((e) => e.allowed.includes(id)) && (
+                <>
+                  <h2>Compatible enchantments</h2>
+                  <p>
+                    Each skillbook holds one enchantment. Applying another
+                    replaces it.
+                  </p>
+                  <div className="compatibilityList">
+                    {data.enchants
+                      .filter((e) => e.allowed.includes(id))
+                      .map((e) => (
+                        <div key={e.id} className="entry">
+                          <ItemLink id={e.id} />
+                          <span>
+                            {ritualUnavailable(e.id, stock) &&
+                              "Recipe unconfirmed · "}
+                            {data.cards[e.id]
+                              .filter(
+                                (r) =>
+                                  r.part === "line" &&
+                                  r.text !== "Enchantment" &&
+                                  r.color === "#ffffff",
+                              )
+                              .map((r) => r.text)
+                              .join(" ")}
+                          </span>
+                        </div>
+                      ))}
+                  </div>
+                </>
+              )}
+            </>
+          )}
+          {Object.entries(recruitment)
+            .filter(([, v]) => v.item === id)
+            .map(([key, v]) => (
+              <p key={key}>
+                Unlocks <Link page={get("Mercenaries", key)} />.{" "}
+                {v.quantity
+                  ? "You need at least " + v.quantity + " copies. " + v.note
+                  : ""}
+              </p>
+            ))}
+          {!status && (
+            <h2>
+              {wisdom[id]
+                ? "Discovery"
+                : id === "EquipmentSet" || id === "RaiderSnapshot"
+                  ? "How to save one"
+                  : directPlans.has(id)
+                    ? "How to unlock the building"
+                    : "Where to find it"}
+            </h2>
+          )}
+          {guidance && !rewardBlock(id, stock) && <p>{guidance.note}</p>}
+          <QuestSources quests={readyChoices} />
+          {sharedShop && !construction("CraftersShop", stock).built && (
+            <p>
+              Build the <Link page={get("Buildings", "CraftersShop")} /> before
+              the Merchant can offer this item or enemies can drop it.
+            </p>
+          )}
+          <ExtractionSources key={id} id={id} />
+          {wisdom[id]?.known && (
+            <p>
+              This upgrade is already discovered when you start New Adventures.
+              You can spend Wisdom on it without finding an unlock item.
+            </p>
+          )}
+          {(id === "EquipmentSet" || id === "RaiderSnapshot") && (
+            <p>
+              Open the equipment window and save{" "}
+              {id === "EquipmentSet"
+                ? "the party’s equipment set"
+                : "a snapshot for the selected raider"}
+              . Give it a unique name. The snapshot records equipped items,
+              skillbooks and skill priority.{" "}
+              <Link
+                page={product(
+                  id === "EquipmentSet" ? "RaiderSnapshot" : "EquipmentSet",
+                )}
+              />
+            </p>
+          )}
+          {structure && <BuildingAccess id={id} />}
+          {id === "RecipeStrangeDevice" && (
+            <p>
+              Activate{" "}
+              <Link page={get("Quests", "FindStrangeDeviceSchematics")} /> and
+              clear <Link page={get("Raids", "CastleOfTheUndying")} /> in under
+              60 seconds. The timer starts when the raid begins.
+            </p>
+          )}
+          {id === "HalloweenSoulOfGirl" && (
+            <>
+              <p>
+                Click the <Link page={get("Buildings", "Graveyard")} /> in town
+                to turn on Halloween. While it's on, you can start the raid from
+                the raid list without spending a soul.
+              </p>
+              <p>
+                Every 100th town ghost you kill drops a soul. Ghosts can also
+                drop <Link page={get("Loot", "0")} label="global rewards" />.
+              </p>
+            </>
+          )}
+          {id === "EquipmentBag" && (
+            <p>
+              Open the <Link page={get("Traders", "Market")} /> to buy
+              additional equipment slots for all raiders. The second, third and
+              fourth slots cost 400, 550 and 700 gold respectively. Bags in your
+              inventory count toward the limit.
+            </p>
+          )}
+          {basic.has(id) && (
+            <p>This attack is built in. You don’t need a skillbook for it.</p>
+          )}
+          {books.has(id) && <TowerBooks book={id} />}
+          {adventurePlans
+            .filter((b) => b.id === id)
+            .map((b) => (
+              <p key={b.id}>
+                <a href="/mechanics/Adventures/">Mercenary adventures</a> ·{" "}
+                {b.kind === "workshopPlan"
+                  ? "Hunting workshop plan"
+                  : b.kind === "decorationPlan"
+                    ? "Decoration plan"
+                    : "Building plan"}
+                . The game skips unlocked buildings and plans already in your
+                bags or carried by another adventurer.
+              </p>
+            ))}
+          {pelt && <PeltSource events={pelt.events} />}
+          {id === "Leather" && <Leather />}
+          {id === "EquipmentStatUpgrade" && (
+            <p>
+              Known by default in crafting.{" "}
+              <Link
+                page={get("Mechanics", "WAIR")}
+                label="Check the cost of the next rank"
+              />
+            </p>
+          )}
+          {plans
+            .filter((b) => b.id === id)
+            .flatMap((b) =>
+              raids
+                .filter((r) => r.spawns.some((s) => s.type === b.type))
+                .map((r) => (
+                  <p key={r.id}>
+                    <Link page={enemy(r.id, b.type)} /> in{" "}
+                    <Link page={get("Raids", r.id)} /> · {pct(b.chance)} while
+                    the building is locked.
+                  </p>
+                )),
+            )}
+          {starting[id] && (
+            <p>
+              Starting skill for a <Link page={get("Classes", starting[id])} />{" "}
+              with no learned skills.
+            </p>
+          )}
+          {grants[id] && (
+            <p>
+              Activate <Link page={get("Raider Upgrades", grants[id])} /> to
+              receive this book. Turning the upgrade off in the game removes all
+              copies, including equipped ones.
+            </p>
+          )}
+          {bonus
+            .filter((x) => x.id === id)
+            .map((b, j) => (
+              <ItemSource
+                key={j}
+                page={get("Raids", b.raid)}
+                status={"Bonus drop ×" + b.amount}
+                note={
+                  bonusReaders.has(b.id) ? (
+                    <span>
+                      Unlock{" "}
+                      <Link
+                        page={get("Mercenaries", bonusReaders.get(b.id)!)}
+                      />{" "}
+                      for this drop. Expertise only affects when you can equip
+                      the book.
+                    </span>
+                  ) : undefined
+                }
+              >
+                <SourceRow value={pct(b.chance)}>
+                  <Link page={enemy(b.raid, b.type)} />
+                </SourceRow>
+              </ItemSource>
+            ))}
+          {summon
+            .filter((x) => x.id === id)
+            .map((b) => (
+              <p key={b.id}>
+                <Link page={get("Raids", woodRaid)} /> · The enemy summoned when{" "}
+                <Link page={enemy(woodRaid, "raid_woodLog")} /> dies can drop
+                this item ({pct(b.weight)} per loot roll).
+              </p>
+            ))}
+          {id === "LeatherArmor" && <p>{armorReward(stock?.progress)}</p>}
+          {id === "HealingPotion" && <p>New game reward · 12 kills</p>}
+          {traders.map((t) => (
+            <ItemSource
+              key={t.id}
+              page={t.page}
+              status={t.status}
+              note={[
+                t.shipment.length
+                  ? undefined
+                  : t.id === "ScholarsTower"
+                    ? bonusBooks.has(id)
+                      ? t.range + " · " + pct(bonusBookChance) + " per restock"
+                      : t.range
+                    : sharedShop && t.id === "Merchant"
+                      ? undefined
+                      : stockHint(t.id, id),
+                t.condition,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            >
+              {t.shipment.map((r) => (
+                <SourceRow
+                  key={r.level + r.rarity}
+                  value={pct(r.chance)}
+                  unit="per shipment"
+                >
+                  <span>
+                    Tier {r.level} · {r.price} gold
+                  </span>
+                </SourceRow>
+              ))}
+            </ItemSource>
+          ))}
+          {id === "OldCane" && (
+            <p>
+              {caneDrop} The rare global reward below gives you a second,
+              independent chance.
+            </p>
+          )}
+          <DropSources id={id} sharedShop={sharedShop} />
+          {id.startsWith("ProphecyScroll") && (
+            <p>
+              <Link page={get("Loot", "0")} /> · Prophecy scrolls
+            </p>
+          )}
+
+          {(id === "PermanentUpgradeItem5" ||
+            id === "PermanentUpgradeItem8") && (
+            <p>
+              Clear <Link page={get("Raids", "GardensOfEternity")} /> to unlock
+              soft resets. Once you discover this upgrade the scroll stops
+              dropping.
+            </p>
+          )}
+          {farms.map(({ farm: f, rolls, first, eligible, access, level }) => {
+            return (
+              <ItemSource
+                key={f.mapKey}
+                page={get("Farms", f.mapKey)}
+                className="farmSource"
+                status={
+                  first
+                    ? eligible === false
+                      ? "One-time reward no longer available"
+                      : "First clear"
+                    : access
+                }
+                note={
+                  first && eligible === undefined && access
+                    ? "Check in game whether you already received this reward."
+                    : first &&
+                      eligible === true &&
+                      access &&
+                      (access === "Highest unlocked"
+                        ? "Clear farm " + level + " to earn this item."
+                        : access)
+                }
+              >
+                {f.drop === id && !rolls.length && (
+                  <SourceRow value={pct(f.chance!)} unit="per loot roll">
+                    <span>Map drop</span>
+                  </SourceRow>
+                )}
+                {rolls.map((l, j) => (
+                  <SourceRow key={j} value={pct(l.weight)} unit="per loot roll">
+                    <span>{enemyName(l.creature)}</span>
+                  </SourceRow>
+                ))}
+              </ItemSource>
+            );
+          })}
+          <QuestSources
+            quests={quests.filter((q) => !readyChoices.includes(q))}
+          />
+          {recipes
+            .filter((r) => r.id === id)
+            .map((r) => (
+              <p key={r.id}>
+                {ritualUnavailable(id, stock)
+                  ? "Recipe details · "
+                  : "Craft with "}
+                <Link page={get("Recipes", r.id)} />
+              </p>
+            ))}
+          <Extraction key={"extract" + id} id={id} />
+          {recipes.some((r) => r.id !== id) && (
+            <>
+              <h2>Used in recipes</h2>
+              <div className="linkList">
+                {recipes
+                  .filter((r) => r.id !== id)
+                  .map((r) => (
+                    <Link key={r.id} page={get("Recipes", r.id)} />
+                  ))}
+              </div>
+            </>
+          )}
+        </div>
+        <div>
+          <ProductCopies id={id} rank={rank} />
+        </div>
+      </div>
+      {[cleaver, "MercenaryContractHolyWarrior"].includes(id) && <Brian />}
+    </>
+  );
+}
+
+function QuestSources({
+  quests,
+}: {
+  quests: ReturnType<typeof productSources>["quests"];
+}) {
+  return (
+    <>
+      {" "}
+      {quests.map((q) => (
+        <ItemSource
+          key={q.id}
+          page={get("Quests", q.id)}
+          status={q.state ?? "Quest reward"}
+          note={
+            q.choices
+              ? q.state === "Claimed"
+                ? "You already chose a reward for this quest."
+                : "Choose 1 of " +
+                  q.choices +
+                  " skillbooks when you claim this quest."
+              : undefined
+          }
+        />
+      ))}
+    </>
+  );
+}
+
+function ProductCopies({ id, rank }: { id: string; rank: number }) {
+  const { p, stock, focusEditor, hasDraft } = useSite();
+  const item = items[id];
+  const saved = stock?.counts[id] ?? 0;
+  if (!item) {
+    if (!stock || wisdom[id]) return null;
+    return (
+      <p>
+        In your imported save · <strong>{fmt(saved)}</strong>
+      </p>
+    );
+  }
+  if (!item.allowed.length) return <p>Basic attack · No learnable book.</p>;
+  const skill = item.kind === "Skills";
+  const slots = p.roster.flatMap((actor, index) =>
+    (skill ? actor.skills : actor.gear).flatMap((key, slot) =>
+      key === id ? [{ index, slot, role: actor.role }] : [],
+    ),
+  );
+  const reserved = stock ? reservedCopies(stock, id) : 0;
+  const supply = stock && draftCopies(p, stock, id);
+  const missing = supply === undefined ? 0 : slots.length - supply;
+  return (
+    <section>
+      <h2 id="in-party" tabIndex={-1}>
+        {hasDraft ? "In your party" : "Example party"}
+      </h2>
+      <p>
+        {stock && (
+          <>
+            Imported save · <strong>{fmt(ownedCopies(stock, id))}</strong>
+            {reserved > 0 && <> ({reserved} equipped by God’s Finger)</>}
+            <br />
+          </>
+        )}
+        {hasDraft ? "Equipped in draft" : "Equipped"} ·{" "}
+        <strong>{slots.length}</strong>
+      </p>
+      {stock && grants[id] && supply !== saved && (
+        <p>
+          Your draft’s Raider Upgrades provide {supply}{" "}
+          {supply === 1 ? "copy" : "copies"}.
+        </p>
+      )}
+      {missing > 0 && (
+        <p>
+          Your draft needs {missing} more {missing === 1 ? "copy" : "copies"}.
+          {reserved > 0 &&
+            " To use gear from God’s Finger, unequip it in the game and import your updated save."}
+        </p>
+      )}
+      {slots.map(({ index, slot, role }) => (
+        <p key={index + "-" + slot}>
+          <a
+            href="/party/"
+            data-focus-target="selected-slot"
+            onClick={() =>
+              focusEditor({
+                index,
+                tab: skill ? "Skills" : "Equipment",
+                slot,
+                term: "",
+              })
+            }
+          >
+            <Icon id={get("Classes", role).icon} />
+            {raiderLabel(p, index)} · {skill ? "Skill" : "Equipment"} slot{" "}
+            {slot + 1}
+          </a>
+        </p>
+      ))}
+      <TryItem id={id} rank={rank} />
+    </section>
+  );
+}
+
+function DropSources({ id, sharedShop }: { id: string; sharedShop: boolean }) {
+  const { stock } = useSite();
+  const rewards = rewardsFor(id);
+  const blocked = rewardBlock(id, stock);
+  if (!rewards.length && !sources.has(id)) return null;
+  const condition =
+    !sharedShop && id !== "OldCane" && dropRequirement(id, stock);
+  return (
+    <>
+      {(blocked || condition) && <p>{blocked ?? condition}</p>}
+      {Array.from(new Set(rewards.map((b) => b.level)), (level) => {
+        const access = tierAccess(level, stock?.progress);
+        const rolls =
+          access?.extra && !blocked
+            ? access.ordinary
+              ? [false, true]
+              : [true]
+            : [false];
+        return (
+          <ItemSource
+            key={level}
+            page={get("Loot", String(level))}
+            status={
+              level
+                ? access && !blocked
+                  ? "Base odds"
+                  : "Per kill at this tier, before bonuses"
+                : "Per check, before bonuses"
+            }
+            note={!blocked && access?.note}
+          >
+            {rewards
+              .filter((b) => b.level === level)
+              .flatMap((b) =>
+                rolls.map((extra) => (
+                  <SourceRow
+                    key={b.rarity + extra}
+                    value={baseOdds(b, extra)}
+                    unit={
+                      extra
+                        ? "per extra boss roll"
+                        : access && !blocked
+                          ? "per kill"
+                          : undefined
+                    }
+                  >
+                    <span>{rewardListName(b.rarity)}</span>
+                  </SourceRow>
+                )),
+              )}
+          </ItemSource>
+        );
+      })}
+      <RaidDrops id={id} />
+    </>
+  );
+}

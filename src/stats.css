@@ -1,0 +1,47 @@
+.statGuide label {
+  display: grid;
+  margin-bottom: var(--block-gap);
+  max-width: 22rem;
+}
+.statGuide select {
+  width: 100%;
+}
+.statGuide .entry {
+  gap: var(--icon-gap);
+  flex-wrap: wrap;
+}
+.statGuide .entry span {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+}
+.statGuide .entry:has(small) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+.statGuide .entry small {
+  margin-left: 38px;
+}
+.statGuide section > a {
+  display: inline-block;
+  margin-top: var(--row-gap);
+}
+.critGroup {
+  margin-top: var(--block-gap);
+  padding-top: var(--row-gap);
+  border-top: 1px solid var(--edge);
+}
+.critGroup h3 {
+  margin: 0;
+}
+.critGroup small {
+  display: block;
+  margin: 4px 0 12px;
+}
+.critGroup div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}

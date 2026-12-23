@@ -1,0 +1,339 @@
+import { ResetGuide } from "./ResetGuide";
+import { templeBudget } from "./buildingRequirements.ts";
+import { useSite, Link, ItemLink, Num, Icon, effect } from "./ui";
+import { usePreview } from "./usePreview";
+import { useState } from "react";
+import { StatGuide } from "./StatsPanel";
+import { WisdomDirectory } from "./WisdomPanel";
+import { get, cleaver, recruitmentKills } from "./index.ts";
+import { TowerBooks } from "./Expertise";
+import { adventurePlans } from "./progression.ts";
+import { Leather } from "./BuildingAccess";
+import { Table } from "./Table";
+import { data, fmt, items, offline, classes } from "./rules.ts";
+import { researchBudget } from "./research.ts";
+import { WairImpact } from "./PartyImpact";
+
+export function Mechanic({ id }: { id: string }) {
+  const { p, stock, hasDraft } = useSite(),
+    [n, set] = usePreview(p.wair),
+    [steps, count] = useState(1),
+    [hours, time] = useState(8),
+    [level, lvl] = usePreview(p.level);
+  if (id === "Stats") return <StatGuide />;
+  if (id === "Wisdom") return <WisdomDirectory />;
+  if (id === "Adventures")
+    return (
+      <>
+        <div className="split guideColumns">
+          <section>
+            <h2>Sending a mercenary</h2>
+            <p>
+              Choose an unlocked <a href="/mercenaries/">mercenary</a> who isn't
+              hired. They gain Expertise and can bring back gold, materials and
+              Ancient Artifacts.
+            </p>
+            <p>
+              Expertise survives a{" "}
+              <Link page={get("Mechanics", "Reset")} label="soft reset" />.
+              Complete 10 adventures to unlock{" "}
+              <Link page={get("Mercenaries", "ExperiencedBandit")} />.
+            </p>
+            <h2>Paying for a trip</h2>
+            <p>
+              You pay at departure, even on automatic trips. Running out of gold
+              only stops the next trip.
+            </p>
+            <p>
+              With a 1,000 gold reserve, you need 1,500 gold to start a 500 gold
+              trip. You spend only 500.
+            </p>
+            <h2>Skillbooks</h2>
+            <TowerBooks />
+            <a href="/mercenary-books/">Compare books by mercenary&nbsp;→</a>
+          </section>
+          <section>
+            <h2>Building plans</h2>
+            <p>
+              Plans go into your bags. Mercenaries skip buildings you've
+              unlocked, plans you own and plans another mercenary is bringing
+              home.
+            </p>
+            {[
+              ["workshopPlan", "Hunting"],
+              ["buildingPlan", "Building plans"],
+              ["decorationPlan", "Decoration plans"],
+            ].map(([key, title]) => (
+              <details key={key}>
+                <summary>
+                  {title} ·{" "}
+                  {adventurePlans.filter((b) => b.kind === key).length}
+                </summary>
+                <div className="linkList">
+                  {adventurePlans
+                    .filter((b) => b.kind === key)
+                    .map((b) => (
+                      <ItemLink id={b.id} key={b.id} />
+                    ))}
+                </div>
+              </details>
+            ))}
+            <h2>Hides and leather</h2>
+            <p>
+              The game picks a map at departure. Some events give a specific
+              hide. Others pick from that map's hides. Build the{" "}
+              <Link page={get("Buildings", "Leatherworker")} /> to turn hides
+              into <ItemLink id="Leather" />. Select a material to see its
+              sources.
+            </p>
+            <Leather />
+          </section>
+        </div>
+      </>
+    );
+  if (id === "Workers")
+    return (
+      <>
+        <p>
+          The <Link page={get("Buildings", "MiningCave")} /> starts with room
+          for five workers. Hiring costs 10,000 gold per worker.
+        </p>
+        <p>
+          Click the worker on each farm below to unlock one extra slot per farm.
+        </p>
+        <Table cols={["First level", "Farm", "Tile from top left"]}>
+          {data.workers.map((w) => (
+            <tr key={w.key}>
+              <td>{w.level}</td>
+              <td>
+                <Link page={get("Farms", w.key)} />
+              </td>
+              <td>
+                {w.x}, {w.y}
+              </td>
+            </tr>
+          ))}
+        </Table>
+      </>
+    );
+  if (id === "WAIR") {
+    const { total, keys, balances, reset } = researchBudget(n, steps, stock);
+    const after = reset?.after;
+    const { built, buildCost } = templeBudget(stock);
+    const available = after ?? balances;
+    const enough = available && keys.every((k) => available[k] >= total[k]);
+    const cols = [
+      "Resource",
+      ...(balances ? ["You have"] : []),
+      ...(after ? ["After reset"] : []),
+      "WAIR cost",
+      ...(available
+        ? [after ? "Still needed after reset" : "Still needed"]
+        : []),
+    ];
+    return (
+      <>
+        <p>
+          Each WAIR rank adds 10% of an eligible item's base bonus. A 5% damage
+          reduction becomes 6% at rank 2. Minimum energy, cooldown modifiers and
+          some special effects stay fixed.
+        </p>
+        <div className="calculatorRow">
+          <Num name="Current rank" max={1000000} n={n} set={set} />
+          <Num name="Ranks to buy" min={1} max={1000} n={steps} set={count} />
+        </div>
+        <h2>
+          Rank {n} → {n + steps}
+        </h2>
+        <div className="researchBudget">
+          {reset && balances && (
+            <p>
+              {after ? (
+                <>
+                  <strong>
+                    {enough
+                      ? "You can afford WAIR rank " +
+                        fmt(n + steps) +
+                        " after a reset."
+                      : "A reset won’t give you enough for WAIR rank " +
+                        fmt(n + steps) +
+                        "."}
+                  </strong>{" "}
+                  You’d spend {fmt(reset.fee)} gold and gain {fmt(reset.claim)}{" "}
+                  Wisdom.
+                </>
+              ) : (
+                <>
+                  You need{" "}
+                  <strong>
+                    {fmt(reset.fee + buildCost - balances.Gold)} more gold
+                  </strong>{" "}
+                  to reset. Claiming {fmt(reset.claim)} Wisdom costs{" "}
+                  {fmt(reset.fee)} gold.
+                </>
+              )}{" "}
+              {built === false ? (
+                <>
+                  The budget includes another {fmt(buildCost)} gold to build the
+                  Temple.{" "}
+                </>
+              ) : built === undefined ? (
+                "This assumes you’ve built the Temple. "
+              ) : null}
+              <Link
+                page={get("Mechanics", "Reset")}
+                plain
+                label="Reset requirements"
+              />
+            </p>
+          )}
+          <Table cols={cols}>
+            {keys.map((k) => {
+              const missing = available
+                ? Math.max(0, total[k] - available[k])
+                : 0;
+              return (
+                <tr key={k}>
+                  <td>
+                    {k === "Gold" || k === "Wisdom" ? (
+                      <span>
+                        <Icon id={k === "Gold" ? "ui-coin" : "ui-wisdom"} />
+                        {k}
+                      </span>
+                    ) : (
+                      <ItemLink id={k.replaceAll(" ", "")} />
+                    )}
+                  </td>
+                  {balances && (
+                    <td data-label="You have">{fmt(balances[k])}</td>
+                  )}
+                  {after && <td data-label="After reset">{fmt(after[k])}</td>}
+                  <td data-label="WAIR cost">{fmt(total[k])}</td>
+                  {available && (
+                    <td data-label={cols.at(-1)}>
+                      <strong className={missing ? "shortfall" : "covered"}>
+                        {missing ? fmt(missing) : "Enough"}
+                      </strong>
+                    </td>
+                  )}
+                </tr>
+              );
+            })}
+          </Table>
+        </div>
+        {hasDraft && (
+          <>
+            <h2>Effect on your party</h2>
+            <WairImpact party={p} from={n} to={n + steps} />
+            <p>
+              This preview shows your raid stats after a reload with your{" "}
+              <a href="/party/">current equipment</a>. It leaves your draft
+              unchanged.
+            </p>
+          </>
+        )}
+        <h2>Equipment examples</h2>
+        {["AncientSword", "LeatherArmor", cleaver].map((k) => (
+          <div className="entry" key={k}>
+            <ItemLink id={k} />
+            {effect(items[k].mods[0], n)} →{" "}
+            {effect(items[k].mods[0], n + steps)}
+          </div>
+        ))}
+        {!hasDraft && (
+          <p>
+            <a href="/equipment/">Browse equipment&nbsp;→</a>
+          </p>
+        )}
+      </>
+    );
+  }
+  if (id === "Offline") {
+    const rewards = offline(hours * 3600, level);
+    return (
+      <>
+        <div className="calculatorRow">
+          <Num name="Hours away" n={hours} set={time} />
+          <Num name="Level" n={level} min={1} set={lvl} />
+        </div>
+        <div className="offlineTotals" role="status" aria-atomic="true">
+          <div>
+            <Icon id="ui-coin" />
+            <strong>{fmt(rewards.gold)}</strong> gold
+          </div>
+          <div>
+            <Icon id="ui-xp" />
+            <strong>{fmt(rewards.xp)}</strong> XP
+          </div>
+        </div>
+        <p>
+          Rewards start after 30 seconds and stop after seven days. Estimates
+          exclude bonuses and taxes.
+        </p>
+        <details>
+          <summary>How are gold and XP calculated?</summary>
+          <p>
+            Gold accrues at 1,000 per hour.{" "}
+            {level < 50 ? (
+              <>
+                Below level 50, the first 20 hours give you{" "}
+                {fmt(offline(72000, level).xp)} XP in total at a steady rate.
+                After that you earn 5,000 XP per hour.
+              </>
+            ) : (
+              "You earn 5,000 XP per hour."
+            )}
+          </p>
+        </details>
+        <h2>Time away at level {level}</h2>
+        <Table numeric cols={["Time away", "Gold", "XP"]}>
+          {Array.from(new Set([1, 8, 20, 24, 72, 168, hours]))
+            .sort((a, b) => a - b)
+            .map((h) => {
+              const totals = offline(h * 3600, level);
+              return (
+                <tr key={h} className={h === hours ? "currentRow" : ""}>
+                  <td>
+                    {h} {h === 1 ? "hour" : "hours"}
+                  </td>
+                  <td>{fmt(totals.gold)}</td>
+                  <td>{fmt(totals.xp)}</td>
+                </tr>
+              );
+            })}
+        </Table>
+      </>
+    );
+  }
+  if (id === "Reset") return <ResetGuide />;
+  return (
+    <>
+      <p>
+        Start with a Warrior. Building tents controls which class has room when
+        the next raider arrives. With several vacancies, the game checks
+        Warrior, Priest, Archer and Mage in order.
+      </p>
+      <h2>Recruitment thresholds</h2>
+      <Table numeric cols={["Raider", "Farm kills", "With all tents"]}>
+        {recruitmentKills.map((n, i) => (
+          <tr key={n}>
+            <td>{i + 2}</td>
+            <td>{n}</td>
+            <td>
+              <Link
+                page={get("Classes", classes[[0, 0, 1, 1, 1, 2, 2, 3, 3][i]])}
+              />
+            </td>
+          </tr>
+        ))}
+      </Table>
+      <h2>Full party</h2>
+      {classes.map((c, i) => (
+        <div className="entry" key={c}>
+          <Link page={get("Classes", c)} />
+          {i < 2 ? 3 : 2} at full roster
+        </div>
+      ))}
+    </>
+  );
+}

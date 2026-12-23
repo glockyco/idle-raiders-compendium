@@ -1,0 +1,382 @@
+#previewTip {
+  position: fixed;
+  z-index: 1000;
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  pointer-events: auto;
+  width: max-content;
+  max-width: min(330px, 90vw);
+  border: 1px solid #625a87;
+  background: #22223b;
+  color: #deddf4;
+  box-shadow: 0 6px 22px #0007;
+  border-radius: 7px;
+  padding: 12px 15px;
+  font-size: var(--type-label);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#previewTip strong {
+  display: block;
+  color: white;
+  font-size: var(--type-compact);
+  margin-bottom: 4px;
+}
+
+.tip-head,
+.tip-pieces {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tip-head img,
+.tip-pieces img {
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  flex: none;
+}
+.tip-name {
+  font-weight: var(--weight-heading);
+  color: white;
+  font-size: var(--type-body);
+}
+
+#previewTip.gameCard {
+  width: max-content;
+  max-width: min(420px, calc(100vw - 24px));
+}
+#previewTip.gameCard,
+.gameCard {
+  font: inherit;
+  font-size: var(--type-label);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  white-space: pre-line;
+}
+#previewTip.gearTip {
+  width: 354px;
+  padding-top: 13px;
+}
+.tip-frame {
+  border-image: url(/art/brownLine.png) 5 7 7 5 fill / 5px 7px 7px 5px stretch;
+  image-rendering: pixelated;
+  padding: 10px 12px;
+  position: relative;
+}
+.tip-frame[data-rarity="normal"] {
+  --plate: #3f221d;
+}
+.tip-frame[data-rarity="uncommon"] {
+  --plate: #19c800;
+}
+.tip-frame[data-rarity="rare"] {
+  --plate: #8520c6;
+}
+.tip-frame[data-rarity="artifact"] {
+  --plate: #ff8300;
+}
+:is(.gearTip, .bookTip) .tip-frame {
+  padding: 26px 14px 14px;
+}
+:is(.gearTip, .bookTip) .tip-title {
+  margin: -38px auto 6px;
+  text-align: center;
+  max-width: 100%;
+  width: fit-content;
+  padding: 7px 18px 5px;
+  border-image: url(/art/brownRect.png) 15 15 16 16 fill / 6px stretch;
+  font-size: var(--type-body);
+  line-height: 1.25;
+  text-shadow: 1px 1px black;
+}
+
+.gearTip .tip-head {
+  gap: 9px;
+  margin-bottom: 5px;
+}
+.gameCard .tip-head img {
+  background: var(--plate, transparent);
+}
+:is(.gearTip, .bookTip) .tip-head img {
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    0 0 6px var(--plate);
+}
+.tip-sheet {
+  margin-top: 7px;
+  background: #0a0705;
+  border: 1px solid #3a2516;
+}
+.tip-bar {
+  background: #583020;
+  padding: 1px 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.tip-stat {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.gearTip .tip-stat {
+  padding: 4px 5px;
+}
+.gearTip .tip-value {
+  color: #0f0;
+}
+.tip-value {
+  text-align: right;
+  flex-shrink: 0;
+  max-width: 47%;
+}
+.tip-meter,
+.tip-pieces {
+  display: flex;
+  align-items: center;
+  font-size: var(--type-caption);
+  line-height: 1.25;
+}
+.tip-on,
+.tip-off {
+  width: 8px;
+  height: 9px;
+  background: #2a1e14;
+  border: 1px solid black;
+}
+.tip-on {
+  background: #19c800;
+}
+.tip-pieces {
+  gap: 4px;
+  padding: 4px;
+  color: #beb9b6;
+}
+.tip-pieces img {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #795434;
+  opacity: 0.5;
+}
+.tip-pieces img.worn {
+  opacity: 1;
+  border-color: #19c800;
+}
+.tip-bonus {
+  font-size: var(--type-label);
+  line-height: 1.35;
+  margin: 3px 6px;
+}
+.tip-bonus:not(.active) {
+  color: #aaa !important;
+}
+.bookTip .tip-head {
+  align-items: center;
+  gap: 12px;
+}
+.bookTip .tip-title,
+.plainTip .tip-title {
+  font-size: var(--type-body);
+  font-weight: var(--weight-action);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.bookTip .tip-info,
+.plainTip .tip-line {
+  margin-bottom: 2px;
+}
+.tip-desc {
+  margin: 8px 0;
+  padding: 6px 0;
+  border-block: 2px solid;
+  border-image: linear-gradient(
+      90deg,
+      transparent,
+      #a35a19 14%,
+      #a35a19 86%,
+      transparent
+    )
+    1;
+}
+.tip-foot {
+  margin-top: 6px;
+}
+.plainTip .tip-frame {
+  padding: 6px;
+}
+.tip-divider {
+  border-top: 2px solid;
+  padding-top: 5px;
+  margin-top: 5px;
+}
+.tip-box {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  background: #73deff26;
+  border: 1px solid;
+  padding: 3px 6px;
+  margin-top: 4px;
+}
+.tip-box img {
+  width: 20px;
+  height: 20px;
+}
+.tip-price {
+  color: #ff994a;
+}
+.tip-context {
+  font-weight: var(--weight-medium);
+  border-top: 1px solid #684020;
+  padding-top: 4px;
+  margin-top: 6px;
+  color: #a8dcff;
+}
+
+.gameCard .tip-frame {
+  padding-inline: 16px;
+  padding-bottom: 15px;
+}
+.tip-frame .tip-title {
+  font-weight: var(--weight-action);
+}
+.gearTip .tip-head {
+  margin-bottom: 8px;
+  gap: 12px;
+}
+:is(.gearTip, .bookTip) .tip-title {
+  font-size: var(--type-body);
+  margin-bottom: 11px;
+}
+.tip-sheet .tip-bar {
+  padding: 4px 8px;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-action);
+}
+.tip-bonus {
+  line-height: 1.45;
+  margin: 6px 8px;
+}
+.tip-stat {
+  padding-block: 2px;
+}
+.tip-stat .tip-value {
+  font-weight: var(--weight-action);
+}
+.tip-meter {
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.tip-pieces {
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+.tip-names {
+  flex-basis: 100%;
+}
+.tip-foot {
+  font-size: var(--type-caption);
+}
+.plainTip .tip-frame {
+  padding: 14px 16px;
+}
+.tip-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-top: 8px;
+}
+.tip-tray img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.tip-ability {
+  padding-top: 6px;
+  margin-top: 8px;
+  border-top: 1px solid #494767;
+}
+
+/* Keep the set name and progress beside the stats on short previews.
+   The full bonus table and piece list live on the set page. */
+.compactGear .tip-pieces,
+.compactGear .tip-bonus,
+.compactGear .tip-on,
+.compactGear .tip-off {
+  display: none;
+}
+.compactGear .tip-frame {
+  padding-inline: 12px;
+  padding-bottom: 10px;
+}
+.compactGear .tip-title {
+  padding-inline: 10px;
+  margin-bottom: 6px;
+}
+.compactGear .tip-stat {
+  padding-block: 2px;
+  gap: 5px;
+}
+.compactGear .tip-bar {
+  flex-wrap: wrap;
+}
+
+.bookTip {
+  padding-top: 13px;
+}
+.bookTip .tip-title {
+  color: #ffd26e;
+}
+.bookTip [data-rarity="uncommon"] .tip-title {
+  color: #73df81;
+}
+.bookTip [data-rarity="rare"] .tip-title {
+  color: #8acbff;
+}
+.bookTip [data-rarity="artifact"] .tip-title {
+  color: #ffa74d;
+}
+.bookTip .tip-title span {
+  font-size: var(--type-label);
+  white-space: nowrap;
+  color: #ddd5cb;
+}
+.bookTip .tip-head {
+  margin-bottom: 10px;
+}
+.bookTip .tip-stat {
+  padding-block: 3px;
+}
+/* A book may have several paragraphs in a single description. */
+.bookTip .tip-desc:has(+ .tip-desc) {
+  border-bottom-width: 0;
+  margin-bottom: 0;
+}
+.bookTip .tip-desc + .tip-desc {
+  border-top-width: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.productPage > .gearTip {
+  padding-top: 13px;
+}
+.tip-pieces > :is(a, span) {
+  display: flex;
+}
+.tip-bonus.active {
+  color: #8fee87;
+}

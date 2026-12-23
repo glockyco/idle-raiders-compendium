@@ -1,0 +1,40 @@
+.wisdomDetail section {
+  margin-top: var(--block-gap);
+}
+.wisdomDetail .row > span {
+  color: var(--mute);
+}
+.wisdomEffects p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
+.wisdomEffects p + p,
+.relatedBooks {
+  border-top: 1px solid var(--edge);
+  margin-top: var(--row-gap);
+  padding-top: var(--row-gap);
+}
+.wisdomEffects p strong {
+  color: #ffd681;
+}
+.relatedBooks {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.relatedBooks a {
+  padding-block: 4px;
+}
+.wisdomTotal {
+  gap: var(--icon-gap);
+  color: #ffd681;
+}
+
+.relatedBooks > span {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,351 @@
+.encounterGuide {
+  margin-block: var(--section-gap);
+}
+.raidSelection .selectedInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--icon-gap) var(--row-gap);
+  justify-content: space-between;
+  margin: 0 0 var(--row-gap);
+}
+.encounterGuide :is(h2, h3, p, dl, dd) {
+  margin: 0;
+}
+.encounterGuide article {
+  display: grid;
+  gap: var(--row-gap);
+  padding-block: var(--block-gap);
+  border-top: 1px solid var(--edge);
+}
+.encounterGuide .abilityBody {
+  display: grid;
+  gap: var(--icon-gap);
+  max-width: 86ch;
+}
+.encounterGuide .abilityHeading,
+.encounterGuide dl,
+.encounterGuide dl div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--field-gap) var(--row-gap);
+}
+.encounterGuide .abilityHeading {
+  justify-content: flex-start;
+}
+.encounterGuide h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  font-size: var(--type-subhead);
+}
+.encounterGuide :is(.abilityHeading span, small, dt, .summoned div) {
+  color: var(--mute);
+  font-size: var(--type-label);
+}
+.encounterGuide dl div {
+  gap: var(--field-gap);
+}
+.encounterGuide :is(dd, strong) {
+  color: #ffdc94;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-action);
+}
+.encounterGuide :is(.avoidanceNote, .summoned) {
+  background: var(--panel);
+  padding: var(--row-gap);
+  border-radius: 6px;
+  margin-top: var(--field-gap);
+  font-size: var(--type-compact);
+}
+.encounterGuide small {
+  display: block;
+  max-width: 86ch;
+}
+.encounterGuide .abilityBody > details {
+  max-width: 34rem;
+  margin-top: 0;
+}
+.encounterGuide .abilityBody > details > p + p {
+  margin-top: var(--icon-gap);
+}
+.encounterGuide .abilityBody > details > summary {
+  padding-block: var(--icon-gap);
+}
+.encounterGuide .avoidanceNote {
+  display: grid;
+  gap: var(--icon-gap);
+  border-left: 3px solid var(--focus);
+}
+.avoidHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--field-gap) var(--row-gap);
+}
+.avoidHeading span {
+  color: var(--mute);
+  font-size: var(--type-label);
+}
+
+.encounterGuide h3 img.icon {
+  margin: 0;
+}
+@media (min-width: 701px) {
+  .encounterGuide .abilityBody {
+    margin-inline-start: calc(28px + var(--icon-gap));
+  }
+}
+@media (max-width: 480px) {
+  .encounterGuide .abilityHeading span {
+    flex-basis: 100%;
+  }
+}
+.enemyFacts,
+.raidMoves > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--icon-gap) var(--block-gap);
+}
+.enemyFacts {
+  color: var(--mute);
+}
+.encounterGuide > h2 {
+  margin-bottom: var(--row-gap);
+}
+.raidSelection {
+  grid-column: 1/-1;
+  min-width: 0;
+  margin: var(--row-gap) 0 0;
+  padding: var(--block-gap) var(--field-gap) var(--field-gap);
+  border-top: 1px solid var(--edge);
+}
+.encounterActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--icon-gap) var(--row-gap);
+  font-size: var(--type-label);
+}
+.encounterActions .goalControl {
+  max-width: 100%;
+}
+.encounterActions button {
+  font-size: inherit;
+}
+.selectedInfo > strong {
+  font-size: var(--type-subhead);
+}
+.raidMoves {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--field-gap);
+}
+.raidMoves strong {
+  color: var(--mute);
+  font-size: var(--type-label);
+  line-height: 28px;
+}
+
+.raidMoves .abilityLink {
+  display: flex;
+  align-items: center;
+}
+.raidMoves + .raidMoves {
+  margin-top: var(--row-gap);
+}
+@container (max-width: 430px) {
+  .raidMoves {
+    grid-template-columns: 1fr;
+  }
+  .raidMoves > div {
+    gap: var(--field-gap) var(--row-gap);
+  }
+}
+.enemyFacts {
+  background: var(--panel);
+  padding: var(--row-gap) var(--block-gap);
+  border-radius: var(--panel-radius);
+  font-size: var(--type-compact);
+}
+.enemyFacts b,
+.encounterGuide .summoned b {
+  color: #f2f1ff;
+}
+.encounterGuide .summonList {
+  list-style: none;
+  margin: 0;
+  border-radius: var(--panel-radius);
+}
+.summonList li {
+  margin: 0;
+}
+.summonList li + li {
+  border-top: 1px solid var(--edge);
+  padding-top: var(--icon-gap);
+  margin-top: var(--icon-gap);
+}
+@media (min-width: 701px) {
+  .encounterGuide .abilityHeading {
+    column-gap: var(--block-gap);
+  }
+}
+.responseNote {
+  display: grid;
+  gap: var(--icon-gap);
+  background: var(--panel);
+  padding: var(--row-gap) var(--block-gap);
+  margin-block: var(--block-gap);
+  border-radius: 6px;
+  font-size: var(--type-compact);
+}
+.responseNote p {
+  margin: 0;
+}
+.responseNote > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--field-gap) var(--row-gap);
+}
+.responseNote small {
+  font-size: var(--type-label);
+  color: var(--mute);
+}
+.counterList {
+  container-type: inline-size;
+  margin-top: var(--icon-gap);
+}
+.counterEnemy {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: var(--row-gap);
+  align-items: start;
+  border-top: 1px solid var(--edge);
+  padding-block: var(--row-gap);
+}
+.counterEnemy:last-child {
+  padding-bottom: 0;
+}
+.counterSource,
+.fightLink a,
+.hazardRow > div a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--icon-gap);
+}
+.counterSource small {
+  display: block;
+}
+.counterSource img.icon,
+.fightLink img.icon,
+.hazardRow > div img.icon {
+  flex: none;
+  margin: 0;
+}
+.counterSource img.icon {
+  width: 2rem;
+  height: 2rem;
+}
+.fightLink,
+.fightLink > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--field-gap) var(--row-gap);
+}
+.fightLink img.icon,
+.hazardRow > div img.icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.fightLink strong {
+  color: #ffdc94;
+  font-size: var(--type-label);
+}
+.fightLink p {
+  color: var(--mute);
+  font-size: var(--type-label);
+}
+@container (max-width: 29rem) {
+  .counterEnemy {
+    grid-template-columns: 1fr;
+    gap: var(--icon-gap);
+  }
+  .fightLink {
+    padding-left: calc(2rem + var(--icon-gap));
+  }
+}
+.encounterGuide .responseNote {
+  margin-block: var(--field-gap);
+}
+
+.hazardGroup {
+  max-width: 46rem;
+  margin-block: var(--section-gap);
+}
+.hazardGroup h3,
+.hazardRow,
+.hazardRow > div {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap) var(--row-gap);
+  flex-wrap: wrap;
+}
+.hazardGroup h3 {
+  margin: 0;
+  padding-bottom: var(--row-gap);
+}
+.hazardGroup h3 span {
+  color: var(--mute);
+  font-size: var(--type-label);
+}
+.hazardRow {
+  border-top: 1px solid var(--edge);
+  padding-block: var(--row-gap);
+  justify-content: space-between;
+}
+.hazardRow > div {
+  gap: var(--icon-gap) var(--block-gap);
+}
+
+.enemyControl {
+  margin-top: var(--row-gap);
+  font-size: var(--type-compact);
+}
+.enemyControl > div > div {
+  display: grid;
+  grid-template-columns: minmax(12rem, 24%) 1fr;
+  align-items: center;
+  gap: var(--icon-gap) var(--row-gap);
+  padding-block: var(--row-gap);
+  border-bottom: 1px solid var(--edge);
+}
+.enemyControl a {
+  justify-self: start;
+}
+@media (max-width: 40rem) {
+  .enemyControl > div > div {
+    grid-template-columns: 1fr;
+  }
+}
+.shatterRanks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--field-gap) var(--block-gap);
+  margin-top: var(--icon-gap);
+}
+
+.volleyResult .energyLoss {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--icon-gap) var(--row-gap);
+  font-size: var(--type-compact);
+}

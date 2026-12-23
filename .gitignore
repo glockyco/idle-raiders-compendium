@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+.local/
+.build-log
+.test-log
+
+.wrangler/
+.env*
+*.asar
+*.acf
+*.sav
+/private/
+/work/
+
+# Installed from the private release directory or generated during build.
+/src/*.json
+/src/*.webp
+/src/partners/
+/public/*
+!/public/_redirects
+/coverage.json
+/release.json

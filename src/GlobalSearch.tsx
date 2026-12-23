@@ -1,0 +1,187 @@
+import { availabilityLabel } from "./acquisition.ts";
+import { ResultStatus } from "./ResultStatus";
+import { useEffect, useRef, useState } from "react";
+import { warmSearch, searchPages } from "./index.ts";
+import { Icon } from "./ui";
+
+function SearchIcon() {
+  return (
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <circle cx="10" cy="10" r="7" />
+      <path d="m15 15 6 6" />
+    </svg>
+  );
+}
+
+export function GlobalSearch({
+  go,
+  placeholder = "Search…",
+}: {
+  go: (url: string) => void;
+  placeholder?: string;
+}) {
+  const list = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState(""),
+    [cursor, highlight] = useState(-1);
+  const returnTo = useRef<HTMLElement | null>(null);
+  function search(text: string) {
+    if (list.current) list.current.scrollTop = 0;
+    setQuery(text);
+    highlight(-1);
+  }
+
+  useEffect(warmSearch, []);
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (
+        e.key === "/" &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !document.querySelector("dialog[open]") &&
+        !/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)
+      ) {
+        e.preventDefault();
+        returnTo.current = document.activeElement as HTMLElement;
+        input.current?.focus();
+      }
+      if (e.key === "Escape") {
+        search("");
+        if (document.activeElement === input.current) {
+          const target = returnTo.current;
+          if (
+            target?.isConnected &&
+            target !== document.body &&
+            target.getClientRects().length
+          )
+            target.focus();
+          else {
+            const trigger =
+              document.querySelector<HTMLButtonElement>(".openSearch");
+            if (trigger?.getClientRects().length) trigger.focus();
+            else input.current?.blur();
+          }
+        }
+      }
+    }
+
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+  const results = searchPages(query);
+  return (
+    <>
+      <button
+        type="button"
+        className="openSearch"
+        aria-label="Open search"
+        onClick={(e) => {
+          returnTo.current = e.currentTarget;
+          input.current?.focus();
+        }}
+      >
+        <SearchIcon />
+      </button>
+      <div className="search">
+        <SearchIcon />
+        <input
+          aria-label="Search compendium"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={!!query}
+          aria-controls={query ? "matches" : undefined}
+          aria-activedescendant={cursor >= 0 ? "match-" + cursor : undefined}
+          onFocus={(e) => {
+            if (e.relatedTarget instanceof HTMLElement)
+              returnTo.current = e.relatedTarget;
+          }}
+          onBlur={() => {
+            search("");
+            returnTo.current = null;
+          }}
+          ref={input}
+          placeholder={placeholder}
+          value={query}
+          onChange={(e) => search(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing || !results.length) return;
+            if (e.key === "Enter") go(results[Math.max(cursor, 0)].path);
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              const next =
+                e.key === "ArrowDown"
+                  ? (cursor + 1) % results.length
+                  : cursor <= 0
+                    ? results.length - 1
+                    : cursor - 1;
+              highlight(next);
+              document
+                .getElementById("match-" + next)
+                ?.scrollIntoView({ block: "nearest" });
+            }
+          }}
+        />
+        <ResultStatus>
+          {!query
+            ? ""
+            : results.length
+              ? results.length === 1
+                ? "1 suggestion"
+                : results.length + " suggestions"
+              : "No search results."}
+        </ResultStatus>
+        {!query && <kbd>/</kbd>}
+        {query && (
+          <div
+            ref={list}
+            className="results"
+            role="listbox"
+            id="matches"
+            aria-label="Search results"
+            onMouseDown={(e) => e.preventDefault()}
+          >
+            {results.length ? (
+              results.map((r, i) => (
+                <a
+                  href={r.path}
+                  tabIndex={-1}
+                  key={r.path}
+                  role="option"
+                  aria-selected={cursor === i}
+                  id={"match-" + i}
+                  onMouseMove={() => highlight(i)}
+                >
+                  <Icon eager id={r.icon} />
+                  <span className="suggestionName">
+                    {r.name}
+                    {r.context && " · " + r.context}
+                    {(r.section === "Skills" || r.section === "Items") &&
+                      availabilityLabel(r.id) && (
+                        <small className="searchAvailability">
+                          {availabilityLabel(r.id)}
+                        </small>
+                      )}
+                  </span>
+                  <small>{r.section}</small>
+                </a>
+              ))
+            ) : (
+              <div role="option" aria-disabled="true">
+                No matches. Try a shorter name, an ability or a stat.
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

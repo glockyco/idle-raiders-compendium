@@ -1,0 +1,113 @@
+.libraryPanel,
+.libraryShare {
+  align-content: start;
+  display: grid;
+  gap: var(--row-gap);
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.libraryPanel :is(p, h2, details, textarea) {
+  margin: 0;
+}
+.libraryPanel label {
+  display: grid;
+  gap: var(--field-gap);
+  color: var(--mute);
+  font-size: var(--type-label);
+  width: 100%;
+}
+.libraryPanel textarea {
+  min-height: 4rem;
+  color: var(--ink);
+  resize: vertical;
+}
+.libraryPanel input[type="file"] {
+  width: 100%;
+  padding: var(--field-gap);
+  font-size: var(--type-label);
+}
+.libraryPanel input::file-selector-button {
+  font: inherit;
+  font-weight: var(--weight-action);
+  color: var(--accent);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: var(--field-gap) var(--row-gap);
+  margin-right: var(--icon-gap);
+  cursor: pointer;
+}
+.libraryFile {
+  display: grid;
+  width: 100%;
+  gap: var(--field-gap);
+  border-top: 1px solid var(--edge);
+  padding-top: var(--row-gap);
+}
+.importScope dl {
+  margin: 0;
+}
+.importScope dt {
+  font-weight: var(--weight-heading);
+  margin-top: var(--row-gap);
+}
+.importScope dd {
+  margin: 0;
+}
+.importScope summary {
+  font-weight: var(--weight-action);
+}
+.importScope p {
+  margin-top: var(--icon-gap);
+}
+.libraryShare {
+  justify-self: stretch;
+  border-top: 1px solid var(--edge);
+  padding-top: var(--row-gap);
+}
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 316px;
+  margin-block: var(--field-gap);
+}
+.lineup img.icon {
+  margin: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.libraryPanel > div:has(.lineup) {
+  width: 100%;
+}
+.libraryEntry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
+  align-items: center;
+  gap: var(--row-gap);
+  border-top: 1px solid var(--edge);
+  padding-block: var(--block-gap);
+  overflow-wrap: anywhere;
+}
+.libraryEntry .actionGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 940px) {
+  .libraryEntry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .libraryEntry .actionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.between.libraryHeading {
+  gap: var(--icon-gap);
+  margin-bottom: var(--section-gap);
+}
+#saved-parties {
+  scroll-margin-top: var(--section-gap);
+}

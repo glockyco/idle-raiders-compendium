@@ -1,0 +1,18 @@
+/* Each space belongs to one container. A field owns the label-to-control
+   gap, a row owns sibling gaps and a panel owns its perimeter. */
+:root {
+  --field-gap: 6px;
+  --icon-gap: 8px;
+  --row-gap: 12px;
+  --block-gap: 16px;
+  --section-gap: 24px;
+  --panel-radius: 8px;
+  --panel-inset: 20px;
+  --map-inset: 12px;
+}
+@media (max-width: 700px) {
+  :root {
+    --panel-inset: 14px;
+    --map-inset: 8px;
+  }
+}

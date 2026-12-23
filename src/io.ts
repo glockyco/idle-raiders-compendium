@@ -1,0 +1,593 @@
+import {
+  readExtractionStock,
+  validateExtractionStock,
+} from "./extractionStock.ts";
+import { readDropCopies, validateDropCopies } from "./inventory.ts";
+import { saveLength } from "./save-size.ts";
+import { readBookOrder, restoreBookOrder } from "./book-order.ts";
+import { readProgress, restoreProgress } from "./save-progress.ts";
+import { parseDiscoveries, wisdom as wisdomRules } from "./wisdom.ts";
+import {
+  check,
+  project,
+  variant,
+  guildKit,
+  data,
+  items,
+  worn,
+  ai,
+  mercs,
+  fields,
+  conflicts,
+  appliedEnchant,
+  bookKey,
+  type Party,
+  type Stock,
+} from "./rules.ts";
+import { builds } from "./build-versions.ts";
+import lz from "lz-string";
+export type Plan = {
+  originalVersion?: string;
+  party: Party;
+  loadouts: Record<string, Party>;
+};
+export type Entry = Plan & {
+  stock?: Stock;
+  name: string;
+  version: string;
+  id: string;
+  snapshot: boolean;
+};
+export const targets = [
+  "Generic",
+  ...data.raids.flatMap((r) => [
+    r.id,
+    ...r.groups.map((g) => r.id + "/" + g[0]),
+  ]),
+];
+export const keys = builds.forVersion(data.version).keys;
+export const supportsBuild = builds.supports;
+type BuildTable = ReturnType<typeof builds.forVersion>;
+export {
+  armoryTier,
+  applyAssignment,
+  previewAssignment,
+  inventoryReport,
+} from "./assignmentRules.ts";
+function pack(p: Party, { keys, code }: BuildTable) {
+  const q = project(p);
+  return [
+    keys.map((k) => q[k]),
+    q.roster.map((a) => [
+      a.role,
+      a.gear.map(code),
+      a.skills.map(code),
+      ...(a.variants.some(
+        (v) => v.enchants.length || Object.keys(v.options).length,
+      )
+        ? [a.variants]
+        : []),
+    ]),
+    q.mercs,
+    q.ai,
+    q.kits,
+  ];
+}
+function unpack(
+  tuple: unknown[],
+  compact: boolean,
+  { keys, resolve }: BuildTable,
+) {
+  const [values, actors, mercs, ai, kits] = tuple;
+  check(
+    Array.isArray(values) &&
+      values.length === keys.length &&
+      Array.isArray(actors),
+  );
+  return project({
+    ...Object.fromEntries(keys.map((k, i) => [k, values[i]])),
+    roster: actors.map(([role, gear, skills, variants]) => ({
+      role,
+      gear: compact ? gear.map(resolve) : gear,
+      skills: compact ? skills.map(resolve) : skills,
+      // Older planners appended choices in click order. Replay those choices
+      // as replacements only when reading a build, never when importing game stock.
+      variants: variants?.map((v: any, i: number) => {
+        if (!Array.isArray(v?.enchants) || v.enchants.length < 2) return v;
+        check(v.enchants.length <= 32, "Too many legacy enchantments");
+        const id = compact ? resolve(skills[i]) : skills[i];
+        for (const enchant of v.enchants)
+          variant(id, { options: {}, enchants: [enchant] });
+        return { ...v, enchants: v.enchants.slice(-1) };
+      }),
+    })),
+    mercs,
+    ai,
+    kits,
+  } as Party);
+}
+export function encode(plan: Plan) {
+  return serialize(plan, data.version);
+}
+function serialize(plan: Plan, version: string) {
+  const table = builds.forVersion(version);
+  const list = Object.entries(plan.loadouts).map(([k, p]) => {
+    check(targets.includes(k));
+    return [k, pack(p, table)];
+  });
+  const result = JSON.stringify([
+    "IR-build",
+    2,
+    version,
+    pack(plan.party, table),
+    list,
+  ]);
+  check(result.length <= 250000, "Build exceeds file size limit");
+  return result;
+}
+export function fragment(plan: Plan) {
+  const text = btoa(
+    Array.from(new TextEncoder().encode(encode(plan)), (b) =>
+      String.fromCharCode(b),
+    ).join(""),
+  )
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
+  return "#build=" + text;
+}
+export function decode(text: string): Plan {
+  check(text.length <= 250000, "Build is too large");
+  if (text.startsWith("#build="))
+    text = new TextDecoder().decode(
+      Uint8Array.from(
+        atob(text.slice(7).replaceAll("-", "+").replaceAll("_", "/")),
+        (c) => c.charCodeAt(0),
+      ),
+    );
+  const [type, format, version, party, list] = JSON.parse(text);
+  check(
+    type === "IR-build" &&
+      (format === 1 || format === 2) &&
+      supportsBuild(version),
+    "Unsupported build version",
+  );
+  const table = builds.forVersion(version);
+  check(Array.isArray(list) && list.length <= targets.length);
+  const loadouts: Record<string, Party> = {};
+  for (const [k, p] of list) {
+    check(
+      typeof k === "string" && targets.includes(k),
+      "Raid or boss assignment no longer available: " + String(k).slice(0, 100),
+    );
+    check(!Object.hasOwn(loadouts, k), "Repeated raid assignment");
+    loadouts[k] = unpack(p, format === 2, table);
+  }
+  return {
+    party: unpack(party, format === 2, table),
+    loadouts,
+    ...(version === data.version ? {} : { originalVersion: version }),
+  };
+}
+function checkArtifacts(value: unknown) {
+  if (value !== undefined)
+    check(
+      typeof value === "number" &&
+        Number.isSafeInteger(value) &&
+        value >= 0 &&
+        Number.isSafeInteger(value * 10),
+      "Invalid Ancient Artifact balance",
+    );
+}
+export function fromSave(s: any): Plan & { stock: Stock } {
+  check(
+    s?.s_ruleset === "adventures" && !s.s_demo && !s.s_beta,
+    "Only live New Adventures saves are supported.",
+  );
+  const version = s.s_gameVersion;
+  check(
+    typeof version === "string" && /^\d+\.\d+\.\d+-steam$/.test(version),
+    "Unknown Steam version. Export again from the current game.",
+  );
+  check(
+    version === data.version,
+    version.localeCompare(data.version, "en", { numeric: true }) > 0
+      ? "This update is awaiting validation. Supported version is " +
+          data.version
+      : "Load the save in " + data.version + " and export again.",
+  );
+  check(s.s_version === data.format, "Unsupported save format");
+  const d = s.s_subsystems,
+    m = d.meta,
+    b = d.buildings,
+    skills = d.learnedSkills,
+    slots = s.s_unlockedEquipmentSlots;
+  check(
+    Array.isArray(d.party) &&
+      d.party.length <= 10 &&
+      d.party.length === d.equipment.length &&
+      Array.isArray(skills) &&
+      skills.length <= d.party.length,
+  );
+  // buildings.Armory counts structures. The placed record carries the
+  // upgrade tier used by the game when it enables raid and boss loadouts.
+  const armories = (d.placedBuildings ?? []).filter(
+    (v: any) => v.name === "Armory",
+  );
+  check(armories.length <= 1, "Multiple Armories in save");
+  const tier = armories[0]?.tier;
+  const armory = armories.length
+    ? Number.isInteger(tier) && tier >= 1
+      ? Math.min(tier, fields.armory)
+      : 1
+    : 0;
+  function row(x: any) {
+    check(Array.isArray(x) && x.length <= 4);
+    return Array.from({ length: 4 }, (_, i) => {
+      const id = x[i];
+      check(
+        id == null ||
+          (i < slots &&
+            typeof id === "string" &&
+            items[id]?.kind === "Equipment"),
+        "Unknown or locked equipment",
+      );
+      return id ?? "";
+    });
+  }
+  const enchanted: Record<string, number> = {};
+  function modifiers(id: string, v: any) {
+    check(!v.enh?.length, "Additional item modifiers require review.");
+    check(
+      (v.ench?.length ?? 0) <= 1,
+      "A skillbook can hold only one enchantment.",
+    );
+    const enchants = (v.ench ?? []).map((m: any) => {
+      const e = data.enchants.find(
+        (e) =>
+          e.allowed.includes(id) &&
+          e.mods.some(
+            (t) =>
+              t.attribute === m.attribute &&
+              t.value === m.value &&
+              t.operation === m.operation,
+          ),
+      );
+      check(e, "Unrecognized enchantment");
+      return appliedEnchant(e.id);
+    });
+    return enchants;
+  }
+  function recordBook(id: string, v: any, n: number) {
+    const enchants = modifiers(id, v);
+    const key = bookKey(id, enchants);
+    enchanted[key] = (enchanted[key] ?? 0) + n;
+    return { options: v.options ?? {}, enchants };
+  }
+  const roster = d.party.map((role: string, i: number) => {
+    const books = (skills[i] ?? []).filter(Boolean);
+    return {
+      role,
+      gear: row(d.equipment[i]),
+      skills: books.map((v: any) => v.book),
+      variants: books.map((v: any) => recordBook(v.book, v, 1)),
+    };
+  });
+  const permanent = JSON.parse(d.permUpgrades);
+  const up = permanent.s_unlockedUpgrades;
+  const discoveries = parseDiscoveries(up);
+  function rank(id: number) {
+    const x = up.find((u: any) => u.s_id === id)?.s_data;
+    return x?.isActive ? x.unlockCount : 0;
+  }
+  const mc = m.mercenaries,
+    auto = d.aiUpgrades;
+  check(
+    Object.keys(mc.mercs).every(
+      (id) =>
+        mercs.includes(id) ||
+        (id.startsWith("Experienced") &&
+          mercs.includes(id.slice(11)) &&
+          !mc.mercs[id].currentlyActive),
+    ) && Object.keys(auto.s_upgrades).every((id) => ai.includes(id)),
+    "Unrecognized mercenary or Raider Upgrade",
+  );
+  const wisdom = permanent.s_points;
+  checkArtifacts(permanent.s_earnedPoints);
+  check(
+    [s.s_gold, wisdom].every((n) => Number.isFinite(n) && n >= 0),
+    "Invalid currency balance",
+  );
+  const kits = Object.fromEntries(
+    mercs.map((id) => {
+      const v = m.mercExpertise?.[id];
+      return [
+        id,
+        guildKit(
+          id,
+          v
+            ? { level: v.level, books: (v.books ?? []).filter(Boolean) }
+            : undefined,
+        ),
+      ];
+    }),
+  );
+  const stock: Stock = {
+    progress: readProgress(d, s.s_raiderLevel),
+    kits,
+    gold: s.s_gold,
+    ...(permanent.s_earnedPoints === undefined
+      ? {}
+      : { pendingArtifacts: permanent.s_earnedPoints }),
+    wisdom,
+    discoveries,
+    slots,
+    armory,
+    aiSlots: auto.s_maxActiveUpgrades,
+    mercSlots: mc.maximumAllowedMercenaries,
+    enchanted,
+    counts: {},
+    reserved: [],
+    mercs: mercs.filter((k) => mc.mercs[k]?.locked === false),
+    ai: ai.filter((k) => auto.s_upgrades[k]?.s_unlocked),
+  };
+  const party = project({
+    level: s.s_raiderLevel,
+    kits,
+    wair: m.crafting.unlockedEquipmentStatImprovements,
+    slots,
+    roster,
+    inn: b.Inn ?? 0,
+    warrior: b["Warrior Tent"] ?? 0,
+    archer: b["Archer Tent"] ?? 0,
+    priest: b["Priest Tent"] ?? 0,
+    mage: b["Mage Tent"] ?? 0,
+    obelisk: b.Obelisk ?? 0,
+    well: b.Well ?? 0,
+    monument: b["Warrior Monument"] ?? 0,
+    armory,
+    forge: b["Weapon Forge"] ? m.smiths.levels.weapon : 0,
+    armor: b["Armor Forge"] ? m.smiths.levels.armor : 0,
+    speed: rank(3),
+    energy: rank(5),
+    mercSlots: mc.maximumAllowedMercenaries,
+    aiSlots: auto.s_maxActiveUpgrades,
+    mercs: stock.mercs.filter((k) => mc.mercs[k].currentlyActive),
+    ai: stock.ai.filter((k) => auto.s_upgrades[k].s_activated),
+  });
+  const add = (id: string, n: number) => {
+    const next = (stock.counts[id] ?? 0) + n;
+    check(
+      Number.isSafeInteger(next) && Number.isSafeInteger(n) && n >= 0,
+      "Invalid quantity",
+    );
+    stock.counts[id] = next;
+  };
+  for (const id of worn(party)) add(id, 1);
+  for (const kit of Object.values(kits)) for (const id of kit.books) add(id, 1);
+  for (const id of row(d.clickerEquipment).reverse().filter(Boolean)) {
+    if (
+      items[id].unique &&
+      (worn(party).includes(id) || stock.reserved.includes(id))
+    )
+      add(id, 1);
+    else stock.reserved.push(id);
+  }
+  for (const v of d.inventory) {
+    check(
+      typeof v.name === "string" &&
+        (Object.hasOwn(items, v.name) || Object.hasOwn(data.resources, v.name)),
+      "Unrecognized inventory entry",
+    );
+    add(v.name, v.count);
+    if (items[v.name]?.kind === "Skills") recordBook(v.name, v, v.count);
+  }
+  stock.extractionStock = readExtractionStock(d.inventory, party, m);
+  stock.dropCopies = readDropCopies(
+    d.inventory,
+    worn(party),
+    d.transmogs ?? [],
+    Object.values(mc.mercs),
+  );
+  validateDropCopies(stock);
+  stock.bookOrder = readBookOrder(d, party, (v) =>
+    bookKey(v.name, modifiers(v.name, v)),
+  );
+  check(!conflicts(party, stock).length);
+  const loadouts: Record<string, Party> = {};
+  function assigned(target: string, name: unknown) {
+    if (!name || name === "@boss") return;
+    check(
+      typeof name === "string" && targets.includes(target),
+      "Unknown assignment",
+    );
+    const set = m.equipmentSets?.find((v: any) => v.name === name);
+    check(
+      Array.isArray(set?.snapshots) &&
+        set.snapshots.length <= party.roster.length,
+      "Incomplete equipment set",
+    );
+    const next = structuredClone(party);
+    next.roster = next.roster.slice(0, set.snapshots.length);
+    for (const [j, snapshot] of set.snapshots.entries()) {
+      const a = next.roster[j];
+      check(
+        Array.isArray(snapshot.equipmentItems) &&
+          snapshot.equipmentItems.length <= 4 &&
+          Array.isArray(snapshot.skillItems) &&
+          snapshot.skillItems.length <= 4,
+      );
+      a.gear = row(
+        snapshot.equipmentItems.map((v: string) => (v === "" ? null : v)),
+      );
+      const books = snapshot.skillItems.map((id: string, i: number) => {
+        check(
+          typeof id === "string" && items[id]?.kind === "Skills",
+          "Unknown loadout skill",
+        );
+        const v = snapshot.skillVariants?.[i] ?? id;
+        check(
+          typeof v === "string" && v.length <= 2048,
+          "Invalid skill variant",
+        );
+        const [base, extra, ench] = v.split("\0");
+        check(base === id && !extra, "Unrecognized loadout variant");
+        const enchants = ench
+          ? ench.split(",").map((text) => {
+              const e = data.enchants.find(
+                (e) =>
+                  e.allowed.includes(id) &&
+                  e.mods.some(
+                    (m) =>
+                      [m.attribute, m.operation, m.value].join(":") === text,
+                  ),
+              );
+              check(e, "Unrecognized loadout enchantment");
+              return appliedEnchant(e.id);
+            })
+          : [];
+        return { id, enchants };
+      });
+      const ordered = [];
+      for (const key of snapshot.priorityList ?? []) {
+        const index = books.findIndex(
+          (v: { id: string }) => items[v.id].skill === key,
+        );
+        if (index >= 0) ordered.push(books.splice(index, 1)[0]);
+      }
+      ordered.push(...books);
+      a.skills = ordered.map((v) => v.id);
+      a.variants = ordered.map((v) => ({ options: {}, enchants: v.enchants }));
+    }
+    loadouts[target] = project(next);
+  }
+  if (m.loadouts) {
+    assigned("Generic", m.loadouts.raids);
+    for (const r of data.raids) {
+      assigned(r.id, m.loadouts.raid?.[r.id]);
+      for (const [index, g] of r.groups.entries())
+        assigned(r.id + "/" + g[0], m.loadouts.boss?.[r.id]?.[index]);
+    }
+  }
+  return { party, stock, loadouts };
+}
+export function parseSave(text: string) {
+  const input = text
+    .trim()
+    .replace(/^IRB1\{[^\n]*\n/, "")
+    .trim();
+  check(
+    input.length > 0 &&
+      input.length < 2000000 &&
+      /^[a-zA-Z0-9+/]+=*$/.test(input),
+    "Invalid save encoding",
+  );
+  const bytes = Uint8Array.from(atob(input), (c) => c.charCodeAt(0));
+  check(bytes.length % 2 === 0, "Truncated save");
+  const expected = saveLength(bytes);
+  const json = lz.decompressFromUint8Array(bytes);
+  check(json && json.length === expected, "Invalid save size");
+  return fromSave(JSON.parse(json));
+}
+export function backup(entry: Entry) {
+  return JSON.stringify({
+    format: "IR-local-1",
+    build: serialize(entry, entry.version),
+    stock: entry.stock,
+    snapshot: entry.snapshot,
+  });
+}
+export function restore(text: string) {
+  check(text.length <= 2100000, "Backup is too large");
+  const { format, build, stock, snapshot } = JSON.parse(text);
+  check(
+    typeof build === "string" &&
+      (stock === undefined ||
+        (stock && typeof stock === "object" && !Array.isArray(stock))),
+    "Invalid backup",
+  );
+  check(format === "IR-local-1" && typeof snapshot === "boolean");
+  if (stock) {
+    checkArtifacts(stock.pendingArtifacts);
+    if (stock.progress !== undefined)
+      stock.progress = restoreProgress(stock.progress);
+    if (stock.discoveries !== undefined) {
+      check(
+        stock.discoveries &&
+          typeof stock.discoveries === "object" &&
+          !Array.isArray(stock.discoveries),
+      );
+      for (const [key, value] of Object.entries(stock.discoveries)) {
+        const v = value as {
+          rank: number;
+          active: boolean;
+          discovered: boolean;
+        };
+        check(
+          Object.hasOwn(wisdomRules, key) &&
+            Number.isSafeInteger(v.rank) &&
+            v.rank >= 0 &&
+            typeof v.active === "boolean" &&
+            typeof v.discovered === "boolean",
+          "Invalid Wisdom record",
+        );
+      }
+    }
+    if (stock.kits)
+      for (const id of Object.keys(stock.kits)) guildKit(id, stock.kits[id]);
+    check(
+      [stock.gold, stock.wisdom].every((n) => Number.isFinite(n) && n >= 0),
+    );
+    for (const table of [stock.counts, stock.enchanted])
+      check(
+        table && typeof table === "object" && !Array.isArray(table),
+        "Invalid inventory",
+      );
+    validateDropCopies(stock);
+    validateExtractionStock(stock);
+    const totals = new Map<string, number>();
+    for (const [key, n] of Object.entries(stock.enchanted)) {
+      const [id, ...enchants] = key.split("/");
+      check(
+        Object.hasOwn(items, id) &&
+          items[id].kind === "Skills" &&
+          Number.isSafeInteger(n) &&
+          Number(n) >= 0,
+        "Invalid skill quantity",
+      );
+      variant(id, { enchants, options: {} });
+      totals.set(id, (totals.get(id) ?? 0) + Number(n));
+    }
+    if (stock.bookOrder !== undefined)
+      stock.bookOrder = restoreBookOrder(stock.bookOrder, stock.enchanted);
+    for (const [id, n] of totals)
+      check(stock.counts[id] === n, "Skill copies do not match inventory");
+    for (const k of ["slots", "armory", "aiSlots", "mercSlots"] as const)
+      check(
+        Number.isSafeInteger(stock[k]) &&
+          stock[k] >= 0 &&
+          stock[k] <= fields[k],
+      );
+    check(
+      Array.isArray(stock.reserved) &&
+        stock.reserved.length <= 4 &&
+        stock.reserved.every((id: string) => items[id]?.kind === "Equipment"),
+    );
+    for (const [id, n] of Object.entries(stock.counts)) {
+      if (items[id]?.kind === "Skills")
+        check((totals.get(id) ?? 0) === n, "Missing skill copies");
+      check(
+        (Object.hasOwn(items, id) || Object.hasOwn(data.resources, id)) &&
+          Number.isSafeInteger(n) &&
+          Number(n) >= 0,
+      );
+    }
+    check(
+      Array.isArray(stock.ai) &&
+        stock.ai.every((id: string) => ai.includes(id)) &&
+        Array.isArray(stock.mercs) &&
+        stock.mercs.every((id: string) => mercs.includes(id)),
+    );
+  }
+  return { ...decode(build), stock, snapshot };
+}
