@@ -1,0 +1,38 @@
+# Maintaining the compendium
+
+The [main repository](https://github.com/glockyco/idle-raiders-compendium) contains the website, the extraction tools and the tests used for the current release. Start in a fresh clone with [the Windows Steam archive](../README.md#running-the-full-wiki). The build has been tested on macOS with Node 24 and Bun 1.4.5.
+
+## What comes from the game
+
+[generate.mjs](../reader/generate.mjs) stages the work under `.local/`. The static reader checks the archive digest before parsing it. The runtime checks run game code in sandboxed Chromium with fresh browser storage. The browser serves the game from memory and blocks outside requests. Use only a trusted local installation.
+
+The [inventory](../scripts/game-data.mjs) checks the release, seven catalogs, three supplemental files and every game sprite against [one checksum](../game-data.sha256). The social image is rendered separately with the site's CSS. Its pixels can vary by platform. The site logo, avatar and links to other projects have their own checks in [check-source.mjs](../scripts/check-source.mjs).
+
+Run `bun run extract` to verify an existing installation. Supplying an archive checks its digest too. Use a fresh clone to regenerate everything. If a probe fails, look in the staging directory printed at startup for its log. Keep the directory local.
+
+## Reviewing a Steam patch
+
+1. Keep the previous source revision and working release. Record the new Steam build, depot manifest and archive digest. Review the changed code before allowing it to run.
+2. Update the [archive metadata](../reader/engine/archive.js), [reader](../reader/read.mjs) and [runtime bindings](../reader/engine/runtime.js). Search for the old build and digest throughout the source. The names used inside the game bundle can change between builds.
+3. Review changes in item IDs, maps, eligibility, combat and save fields. Keep the existing positions in the [shared party format](../reader/layout.mjs) stable. Test links made with the previous version before shipping.
+4. Extract into an empty checkout. When the inventory changes, installation stops. Inspect the staged compendium/manifest.json and changed records against the previous release. Verify player-facing explanations and add tests for changed rules. Update game-data.sha256 only after reviewing the differences, then reproduce from scratch.
+5. Keep game archives, generated catalogs, artwork, debug logs and player saves out of Git. Run the source check against the staged files before committing.
+
+## Release checks
+
+Run from the root after extraction.
+
+```sh
+node scripts/check-source.mjs
+(cd reader && node --test read.test.mjs && ./node_modules/.bin/playwright-core install webkit)
+bun run test:source
+bun run example:build
+bun run test
+COMPENDIUM_ORIGIN=https://idle-raiders.compendiums.org bun run build
+node tests/rehearse.mjs
+python3 -m http.server 4321 --bind 127.0.0.1 --directory dist
+```
+
+With the server running, use `node reader/journeys.mjs` in a second terminal. Inspect the screenshots under `.local/journeys/`. Check touched pages with and without saved progress. The hosted source checks use fictional records and cannot verify gameplay.
+
+For production, use [the static Worker configuration](../wrangler.production.jsonc). Record the active version first. Check the upload with `bun x wrangler@4.175.0 deploy --dry-run --config wrangler.production.jsonc`. Keep the prior build's hashed files available for open tabs. Deploy only the reviewed dist directory. Repeat the journeys with the public origin as the argument. Check redirects, sitemap, artwork and a missing URL. If the live checks fail, restore the previous Worker version and repeat them.

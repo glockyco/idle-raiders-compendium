@@ -19,37 +19,22 @@ bun run example
 
 Run `bun run test:source` for the tests that work without game files.
 
-## Getting data from Steam
+## Running the full wiki
 
-The [reader](reader/read.mjs) can pull items, skills, icons and map dimensions from the Windows version of the game. It reads `resources/app.asar` directly, so you can leave the game closed.
-
-```sh
-cd reader
-bun install --frozen-lockfile
-node --test read.test.mjs
-node read.mjs "/path/to/resources/app.asar"
-```
-
-It currently recognises **Steam build 27427371**. The output goes in `reader/.local/steam-27427371/`. Move that directory aside if you want to run it again.
-
-The reader alone can’t build the full wiki yet. Some answers depend on what happens during a fight. I run those checks separately and include the results in the data package for the site.
-
-<details>
-<summary>Building the full site with the private data package</summary>
-
-From the root of a fresh checkout, run
+You’ll need the Windows Steam edition of Idle Raiders, build **27427371**. In Steam, browse the game’s installed files and look for `resources/app.asar`. Leave the game closed. From the repo root, run
 
 ```sh
 bun install --frozen-lockfile
-node scripts/game-data.mjs install "/path/to/reviewed-package"
-bun run test
-bun run build
-node tests/rehearse.mjs
+(cd reader && bun install --frozen-lockfile && ./node_modules/.bin/playwright-core install chromium)
+bun run extract "/path/to/resources/app.asar"
+bun run dev
 ```
 
-The installer verifies the [manifest checksum](game-data.sha256) and each file. It won’t overwrite an existing installation.
+The first run takes a few minutes. Some of the numbers on the wiki come from test fights, so the extractor runs the game in a fresh Chromium session with a synthetic party. It checks the archive before running any game code. It doesn’t need your save.
 
-</details>
+After that, just run `bun run dev`. If Steam updates the game, you can keep working with the files you already generated. See [maintenance](docs/maintenance.md) for how to check a new build, run the tests and make a release.
+
+If you only want the items, skills, icons and map dimensions, run `node reader/read.mjs "/path/to/resources/app.asar"` instead of the full extraction. That [reader](reader/read.mjs) works without launching Chromium.
 
 ## Found a mistake?
 
