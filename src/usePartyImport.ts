@@ -49,7 +49,7 @@ export function usePartyImport(
     if (cancel.current !== stop) return;
     const unavailable = () =>
       fail(
-        "The save reader could not start. Try again or save your draft and reload this page.",
+        "The save reader could not start. Save your draft, reload this page and import again.",
       );
     try {
       if (!text) return fail("Choose a non-empty save or build file.");

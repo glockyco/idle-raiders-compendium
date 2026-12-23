@@ -33,6 +33,6 @@ node tests/rehearse.mjs
 python3 -m http.server 4321 --bind 127.0.0.1 --directory dist
 ```
 
-With the server running, run `node reader/journeys.mjs` and `node reader/accessibility.mjs` in a second terminal. Inspect the screenshots under `.local/journeys/`. Check touched pages with and without saved progress. The hosted source checks use fictional records and cannot verify gameplay.
+With the server running, run `node reader/journeys.mjs`, `node reader/accessibility.mjs` and `node reader/readiness.mjs` in a second terminal. Inspect the screenshots under `.local/journeys/`. Check touched pages with and without saved progress. The hosted source checks use fictional records and cannot verify gameplay.
 
 For production, use [the static Worker configuration](../wrangler.production.jsonc). Record the active version first. Check the upload with `bun x wrangler@4.175.0 deploy --dry-run --config wrangler.production.jsonc`. Keep the prior build's hashed files available for open tabs. Deploy only the reviewed dist directory. Repeat the journeys with the public origin as the argument. Check redirects, sitemap, artwork and a missing URL. If the live checks fail, restore the previous Worker version and repeat them.
