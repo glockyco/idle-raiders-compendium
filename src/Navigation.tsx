@@ -248,6 +248,9 @@ export function Footer() {
         <a href="/party/">Party planner</a>
         <a href="/mechanics/">Mechanics</a>
         <a href="/about/">About</a>
+        <a href="https://github.com/glockyco/idle-raiders-compendium">
+          Code on GitHub&nbsp;↗
+        </a>
       </div>
       <div>
         <strong>Game &amp; community</strong>
