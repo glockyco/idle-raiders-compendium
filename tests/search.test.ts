@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { searchPages } from "../src/index.ts";
+import { pages, searchPages } from "../src/index.ts";
 test("Player questions lead to the relevant action or effect", () => {
   for (const [q, path] of Object.entries({
     "How do I recruit Brian?": "/mercenaries/HolyWarrior/",
@@ -552,4 +552,33 @@ test("Quest tracker help leaves the general quest directory first for browsing",
     "auto-track new quests",
   ])
     assert.equal(searchPages(q)[0]?.path, "/quests/", q);
+});
+
+test("Catalog entries are in the first three results for their displayed names without book prefixes", () => {
+  for (const section of [
+    "Skills",
+    "Equipment",
+    "Items",
+    "Mercenary books",
+    "Quests",
+    "Raids",
+    "Buildings",
+    "Enemies",
+    "Sets",
+    "Mercenaries",
+    "Farms",
+    "Recipes",
+  ]) {
+    const list = pages.filter((page) => page.section === section);
+    assert(list.length, section);
+    for (const page of list) {
+      const term = page.name.replace(/^Skillbook: |^Mercenary skill: /, "");
+      assert(
+        searchPages(term)
+          .slice(0, 3)
+          .some((p) => p.path === page.path),
+        term + " → " + page.path,
+      );
+    }
+  }
 });
