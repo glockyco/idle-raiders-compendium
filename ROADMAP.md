@@ -1,36 +1,48 @@
-# Idle Raiders Compendium
+# Idle Raiders Compendium roadmap
 
-The wiki covers New Adventures on Steam. A visitor should be able to look up a drop, an unlock or a combat effect without a save. Importing progress should make the answer more specific.
+The goal is to be the first place a New Adventures player looks, both for facts and for what to do next. The [audit](docs/audit-2026-12-23.md) holds the evidence. Within each stage, work is ranked by its effect on players.
 
-## Live release
+## 1. Before 2.2 is released
 
-Equipment browsing by raid tier shipped in `2061121`. On the public site, "all artifacts by tiers" opened 107 Artifacts in desktop Chromium and phone-width WebKit. Tier 10 showed 12 and "No raid tier" showed only the Burning Seal. We checked all 558 items, comparison selections across tiers and attack speed ranking.
+The developer plans 2.2 before the end of 2026. The test build is public, and its address is in the announcements on the game's Discord server.
 
-The spacing fix in `a94fc4c` keeps a 16 px gap on either side of the Artifact drop explanation. We checked it open and closed with all 107 results at 1280, 390 and 320 px. The first request for the new stylesheet returned 404. Subsequent requests matched the build. Check the script and stylesheet URLs from live HTML immediately after each deployment and repeat the browser checks if either fails.
+1. **Keep save import working across patches.** Accept saves from the free web version. Accept other versions that use the same save format, skip records the site doesn't know, and list them in the review. Today every other version is refused, so an update locks out everyone who installs it.
+   Done when saves from 2.1.2 Steam, 2.1.2 web and the 2.2 test build import, and a changed save format is still refused.
+2. **Have the 2.2 data ready on release day.** Run the extraction against the test build and correct the pages the audit lists. Find the game's functions by their structure in place of their minified names, keep the build number in one file, and report changed counts together. Support more than one item layout for shared links.
+   Done when a new build produces a report of differences and the updated site can go live on the day of the release.
+3. **Correct the wrong and missing rules.** Fix the mine's hourly wages and add its Obsidian output. Remove Cartographer. Add a Boss Enrage page and link it from every raid boss. Fix the Ancient Wisdom and WAIR cost tables on phones.
+4. **Get listed.** Submit the sitemap to Google and Bing, name it in `robots.txt`, and put "Idle Raiders: Second Run" in every page title. Ask the developer for a link from the game's website and the Discord FAQ.
 
-## Next up
+## 2. The largest gains
 
-1. **Check the next questions against the game.** Can players identify blocked tiles before moving to the largest town? Can they see why a mercenary stopped gaining Expertise? Test a player entering from the middle of a guide. Sample aggregate search queries when available. Check map zoom and touch on a physical phone.
-2. **Run the next Steam update through the [patch review](docs/maintenance.md).** We compared two fresh outputs of the same build and tested simulated changes. The first different build still needs a review of the real changes, including older links and saves.
+5. **Write the guides players ask for.** Start with when to reset and what to buy, then the raids where players get stuck: Tier 3, Castle of the Undying, Anubis and Tier 7 onward. Each raid guide states a party that worked, its level and WAIR, what kills the party and what to change. Link a shared build that opens in the planner. Test old advice against the current version, and ask authors before using their text.
+   Move player text out of the components first, so that a guide is a content file.
+   Done when the 20 advice questions from the audit each lead to a complete answer.
+6. **Make search answer questions.** Ignore filler words, show the best partial match in place of "No matches", tolerate typos and plurals, and keep synonyms in a data file. Use the 62 questions from the audit as the test set, and show guides above items for questions.
+   Done when no question whose answer is on the site returns an empty list.
+7. **Test whether fights can be predicted.** Run the game's own fight code offline with real saves, and compare kill times and losses with the fights those games recorded.
+   If the results match across several parties, publish the level and WAIR at which typical parties clear each raid, and use the same runs to check the guides. Stop if they don't match. The game's code belongs to its publisher, so the site shows results and never ships the code.
+8. **Ask the developer for a data export with each release.** A file with items, enemies and prices would remove most of the extraction work and shorten every update. Until then, a daily check of the web version's `version.json` can report a new release.
 
-## Checks to keep
+## 3. Protect and widen
 
-- [Game checks](reader/engine/checks/interactions.js) cover Fireball critical hits, rehire costs, reserve limits and WAIR prices. [Set checks](reader/engine/checks/reference.js) include gear split between a raider and God’s Finger.
-- [Browser journeys](reader/journeys.mjs) cover building upgrades, farm levels, mercenaries and skills. [Synthetic saves](reader/saved-journey.mjs) exercise imports, keeping a draft, replacing inventory, goals and a soft reset. Repeat them when search, saved progress or item data changes.
-- Run the [accessibility scan](reader/accessibility.mjs) and [loading and recovery checks](reader/readiness.mjs) when changing navigation, controls or release packaging. Check the screenshots and try the controls by hand as well.
+9. **Stop losing player work.** Save the planner draft automatically and ask the browser to keep stored data. Open a stored party that contains unknown items with empty slots, where it now shows a blank page. Keep goals whose page has moved. Open a shared link that is pasted into a tab already showing the planner.
+10. **Answer the basics.** Add short pages for selling and keeping old gear, cosmetic slots, experience per level, tax income, mine, smith and church upgrades, moving saves between Steam, web and Kongregate, hotkeys and achievements. Link the developer's FAQ where it already answers a question.
+11. **Name the mode where it matters.** Say "New Adventures" beside numbers that differ in Legacy, and add one page that compares the modes. Full Legacy data waits for demand.
 
-## How to decide what to work on
+## 4. Foundation
 
-Fix incorrect answers, broken links and lost progress first. A reproducible failure is enough. For each question, record the search phrase, first useful page, missing information and a check for the fix. Include direct links from search engines as starting points. See the [search cases](tests/search.test.ts).
+12. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
+13. **Compare the planner with the game.** Read raider stats from the running game for a range of levels and upgrades, and compare them with the planner's formulas in every extraction. This includes the open check of WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
+14. **Deploy with one command.** Upload the new files beside the old ones, then the new pages, then check every script and stylesheet address. Add long caching for hashed files only after that, because a cached 404 would otherwise stay in browsers.
 
-Use aggregate traffic and Search Console to choose pages to inspect. Page views alone cannot tell us whether someone understood a mechanic. Keep raw site searches, saves and builds out of analytics. Review unsolicited reports when they arrive. A quiet week is still a good time to test another task.
+## Not planned
 
-## Maintenance
+- A rewrite of the app or a new design. Pages load quickly and the design works.
+- A build optimizer, until predictions match recorded fights.
+- New page addresses built from item names. They would break shared links for little gain.
+- The old patch comparison page.
 
-Every few weeks, sample questions from [Steam discussions](https://steamcommunity.com/app/5267090/discussions/), [guides](https://steamcommunity.com/app/5267090/guides/) and community conversations. Use browser-era guides for terminology and verify answers against Steam. Follow each question through to the next in-game action. Check the six skillbooks and eleven other unconfirmed routes when new evidence appears.
+## Choosing work
 
-Keep the [game checks](reader/engine/checks/reference.js) for raid timers, adventure talents, mastery bonuses and Artifact rolls in sync with the [browser journeys](reader/journeys.mjs). When a patch changes an item’s rarity or source, review the [acquisition checks](tests/artifact.test.ts) before updating the expected counts.
-
-Use one [release process](docs/maintenance.md) for the site and extraction tools. Keep the game version visible and check changes at each Steam patch. Leave the old patch comparison page retired.
-
-Defer a walkthrough, build optimizer and clear predictions until their advice can be tested on parties outside the examples used to develop it. Improve existing comparisons and planner controls when a specific task exposes a problem.
+Fix wrong answers, broken links and lost progress first. A failure that can be reproduced is reason enough. The community is small, so don't wait for reports. Every few weeks, read new questions on Steam and Discord and try them on the site in the player's own words. Keep searches, saves and builds out of analytics.

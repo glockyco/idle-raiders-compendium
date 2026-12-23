@@ -38,3 +38,10 @@ python3 -m http.server 4321 --bind 127.0.0.1 --directory dist
 With the server running, run `node reader/journeys.mjs`, `node reader/accessibility.mjs` and `node reader/readiness.mjs` in a second terminal. Inspect the screenshots under `.local/journeys/`. Check touched pages with and without saved progress. The hosted source checks use fictional records and cannot verify gameplay.
 
 For production, use [the static Worker configuration](../wrangler.production.jsonc). Record the active version first. Check the upload with `bun x wrangler@4.175.0 deploy --dry-run --config wrangler.production.jsonc`. Keep the prior build's hashed files available for open tabs. Deploy only the reviewed dist directory. Repeat the journeys with the public origin as the argument. Check redirects, sitemap, artwork and a missing URL. If the live checks fail, restore the previous Worker version and repeat them.
+
+## What the checks cover
+
+- [Game checks](../reader/engine/checks/interactions.js) cover Fireball critical hits, rehire costs, reserve limits and WAIR prices. [Reference checks](../reader/engine/checks/reference.js) cover raid timers, adventure talents, mastery bonuses, Artifact rolls and gear split between a raider and God's Finger. Keep them in sync with the browser journeys.
+- [Browser journeys](../reader/journeys.mjs) cover building upgrades, farm levels, mercenaries and skills. [Synthetic saves](../reader/saved-journey.mjs) exercise imports, keeping a draft, replacing inventory, goals and a soft reset. Repeat them when search, saved progress or item data changes.
+- Run the [accessibility scan](../reader/accessibility.mjs) and the [loading and recovery checks](../reader/readiness.mjs) when changing navigation, controls or release packaging.
+- When a patch changes an item's rarity or source, review the [acquisition checks](../tests/artifact.test.ts) before updating the expected counts. Check the skillbooks and other items without a confirmed source when new evidence appears.
