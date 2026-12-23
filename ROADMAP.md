@@ -8,8 +8,9 @@ The tower set bonus fix and reference updates shipped in `697aa33`. Search, filt
 
 ## Next up
 
-1. **Follow a different set of player questions.** Use the next sample of guide questions and aggregate search results to pick fresh tasks. Include a keyboard-only trip from search through a map to a drop, a long session with multiple saved parties, and a collector looking for one of the unconfirmed drops. Check zoom and touch on a physical phone.
-2. **Run the next Steam update through the [patch review](docs/maintenance.md).** We compared two fresh outputs of the same build and tested simulated changes. The first different build still needs a review of the real changes, including older links and saves.
+1. **Release the [player review fixes](docs/player-review.md) after approval.** The changes passed local desktop and phone-width checks. Repeat the paired-boss, skillbook and multi-save journeys on the public site after deployment.
+2. **Check the next questions against the game.** Can players identify blocked tiles before moving to the largest town? Can they see why a mercenary stopped gaining Expertise? Test a player entering from the middle of a guide. Sample aggregate search queries when available. Check map zoom and touch on a physical phone.
+3. **Run the next Steam update through the [patch review](docs/maintenance.md).** We compared two fresh outputs of the same build and tested simulated changes. The first different build still needs a review of the real changes, including older links and saves.
 
 ## Checks to keep
 
