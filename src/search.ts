@@ -103,6 +103,16 @@ export function createSearch(
     for (const prefix of ["", "the ", "my ", "your "])
       add(firstRaid, verb + " " + prefix + "first raid");
   }
+  add(
+    get("Buildings", "GodsFingerTower"),
+    "god finger tower",
+    "god finger tower set item",
+    "gods finger set bonus",
+    "god finger set bonus",
+    "tower set bonus",
+    "clicker equipment",
+    "clicker sets",
+  );
   const navigation: Page[] = [];
   function destination(
     name: string,

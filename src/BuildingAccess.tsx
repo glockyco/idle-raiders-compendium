@@ -32,7 +32,18 @@ export function BuildingAccess({ id }: { id: string }) {
       </p>
     );
   if (key === "GodsFingerTower")
-    return <p>Kill 100 enemies by clicking them to upgrade the tower ruin.</p>;
+    return (
+      <>
+        <p>Kill 100 enemies by clicking them to upgrade the tower ruin.</p>
+        <p>
+          Gear on God’s Finger counts toward your{" "}
+          <a href="/sets/">set bonuses</a>. For example, one piece of{" "}
+          <Link plain page={get("Sets", "SetOfTheSealer")} /> on the tower and a
+          different piece on a raider give all raiders +3 damage. A second copy
+          of the same piece counts only once.
+        </p>
+      </>
+    );
   if (key === "CraftersShop")
     return (
       <p>

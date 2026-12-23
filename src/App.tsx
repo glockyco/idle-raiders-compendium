@@ -19,7 +19,14 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { InventoryChanges } from "./InventoryChanges";
 import { data, fmt, conflicts, type Stock } from "./rules.ts";
-import { type Plan, type Entry, encode, fragment, backup } from "./io.ts";
+import {
+  type Plan,
+  type Entry,
+  encode,
+  fragment,
+  backup,
+  syncTower,
+} from "./io.ts";
 import { initial, openEntry, usePartyDraft } from "./usePartyDraft";
 import { rememberEntry, revision, useLibrary } from "./useLibrary";
 import { usePartyImport } from "./usePartyImport";
@@ -41,7 +48,13 @@ function download(name: string, text: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-export default function App({ route, initialCard }: { route: string; initialCard?: import("./ItemCard").CardRows }) {
+export default function App({
+  route,
+  initialCard,
+}: {
+  route: string;
+  initialCard?: import("./ItemCard").CardRows;
+}) {
   const [editor, setEditor] = useState(initialEditor);
   const [notice, notify] = useState(""),
     [modal, show] = useState(""),
@@ -121,8 +134,9 @@ export default function App({ route, initialCard }: { route: string; initialCard
     setSaving(true);
     recover(null);
     const e = {
-      party: v.party,
-      loadouts: v.loadouts,
+      ...(v.stock
+        ? syncTower(v, v.stock)
+        : { party: v.party, loadouts: v.loadouts }),
       stock: v.stock,
       id: crypto.randomUUID(),
       snapshot,
@@ -523,6 +537,7 @@ export default function App({ route, initialCard }: { route: string; initialCard
                       close();
                       update({
                         ...session,
+                        ...syncTower(session, compare.stock!),
                         stock: compare.stock,
                         inventorySource: { name: compare.name, id: compare.id },
                         owned: !conflicts(p, compare.stock).length,
@@ -556,8 +571,12 @@ export default function App({ route, initialCard }: { route: string; initialCard
               )}
               <p>
                 Anyone with the link or file can see your party settings,
-                equipped gear, skills and mercenaries. Your library names, spare
-                items, gold and quest progress stay private.
+                equipped gear, skills and mercenaries.{" "}
+                {p.towerPieces?.length
+                  ? "The build includes set pieces on God’s Finger. "
+                  : ""}
+                Your library names, spare items, gold and quest progress stay
+                private.
               </p>
               {link.length <= 1900 ? (
                 <>

@@ -115,9 +115,20 @@ const result = await inspect((page) =>
         ),
       };
     });
-    return { timer, events, mastery, talents, payouts, artifactRates };
+    // Cross the two-piece threshold with one raider and one tower slot.
+    const actor = scene.raiders[0].creature;
+    const piece = lab.makeItem(lab.item("SetOfTheSealerWarrior2hAxe"));
+    piece.modifiers = [];
+    scene.loadout.applyItemModifiers(actor, piece);
+    const base = actor.damage;
+    const tower = [["SetOfTheSealerArcherBowString"], []].map((ids) => {
+      scene.clicker.restoreEquipment(ids);
+      return actor.damage - base;
+    });
+    return { timer, events, mastery, talents, payouts, artifactRates, tower };
   }, Object.keys(specialties)),
 );
+assert.deepEqual(result.tower, [3, 0]);
 assert.deepEqual(result.timer, [
   [3600, false, false],
   [300, true, true],

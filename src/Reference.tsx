@@ -257,6 +257,7 @@ function Detail({ page }: { page: Page }) {
                 ]
               : [],
           );
+          if (p.towerPieces?.includes(k)) wearers.push("God’s Finger");
           const areas = [...new Set((sources.get(k) ?? []).map((r) => r.area))];
           return (
             <div className="entry setPiece" key={k}>
@@ -275,7 +276,6 @@ function Detail({ page }: { page: Page }) {
                     {ownedCopies(stock, k)
                       ? ownedCopies(stock, k) + " owned"
                       : "Missing from inventory"}
-                    {stock.reserved.includes(k) && " · On God’s Finger"}
                   </small>
                 )}
               </div>
@@ -377,8 +377,8 @@ function Detail({ page }: { page: Page }) {
               Click the Graveyard to turn Halloween on or off. While it's on,{" "}
               <Link page={get("Raids", "HalloweenSpecial")} /> appears in the
               raid list without requiring a soul. In town, the game replenishes
-              the group to five ghosts every five seconds. Every 100th ghost
-              you kill drops a <ItemLink id="HalloweenSoulOfGirl" />.
+              the group to five ghosts every five seconds. Every 100th ghost you
+              kill drops a <ItemLink id="HalloweenSoulOfGirl" />.
             </p>
           ) : (
             <p>{structure.description}</p>

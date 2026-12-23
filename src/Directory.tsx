@@ -14,7 +14,7 @@ import {
   mercs,
   sets,
   setProgress,
-  worn,
+  setEquipment,
   items,
   classes,
   skillSummary,
@@ -120,7 +120,7 @@ export function Directory({
       case "spare":
         return (
           !stock ||
-          s.ids.some((k) => stock.counts[k] > 0 && !worn(p).includes(k))
+          s.ids.some((k) => stock.counts[k] > 0 && !setEquipment(p).has(k))
         );
       default:
         return true;

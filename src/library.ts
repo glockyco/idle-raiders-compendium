@@ -1,5 +1,5 @@
 import { classes } from "./rules.ts";
-import type { Entry } from "./io.ts";
+import { syncTower, type Entry } from "./io.ts";
 
 export class LibraryBlocked extends Error {
   constructor() {
@@ -57,6 +57,7 @@ function repairDraft(entry: Entry) {
         if (book.enchants?.length > 1) book.enchants = book.enchants.slice(-1);
     }
   }
+  if (entry.stock) Object.assign(entry, syncTower(entry, entry.stock));
   return true;
 }
 export type LibraryRead = { entries: Entry[]; skipped: number };

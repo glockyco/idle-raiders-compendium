@@ -15,6 +15,7 @@ import {
   data,
   items,
   worn,
+  withTower,
   ai,
   mercs,
   fields,
@@ -71,6 +72,7 @@ function pack(p: Party, { keys, code }: BuildTable) {
     q.mercs,
     q.ai,
     q.kits,
+    ...(q.towerPieces ? [q.towerPieces.map(code)] : []),
   ];
 }
 function unpack(
@@ -78,7 +80,11 @@ function unpack(
   compact: boolean,
   { keys, resolve }: BuildTable,
 ) {
-  const [values, actors, mercs, ai, kits] = tuple;
+  const [values, actors, mercs, ai, kits, tower] = tuple;
+  check(
+    tower === undefined ||
+      (compact && Array.isArray(tower) && tower.length <= 4),
+  );
   check(
     Array.isArray(values) &&
       values.length === keys.length &&
@@ -104,7 +110,16 @@ function unpack(
     mercs,
     ai,
     kits,
+    towerPieces: tower?.map(resolve),
   } as Party);
+}
+export function syncTower(plan: Plan, stock: Stock): Plan {
+  return {
+    party: withTower(plan.party, stock),
+    loadouts: Object.fromEntries(
+      Object.entries(plan.loadouts).map(([k, p]) => [k, withTower(p, stock)]),
+    ),
+  };
 }
 export function encode(plan: Plan) {
   return serialize(plan, data.version);
@@ -382,6 +397,7 @@ export function fromSave(s: any): Plan & { stock: Stock } {
     add(v.name, v.count);
     if (items[v.name]?.kind === "Skills") recordBook(v.name, v, v.count);
   }
+  Object.assign(party, withTower(party, stock));
   stock.extractionStock = readExtractionStock(d.inventory, party, m);
   stock.dropCopies = readDropCopies(
     d.inventory,
@@ -589,5 +605,6 @@ export function restore(text: string) {
         stock.mercs.every((id: string) => mercs.includes(id)),
     );
   }
-  return { ...decode(build), stock, snapshot };
+  const plan = decode(build);
+  return { ...plan, ...(stock ? syncTower(plan, stock) : {}), stock, snapshot };
 }

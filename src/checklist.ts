@@ -6,7 +6,7 @@ import {
   mercs,
   raids,
   setProgress,
-  worn,
+  setEquipment,
   type Party,
   type Stock,
 } from "./rules.ts";
@@ -110,7 +110,7 @@ export function checklist(p: Party, stock: Stock) {
           " Wisdom",
       );
   }
-  const equipped = new Set(worn(p));
+  const equipped = setEquipment(p);
   for (const [id, set] of Object.entries(sets)) {
     const state = setProgress(p, set, stock);
     if (state.equipped > 0 && state.needed === 1) {

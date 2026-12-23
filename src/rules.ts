@@ -221,6 +221,8 @@ export function guildKit(owner: string, input?: GuildKit): GuildKit {
 }
 export type Party = Record<keyof typeof fields, number> & {
   roster: Actor[];
+  // Only the distinct set pieces are relevant to a shared build.
+  towerPieces?: string[];
   kits: Record<string, GuildKit>;
   mercs: string[];
   ai: string[];
@@ -297,15 +299,25 @@ export function cost(rank: number) {
 }
 export const worn = (p: Party) =>
   p.roster.flatMap((a) => [...a.gear, ...a.skills]).filter(Boolean);
+const setItems = new Set(Object.values(sets).flatMap((s) => s.ids));
+export function withTower(p: Party, stock: Stock): Party {
+  const ids = [...new Set(stock.reserved.filter((id) => setItems.has(id)))];
+  const next = { ...p };
+  if (ids.length) next.towerPieces = ids;
+  else delete next.towerPieces;
+  return next;
+}
+export function setEquipment(p: Party) {
+  return new Set([...worn(p), ...(p.towerPieces ?? [])]);
+}
 function countPieces(equipped: Set<string>, s: SetRule) {
   return s.ids.filter((id) => equipped.has(id)).length;
 }
-export const pieces = (p: Party, s: SetRule) =>
-  countPieces(new Set(worn(p)), s);
+export const pieces = (p: Party, s: SetRule) => countPieces(setEquipment(p), s);
 
 export function setChanges(old: Party, next: Party) {
-  const before = new Set(worn(old)),
-    after = new Set(worn(next));
+  const before = setEquipment(old),
+    after = setEquipment(next);
   return Object.entries(sets).flatMap(([id, set]) => {
     const from = countPieces(before, set),
       to = countPieces(after, set);
@@ -399,7 +411,7 @@ export function stats(p: Party, a: Actor, town = false) {
     else if (op === "ADD") group.flat += n;
     factors.set(key, group);
   }
-  const equipped = new Set(worn(p));
+  const equipped = setEquipment(p);
   for (const s of Object.values(sets)) {
     const count = countPieces(equipped, s);
     if (!count) continue;
@@ -586,6 +598,15 @@ export function check(ok: unknown, msg = "Invalid build"): asserts ok {
 }
 function projectSlots(p: Party): Party {
   const q = fresh();
+  if (p.towerPieces !== undefined) {
+    check(
+      Array.isArray(p.towerPieces) &&
+        p.towerPieces.length <= 4 &&
+        p.towerPieces.every((id) => setItems.has(id)),
+      "Invalid God’s Finger set pieces",
+    );
+    if (p.towerPieces.length) q.towerPieces = [...new Set(p.towerPieces)];
+  }
   for (const k of Object.keys(fields) as (keyof typeof fields)[]) {
     const n = p[k];
     check(

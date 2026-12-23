@@ -2,7 +2,15 @@ import { useEffect, useState } from "react";
 import { itemEffect, itemSummary } from "./ItemSummary.ts";
 import { equipmentRows } from "./equipmentLayout.ts";
 import { product } from "./index.ts";
-import { data, items, sets, worn, pieces, setBonuses, value } from "./rules.ts";
+import {
+  data,
+  items,
+  sets,
+  setEquipment,
+  pieces,
+  setBonuses,
+  value,
+} from "./rules.ts";
 import { Icon, effect, useSite } from "./ui";
 
 export type CardRows = (typeof data.cards)[string];
@@ -66,7 +74,7 @@ export function ItemFrame({
   const set = item?.set ? sets[item.set] : undefined;
   const setRow = rows.find((r) => r.part === "set");
   const count = set ? pieces(p, set) : 0;
-  const equipped = set ? worn(p) : [];
+  const equipped = set ? setEquipment(p) : new Set<string>();
   const mods =
     rank === undefined
       ? []
@@ -162,7 +170,7 @@ export function ItemFrame({
                 <img
                   src={"/art/" + piece.icon + ".png"}
                   alt={piece.name}
-                  className={equipped.includes(key) ? "worn" : undefined}
+                  className={equipped.has(key) ? "worn" : undefined}
                 />
               );
               return rank === undefined && key !== id ? (
