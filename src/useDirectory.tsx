@@ -9,6 +9,7 @@ const defaults = {
   ownership: "",
   skillType: "",
   tier: "",
+  rarity: "",
   minTier: "",
   maxTier: "",
   previewRank: "",

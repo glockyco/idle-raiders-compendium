@@ -53,6 +53,17 @@ export function statTerms(i: Item) {
     .trim()
     .toLowerCase();
 }
+export const rarities = [
+  "Artifact",
+  "Rare",
+  "Uncommon",
+  "Normal",
+  "Unrated",
+] as const;
+export function gearRarity(id: string) {
+  return items[id].rarity?.toLowerCase() || "unrated";
+}
+
 export const gearTiers = new Map<string, number>();
 for (const [id, item] of Object.entries(items)) {
   if (item.kind !== "Equipment") continue;

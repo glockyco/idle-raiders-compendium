@@ -22,7 +22,14 @@ import {
 } from "./rules.ts";
 
 import { inTierRange } from "./gearTier";
-import { gearTiers, tierOptions, matchesGear, gearOrder } from "./equipment.ts";
+import {
+  gearRarity,
+  rarities,
+  gearTiers,
+  tierOptions,
+  matchesGear,
+  gearOrder,
+} from "./equipment.ts";
 import { hasTrigger, categories } from "./triggers.ts";
 import { questStates } from "./save-progress.ts";
 import { hireState } from "./hiring.ts";
@@ -68,6 +75,7 @@ export function Directory({
       tier,
       enchantment,
       previewRank,
+      rarity,
       minTier,
       maxTier,
       setFilter,
@@ -188,7 +196,8 @@ export function Directory({
         (!compatible || compatible.includes(t.id)) &&
         matchSet(t.id) &&
         (!equipment ||
-          (inTierRange(gearTiers.get(t.id), minTier, maxTier) &&
+          ((!rarity || gearRarity(t.id) === rarity) &&
+            inTierRange(gearTiers.get(t.id), minTier, maxTier) &&
             matchesGear(items[t.id], keys) &&
             hasTrigger(items[t.id], trigger))) &&
         (!farmFilter ||
@@ -223,6 +232,7 @@ export function Directory({
     effectFilter,
     enchantment,
     tier,
+    rarity,
     minTier,
     maxTier,
     farmFilter,
@@ -285,6 +295,12 @@ export function Directory({
   if (equipment) {
     const tiers = tierOptions.map((n) => String(n));
     extra.push(
+      {
+        label: "Rarity",
+        value: rarity,
+        options: rarities.map((name) => [name.toLowerCase(), name] as const),
+        change: (rarity) => update({ rarity }),
+      },
       {
         label: "Minimum raid tier",
         value: minTier,
@@ -350,6 +366,12 @@ export function Directory({
             : list.length + " of " + all.length}
         </small>
       </h1>
+      {section === "Loot" && (
+        <nav className="bookNav" aria-label="Artifact sources">
+          <a href="/equipment/?rarity=artifact">Artifact equipment</a>
+          <Link page={get("Mechanics", "Reset")} label="Ancient Artifacts" />
+        </nav>
+      )}
       {section === "Raider Upgrades" && (
         <>
           {" "}
@@ -568,6 +590,27 @@ export function Directory({
           />
         )}
       </DirectoryFilters>
+      {equipment && rarity === "artifact" && (
+        <details>
+          <summary>Where do Artifact items drop?</summary>
+          <p>
+            Check the item for a specific enemy first. You can also get gear
+            from your current <a href="/loot/">raid tier pool</a> on any kill,
+            even on a farm. The base chance is 1 in 500,000 for any Artifact
+            from that pool.
+          </p>
+          <p>
+            Bosses from earlier tiers get a second roll for their own tier. Use
+            the Source filter to separate raid enemies from tier pools. Some
+            gear appears in both. The{" "}
+            <Link page={get("Equipment", "BurningSeal")} /> comes from a quest.
+          </p>
+          <Link
+            page={get("Mechanics", "Reset")}
+            label="Looking for Ancient Artifacts to spend?"
+          />
+        </details>
+      )}
       {equipment && (
         <div className="gearOptions">
           <WairPreview {...preview} />

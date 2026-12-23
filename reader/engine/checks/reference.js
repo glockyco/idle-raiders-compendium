@@ -92,7 +92,30 @@ const result = await inspect((page) =>
         () => 0,
       ).gold;
     });
-    return { timer, events, mastery, talents, payouts };
+    const { aW, iW, nW, tW, ZU } = lab.tierLoot;
+    const artifactRates = Array.from({ length: 16 }, (_, i) => {
+      const level = i + 1;
+      const chance = ({ tier, chance, boost }) =>
+        nW(tier, chance, boost).artifact;
+      const current = aW(level);
+      const boss = iW(level, level, level);
+      return {
+        current: chance(current),
+        boss: boss.map(chance),
+        boosted: chance(aW(level, 1.5)),
+        earlier: level === 1 ? [] : iW(level, level - 1, level, 2).map(chance),
+        boundary: [0.99999, 1].map(
+          (f) =>
+            tW(
+              (f * current.chance) / 100,
+              current.chance,
+              current.boost,
+              ZU(level),
+            ) === "artifact",
+        ),
+      };
+    });
+    return { timer, events, mastery, talents, payouts, artifactRates };
   }, Object.keys(specialties)),
 );
 assert.deepEqual(result.timer, [
@@ -128,3 +151,10 @@ assert.deepEqual(
   result.payouts,
   Array.from({ length: 10 }, (_, i) => 100 + eventGold(i + 1)),
 );
+for (const [i, rate] of result.artifactRates.entries()) {
+  assert.deepEqual(rate.boundary, [true, false]);
+  assert.deepEqual(rate.boss, [rate.current]);
+  assert.ok(Math.abs(rate.current - 1 / 500000) < 1e-14);
+  assert.ok(Math.abs(rate.boosted - rate.current * 1.5) < 1e-14);
+  assert.deepEqual(rate.earlier, i ? [rate.current, rate.current * 2] : []);
+}

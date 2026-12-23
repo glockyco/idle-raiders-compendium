@@ -1,10 +1,11 @@
 import { classes, mercs, data } from "./rules.ts";
 import { directory } from "./directories.ts";
-import { tierOptions } from "./equipment.ts";
+import { rarities, tierOptions } from "./equipment.ts";
 type Filters = {
   farmFilter: string;
   role: string;
   filter: string;
+  rarity: string;
   minTier: string;
   maxTier: string;
   enchantment: string;
@@ -22,6 +23,7 @@ export function catalogUrl(
     q.set(section === "Mercenary books" ? "mercenary" : "class", state.role);
   if (state.filter) q.set("q", state.filter);
   if (state.enchantment) q.set("enchantment", state.enchantment);
+  if (section === "Equipment" && state.rarity) q.set("rarity", state.rarity);
   if (state.minTier) q.set("minTier", state.minTier);
   if (state.maxTier) q.set("maxTier", state.maxTier);
   return url.pathname + url.search;
@@ -51,6 +53,12 @@ export function catalogFilters(section: string, search: string): Filters {
         : "",
     role: roles.includes(role) ? role : "",
     filter: roles.length ? (q.get("q") ?? "") : "",
+    rarity:
+      section === "Equipment"
+        ? (rarities
+            .find((r) => r.toLowerCase() === q.get("rarity"))
+            ?.toLowerCase() ?? "")
+        : "",
     minTier,
     maxTier: maxTier && Number(maxTier) < Number(minTier) ? minTier : maxTier,
     enchantment:

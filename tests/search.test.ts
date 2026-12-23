@@ -425,3 +425,25 @@ test("Heist searches open the reward explanation", () => {
   for (const q of ["Heist", "Heist talent", "adventure profit"])
     assert.equal(searchPages(q)[0]?.path, "/mechanics/Adventures/#heist", q);
 });
+
+test("rarity and currency can both be found from a broad artifact search", () => {
+  for (const q of [
+    "legendary artifact farming",
+    "artifact gear",
+    "how to get legendary artifacts",
+  ])
+    assert.equal(searchPages(q)[0]?.path, "/equipment/?rarity=artifact", q);
+  assert.equal(searchPages("ancient artifacts")[0]?.path, "/mechanics/Reset/");
+  assert.deepEqual(
+    new Set(
+      searchPages("artifacts")
+        .slice(0, 2)
+        .map((p) => p.path),
+    ),
+    new Set(["/equipment/?rarity=artifact", "/mechanics/Reset/"]),
+  );
+  assert.equal(
+    searchPages("tier 12 artifacts")[0]?.path,
+    "/equipment/?rarity=artifact&minTier=12&maxTier=12",
+  );
+});

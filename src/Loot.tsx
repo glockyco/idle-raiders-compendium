@@ -155,6 +155,18 @@ export function Loot({ level }: { level: number }) {
       {[...new Set(rows.map((r) => r.rarity))].map((group) => (
         <div key={group}>
           <h2>{rewardListName(group)}</h2>
+          {group === "artifact" && (
+            <a
+              href={
+                "/equipment/?rarity=artifact&minTier=" +
+                level +
+                "&maxTier=" +
+                level
+              }
+            >
+              Compare all tier {level} Artifact gear →
+            </a>
+          )}
           <p className="muted">
             Chance of any item on this list · {oneIn(rates[group])}{" "}
             {earlier ? "boss kills" : level ? "kills" : "checks"}

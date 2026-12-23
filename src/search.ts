@@ -329,6 +329,22 @@ export function createSearch(
         : []),
     );
   }
+  destination(
+    "Artifact equipment",
+    "/equipment/?rarity=artifact",
+    "ui-sword",
+    "artifact gear",
+    "artifact items",
+    "artifact drops",
+    "legendary",
+    "legendary artifact",
+    "legendary artifacts",
+    "legendary artifact farming",
+    "legendary gear",
+    "artifact farming",
+    "artifacts",
+    "artifact",
+  );
   const gearSearch = new Map<string, string>();
   const gear = navigation.find((p) => p.name === "Equipment")!;
   for (const key of gearKeys) {
@@ -529,6 +545,25 @@ export function createSearch(
     ranks[1].push(...raidMatches);
     const tier = phrase.match(/(?:^| )(?:tier |t)([1-9]\d*)(?= |$)/);
     const equipmentPhrase = tier ? phrase.replace(tier[0], "").trim() : phrase;
+    if (
+      tier &&
+      /^(?:legendary )?artifacts?(?: gear| equipment| drops)?$/.test(
+        equipmentPhrase,
+      ) &&
+      [...gearTiers].some(
+        ([id, n]) => n === Number(tier[1]) && items[id].rarity === "ARTIFACT",
+      )
+    ) {
+      ranks[1].push({
+        ...gear,
+        name: "Tier " + tier[1] + " Artifact equipment",
+        path: catalogUrl("Equipment", {
+          rarity: "artifact",
+          minTier: tier[1],
+          maxTier: tier[1],
+        }),
+      });
+    }
     const statQuery = equipmentPhrase.match(
       /^(?:(?:which |what )?(?:equipment|gear) (?:with |that |for )?(.+)|(.+) (?:gear|equipment))$/,
     );

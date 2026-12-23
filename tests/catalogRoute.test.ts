@@ -12,6 +12,7 @@ test("catalog links combine class and tier bounds with existing stat links", () 
   assert.equal(q.get("stat"), "maxHp");
   assert.deepEqual(catalogFilters("Equipment", q.toString()), {
     farmFilter: "",
+    rarity: "",
     role: "Warrior",
     filter: "a & b",
     minTier: "1",
@@ -26,6 +27,7 @@ test("directories accept only their own compatible filters", () => {
   assert.equal(catalogFilters("Mercenary books", q).role, "Bandit");
   assert.deepEqual(catalogFilters("Skills", q), {
     farmFilter: "",
+    rarity: "",
     role: "Mage",
     filter: "",
     enchantment: "EnchantmentLuck",
@@ -46,4 +48,22 @@ test("Farm reward links survive reload without leaking into other directories", 
   );
   assert.equal(catalogFilters("Farms", "?reward=unknown").farmFilter, "");
   assert.equal(catalogFilters("Skills", "?reward=artifacts").farmFilter, "");
+});
+
+test("equipment rarity combines with tiers, class and stat and ignores invalid links", () => {
+  const path = catalogUrl(
+    "Equipment",
+    { rarity: "artifact", minTier: "2", role: "Mage" },
+    "/equipment/?stat=maxHp",
+  );
+  assert.equal(
+    path,
+    "/equipment/?stat=maxHp&class=Mage&rarity=artifact&minTier=2",
+  );
+  assert.equal(
+    catalogFilters("Equipment", path.split("?")[1]).rarity,
+    "artifact",
+  );
+  assert.equal(catalogFilters("Equipment", "?rarity=made-up").rarity, "");
+  assert.equal(catalogFilters("Skills", "?rarity=artifact").rarity, "");
 });
