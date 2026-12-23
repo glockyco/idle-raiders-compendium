@@ -198,6 +198,14 @@ function positiveCounts(counts: unknown, names: string[]) {
     return value > 0;
   });
 }
+// A newer game version can add levels to a guild upgrade.
+function savedRanks(levels: GuildRanks): GuildRanks {
+  return Object.fromEntries(
+    data.guild
+      .filter(({ key }) => Object.hasOwn(levels, key))
+      .map(({ key, levels: max }) => [key, Math.min(levels[key], max)]),
+  );
+}
 export function readProgress(d: any, level?: number): Progress | undefined {
   // Older local backups and partial fixtures have no progress snapshot.
   if (d.maxFarmUnlocked === undefined) return;
@@ -219,7 +227,7 @@ export function readProgress(d: any, level?: number): Progress | undefined {
   return {
     raiderLevel: savedLevel(level),
     guild: d.meta.mercAdventures
-      ? guildRanks(d.meta.mercAdventures.upgrades?.levels ?? {})
+      ? guildRanks(savedRanks(d.meta.mercAdventures.upgrades?.levels ?? {}))
       : undefined,
     hiring: readHiring(d),
     quests: questLog(d.meta),

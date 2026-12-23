@@ -7,9 +7,12 @@ import { saveLength } from "./save-size.ts";
 import { readBookOrder, restoreBookOrder } from "./book-order.ts";
 import { readProgress, restoreProgress } from "./save-progress.ts";
 import { parseDiscoveries, wisdom as wisdomRules } from "./wisdom.ts";
+import { grants } from "./upgradeBooks.ts";
 import {
   check,
   project,
+  gameVersion,
+  pretty,
   variant,
   guildKit,
   data,
@@ -195,24 +198,34 @@ function checkArtifacts(value: unknown) {
       "Invalid Ancient Artifact balance",
     );
 }
-export function fromSave(s: any): Plan & { stock: Stock } {
+// Steam and the browser version write the same saves. A hotfix can add a suffix.
+const saveVersion = /^(\d+\.\d+\.\d+)-(?:steam|web)(?:\.\d+)*$/;
+export type SavedGame = Plan & {
+  stock: Stock;
+  // Names of records this catalog doesn't know or has no room for.
+  skipped: string[];
+};
+export function fromSave(s: any): SavedGame {
   check(
     s?.s_ruleset === "adventures" && !s.s_demo && !s.s_beta,
-    "Only live New Adventures saves are supported.",
+    "Only New Adventures saves from the full game are supported.",
   );
-  const version = s.s_gameVersion;
+  const release = saveVersion.exec(s.s_gameVersion)?.[1];
   check(
-    typeof version === "string" && /^\d+\.\d+\.\d+-steam$/.test(version),
-    "Unknown Steam version. Export again from the current game.",
+    release,
+    "Unknown game version. Export the save again from the Steam or browser version.",
   );
+  const skipped = new Set<string>();
+  const skip = (kind: string, id: unknown) => {
+    skipped.add(kind + ": " + pretty(String(id).slice(0, 80)));
+  };
+  // The game raises this number when it changes the layout of its saves.
   check(
-    version === data.version,
-    version.localeCompare(data.version, "en", { numeric: true }) > 0
-      ? "This update is awaiting validation. Supported version is " +
-          data.version
-      : "Load the save in " + data.version + " and export again.",
+    s.s_version === data.format,
+    s.s_version > data.format
+      ? "This save comes from a newer game version that the planner can’t read yet."
+      : "This save is too old. Load it in the current game and export it again.",
   );
-  check(s.s_version === data.format, "Unsupported save format");
   const d = s.s_subsystems,
     m = d.meta,
     b = d.buildings,
@@ -230,26 +243,47 @@ export function fromSave(s: any): Plan & { stock: Stock } {
   const armories = (d.placedBuildings ?? []).filter(
     (v: any) => v.name === "Armory",
   );
-  check(armories.length <= 1, "Multiple Armories in save");
-  const tier = armories[0]?.tier;
-  const armory = armories.length
-    ? Number.isInteger(tier) && tier >= 1
-      ? Math.min(tier, fields.armory)
-      : 1
-    : 0;
+  // Game version 2.2 also lets players build spare copies as decoration.
+  const armory = Math.max(
+    0,
+    ...armories.map(({ tier }: any) =>
+      Number.isInteger(tier) && tier >= 1 ? Math.min(tier, fields.armory) : 1,
+    ),
+  );
   function row(x: any) {
     check(Array.isArray(x) && x.length <= 4);
     return Array.from({ length: 4 }, (_, i) => {
       const id = x[i];
-      check(
-        id == null ||
-          (i < slots &&
-            typeof id === "string" &&
-            items[id]?.kind === "Equipment"),
-        "Unknown or locked equipment",
-      );
-      return id ?? "";
+      if (id == null) return "";
+      check(i < slots && typeof id === "string", "Locked equipment slot");
+      if (Object.hasOwn(items, id)) {
+        check(items[id].kind === "Equipment", "Invalid equipment");
+        return id;
+      }
+      skip("Equipment", id);
+      return "";
     });
+  }
+  function knownBook(id: unknown) {
+    check(typeof id === "string", "Invalid skillbook");
+    if (Object.hasOwn(items, id)) {
+      check(items[id].kind === "Skills", "Invalid skillbook");
+      return true;
+    }
+    skip("Skillbook", id.replace(/^Skillbook/, ""));
+    return false;
+  }
+  // A patch can change an enchantment's strength. Keep the book without it.
+  function enchantment(
+    id: string,
+    matches: (mod: (typeof data.enchants)[number]["mods"][number]) => boolean,
+  ) {
+    const e = data.enchants.find(
+      (e) => e.allowed.includes(id) && e.mods.some(matches),
+    );
+    if (e) return [appliedEnchant(e.id)];
+    skipped.add("Enchantment on " + items[id].name);
+    return [];
   }
   const enchanted: Record<string, number> = {};
   function modifiers(id: string, v: any) {
@@ -258,20 +292,15 @@ export function fromSave(s: any): Plan & { stock: Stock } {
       (v.ench?.length ?? 0) <= 1,
       "A skillbook can hold only one enchantment.",
     );
-    const enchants = (v.ench ?? []).map((m: any) => {
-      const e = data.enchants.find(
-        (e) =>
-          e.allowed.includes(id) &&
-          e.mods.some(
-            (t) =>
-              t.attribute === m.attribute &&
-              t.value === m.value &&
-              t.operation === m.operation,
-          ),
-      );
-      check(e, "Unrecognized enchantment");
-      return appliedEnchant(e.id);
-    });
+    const enchants = (v.ench ?? []).flatMap((m: any) =>
+      enchantment(
+        id,
+        (t) =>
+          t.attribute === m.attribute &&
+          t.value === m.value &&
+          t.operation === m.operation,
+      ),
+    );
     return enchants;
   }
   function recordBook(id: string, v: any, n: number) {
@@ -281,7 +310,7 @@ export function fromSave(s: any): Plan & { stock: Stock } {
     return { options: v.options ?? {}, enchants };
   }
   const roster = d.party.map((role: string, i: number) => {
-    const books = (skills[i] ?? []).filter(Boolean);
+    const books = (skills[i] ?? []).filter((v: any) => v && knownBook(v.book));
     return {
       role,
       gear: row(d.equipment[i]),
@@ -298,16 +327,10 @@ export function fromSave(s: any): Plan & { stock: Stock } {
   }
   const mc = m.mercenaries,
     auto = d.aiUpgrades;
-  check(
-    Object.keys(mc.mercs).every(
-      (id) =>
-        mercs.includes(id) ||
-        (id.startsWith("Experienced") &&
-          mercs.includes(id.slice(11)) &&
-          !mc.mercs[id].currentlyActive),
-    ) && Object.keys(auto.s_upgrades).every((id) => ai.includes(id)),
-    "Unrecognized mercenary or Raider Upgrade",
-  );
+  for (const [id, v] of Object.entries<any>(mc.mercs))
+    if (!mercs.includes(id) && v?.currentlyActive) skip("Mercenary", id);
+  for (const id of Object.keys(auto.s_upgrades))
+    if (!ai.includes(id)) skip("Raider Upgrade", id.replace(/Upgrade$/, ""));
   const wisdom = permanent.s_points;
   checkArtifacts(permanent.s_earnedPoints);
   check(
@@ -322,12 +345,27 @@ export function fromSave(s: any): Plan & { stock: Stock } {
         guildKit(
           id,
           v
-            ? { level: v.level, books: (v.books ?? []).filter(Boolean) }
+            ? {
+                level: v.level,
+                books: (v.books ?? []).filter((book: unknown) => {
+                  if (!book) return false;
+                  if (data.mercBooks.some((b) => b.id === book)) return true;
+                  skip("Mercenary book", String(book).replace(/^MercBook/, ""));
+                  return false;
+                }),
+              }
             : undefined,
         ),
       ];
     }),
   );
+  // Newer versions can allow more slots and buildings than the planner.
+  const atMost = (n: number, key: keyof typeof fields) =>
+    Math.min(n, fields[key]);
+  const built = (name: string, key: keyof typeof fields) =>
+    atMost(b[name] ?? 0, key);
+  const aiSlots = atMost(auto.s_maxActiveUpgrades, "aiSlots"),
+    mercSlots = atMost(mc.maximumAllowedMercenaries, "mercSlots");
   const stock: Stock = {
     progress: readProgress(d, s.s_raiderLevel),
     kits,
@@ -339,37 +377,51 @@ export function fromSave(s: any): Plan & { stock: Stock } {
     discoveries,
     slots,
     armory,
-    aiSlots: auto.s_maxActiveUpgrades,
-    mercSlots: mc.maximumAllowedMercenaries,
+    aiSlots,
+    mercSlots,
     enchanted,
     counts: {},
     reserved: [],
     mercs: mercs.filter((k) => mc.mercs[k]?.locked === false),
     ai: ai.filter((k) => auto.s_upgrades[k]?.s_unlocked),
   };
+  // Keep upgrades that supply equipped books when there are too many to fit.
+  const granting = new Set(Object.values(grants));
+  const activeAi = stock.ai
+    .filter((k) => auto.s_upgrades[k].s_activated)
+    .sort((x, y) => Number(granting.has(y)) - Number(granting.has(x)));
+  if (auto.s_maxActiveUpgrades > aiSlots)
+    for (const id of activeAi.splice(aiSlots))
+      skipped.add(
+        "Raider Upgrade: " +
+          data.automation.find((a) => a.id === id)!.title +
+          " (only " +
+          aiSlots +
+          " slots in the planner)",
+      );
   const party = project({
     level: s.s_raiderLevel,
     kits,
     wair: m.crafting.unlockedEquipmentStatImprovements,
     slots,
     roster,
-    inn: b.Inn ?? 0,
-    warrior: b["Warrior Tent"] ?? 0,
-    archer: b["Archer Tent"] ?? 0,
-    priest: b["Priest Tent"] ?? 0,
-    mage: b["Mage Tent"] ?? 0,
-    obelisk: b.Obelisk ?? 0,
-    well: b.Well ?? 0,
-    monument: b["Warrior Monument"] ?? 0,
+    inn: built("Inn", "inn"),
+    warrior: built("Warrior Tent", "warrior"),
+    archer: built("Archer Tent", "archer"),
+    priest: built("Priest Tent", "priest"),
+    mage: built("Mage Tent", "mage"),
+    obelisk: built("Obelisk", "obelisk"),
+    well: built("Well", "well"),
+    monument: built("Warrior Monument", "monument"),
     armory,
-    forge: b["Weapon Forge"] ? m.smiths.levels.weapon : 0,
-    armor: b["Armor Forge"] ? m.smiths.levels.armor : 0,
+    forge: b["Weapon Forge"] ? atMost(m.smiths.levels.weapon, "forge") : 0,
+    armor: b["Armor Forge"] ? atMost(m.smiths.levels.armor, "armor") : 0,
     speed: rank(3),
     energy: rank(5),
-    mercSlots: mc.maximumAllowedMercenaries,
-    aiSlots: auto.s_maxActiveUpgrades,
+    mercSlots,
+    aiSlots,
     mercs: stock.mercs.filter((k) => mc.mercs[k].currentlyActive),
-    ai: stock.ai.filter((k) => auto.s_upgrades[k].s_activated),
+    ai: activeAi,
   });
   const add = (id: string, n: number) => {
     const next = (stock.counts[id] ?? 0) + n;
@@ -389,25 +441,27 @@ export function fromSave(s: any): Plan & { stock: Stock } {
       add(id, 1);
     else stock.reserved.push(id);
   }
-  for (const v of d.inventory) {
-    check(
-      typeof v.name === "string" &&
-        (Object.hasOwn(items, v.name) || Object.hasOwn(data.resources, v.name)),
-      "Unrecognized inventory entry",
-    );
+  const inventory = d.inventory.filter((v: any) => {
+    check(typeof v.name === "string", "Invalid inventory entry");
+    if (Object.hasOwn(items, v.name) || Object.hasOwn(data.resources, v.name))
+      return true;
+    skip("Item", v.name);
+    return false;
+  });
+  for (const v of inventory) {
     add(v.name, v.count);
     if (items[v.name]?.kind === "Skills") recordBook(v.name, v, v.count);
   }
   Object.assign(party, withTower(party, stock));
-  stock.extractionStock = readExtractionStock(d.inventory, party, m);
+  stock.extractionStock = readExtractionStock(inventory, party, m);
   stock.dropCopies = readDropCopies(
-    d.inventory,
+    inventory,
     worn(party),
     d.transmogs ?? [],
     Object.values(mc.mercs),
   );
   validateDropCopies(stock);
-  stock.bookOrder = readBookOrder(d, party, (v) =>
+  stock.bookOrder = readBookOrder({ ...d, inventory }, party, (v) =>
     bookKey(v.name, modifiers(v.name, v)),
   );
   check(!conflicts(party, stock).length);
@@ -437,11 +491,8 @@ export function fromSave(s: any): Plan & { stock: Stock } {
       a.gear = row(
         snapshot.equipmentItems.map((v: string) => (v === "" ? null : v)),
       );
-      const books = snapshot.skillItems.map((id: string, i: number) => {
-        check(
-          typeof id === "string" && items[id]?.kind === "Skills",
-          "Unknown loadout skill",
-        );
+      const books = snapshot.skillItems.flatMap((id: string, i: number) => {
+        if (!knownBook(id)) return [];
         const v = snapshot.skillVariants?.[i] ?? id;
         check(
           typeof v === "string" && v.length <= 2048,
@@ -450,18 +501,14 @@ export function fromSave(s: any): Plan & { stock: Stock } {
         const [base, extra, ench] = v.split("\0");
         check(base === id && !extra, "Unrecognized loadout variant");
         const enchants = ench
-          ? ench.split(",").map((text) => {
-              const e = data.enchants.find(
-                (e) =>
-                  e.allowed.includes(id) &&
-                  e.mods.some(
-                    (m) =>
-                      [m.attribute, m.operation, m.value].join(":") === text,
-                  ),
-              );
-              check(e, "Unrecognized loadout enchantment");
-              return appliedEnchant(e.id);
-            })
+          ? ench
+              .split(",")
+              .flatMap((text) =>
+                enchantment(
+                  id,
+                  (m) => [m.attribute, m.operation, m.value].join(":") === text,
+                ),
+              )
           : [];
         return { id, enchants };
       });
@@ -486,7 +533,13 @@ export function fromSave(s: any): Plan & { stock: Stock } {
         assigned(r.id + "/" + g[0], m.loadouts.boss?.[r.id]?.[index]);
     }
   }
-  return { party, stock, loadouts };
+  return {
+    party,
+    stock,
+    loadouts,
+    skipped: [...skipped].sort(),
+    ...(release === gameVersion ? {} : { originalVersion: release }),
+  };
 }
 export function parseSave(text: string) {
   const input = text

@@ -6,8 +6,8 @@ The goal is to be the first place a New Adventures player looks, both for facts 
 
 The developer plans 2.2 before the end of 2026. The test build is public, and its address is in the announcements on the game's Discord server.
 
-1. **Keep save import working across patches.** Accept saves from the free web version. Accept other versions that use the same save format, skip records the site doesn't know, and list them in the review. Today every other version is refused, so an update locks out everyone who installs it.
-   Done when saves from 2.1.2 Steam, 2.1.2 web and the 2.2 test build import, and a changed save format is still refused.
+1. **Keep save import working across patches.** The importer now accepts Steam and web saves from any version that uses the same save format, and lists what it leaves out. The live site still refuses every version except 2.1.2 on Steam until the next deployment.
+   Done when this is live and a save exported from the released 2.2 imports. Saves from the test build can't be exported.
 2. **Have the 2.2 data ready on release day.** Run the extraction against the test build and correct the pages the audit lists. Find the game's functions by their structure in place of their minified names, keep the build number in one file, and report changed counts together. Support more than one item layout for shared links.
    Done when a new build produces a report of differences and the updated site can go live on the day of the release.
 3. **Correct the wrong and missing rules.** Fix the mine's hourly wages and add its Obsidian output. Remove Cartographer. Add a Boss Enrage page and link it from every raid boss. Fix the Ancient Wisdom and WAIR cost tables on phones.

@@ -5,6 +5,7 @@ import type { Stock } from "./rules.ts";
 type Preview = Plan & {
   source: "Private backup" | "Game save" | "Shared build";
   stock?: Stock;
+  skipped?: string[];
   snapshot?: boolean;
 };
 export function usePartyImport(

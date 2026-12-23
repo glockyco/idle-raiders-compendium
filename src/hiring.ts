@@ -44,7 +44,7 @@ export function readHiring(d: any) {
   if (!c) return;
   return restoreHiring({
     guild: (d.buildings?.["Mercenary Guild"] ?? 0) > 0,
-    discount: a.upgrades?.levels?.guildDiscount ?? 0,
+    discount: Math.min(a.upgrades?.levels?.guildDiscount ?? 0, 5),
     active: mercs.filter((id) => d.meta.mercenaries.mercs[id]?.currentlyActive),
     hired: mercs.filter((id) => c[id] && !c[id].waits),
     waiting: mercs.filter((id) => c[id]?.waits),

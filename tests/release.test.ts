@@ -20,6 +20,7 @@ import {
   cost,
   offline,
   conflicts,
+  gameVersion,
 } from "../src/rules.ts";
 import {
   encode,
@@ -129,17 +130,142 @@ test("exact game and mode gates, local only, available vs reserved", () => {
   assert.equal(result.stock.counts.LeatherArmor, undefined);
   result.party.roster[0].gear[1] = "AncientSword";
   assert(conflicts(result.party, result.stock).length);
-  for (const v of ["2.1.0-steam", "99.0.0-steam", undefined, "2.1.1"])
-    assert.throws(() => fromSave({ ...f, s_gameVersion: v }));
+  for (const v of ["2.1.1", "2.1.2-beta", "2.1.2-steam-x", undefined])
+    assert.throws(() => fromSave({ ...f, s_gameVersion: v }), /game version/);
   for (const v of [
     { s_beta: true },
     { s_ruleset: "classic" },
+    { s_demo: true },
     { s_version: 3 },
+    { s_version: 5 },
   ])
     assert.throws(() => fromSave({ ...f, ...v }));
   assert.throws(() => parseSave("invalid!"));
   f.s_subsystems.inventory[0].count = -2;
   assert.throws(() => fromSave(f));
+});
+test("saves from the browser version and other releases import with a version note", () => {
+  const f = fixture();
+  const plain = fromSave(f);
+  assert.deepEqual(plain.skipped, []);
+  for (const [version, original] of [
+    [gameVersion + "-web", undefined],
+    [gameVersion + "-steam.1", undefined],
+    ["2.1.0-steam", "2.1.0"],
+    ["99.0.0-web", "99.0.0"],
+  ]) {
+    const { originalVersion, ...plan } = fromSave({
+      ...f,
+      s_gameVersion: version,
+    });
+    assert.equal(originalVersion, original);
+    assert.deepEqual(plan, plain);
+  }
+});
+test("records from a newer game version are listed and left out", () => {
+  const f = fixture();
+  f.s_gameVersion = "99.0.0-steam";
+  const d = f.s_subsystems;
+  const book = {
+    book: "SkillbookDisarm",
+    ench: [{ attribute: "duration", value: 99, operation: 1 }],
+  };
+  const automation = data.automation.map((a) => a.id);
+  Object.assign(d, {
+    party: ["Warrior", "Archer"],
+    equipment: [["FutureSword", "AncientSword"], []],
+    learnedSkills: [
+      [book, { book: "SkillbookFuture" }],
+      [{ book: "SkillbookHailOfArrows" }],
+    ],
+    clickerEquipment: ["FutureRing", "LeatherArmor"],
+    inventory: [
+      { name: "LordSword", count: 1 },
+      { name: "FutureMaterial", count: 7 },
+    ],
+    buildings: { Obelisk: 3, Inn: 9, Armory: 2, Tavern: 1 },
+    placedBuildings: [{ name: "Armory", tier: 2 }, { name: "Armory" }],
+    aiUpgrades: {
+      s_maxActiveUpgrades: 20,
+      s_upgrades: Object.fromEntries(
+        [...automation, "EarlyTauntUpgrade"].map((id) => [
+          id,
+          { s_unlocked: true, s_activated: true },
+        ]),
+      ),
+    },
+  });
+  Object.assign(d.meta, {
+    mercenaries: {
+      maximumAllowedMercenaries: 40,
+      mercs: {
+        Bandit: { locked: false, currentlyActive: true },
+        FutureHero: { locked: false, currentlyActive: true },
+      },
+    },
+    mercExpertise: { Bandit: { level: 12, books: ["MercBookFuture"] } },
+    loadouts: { raids: "main" },
+    equipmentSets: [
+      {
+        name: "main",
+        snapshots: [
+          {
+            equipmentItems: ["FutureSword", "AncientSword"],
+            skillItems: ["SkillbookFuture", "SkillbookDisarm"],
+            skillVariants: [
+              "SkillbookFuture",
+              "SkillbookDisarm\0\0duration:1:99",
+            ],
+            priorityList: [],
+          },
+        ],
+      },
+    ],
+  });
+  const plan = fromSave(f);
+  const { party, stock, loadouts, skipped } = plan;
+  assert.deepEqual(party.roster[0].gear, ["", "AncientSword", "", ""]);
+  assert.deepEqual(party.roster[0].skills, ["SkillbookDisarm"]);
+  assert.deepEqual(party.roster[0].variants[0].enchants, []);
+  assert.deepEqual(party.roster[1].skills, ["SkillbookHailOfArrows"]);
+  assert.deepEqual(party.mercs, ["Bandit"]);
+  assert.deepEqual(party.kits.Bandit, { level: 12, books: [] });
+  assert.deepEqual(
+    [party.obelisk, party.inn, party.armory, party.aiSlots, party.ai.length],
+    [1, 5, 2, 13, 13],
+  );
+  assert(party.ai.includes("RainOfArrowsUpgrade"));
+  assert.equal(party.mercSlots, data.kits.length);
+  assert.deepEqual(stock.reserved, ["LeatherArmor"]);
+  assert(!("FutureMaterial" in stock.counts));
+  assert.deepEqual(loadouts.Generic.roster[0].skills, ["SkillbookDisarm"]);
+  const upgrades = skipped.filter((name) => name.startsWith("Raider Upgrade"));
+  assert(upgrades.includes("Raider Upgrade: Early Taunt"));
+  assert.equal(upgrades.length, automation.length - 13 + 1);
+  assert.deepEqual(
+    skipped.filter((name) => !upgrades.includes(name)),
+    [
+      "Enchantment on " + items.SkillbookDisarm.name,
+      "Equipment: Future Ring",
+      "Equipment: Future Sword",
+      "Item: Future Material",
+      "Mercenary book: Future",
+      "Mercenary: Future Hero",
+      "Skillbook: Future",
+    ],
+  );
+  // The saved copy must open again without the skipped records.
+  const copy = restore(
+    backup({
+      ...plan,
+      id: "x",
+      name: "x",
+      version: data.version,
+      snapshot: true,
+    }),
+  );
+  assert.deepEqual(copy.party, party);
+  assert.deepEqual(copy.loadouts, loadouts);
 });
 test("public exports omit every spare copy and private identifier, including nested fields", () => {
   const v = fromSave(fixture()),
@@ -357,9 +483,8 @@ test("every farm has valid map layers, monster art and measured base values", as
   );
 });
 test("skill levels, declared interactions and set-granted skills", async () => {
-  const { bookFamilies, bookLevel, modifies, skillSource } = await import(
-    "../src/rules.ts"
-  );
+  const { bookFamilies, bookLevel, modifies, skillSource } =
+    await import("../src/rules.ts");
   for (const ids of bookFamilies.values())
     ids.forEach((id, j) => assert.equal(bookLevel(id), j + 1, id));
   for (const [mod, base] of Object.entries(modifies))
@@ -377,9 +502,8 @@ test("skill levels, declared interactions and set-granted skills", async () => {
   );
 });
 test("combined equipment filters and WAIR-based ordering", async () => {
-  const { matchesGear, statTerms, gearOrder } = await import(
-    "../src/equipment.ts"
-  );
+  const { matchesGear, statTerms, gearOrder } =
+    await import("../src/equipment.ts");
   for (const [key, lower] of [
     ["ALL_DEFENSE_MODIFIER", true],
     ["DAMAGE", false],
@@ -392,7 +516,12 @@ test("combined equipment filters and WAIR-based ordering", async () => {
     for (const rank of [0, 2, 15]) {
       const scores = ids
         .sort((a, b) => gearOrder(a, b, key, rank))
-        .map((id) => value(items[id].mods.find((m) => m[0] === key)!, rank));
+        .map((id) =>
+          value(
+            items[id].mods.find((m) => m[0] === key)!,
+            rank,
+          ),
+        );
       assert(
         scores.every(
           (v, i) => !i || (lower ? v >= scores[i - 1] : v <= scores[i - 1]),
@@ -888,9 +1017,8 @@ test("Global search ranks exact names before partial hits and supports unordered
 });
 
 test("Manual hire status uses the saved roster, Guild Discount and gold", async () => {
-  const { hireState, restoreHiring, contractPrice } = await import(
-    "../src/hiring.ts"
-  );
+  const { hireState, restoreHiring, contractPrice } =
+    await import("../src/hiring.ts");
   const { mercs } = await import("../src/rules.ts");
   const [a, b] = mercs;
   const h = {
@@ -932,9 +1060,8 @@ test("Guild totals cover only the requested upgrades and count each material sep
 });
 
 test("Armory follows saved stack order across unrelated gear edits", async () => {
-  const { readBookOrder, restoreBookOrder } = await import(
-    "../src/book-order.ts"
-  );
+  const { readBookOrder, restoreBookOrder } =
+    await import("../src/book-order.ts");
   const { party, stock } = fromSave(fixture());
   const id = "SkillbookMightyBlowLevel1";
   const grace = id + "/EnchantmentGrace",

@@ -19,7 +19,7 @@ import {
 } from "./Navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { InventoryChanges } from "./InventoryChanges";
-import { data, fmt, conflicts, type Stock } from "./rules.ts";
+import { data, fmt, conflicts, gameVersion, type Stock } from "./rules.ts";
 import {
   type Plan,
   type Entry,
@@ -621,12 +621,40 @@ export default function App({
                 <>
                   <p>
                     <strong>{preview.source}</strong> ·{" "}
-                    {revision(preview.originalVersion)}Level{" "}
-                    {preview.party.level} · {preview.party.roster.length}{" "}
+                    {preview.source !== "Game save" &&
+                      revision(preview.originalVersion)}
+                    Level {preview.party.level} · {preview.party.roster.length}{" "}
                     {preview.party.roster.length === 1 ? "raider" : "raiders"} ·
                     WAIR {preview.party.wair}
                   </p>
                   <Lineup party={preview.party} />
+                  {preview.source === "Game save" &&
+                    preview.originalVersion && (
+                      <p>
+                        This save is from game version {preview.originalVersion}
+                        . The planner uses the numbers from {gameVersion}, so
+                        some stats and prices can differ from your game.
+                      </p>
+                    )}
+                  {!!preview.skipped?.length && (
+                    <details>
+                      <summary>
+                        {preview.skipped.length === 1
+                          ? "1 thing from your save was left out"
+                          : preview.skipped.length +
+                            " things from your save were left out"}
+                      </summary>
+                      <p>
+                        The planner has no data or no room for these. Everything
+                        else is imported.
+                      </p>
+                      <ul>
+                        {preview.skipped.map((name) => (
+                          <li key={name}>{name}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                   {!preview.stock && (
                     <p>
                       This file contains a party setup without inventory or

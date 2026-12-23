@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { get } from "./index.ts";
 import { type Entry, supportsBuild } from "./io.ts";
-import { gameVersion, fmt, type Party } from "./rules.ts";
+import { fmt, type Party } from "./rules.ts";
 import { Icon, useSite, DraftStatus } from "./ui";
 import "./library.css";
 
@@ -45,7 +45,7 @@ function ImportPanel({ ready, inspect }: Pick<Props, "ready" | "inspect">) {
     <section className="libraryPanel">
       <h2>Import your party</h2>
       <p>
-        In New Adventures (Steam {gameVersion}), open{" "}
+        In New Adventures, on Steam or in your browser, open{" "}
         <strong>Options → Savegame → Export</strong>.
       </p>
       <label>
