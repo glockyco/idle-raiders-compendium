@@ -43,10 +43,16 @@ function read(data) {
   assert(response);
   return response;
 }
+const save = fixture();
+save.s_subsystems.clickerEquipment = [
+  "SetOfTheSealerArcherBowString",
+  "LeatherArmor",
+];
 const file = Buffer.from(
-  lz.compressToUint8Array(JSON.stringify(fixture())),
+  lz.compressToUint8Array(JSON.stringify(save)),
 ).toString("base64");
 const plan = parseSave(file);
+assert.deepEqual(plan.party.towerPieces, ["SetOfTheSealerArcherBowString"]);
 assert.deepEqual(read(file), { result: { ...plan, source: "Game save" } });
 plan.loadouts = Object.fromEntries(targets.map((id) => [id, plan.party]));
 for (const value of [encode(plan), fragment(plan)]) {

@@ -299,9 +299,10 @@ export function cost(rank: number) {
 }
 export const worn = (p: Party) =>
   p.roster.flatMap((a) => [...a.gear, ...a.skills]).filter(Boolean);
-const setItems = new Set(Object.values(sets).flatMap((s) => s.ids));
+// Set definitions are intentionally omitted from the import worker.
+const isSetPiece = (id: string) => typeof id === "string" && !!items[id]?.set;
 export function withTower(p: Party, stock: Stock): Party {
-  const ids = [...new Set(stock.reserved.filter((id) => setItems.has(id)))];
+  const ids = [...new Set(stock.reserved.filter(isSetPiece))];
   const next = { ...p };
   if (ids.length) next.towerPieces = ids;
   else delete next.towerPieces;
@@ -602,7 +603,7 @@ function projectSlots(p: Party): Party {
     check(
       Array.isArray(p.towerPieces) &&
         p.towerPieces.length <= 4 &&
-        p.towerPieces.every((id) => setItems.has(id)),
+        p.towerPieces.every(isSetPiece),
       "Invalid God’s Finger set pieces",
     );
     if (p.towerPieces.length) q.towerPieces = [...new Set(p.towerPieces)];
