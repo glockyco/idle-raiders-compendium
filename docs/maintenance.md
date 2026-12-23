@@ -16,6 +16,8 @@ Run `bun run extract` to verify an existing installation. Supplying an archive c
 2. Update the [archive metadata](../reader/engine/archive.js), [reader](../reader/read.mjs) and [runtime bindings](../reader/engine/runtime.js). Search for the old build and digest throughout the source. The names used inside the game bundle can change between builds.
 3. Review changes in item IDs, maps, eligibility, combat and save fields. Keep the existing positions in the [shared party format](../reader/layout.mjs) stable. Test links made with the previous version before shipping.
 4. Extract into an empty checkout. When the inventory changes, installation stops. Inspect the staged compendium/manifest.json and changed records against the previous release. Verify player-facing explanations and add tests for changed rules. Update game-data.sha256 only after reviewing the differences, then reproduce from scratch.
+
+   Run `node scripts/compare-release.mjs previous-checkout candidate-checkout` locally. The candidate may also be the staged compendium directory. The report lists additions (+), removals (-) and changed fields (~). Check changed drops, enemy abilities and names against the affected pages and search terms. For format and save changes replay the synthetic imports and shared builds. If the report says source is missing, compare the reader bindings and save parser in Git. Review game code separately even when the data matches. The report cannot detect a change in behavior from identical tables.
 5. Keep game archives, generated catalogs, artwork, debug logs and player saves out of Git. Run the source check against the staged files before committing.
 
 ## Release checks
