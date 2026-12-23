@@ -2989,13 +2989,13 @@ table:has(.gearName) .linkList a {
   padding: 0;
   background: var(--panel);
 }
-.scroll.directoryTable .gearTier th {
+.scroll.directoryTable .gearTier td {
   flex: 1;
   text-align: left;
-  padding-block: var(--icon-gap);
+  padding: var(--icon-gap) var(--row-gap);
 }
 .gearTier h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--type-body);
   color: #ffe09a;
 }

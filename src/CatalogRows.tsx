@@ -351,9 +351,9 @@ export function CatalogRows({
         return [
           start && (
             <tr key={"tier-" + tier} className="gearTier">
-              <th colSpan={cols.length}>
+              <td colSpan={cols.length}>
                 <h2>{tier == null ? "No raid tier" : "Tier " + tier}</h2>
-              </th>
+              </td>
             </tr>
           ),
           <tr key={t.path}>
