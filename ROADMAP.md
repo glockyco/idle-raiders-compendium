@@ -4,11 +4,9 @@ The wiki covers New Adventures on Steam. A visitor should be able to look up a d
 
 ## Live release
 
-The [player review fixes](docs/player-review.md) shipped in `63fb346`. We checked paired boss drops, skillbook searches, quest tracking and switching saves on the live site in desktop Chromium and phone-width WebKit. A tab opened before deployment could still review a save afterward.
+Equipment browsing by raid tier shipped in `2061121`. On the public site, "all artifacts by tiers" opened 107 Artifacts in desktop Chromium and phone-width WebKit. Tier 10 showed 12 and "No raid tier" showed only the Burning Seal. We checked all 558 items, comparison selections across tiers and attack speed ranking.
 
-## Ready for release
-
-Equipment now groups items by raid tier unless a stat determines the ranking. The tier picker works across rarities and includes gear without a tier. After deployment, repeat the [browser journeys](reader/journeys.mjs) on the public site. Check that selecting Tier 10 shows 12 Artifacts and that "No raid tier" leaves only the Burning Seal with the Artifact filter active.
+The spacing fix in `a94fc4c` keeps a 16 px gap on either side of the Artifact drop explanation. We checked it open and closed with all 107 results at 1280, 390 and 320 px. The first request for the new stylesheet returned 404. Subsequent requests matched the build. Check the script and stylesheet URLs from live HTML immediately after each deployment and repeat the browser checks if either fails.
 
 ## Next up
 
