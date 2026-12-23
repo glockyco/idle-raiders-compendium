@@ -6,6 +6,30 @@ import { contractPrice } from "../../../src/contractPrice.ts";
 const result = await inspect((page) =>
   page.evaluate(() => {
     const { Wy, oYe } = lab.interaction;
+    function costs(id, level, family, skill) {
+      const s = lab.scene,
+        x = s.mercExpertise();
+      const body = s.spawnMercenary(
+        s.mercenarySystem.getMercenary(id).def,
+        2,
+        2,
+      ).creature;
+      x.setLevel(id, level);
+      s.rebuildMercFromRows(body, { expertiseLevel: level });
+      const read = () =>
+        body.activeAbilities.find((a) => a.name === skill).cost.cost;
+      const rows = [read()];
+      for (const suffix of ["", "Uncommon", "Rare"]) {
+        const book = s.loadout.createItemByName(family + suffix);
+        s.inventorySystem.add(book);
+        if (!s.mercBookPut(id, book, 0)) throw Error(family);
+        rows.push(read());
+        if (!s.mercBookTakeOut(id, 0) || read() !== rows[0])
+          throw Error("Remove " + family);
+        s.inventorySystem.removeOneOf(book);
+      }
+      return rows;
+    }
     const caster = lab.scene.raiders[0].creature;
     const fire = Wy.createActive("FireballProjectile", caster, {});
     const shots = [1, 2].map((speed) => {
@@ -64,6 +88,13 @@ const result = await inspect((page) =>
         rank,
         lab.scene.craftingSystem.getEquipmentStatImprovementPrice(rank),
       ]),
+      mana: costs(
+        "ExperiencedBandit",
+        25,
+        "MercBookQuickShot",
+        "ExplosionArrow",
+      ),
+      focus: costs("Ranger", 1, "MercBookLightDraw", "FocusedShot"),
       shots,
       contracts: [
         contract(false, false, 0),
@@ -100,3 +131,6 @@ for (const [rank, price] of result.prices) {
     ],
   });
 }
+
+assert.deepEqual(result.mana, [75, 85, 75, 60]);
+assert.deepEqual(result.focus, [100, 80, 65, 50]);

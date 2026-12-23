@@ -15,6 +15,37 @@ export function bookStats(id: string) {
   );
 }
 export function bookEffect(id: string, text?: string) {
+  // The game describes all three ranks as reductions, but the first two
+  // replace Explosion Arrow's cost with a higher or identical value.
+  if (
+    id.startsWith("MercBookQuickShot") ||
+    id.startsWith("MercBookLightDraw")
+  ) {
+    const mana = id.startsWith("MercBookQuickShot");
+    const resource = mana ? "mana" : "focus";
+    const skill = mana ? "Explosion Arrow" : "Focused Shot";
+    const base = mana ? 75 : 100;
+    const value = data.mercBooks
+      .find((b) => b.id === id)
+      ?.effects.find((e) => e.key === "cost")?.value;
+    if (value === undefined) return text;
+    if (value === base)
+      return (
+        skill + " still costs " + base + " " + resource + " with this book."
+      );
+    return (
+      (value > base ? "Raises" : "Lowers") +
+      " the " +
+      resource +
+      " cost of " +
+      skill +
+      " from " +
+      base +
+      " to " +
+      value +
+      "."
+    );
+  }
   // Use the same verified targeting and stacking rules as the planner.
   if (
     [
