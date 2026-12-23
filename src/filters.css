@@ -151,7 +151,7 @@ fieldset.filters {
   gap: var(--icon-gap) var(--block-gap);
   font-size: var(--type-label);
 }
-.artifactSources[open] {
+.artifactSources {
   margin-bottom: var(--block-gap);
 }
 .gearOptions .gearRank {
