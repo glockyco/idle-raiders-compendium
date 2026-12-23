@@ -378,6 +378,8 @@ function Detail({ page }: { page: Page }) {
               <strong>Extend</strong> to pay for another hour when the current
               one ends.
             </p>
+          ) : id === "GodsFingerTower" ? (
+            <p>Equip gear on God’s Finger to increase your click damage.</p>
           ) : id === "Graveyard" ? (
             <p>
               Click the Graveyard to turn Halloween on or off. While it's on,{" "}

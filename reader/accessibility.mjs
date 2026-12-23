@@ -18,6 +18,8 @@ try {
       "/sets/SetOfTheSealer/",
       "/equipment/GoldenSword/",
       "/buildings/MercenaryGuild/",
+      "/buildings/GodsFingerTower/",
+      "/buildings/Armory/",
       "/mercenaries/Bandit/",
       "/raids/Crypt/",
       "/skills/SkillbookInnerCombustion/",
