@@ -2,11 +2,14 @@
 
 The wiki covers New Adventures on Steam. A visitor should be able to look up a drop, an unlock or a combat effect without a save. Importing progress should make the answer more specific.
 
+## Live release
+
+The tower set bonus fix and reference updates shipped in `697aa33`. Search, filters and synthetic saves passed on the public site in desktop Chromium and phone-width WebKit. A tab opened before deployment also imported a save after the switch.
+
 ## Next up
 
-1. **Check the release on the public site after deployment.** Start on the tower, set and mercenary pages from a direct link. Repeat the Golden Sword search and saved-party journeys on desktop and phone. Confirm that an older tab can still open the save reader.
-2. **Follow a different set of player questions.** Use the next sample of guide questions and aggregate search results to pick fresh tasks. Include a keyboard-only trip from search through a map to a drop, a long session with multiple saved parties, and a collector looking for one of the unconfirmed drops. Check zoom and touch on a physical phone.
-3. **Run the next Steam update through the [patch review](docs/maintenance.md).** We’ve compared two fresh outputs of the same build and tested simulated changes. The first different build still needs a review of the real changes, including older links and saves.
+1. **Follow a different set of player questions.** Use the next sample of guide questions and aggregate search results to pick fresh tasks. Include a keyboard-only trip from search through a map to a drop, a long session with multiple saved parties, and a collector looking for one of the unconfirmed drops. Check zoom and touch on a physical phone.
+2. **Run the next Steam update through the [patch review](docs/maintenance.md).** We compared two fresh outputs of the same build and tested simulated changes. The first different build still needs a review of the real changes, including older links and saves.
 
 ## Checks to keep
 
