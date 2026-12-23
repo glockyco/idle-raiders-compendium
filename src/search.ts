@@ -136,6 +136,21 @@ export function createSearch(
     "mercenary wages",
     "mercenary gold reserve",
   );
+  add(
+    get("Skills", "SkillbookInnerCombustion"),
+    "instant fireball",
+    "fireball cast speed",
+    "fireball casting speed",
+    "fireball crit",
+    "inner combustion casting speed",
+    "inner combustion attack speed",
+    "fireball cooldown",
+  );
+  add(
+    get("Skills", "SkillbookFireballActiveLevel1"),
+    "fireball",
+    "mage fireball",
+  );
   const navigation: Page[] = [];
   function destination(
     name: string,

@@ -139,6 +139,26 @@ export function Product({ id }: { id: string }) {
           <RelatedFights id={id} />
           {i?.skill && <MissileExample id={id} />}
           {i?.skill && <CombatExample book={id} />}
+          {i?.skill === "InnerCombustion" && (
+            <p>
+              A critical hit lets the mage start the next Fireball sooner and
+              pay no mana for it. The cast itself still takes time, so{" "}
+              <a href="/mechanics/Stats/?stat=ATTACK_SPEED">casting speed</a>{" "}
+              still helps even at 100% critical hit chance.
+            </p>
+          )}
+          {i?.skill === "FireballProjectile" && (
+            <p>
+              With{" "}
+              <Link
+                plain
+                page={product("SkillbookInnerCombustion")}
+                label="Inner Combustion"
+              />
+              , a critical hit skips the usual cooldown wait. Casting speed
+              still shortens the next cast.
+            </p>
+          )}
           {i?.skill && <SkillLinks id={id} />}
           {wisdom[id] && (
             <WisdomPanel key={id + stock?.discoveries?.[id]?.rank} id={id} />

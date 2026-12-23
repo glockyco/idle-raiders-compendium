@@ -464,3 +464,27 @@ test("building actions and farm numbers survive conversational wording", () => {
     ["Armory", "WarTent"],
   );
 });
+
+test("mercenary and Fireball questions lead to the relevant rule", () => {
+  for (const q of [
+    "mercenary death",
+    "re-hire",
+    "what happens if a mercenary dies",
+    "mercenary rehire",
+  ])
+    assert.equal(searchPages(q)[0]?.path, "/buildings/MercenaryGuild/", q);
+  for (const q of [
+    "instant fireball",
+    "fireball casting speed",
+    "inner combustion attack speed",
+  ])
+    assert.equal(
+      searchPages(q)[0]?.path,
+      "/skills/SkillbookInnerCombustion/",
+      q,
+    );
+  assert.equal(
+    searchPages("fireball")[0]?.path,
+    "/skills/SkillbookFireballActiveLevel1/",
+  );
+});
