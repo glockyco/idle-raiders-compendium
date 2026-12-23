@@ -92,7 +92,76 @@ for (const [engine, width] of [
         .waitFor();
       console.log(width, path);
     }
+    await page.goto(origin + "/");
+    await ready();
+    const marker = page.getByRole("button", {
+      name: "Show Banished Orc 2 on map",
+    });
+    const drop = page.locator('.raidSelection a[href^="/equipment/"]').first();
+    async function tabTo(target) {
+      for (let i = 0; i < 24; i++) {
+        await page.keyboard.press("Tab");
+        if (await target.evaluate((el) => el === document.activeElement))
+          return;
+      }
+      assert.fail("Cannot tab to " + target);
+    }
+    const input = page.getByRole("combobox").first();
+    if (width >= 600) {
+      await page.keyboard.press("/");
+      await page.keyboard.type("T10 bosses");
+    } else await input.fill("T10 bosses");
+    const option = page.getByRole("option").first();
+    await option.waitFor();
+    if (width >= 600) await page.keyboard.press("Enter");
+    else await option.tap();
+    await marker.waitFor();
+    if (width >= 600) {
+      await tabTo(marker);
+      await page.keyboard.press("Enter");
+    } else {
+      await page.getByRole("button", { name: "Enlarge map" }).tap();
+      await marker.tap();
+    }
+    await page.waitForURL("**/raids/BanishedWarriors/?enemy=banishedOrc2");
+    await drop.waitFor();
+    const href = await drop.getAttribute("href");
+    if (width >= 600) {
+      await tabTo(drop);
+      await page.keyboard.press("Enter");
+    } else await drop.tap();
+    await page.waitForURL(origin + href);
+    await page.goBack();
+    await marker.waitFor();
+    await page
+      .locator('.pin.selected[aria-label="Show Banished Orc 2 on map"]')
+      .waitFor();
+    await drop.scrollIntoViewIfNeeded();
+    await capture("orc-pair");
+    await page.goto(origin + "/enemies/CovensSeat-green_witch/");
+    await ready();
+    await page.getByText("Drops after both bosses fall").waitFor();
+    await page.locator(".drops a").first().waitFor();
     for (const [query, path, text, file] of [
+      [
+        "protective shield drop",
+        "/skills/SkillbookProtectiveShield/",
+        "No confirmed source",
+        "shield",
+      ],
+      [
+        "rejuvenation III",
+        "/skills/SkillbookRejuvenationLevel3/",
+        "No confirmed source",
+        "rejuvenation",
+      ],
+      ["bartering", "/buildings/WeaponForge/", "20% more or less", "barter"],
+      [
+        "light arrow II",
+        "/mercenary-books/MercBookQuickShotUncommon/",
+        "still costs 75 mana",
+        "light-arrows",
+      ],
       [
         "how to upgrade war tent",
         "/buildings/WarTent/",
