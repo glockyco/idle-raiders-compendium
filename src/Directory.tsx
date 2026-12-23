@@ -444,7 +444,15 @@ export function Directory({
         </nav>
       )}
       {section === "Classes" && <Link page={get("Mechanics", "Roster")} />}
-      {section === "Farms" && <FarmComparison ready={ready} />}
+      {section === "Farms" && (
+        <>
+          <p>
+            Enter the level number beside <strong>Go</strong> in the game to
+            jump to an unlocked farm.
+          </p>
+          <FarmComparison ready={ready} />
+        </>
+      )}
       {equipment && pins.length > 0 && (
         <GearCompare
           preview={preview}

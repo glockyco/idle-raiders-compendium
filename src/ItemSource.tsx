@@ -4,12 +4,14 @@ import { Link } from "./ui";
 
 export function ItemSource({
   page,
+  label,
   status,
   note,
   children,
   className = "",
 }: {
   page: Page;
+  label?: string;
   status?: ReactNode;
   note?: ReactNode;
   children?: ReactNode;
@@ -18,7 +20,7 @@ export function ItemSource({
   return (
     <div className={("itemSource " + className).trim()}>
       <div className="sourceHeading">
-        <Link page={page} />
+        <Link page={page} label={label} />
         {status && <span>{status}</span>}
       </div>
       {note && <div className="sourceNote">{note}</div>}

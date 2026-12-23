@@ -679,6 +679,7 @@ export function Product({ id }: { id: string }) {
               <ItemSource
                 key={f.mapKey}
                 page={get("Farms", f.mapKey)}
+                label={`Farm level ${level} · ${f.name}`}
                 className="farmSource"
                 status={
                   first
