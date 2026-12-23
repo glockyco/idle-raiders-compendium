@@ -6,6 +6,10 @@ The wiki covers New Adventures on Steam. A visitor should be able to look up a d
 
 The [player review fixes](docs/player-review.md) shipped in `63fb346`. We checked paired boss drops, skillbook searches, quest tracking and switching saves on the live site in desktop Chromium and phone-width WebKit. A tab opened before deployment could still review a save afterward.
 
+## Ready for release
+
+Equipment now groups items by raid tier unless a stat determines the ranking. The tier picker works across rarities and includes gear without a tier. After deployment, repeat the [browser journeys](reader/journeys.mjs) on the public site. Check that selecting Tier 10 shows 12 Artifacts and that "No raid tier" leaves only the Burning Seal with the Artifact filter active.
+
 ## Next up
 
 1. **Check the next questions against the game.** Can players identify blocked tiles before moving to the largest town? Can they see why a mercenary stopped gaining Expertise? Test a player entering from the middle of a guide. Sample aggregate search queries when available. Check map zoom and touch on a physical phone.
