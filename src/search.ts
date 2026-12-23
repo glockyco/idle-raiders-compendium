@@ -548,10 +548,48 @@ export function createSearch(
       yield;
     }
   }
+  // Keep exact player spellings out of fuzzy ability and stat matching.
+  const subjects = new Map<string, Page[]>();
+  function subject(page: Page, ...names: string[]) {
+    for (const name of names) {
+      const term = normalize(name);
+      const list = subjects.get(term) ?? [];
+      list.push(page);
+      subjects.set(term, list);
+    }
+  }
+  for (const page of pages) {
+    if (page.section !== "Skills" || !page.name.startsWith("Skillbook: "))
+      continue;
+    const name = skillName(page.name);
+    subject(page, name);
+    const level = name.match(/^(.+) Level ([23])$/);
+    if (level)
+      subject(
+        page,
+        level[1] + " " + level[2],
+        level[1] + (level[2] === "2" ? " II" : " III"),
+      );
+  }
+  for (const raid of raids) {
+    const page = get("Raids", raid.id);
+    for (const tier of ["t" + raid.tier, "tier " + raid.tier]) {
+      subject(
+        page,
+        tier,
+        tier + " raid",
+        tier + " raids",
+        tier + " boss",
+        tier + " bosses",
+        tier + " map",
+        tier + " help",
+      );
+    }
+  }
   const names = new Set(records.map((r) => r.name));
   const farmNumber = /^(?:farm(?: map| level)?|map) ([1-9]\d*)$/;
   const known = (q: string) =>
-    names.has(q) || shortcuts.has(q) || farmNumber.test(q);
+    names.has(q) || subjects.has(q) || shortcuts.has(q) || farmNumber.test(q);
   function searchPages(query: string) {
     const task = searchSubject(normalize(query), known);
     const numberedFarm = task.match(farmNumber);
@@ -573,7 +611,12 @@ export function createSearch(
       (key) => normalize(key) === phrase,
     );
     const ranks: Page[][] = Array.from({ length: 9 }, () => []);
-    ranks[1] = [...(shortcuts.get(phrase) ?? [])];
+    const exact = subjects.get(phrase) ?? [];
+    ranks[1] = [
+      ...exact.filter((p) => p.section === "Skills"),
+      ...(shortcuts.get(phrase) ?? []),
+      ...exact.filter((p) => p.section !== "Skills"),
+    ];
     const raidMatches: Page[] = [];
     for (const { page, names, clues } of encounters) {
       for (const clue of clues) {

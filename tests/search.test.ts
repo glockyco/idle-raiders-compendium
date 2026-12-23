@@ -488,3 +488,35 @@ test("mercenary and Fireball questions lead to the relevant rule", () => {
     "/skills/SkillbookFireballActiveLevel1/",
   );
 });
+
+test("Collector searches reach the actual skillbook even if a boss uses the same attack", () => {
+  for (const [q, id] of Object.entries({
+    "protective shield drop": "SkillbookProtectiveShield",
+    "earth shaker": "SkillbookEarthShaker",
+    "where does rejuvenation III drop": "SkillbookRejuvenationLevel3",
+    "mark enemy 2": "SkillbookMarkEnemyLevel2",
+    "focused shot III": "SkillbookFocusedShotLevel3",
+    "rallying cry II": "SkillbookRallyingCryLevel2",
+  }))
+    assert.equal(searchPages(q)[0]?.path, "/skills/" + id + "/", q);
+  assert(
+    searchPages("protective shield").some((p) =>
+      p.path.includes("#ability-protective-shield"),
+    ),
+  );
+});
+test("Short tier searches include the raid maps alongside the rewards", () => {
+  for (const q of ["t10", "tier 10"])
+    assert.deepEqual(
+      searchPages(q)
+        .slice(0, 2)
+        .map((p) => p.path),
+      ["/loot/10/", "/raids/BanishedWarriors/"],
+    );
+  for (const q of ["t10 bosses", "tier 10 help", "t10 map"])
+    assert.equal(searchPages(q)[0]?.path, "/raids/BanishedWarriors/");
+  assert.equal(
+    searchPages("t1 raids").filter((p) => p.section === "Raids").length,
+    4,
+  );
+});
