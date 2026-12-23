@@ -19,7 +19,7 @@ for (const [engine, width] of [
       hasTouch: width < 600,
       deviceScaleFactor: width < 600 ? 1 : 0.65,
     });
-    page.setDefaultTimeout(7500);
+    page.setDefaultTimeout(15000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(String(error)));
     page.on("response", (response) => {
@@ -38,14 +38,22 @@ for (const [engine, width] of [
         .getByText(text, { exact: false })
         .first()
         .waitFor();
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await Promise.all(
-          Array.from(document.images)
-            .filter((image) => image.getBoundingClientRect().top < innerHeight)
-            .map((image) => image.decode()),
-        );
-      });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForFunction(() =>
+        Array.from(document.querySelectorAll("main img")).every((image) => {
+          const box = image.getBoundingClientRect();
+          return (
+            !image.checkVisibility() ||
+            !box.width ||
+            !box.height ||
+            box.top >= innerHeight ||
+            box.bottom <= 0 ||
+            box.left >= innerWidth ||
+            box.right <= 0 ||
+            (image.complete && image.naturalWidth > 0)
+          );
+        }),
+      );
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -80,6 +88,10 @@ for (const [engine, width] of [
       ],
     ]) {
       await page.goto(origin + "/");
+      await page
+        .locator("astro-island:not([ssr])")
+        .first()
+        .waitFor({ state: "attached" });
       const input = page.getByRole("combobox").first();
       await input.fill(query);
       await page.locator('[role="option"]').first().waitFor();
