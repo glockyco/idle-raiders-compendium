@@ -39,6 +39,24 @@ for (const [engine, width] of [
         ? route.continue()
         : route.abort(),
     );
+    async function ready() {
+      await page
+        .locator("astro-island:not([ssr])")
+        .first()
+        .waitFor({ state: "attached" });
+    }
+    async function capture(name) {
+      await page.evaluate(() => document.fonts.ready);
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        name,
+      );
+      await page.screenshot({
+        path: output + "/" + name + "-" + width + ".png",
+      });
+    }
     async function check(path, text, file) {
       await page.waitForURL(origin + path);
       await page
@@ -62,16 +80,9 @@ for (const [engine, width] of [
           );
         }),
       );
-      assert(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-        path,
-      );
-      await page.screenshot({
-        path: output + "/" + file + "-" + width + ".png",
-      });
+      await capture(file);
       const direct = await page.reload();
+      await ready();
       assert.equal(direct?.status(), 200, path);
       await page
         .locator("main")
@@ -81,6 +92,30 @@ for (const [engine, width] of [
       console.log(width, path);
     }
     for (const [query, path, text, file] of [
+      [
+        "raid cooldown",
+        "/mechanics/RaidCooldown/",
+        "one-hour timer",
+        "cooldown",
+      ],
+      [
+        "mastery bonus",
+        "/buildings/EternalArchive/",
+        "Guard mastery",
+        "mastery",
+      ],
+      [
+        "heist",
+        "/mechanics/Adventures/#heist",
+        "Heist and adventure gold",
+        "heist",
+      ],
+      [
+        "legendary artifact farming",
+        "/equipment/?rarity=artifact",
+        "107 of 558",
+        "artifact",
+      ],
       ["mysterious stones", "/items/MysteryStone/", "Lucky Strike", "stone"],
       [
         "how to unlock the mine",
@@ -103,16 +138,17 @@ for (const [engine, width] of [
       ],
     ]) {
       await page.goto(origin + "/");
-      await page
-        .locator("astro-island:not([ssr])")
-        .first()
-        .waitFor({ state: "attached" });
+      await ready();
       const input = page.getByRole("combobox").first();
       await input.fill(query);
       await page.locator('[role="option"]').first().waitFor();
       if (width < 600) await page.locator('[role="option"]').first().tap();
       else await input.press("Enter");
       await check(path, text, file);
+      if (file === "cooldown") {
+        await page.locator("main details summary").first().click();
+        await capture("timer-expanded");
+      }
       if (file === "stone") {
         await page
           .locator('main a[href="/buildings/MiningCave/"]')
@@ -120,6 +156,58 @@ for (const [engine, width] of [
           .click();
         await check("/buildings/MiningCave/", "12 minutes", "mine");
       }
+    }
+    await page.goto(origin + "/loot/1/");
+    await ready();
+    await page.getByText("Compare all tier 1 Artifact gear").click();
+    await page.getByText("3 of 558", { exact: true }).first().waitFor();
+    await page.locator(".filterToggle").click();
+    await page
+      .locator("select[aria-label='Maximum raid tier']")
+      .selectOption("16");
+    await page
+      .locator("select[aria-label='Acquisition source']")
+      .selectOption("Raid enemies");
+    await page.getByText("35 of 558", { exact: true }).first().waitFor();
+    await page.getByText("Where do Artifact items drop?").click();
+    await capture("filtered");
+    const source = page.locator("select[aria-label='Acquisition source']");
+    await source.selectOption("Raid tier pools");
+    await page.getByText("83 of 558", { exact: true }).first().waitFor();
+    await source.selectOption("Quest rewards");
+    for (const bound of ["Minimum", "Maximum"]) {
+      await page
+        .locator("select[aria-label='" + bound + " raid tier']")
+        .selectOption({ index: 0 });
+    }
+    await page.getByText("1 of 558", { exact: true }).first().waitFor();
+    await page
+      .locator('main a[href="/equipment/BurningSeal/"]')
+      .last()
+      .waitFor();
+    await page.getByText("Clear filters", { exact: true }).first().click();
+    await page.getByText("1–25 of 558", { exact: true }).first().waitFor();
+    for (const [id, level] of [
+      ["Bandit", "12"],
+      ["ExperiencedBandit", "9"],
+    ]) {
+      await page.goto(origin + "/mercenaries/" + id + "/");
+      await ready();
+      await page
+        .getByRole("button", { name: "Adventures", exact: true })
+        .click();
+      await page.getByLabel("Expertise level").fill(level);
+      await page
+        .getByText("Heist · Rank 2")
+        .evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await capture(id);
+    }
+    for (const route of ["raids", "raids/Crypt", "mechanics", "loot"]) {
+      await page.goto(origin + "/" + route + "/");
+      await ready();
+      if (route === "raids/Crypt")
+        await page.getByText("When raids reopen").scrollIntoViewIfNeeded();
+      await capture(route.replace("/", "-"));
     }
     assert.deepEqual(errors, []);
   } finally {
