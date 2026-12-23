@@ -41,11 +41,17 @@ export const topics = [
   {
     group: "Town and research",
     id: "Workers",
-    title: "Mine worker locations",
+    title: "Mine workers",
     icon: "ui-mine",
-    summary:
-      "Find the farms where you can recruit workers for the Mining Cave.",
-    aliases: ["mine workers", "find workers", "mining workers"],
+    summary: "Check what mine workers cost and where to find more of them.",
+    aliases: [
+      "mine worker locations",
+      "find workers",
+      "mining workers",
+      "mine wages",
+      "worker cost",
+      "strike",
+    ],
   },
   {
     group: "Town and research",
@@ -76,6 +82,14 @@ export const topics = [
       "weapon research",
       "armor research",
     ],
+  },
+  {
+    group: "Progression",
+    id: "BossEnrage",
+    title: "Boss Enrage",
+    icon: "ui-raid",
+    summary: "See when raid bosses enrage and how much stronger they get.",
+    aliases: ["enrage", "enrage timer", "boss timer", "raid boss enrage"],
   },
   {
     group: "Progression",

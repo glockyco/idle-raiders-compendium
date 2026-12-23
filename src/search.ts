@@ -269,6 +269,7 @@ export function createSearch(
     get("Buildings", "MiningCave"),
     "mining",
     "mine upgrades",
+    "obsidian mine",
     "lucky strike",
     "prospecting",
   );

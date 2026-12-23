@@ -221,15 +221,18 @@ export function WisdomDirectory() {
           : "No upgrades match these filters."}
       </ResultStatus>
       {rows.length > 0 && (
-        <Table
-          cols={[
-            "Upgrade",
-            "Rank 1 effect",
-            numericColumn(stock?.discoveries ? "Next cost" : "First cost"),
-          ]}
-        >
-          {rows}
-        </Table>
+        <div className="wisdomTable">
+          {" "}
+          <Table
+            cols={[
+              "Upgrade",
+              "Rank 1 effect",
+              numericColumn(stock?.discoveries ? "Next cost" : "First cost"),
+            ]}
+          >
+            {rows}
+          </Table>
+        </div>
       )}
     </>
   );

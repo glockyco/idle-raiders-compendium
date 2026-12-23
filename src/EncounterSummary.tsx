@@ -4,7 +4,7 @@ import { TrackGoal } from "./GoalControls";
 import { encounterRoute, plannerUrl } from "./encounterRoute.ts";
 import { abilityDetails } from "./abilityPresentation.ts";
 import { encounterLayout, linkedBoss, pairTable } from "./enemyGuide.ts";
-import { enemy, product } from "./index.ts";
+import { enemy, get, product } from "./index.ts";
 import { data, fmt, items, type Raid, type Spawn } from "./rules.ts";
 import { Icon, ItemLink, Link, useSite } from "./ui";
 
@@ -53,6 +53,12 @@ export function EnemyFacts({ raid, spawn }: { raid: Raid; spawn: Spawn }) {
               " · Requires tier " + armoryTier(route.key)}
             &nbsp;→
           </a>
+        )}
+        {spawn.kind === "boss" && (
+          <Link
+            page={get("Mechanics", "BossEnrage")}
+            label="Enrages after 3 minutes"
+          />
         )}
         <GoalLootLink place={route.guide} />
       </div>

@@ -146,12 +146,44 @@ export function Mechanic({ id }: { id: string }) {
         </details>
       </>
     );
+  if (id === "BossEnrage")
+    return (
+      <>
+        <p>
+          Every raid boss gets stronger if the fight lasts too long. The timer
+          starts when the boss first takes damage.
+        </p>
+        <Table cols={["Fight time", "Boss Enrage"]}>
+          <tr>
+            <td>3:00, 3:30 and 4:00</td>
+            <td>+50% damage and +20% combat speed for 10 seconds</td>
+          </tr>
+          <tr>
+            <td>From 5:00</td>
+            <td>+50% damage and +20% combat speed until the fight ends</td>
+          </tr>
+          <tr>
+            <td>Every 30 seconds after that</td>
+            <td>
+              Another +50% damage and +20% combat speed. The speed bonus stops
+              at +100%.
+            </td>
+          </tr>
+        </Table>
+        <p>
+          At 7:00 the boss has +250% damage and +100% combat speed. Defeat it
+          before 5:00 if you can.
+        </p>
+      </>
+    );
   if (id === "Workers")
     return (
       <>
         <p>
           The <Link page={get("Buildings", "MiningCave")} /> starts with room
-          for five workers. Hiring costs 10,000 gold per worker.
+          for five workers. Each one costs 10,000 gold when you hire them and
+          again for every hour of work. If you run out of gold, they go on
+          strike.
         </p>
         <p>
           Click the worker on each farm below to unlock one extra slot per farm.

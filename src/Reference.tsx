@@ -480,6 +480,12 @@ function Detail({ page }: { page: Page }) {
           {id === "MiningCave" && (
             <>
               <p>
+                Your workers dig up <ItemLink id="Obsidian" /> all the time,
+                even while you’re offline. The amount grows with the cost of
+                your next <Link page={get("Mechanics", "WAIR")} label="WAIR" />{" "}
+                rank.
+              </p>
+              <p>
                 <Link page={get("Mechanics", "Workers")} />
               </p>
               <h2>Mine upgrades</h2>
