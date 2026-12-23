@@ -464,6 +464,13 @@ function Detail({ page }: { page: Page }) {
       <>
         <BuildingBonus id={id} />
         <BuildingAccess id={id} />
+        {(id === "Armory" || id === "WarTent") && (
+          <p>
+            In Build mode, select <strong>Upgrade</strong> and point at your{" "}
+            {id === "Armory" ? "Armory" : "War Tent"} to see the next tier and
+            its cost. Click the building to upgrade it.
+          </p>
+        )}
         {id === "Armory" && (
           <p>
             <a href="/party/" onClick={() => focusEditor({ tab: "Loadouts" })}>

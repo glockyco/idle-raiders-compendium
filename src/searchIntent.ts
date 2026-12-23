@@ -31,6 +31,14 @@ export function searchSubject(
       "",
     );
   if (known(subject)) return subject;
+  // Keep exact subjects such as "Upgrade Books" ahead of an action prefix.
+  const action = subject
+    .replace(
+      /^(?:upgrade|build|equip|use|craft|unlock|enter|open) (?:the |my )?/,
+      "",
+    )
+    .replace(/ (?:upgrades?|requirements?|costs?)$/, "");
+  if (known(action)) return action;
   const goal = subject.replace(
     /^(?:unlock|enter|open|increase|improve|more) (?:the |my )?/,
     "",

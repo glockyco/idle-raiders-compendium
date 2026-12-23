@@ -113,6 +113,15 @@ export function createSearch(
     "clicker equipment",
     "clicker sets",
   );
+  add(
+    get("Mechanics", "Reset"),
+    "what resets on prestige",
+    "what carries over on prestige",
+    "what do i keep after prestige",
+    "what do i lose on reset",
+  );
+  for (const id of ["Armory", "WarTent"])
+    add(get("Buildings", id), "armory and war tent", "upgrade buildings");
   const navigation: Page[] = [];
   function destination(
     name: string,

@@ -447,3 +447,20 @@ test("rarity and currency can both be found from a broad artifact search", () =>
     "/equipment/?rarity=artifact&minTier=12&maxTier=12",
   );
 });
+
+test("building actions and farm numbers survive conversational wording", () => {
+  for (const [q, path] of Object.entries({
+    "where do I upgrade my Armory?": "/buildings/Armory/",
+    "how to upgrade the war tent": "/buildings/WarTent/",
+    "tower set bonus": "/buildings/GodsFingerTower/",
+    "what resets on prestige": "/mechanics/Reset/",
+    "farm 12": "/farms/ruthlessClan1/",
+  }))
+    assert.equal(searchPages(q)[0]?.path, path, q);
+  assert.deepEqual(
+    searchPages("armory and war tent")
+      .slice(0, 2)
+      .map((p) => p.id),
+    ["Armory", "WarTent"],
+  );
+});
