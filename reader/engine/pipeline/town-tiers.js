@@ -1,12 +1,7 @@
-import { literalTable, tables } from "./table.js";
+import { tables } from "./table.js";
 import assert from "node:assert/strict";
 export function townTiers(entries) {
-  const table = tables(entries),
-    workshop = [...entries].filter(([k]) =>
-      /^web\/assets\/workshop-roster-[^/]+\.js$/.test(k),
-    );
-  assert.equal(workshop.length, 1);
-  const extra = literalTable(workshop[0][1].toString());
+  const table = tables(entries);
   const data = [
     [
       "Armory",
@@ -20,7 +15,7 @@ export function townTiers(entries) {
     ],
     [
       "Red Church Cathedral",
-      extra("[{tier:1,gold:5e3,items:[],art:`assets/buildings/cathedral-tier1"),
+      table("[{tier:1,gold:5e3,items:[],art:`assets/buildings/cathedral-tier1"),
       {},
     ],
   ];

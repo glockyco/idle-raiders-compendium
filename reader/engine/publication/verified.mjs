@@ -1,4 +1,5 @@
 import { restore } from "../archive.js";
+import { gameSource } from "../pipeline/table.js";
 import { snapshot } from "../runtime.js";
 import { parseExpressionAt } from "acorn";
 import assert from "node:assert/strict";
@@ -23,9 +24,7 @@ function value(n) {
   throw Error(n.type);
 }
 const { entries, meta } = restore(snapshot);
-const js = [...entries]
-  .find(([k]) => /^web\/assets\/index-[^/]+\.js$/.test(k))[1]
-  .toString();
+const js = gameSource(entries);
 function read(start) {
   let pos = js.indexOf(start);
   assert(pos > 0);

@@ -1,10 +1,18 @@
 import { parseExpressionAt } from "acorn";
 import assert from "node:assert/strict";
+// The bundler can move a table between the main file and the settings file in
+// any release, so search them together. Offsets match the main file.
+export function gameSource(entries) {
+  return [/^web\/assets\/index-[^/]+\.js$/, /^web\/assets\/workshop-roster-/]
+    .map((name) => {
+      const files = [...entries.keys()].filter((k) => name.test(k));
+      assert.equal(files.length, 1);
+      return entries.get(files[0]).toString();
+    })
+    .join("\n;");
+}
 export function tables(entries) {
-  const src = [...entries]
-    .find(([k]) => /^web\/assets\/index-[^/]+\.js$/.test(k))[1]
-    .toString();
-  return literalTable(src);
+  return literalTable(gameSource(entries));
 }
 export function literalTable(src) {
   function read(n) {

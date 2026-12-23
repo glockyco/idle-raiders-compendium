@@ -39,6 +39,7 @@ const special = new Set([
   "wrangler.production.jsonc",
   "package.json",
   "reader/package.json",
+  "reader/releases.json",
 ]);
 for (const path of files) {
   assert(lstatSync(path).isFile(), path);

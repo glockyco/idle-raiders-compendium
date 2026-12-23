@@ -1,11 +1,12 @@
 import { parseExpressionAt } from "acorn";
 import assert from "node:assert/strict";
 import { sha } from "../archive.js";
+import { gameSource } from "./table.js";
 export function questDefinitions(entries) {
-  const [file, src] = [...entries].find(([k]) =>
+  const file = [...entries.keys()].find((k) =>
       /^web\/assets\/index-[^/]+\.js$/.test(k),
     ),
-    raw = src.toString(),
+    raw = gameSource(entries),
     refs = [];
   function expression(marker, skip = 0) {
     const start = raw.indexOf(marker);

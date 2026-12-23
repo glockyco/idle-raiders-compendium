@@ -1,13 +1,10 @@
 import { chromium } from "playwright-core";
 import { restore } from "./archive.js";
+import { bindings } from "./bindings.js";
 import assert from "node:assert/strict";
 
 export const snapshot = process.env.STEAM_ARCHIVE;
 export const candidate = snapshot;
-const bindings = {
-  "27506961f626762af52354a7c5c91f5a74422e9aaa4582b69bae61f4d14a2794":
-    "interaction:{Wy,oYe,bae,Zie,vae,Jr},tierLoot:{aW,iW,nW,tW,ZU},adventure:{uS,AS,kS,HYe,zYe,sXe,SS,JS},mastery:{Br,Lr,Rr,Fr,Pr,jr,Ur},variants:rXe,wildEvents:aXe,peltPool:bXe,rollPelt:xXe,sourcePools:()=>({tier:ZU,loot:EZe(),monsters:Object.keys(Jt),quests:Syn(Cyn)}),raidLoadout:qIt,fightLoadout:JIt,upgradeRules:()=>({bind:lan,raider:D.raiders}),towerRules:()=>({merchant:DW,books:lxn(),pools:pa,excluded:HK,tiers:Xa,own:VJe,any:HJe,filter:RJe,rank:FJe}),game:Z9,items:Rn,aliases:Bn,item:P,mode:Et,makeItem:Qn,tune:Mt,bounty:rft,points:bde,farms:ow,eligible:qU,creatureLoot:pC,offline:pZe,events:tS,pelts:ni,structures:jo,planKind:ape,vendor:Ey,buildingUnlock:Oo,buildingDrops:upe,planId:Dy,extra:xRt,bonusRows:Va,books:HJe,ownBooks:VJe,unlockedBooks:RJe,bookConfig:rS,bookPrice:IJe,bookTier:PJe,raidArt:id=>hM(_M(id)??id),renderCard:rows=>F(ll(rows)),itemCard:id=>lz(er(id),{showPrice:!1}),raidTier:vM,displayName:OD,baseType:Ga,abilityTitles:id=>Rfn(Jt[id],OD).map(s=>s.title),raidIndex:Qdt,raidDef:gM,raidDisplay:()=>Object.fromEntries(SM().map(e=>[Za[e.mapKey]??e.mapKey,mq({...e,fightOrder:CJt(e.mapKey)})])),enemyGuide:id=>ppn({monster:k=>Jt[k],baseType:Ga,skillIcon:()=>null,skillBook:k=>Jn().find(i=>i.abilitySkill?.skill===k&&i.textureName)?.textureName},id),cooldown:LUe,startCooldown:vb",
-};
 export async function inspect(
   callback,
   source = snapshot,
@@ -15,10 +12,7 @@ export async function inspect(
   importTime = null,
 ) {
   const { entries, meta } = restore(source);
-  assert(
-    Object.hasOwn(bindings, meta.asar),
-    "Review this revision before running its code",
-  );
+  const lab = bindings(meta.names);
   const browser = await chromium.launch({
     chromiumSandbox: true,
     headless: true,
@@ -47,7 +41,7 @@ export async function inspect(
       if (/^web\/assets\/index-[^/]+\.js$/.test(path))
         body = Buffer.concat([
           body,
-          Buffer.from("\n;globalThis.lab={" + bindings[meta.asar] + "};"),
+          Buffer.from("\n;globalThis.lab=" + lab + ";"),
         ]);
       const contentType =
         {

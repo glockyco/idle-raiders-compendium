@@ -10,8 +10,10 @@ assert(
   fs.existsSync("../.isolated-review"),
   "Export requires isolated workspace",
 );
-const pin = "27506961f626762af52354a7c5c91f5a74422e9aaa4582b69bae61f4d14a2794";
-const { entries } = restore(file);
+const {
+  entries,
+  meta: { asar: pin },
+} = restore(file);
 const read = (k) =>
   JSON.parse(fs.readFileSync("private/decoded/" + pin + "/" + k + ".json"));
 const { result: r } = extract(file);
@@ -227,9 +229,9 @@ for (const [id, set] of Object.entries(sets)) {
     kind,
     need,
     action: typeof action === "string" ? action : undefined,
-    who: params[0]?.replace(/^(k|D)\./, ""),
-    stat: params[1]?.replace(/^(w\.)|\x60/g, ""),
-    op: params[2]?.startsWith("T.") ? params[2].slice(2) : undefined,
+    who: params[0]?.replace(/^[\w$]+\./, ""),
+    stat: params[1]?.replace(/^[A-Za-z_$][\w$]*\.|\x60/g, ""),
+    op: params[2]?.match(/^[\w$]+\.(ADD|MUL|EXP)$/)?.[1],
     value: Number(params[3]) || undefined,
   }));
 }

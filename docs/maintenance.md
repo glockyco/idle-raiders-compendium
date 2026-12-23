@@ -12,12 +12,16 @@ Run `bun run extract` to verify an existing installation. Supplying an archive c
 
 ## Reviewing a Steam patch
 
-1. Keep the previous source revision and working release. Record the new Steam build, depot manifest and archive digest. Review the changed code before allowing it to run.
-2. Update the [archive metadata](../reader/engine/archive.js), [reader](../reader/read.mjs) and [runtime bindings](../reader/engine/runtime.js). Search for the old build and digest throughout the source. The names used inside the game bundle can change between builds.
+1. Keep the previous release's archive, because Steam overwrites it and the next steps compare with it. To prepare before a release, pack the public test build or web version with `node reader/fetch-web.mjs <game URL> <output.asar>`. Test builds change often, so repeat the comparison on the released build.
+2. Run `node reader/engine/rebind.mjs <27427371 archive> <new archive> [Steam build]`. It adds the build to the [release table](../reader/releases.json) with the new names of the game functions that the [bindings](../reader/engine/bindings.js) use. Read the functions it lists for review in both builds before you run the game's code. If it can't find one, look it up and add its name to the table.
+
+   Then run `node reader/generate.mjs --draft <new archive>`. A draft leaves the installed data alone, keeps going after a failed check and prints every step that needs review. If the build refuses to export saves, pass an older archive as the second one.
+
 3. Review changes in item IDs, maps, eligibility, combat and save fields. The [save importer](../src/io.ts) keeps working while the save format number is unchanged. It leaves out records the catalog doesn't know. If the format number changes, it refuses the save until you update it. Keep the existing positions in the [shared party format](../reader/layout.mjs) stable. Test links made with the previous version before shipping.
 4. Extract into an empty checkout. When the inventory changes, installation stops. Inspect the staged compendium/manifest.json and changed records against the previous release. Verify player-facing explanations and add tests for changed rules. Update game-data.sha256 only after reviewing the differences, then reproduce from scratch.
 
    Run `node scripts/compare-release.mjs previous-checkout candidate-checkout` locally. The candidate may also be the staged compendium directory. The report lists additions (+), removals (-) and changed fields (~). Check changed drops, enemy abilities and names against the affected pages and search terms. For format and save changes replay the synthetic imports and shared builds. If the report says source is missing, compare the reader bindings and save parser in Git. Review game code separately even when the data matches. The report cannot detect a change in behavior from identical tables.
+
 5. Keep game archives, generated catalogs, artwork, debug logs and player saves out of Git. Run the source check against the staged files before committing.
 
 ## Release checks

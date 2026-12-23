@@ -32,7 +32,7 @@ import { extract } from "../pipeline/extract.js";
 const sharp = createRequire(import.meta.resolve("../../package.json"))("sharp");
 const hash = (b) => createHash("sha256").update(b).digest("hex");
 const release = JSON.parse(fs.readFileSync("../compendium/release.json"));
-assert.equal(release.build, "27427371");
+assert.equal(release.build, restore(candidate).meta.build);
 assert.equal(
   hash(fs.readFileSync("../compendium/src/catalog.json")),
   release.catalog,

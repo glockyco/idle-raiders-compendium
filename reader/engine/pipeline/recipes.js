@@ -1,9 +1,7 @@
-import { literalTable } from "./table.js";
+import { gameSource, literalTable } from "./table.js";
 import assert from "node:assert/strict";
 export function recipes(entries) {
-  const src = [...entries]
-    .find(([k]) => /^web\/assets\/index-[^/]+\.js$/.test(k))[1]
-    .toString();
+  const src = gameSource(entries);
   const read = literalTable(src);
   const other = read("[{item:`StrangeDevice`},{item:`Beastslayer`}");
   const enchantments = [

@@ -31,12 +31,20 @@ const jobs = [
   "farms/locations",
 ];
 process.umask(0o077);
+// A draft extracts an unreleased build beside the installed data. It keeps
+// going after a failed check, so one run shows everything that needs review.
+const args = process.argv.slice(2);
+const draft = args.includes("--draft");
+const [archive, partyArchive = archive] = args.filter(
+  (arg) => !arg.startsWith("--"),
+);
+const failures = [];
 const repo = fileURLToPath(new URL("../", import.meta.url));
-if (process.argv[2]) verifyArchive(fs.readFileSync(process.argv[2]));
+if (archive) verifyArchive(fs.readFileSync(archive));
 const dir = join(repo, ".local");
 fs.mkdirSync(dir, { recursive: true });
 const pin = fs.readFileSync(join(repo, "game-data.sha256"), "utf8").trim();
-if (fs.existsSync(join(repo, "release.json"))) {
+if (!draft && fs.existsSync(join(repo, "release.json"))) {
   const manifest = inventory(repo);
   if (digest(JSON.stringify(manifest, null, 2) + "\n") !== pin)
     throw Error(
@@ -46,7 +54,7 @@ if (fs.existsSync(join(repo, "release.json"))) {
   console.log("Verified existing game data");
   process.exit(0);
 }
-if (!process.argv[2])
+if (!archive)
   throw Error("Supply the path to the installed Windows resources/app.asar");
 const temp = fs.mkdtempSync(join(dir, "generate-"));
 // Keep all probes and intermediate data outside the site until verification succeeds.
@@ -63,22 +71,32 @@ fs.cpSync(join(repo, "src"), join(site, "src"), {
 const env = {
   ...process.env,
   IR_OBSERVATIONS: "private/reports",
-  STEAM_ARCHIVE: resolve(process.argv[2]),
+  STEAM_ARCHIVE: resolve(archive),
 };
 delete env.IR_COVERAGE;
-const run = (file, ...args) => {
+const run = (file, ...options) => {
   console.log(file);
   const log = join(temp, file.replaceAll("/", "-") + ".log");
   const fd = fs.openSync(log, "w");
   try {
     execFileSync(
       process.execPath,
-      [join(repo, "reader/engine", file), ...args],
+      [join(repo, "reader/engine", file), ...options],
       { cwd, env, stdio: ["ignore", fd, fd] },
     );
   } catch (error) {
-    console.error(fs.readFileSync(log, "utf8").slice(-2000));
-    throw error;
+    const text = fs.readFileSync(log, "utf8");
+    if (!draft) {
+      console.error(text.slice(-2000));
+      throw error;
+    }
+    failures.push(file);
+    console.error(
+      "  FAILED " +
+        (text.match(
+          /^\w*Error.*(?:\n(?!\s+at .*node:).*){0,40}?(?:\n\s+at .*reader.*){1,2}/m,
+        )?.[0] ?? text),
+    );
   } finally {
     fs.closeSync(fd);
   }
@@ -86,7 +104,12 @@ const run = (file, ...args) => {
 };
 run("pipeline/extract.js");
 for (const job of jobs) run(job + ".js");
-run("crypt/view-raid.js", run("crypt/record.js"));
+// A public test build refuses to export saves. It can load the sample party
+// from an earlier release, passed as the second archive.
+env.STEAM_ARCHIVE = resolve(partyArchive);
+const party = run("crypt/record.js");
+env.STEAM_ARCHIVE = resolve(archive);
+run("crypt/view-raid.js", party);
 for (const job of [
   "live",
   "town",
@@ -105,7 +128,7 @@ for (const job of [
   "bag-facts",
   "extraction",
 ]) {
-  if (job === "bag-facts") writeLayout(site);
+  if (job === "bag-facts" && !failures.length) writeLayout(site);
   run(
     "publication/" + job + ".mjs",
     ...({
@@ -116,6 +139,10 @@ for (const job of [
   );
 }
 
+if (draft) {
+  console.log(failures.length + " steps need review", failures.join(" "));
+  if (failures.length) process.exit(1);
+}
 fs.copyFileSync(
   join(cwd, "private/extraction-profiles.json"),
   join(site, "src/extraction.json"),
@@ -126,6 +153,11 @@ fs.writeFileSync(
   join(site, "manifest.json"),
   JSON.stringify(manifest, null, 2) + "\n",
 );
+if (draft) {
+  const same = digest(fs.readFileSync(join(site, "manifest.json"))) === pin;
+  console.log("Draft in " + site + (same ? ", same as installed" : ""));
+  process.exit(0);
+}
 install(site, repo, pin);
 await cover(repo);
 fs.rmSync(temp, { recursive: true });

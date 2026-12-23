@@ -1,9 +1,10 @@
 import { inspect, candidate } from "../runtime.js";
+import { restore } from "../archive.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 const catalog = JSON.parse(fs.readFileSync("../compendium/src/catalog.json"));
-assert.equal(catalog.build, "27427371");
+assert.equal(catalog.build, restore(candidate).meta.build);
 const result = await inspect(
   (p) =>
     p.evaluate(() => {

@@ -68,9 +68,16 @@ export function definitions(src, workshop) {
   };
   const flags = {},
     tuning = {};
+  // Either file can hold these rows.
+  function readTuning(n) {
+    if (n.type !== "Property" || n.value.type !== "ObjectExpression") return;
+    if (["legacy", "adventures", "div"].every((k) => prop(n.value, k)))
+      tuning[key(n)] = value(n.value);
+  }
   visit(
     parse(workshop, { ecmaVersion: "latest", sourceType: "module" }),
     (n) => {
+      readTuning(n);
       if (n.type === "ObjectExpression") {
         if (prop(n, "TANK_MAX_HP")) scaling.attrs = value(n);
         if (prop(n, "ADD") && prop(n, "EXP")) scaling.operations = value(n);
@@ -127,6 +134,7 @@ export function definitions(src, workshop) {
   };
   const procConstants = new Map();
   visit(tree, (n) => {
+    readTuning(n);
     if (
       n.type === "BlockStatement" &&
       n.body[0]?.type === "VariableDeclaration" &&
@@ -323,8 +331,6 @@ export function definitions(src, workshop) {
     ) {
       const obj = n.value,
         id = key(n);
-      if (prop(obj, "legacy") && prop(obj, "adventures") && prop(obj, "div"))
-        tuning[id] = value(obj);
       if (
         prop(obj, "encounters") &&
         prop(obj, "placement") &&

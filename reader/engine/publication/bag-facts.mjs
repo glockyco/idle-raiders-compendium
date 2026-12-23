@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { inspect, snapshot, candidate } from "../runtime.js";
+import { restore } from "../archive.js";
 import { resolve } from "node:path";
 import fs from "node:fs";
 const { items, build } = JSON.parse(
@@ -54,7 +55,7 @@ const path = "../compendium/src/routing.json";
 const text = JSON.stringify(routing) + "\n";
 const hash = createHash("sha256").update(text).digest("hex");
 if (process.argv.includes("--export")) {
-  if (snapshot !== candidate || build !== "27427371")
+  if (snapshot !== candidate || build !== restore(snapshot).meta.build)
     throw Error(
       "Check the Steam and catalog builds before exporting routing facts",
     );

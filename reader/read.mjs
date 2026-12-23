@@ -15,21 +15,23 @@ import { restrictions } from "./equipment.js";
 import { textures, uiIcons } from "./art.js";
 
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const build = "27427371";
-const expected =
-  "27506961f626762af52354a7c5c91f5a74422e9aaa4582b69bae61f4d14a2794";
+const releases = JSON.parse(
+  readFileSync(new URL("./releases.json", import.meta.url)),
+);
 
 // Inspect only the reviewed archive. Never load the game's JavaScript as code.
 export function verifyArchive(bytes) {
-  assert.equal(
-    sha(bytes),
-    expected,
-    "Unreviewed app.asar. Expected Steam build " + build,
-  );
+  const release = releases.find((r) => r.asar === sha(bytes));
+  assert(release, "Unreviewed app.asar. Add its build to reader/releases.json");
+  return release;
 }
 
 export function readWebFiles(bytes) {
   verifyArchive(bytes);
+  return unpack(bytes);
+}
+
+export function unpack(bytes) {
   const base = 8 + bytes.readUInt32LE(4);
   const root = JSON.parse(
     bytes.toString("utf8", 16, 16 + bytes.readUInt32LE(12)),
@@ -57,7 +59,9 @@ export function readWebFiles(bytes) {
 }
 export async function readGame(file, output) {
   assert(!existsSync(output), "Choose a new directory");
-  const entries = readWebFiles(readFileSync(file));
+  const bytes = readFileSync(file);
+  const { build, asar } = verifyArchive(bytes);
+  const entries = unpack(bytes);
   function source(pattern) {
     const hits = [...entries.keys()].filter((k) => pattern.test(k));
     assert.equal(hits.length, 1);
@@ -103,7 +107,7 @@ export async function readGame(file, output) {
   write("maps.json", JSON.stringify(maps));
   write(
     "manifest.json",
-    JSON.stringify({ build, asar: expected, files }, null, 2) + "\n",
+    JSON.stringify({ build, asar, files }, null, 2) + "\n",
   );
   renameSync(staging, output);
   return {
@@ -120,5 +124,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   );
   const dir = resolve(".local");
   mkdirSync(dir, { recursive: true });
-  console.log(await readGame(process.argv[2], join(dir, "steam-" + build)));
+  console.log(await readGame(process.argv[2], join(dir, "items")));
 }

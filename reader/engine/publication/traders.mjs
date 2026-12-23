@@ -1,13 +1,10 @@
 import { inspect, snapshot } from "../runtime.js";
 import { restore } from "../archive.js";
+import { gameSource } from "../pipeline/table.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const { entries, meta } = restore(snapshot);
-const src = entries
-  .get(
-    [...entries.keys()].find((k) => /^web\/assets\/index-[^/]+\.js$/.test(k)),
-  )
-  .toString();
+const src = gameSource(entries);
 const live = await inspect((p) =>
   p.evaluate(() => {
     const t = lab.scene.tradingSystem;
