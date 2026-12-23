@@ -36,6 +36,7 @@ const special = new Set([
   "game-data.sha256",
   "public/_redirects",
   "tsconfig.json",
+  "wrangler.production.jsonc",
   "package.json",
   "reader/package.json",
 ]);
