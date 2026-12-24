@@ -58,6 +58,26 @@ export function WisdomPanel({ id }: { id: string }) {
             drops, Prophecy scrolls or the Old Cane.
           </p>
         )}
+        {id === "PermanentUpgradeItem2" && (
+          <>
+            <h3>What else brings more drops?</h3>
+            <ul>
+              <li>
+                For each boss you've maxed out in the{" "}
+                <Link plain page={get("Buildings", "EternalArchive")} />,
+                enemies that aren't bosses drop items 1% more often.
+              </li>
+              <li>
+                The Eternal Archive also improves the extra tier reward from
+                bosses below your current tier, up to twice the chance.
+              </li>
+              <li>
+                More kills. <a href="/farms/">Compare farms</a> to see where you
+                kill the most enemies.
+              </li>
+            </ul>
+          </>
+        )}
         {books.length > 0 && (
           <div className="relatedBooks">
             <Link page={product(books[0])} />

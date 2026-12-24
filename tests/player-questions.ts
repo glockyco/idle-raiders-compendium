@@ -117,4 +117,14 @@ export const playerQuestions: Record<string, string[]> = {
   "best mage build": ["/classes/Mage/"],
   "why are mages so terrible": ["/classes/Mage/"],
   "party order": ["/party/"],
+  "how to boost drop rate": ["/items/PermanentUpgradeItem2/"],
+  "is it worth crafting at the smiths for gold": [
+    "/buildings/WeaponForge/",
+    "/buildings/ArmorForge/",
+  ],
+  "what do the red cathedral tiers do": ["/buildings/RedChurchCathedral/"],
+  "taxes per building": ["/buildings/TownHall/"],
+  "vikar curse": ["/mercenaries/Necromancer/"],
+  "explosive shot": ["/skills/SkillbookExplosionArrow/"],
+  "does cleave chance stack": ["/skills/SkillbookAttackAOEPassive/"],
 };

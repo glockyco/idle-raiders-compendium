@@ -2,6 +2,12 @@ import { LoadoutGuide } from "./LoadoutGuide";
 import { ScoutTower } from "./ScoutTower";
 import { Mastery } from "./Mastery";
 import { MineGuide } from "./MineGuide";
+import {
+  ChurchUpgrade,
+  OffertoryIncome,
+  SmithIncome,
+  Taxes,
+} from "./TownGuides";
 import { CompatibleSkills } from "./CompatibleSkills";
 import { RitualAlternative } from "./AvailabilityNote";
 import { ritualUnavailable } from "./crafting.ts";
@@ -347,6 +353,7 @@ function Detail({ page }: { page: Page }) {
           </p>
           <BuildingBonus id={id} />
           <Bartering />
+          <SmithIncome />
         </>
       );
     const recipe = data.recipes.find((t) => t.id === id),
@@ -489,6 +496,7 @@ function Detail({ page }: { page: Page }) {
               />
             </p>
           )}
+          {id === "TownHall" && <Taxes />}
           {id === "ScoutTower" && <ScoutTower />}
           {id === "EternalArchive" && <Mastery />}
           {id === "MiningCave" && (
@@ -522,7 +530,9 @@ function Detail({ page }: { page: Page }) {
               {b ? "Tier " + (j + 1) + " · " : ""}
               {fmt(t.gold)} gold
             </h2>
+            {id === "RedChurchCathedral" && <ChurchUpgrade tier={j + 1} />}
             {b &&
+              id !== "RedChurchCathedral" &&
               !t.items.length &&
               !b.unlocks.some((x) => x.tier === j + 1) && (
                 <small>No additional materials needed.</small>
@@ -540,6 +550,7 @@ function Detail({ page }: { page: Page }) {
           </section>
         ))}
         {id === "Armory" && <LoadoutGuide />}
+        {id === "RedChurchCathedral" && <OffertoryIncome />}
       </>
     );
   }

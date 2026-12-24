@@ -150,6 +150,37 @@ export function createSearch(
   for (const id of ["Armory", "WarTent"])
     add(get("Buildings", id), "armory and war tent", "upgrade buildings");
   add(
+    get("Buildings", "RedChurchCathedral"),
+    "red cathedral tiers",
+    "what do the red cathedral tiers do",
+    "red church upgrades",
+    "offertory",
+    "blessed offerings",
+  );
+  add(get("Buildings", "TownHall"), "taxes", "tax per building");
+  for (const id of ["WeaponForge", "ArmorForge"])
+    add(
+      get("Buildings", id),
+      "is crafting worth it",
+      "crafting gold",
+      "gold per metal",
+    );
+  add(
+    get("Items", "PermanentUpgradeItem2"),
+    "boost drop rate",
+    "how to boost drop rate",
+    "increase drop chance",
+    "more drops",
+  );
+  add(get("Skills", "SkillbookExplosionArrow"), "explosive shot");
+  add(get("Mercenaries", "Necromancer"), "vikar curse");
+  add(
+    get("Skills", "SkillbookAttackAOEPassive"),
+    "does cleave stack",
+    "does cleave chance stack",
+    "cleave chance",
+  );
+  add(
     get("Buildings", "MercenaryGuild"),
     "rehire",
     "re hire",
