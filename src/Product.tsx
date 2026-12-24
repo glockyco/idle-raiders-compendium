@@ -233,6 +233,34 @@ export function Product({ id }: { id: string }) {
           {id === "EssenceOfRage" && (
             <Link page={get("Raids", "ChamberOfTheSeal")} />
           )}
+          {id === "SummonEfreet" && (
+            <>
+              <p>
+                Summons an Efreet on your <a href="/farms/">farm map</a>. When
+                you defeat it, your party gets one of these bonuses at random
+                for 30 minutes:
+              </p>
+              <ul>
+                <li>
+                  +10% damage, max HP, movement speed, combat speed, healing
+                  done, healing received or energy regeneration
+                </li>
+                <li>+2% critical hit chance</li>
+                <li>10% less damage taken</li>
+              </ul>
+              <p>
+                It also gives 1% of the{" "}
+                <Link
+                  plain
+                  page={get("Mechanics", "RaiderLevels")}
+                  label="XP for your next level"
+                />
+                . Efreet can appear on their own too. While you farm, there's a
+                15% chance every five minutes. An Efreet leaves after five
+                minutes.
+              </p>
+            </>
+          )}
           {id === "SummonMerchant" && (
             <Link
               page={get("Traders", "Merchant")}

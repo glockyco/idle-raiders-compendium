@@ -243,3 +243,12 @@
     grid-row: 2;
   }
 }
+
+.extractYield {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.extractYield > span:last-child {
+  white-space: nowrap;
+}

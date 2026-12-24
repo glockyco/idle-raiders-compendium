@@ -20,6 +20,7 @@ const jobs = [
   "checks/raidquest",
   "checks/workerroute",
   "checks/mining",
+  "checks/levels",
   "checks/locks",
   "checks/reference",
   "checks/interactions",

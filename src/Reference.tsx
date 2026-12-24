@@ -433,6 +433,14 @@ function Detail({ page }: { page: Page }) {
           )}
           {id === "CraftersShop" && (
             <p>
+              <Link
+                page={get("Mechanics", "SpareGear")}
+                label="What you get for spare gear"
+              />
+            </p>
+          )}
+          {id === "CraftersShop" && (
+            <p>
               Extract 100 items to learn the{" "}
               <Link
                 page={get("Recipes", "SkillbookSacredRite")}

@@ -1,4 +1,10 @@
 import { ResetGuide } from "./ResetGuide";
+import { ExpertiseLevels, RaiderLevels } from "./LevelGuide";
+import { HealingGuide } from "./HealingGuide";
+import { ModeGuide } from "./ModeGuide";
+import { SpareGear } from "./SpareGear";
+import { Hotkeys } from "./Hotkeys";
+import { Cosmetics, MovingSaves } from "./InterfaceGuides";
 import { templeBudget } from "./buildingRequirements.ts";
 import { useSite, Link, ItemLink, Num, Icon, effect } from "./ui";
 import { usePreview } from "./usePreview";
@@ -230,6 +236,16 @@ export function Mechanic({ id }: { id: string }) {
           reduction becomes 6% at rank 2. Minimum energy, cooldown modifiers and
           some special effects stay fixed.
         </p>
+        <p>
+          An enchantment keeps the WAIR rank it was made with. After you buy a
+          rank, use <strong>Renew</strong> at the{" "}
+          <Link
+            plain
+            page={get("Buildings", "CraftersShop")}
+            label="Runesmith"
+          />{" "}
+          to enchant your equipped skillbooks again at the new rank.
+        </p>
         <div className="calculatorRow">
           <Num name="Current rank" max={1000000} n={n} set={set} />
           <Num name="Ranks to buy" min={1} max={1000} n={steps} set={count} />
@@ -359,8 +375,8 @@ export function Mechanic({ id }: { id: string }) {
           </div>
         </div>
         <p>
-          Rewards start after 30 seconds and stop after seven days. Estimates
-          exclude bonuses and taxes.
+          Rewards start after 30 seconds and stop after seven days. You earn
+          gold and XP, but no items. Estimates exclude bonuses and taxes.
         </p>
         <details>
           <summary>How are gold and XP calculated?</summary>
@@ -398,12 +414,23 @@ export function Mechanic({ id }: { id: string }) {
     );
   }
   if (id === "Reset") return <ResetGuide />;
+  if (id === "RaiderLevels") return <RaiderLevels />;
+  if (id === "Expertise") return <ExpertiseLevels />;
+  if (id === "Hotkeys") return <Hotkeys />;
+  if (id === "Cosmetics") return <Cosmetics />;
+  if (id === "MovingSaves") return <MovingSaves />;
+  if (id === "Healing") return <HealingGuide />;
+  if (id === "Modes") return <ModeGuide />;
+  if (id === "SpareGear") return <SpareGear />;
   return (
     <>
       <p>
         Start with a Warrior. Building tents controls which class has room when
         the next raider arrives. With several vacancies, the game checks
         Warrior, Priest, Archer and Mage in order.
+      </p>
+      <p>
+        To change the order of your raiders in the game, drag their portraits.
       </p>
       <h2>Recruitment thresholds</h2>
       <Table numeric cols={["Raider", "Farm kills", "With all tents"]}>

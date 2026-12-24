@@ -315,7 +315,7 @@ test("Progression tasks lead to unlock conditions, stat sources and costs", () =
     "How do I unlock Witch Woods?": "/raids/WoodsRaid/",
     "unlock the temple": "/buildings/TempleoftheAncients/",
     "how do I get more wisdom": "/mechanics/Reset/",
-    "how to gain expertise": "/mechanics/Adventures/",
+    "how to gain expertise": "/mechanics/Expertise/",
     "how do I get more HP": "/mechanics/Stats/?stat=MAX_HP",
     "increase crit chance": "/mechanics/Stats/?stat=CRITICAL_HIT_CHANCE",
     "boss abilities": "/enemies/",

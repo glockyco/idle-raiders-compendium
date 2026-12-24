@@ -2,9 +2,14 @@
 // they would type. Each lists the pages that answer it. An empty list marks a
 // question the site doesn't answer yet.
 export const playerQuestions: Record<string, string[]> = {
-  "Why does my gear give no stats?": [],
-  "Is my mercenary stuck at Expertise 6?": ["/mechanics/Adventures/"],
+  "Why does my gear give no stats?": ["/mechanics/Cosmetics/"],
+  "Is my mercenary stuck at Expertise 6?": ["/mechanics/Expertise/"],
+  "How does Legacy differ from New Adventures?": ["/mechanics/Modes/"],
+  "Do I have to enchant again after WAIR?": ["/mechanics/WAIR/"],
+  "Can I sell items?": ["/mechanics/SpareGear/"],
+  "Why does level 51 cost so much XP?": ["/mechanics/RaiderLevels/"],
   "What do I do with old gear?": [
+    "/mechanics/SpareGear/",
     "/mechanics/WAIR/",
     "/items/Obsidian/",
     "/buildings/CraftersShop/",
@@ -13,9 +18,9 @@ export const playerQuestions: Record<string, string[]> = {
     "/quests/FindCrafterDwarf/",
     "/buildings/CraftersShop/",
   ],
-  "Is there a DPS meter?": [],
+  "Is there a DPS meter?": ["/mechanics/Hotkeys/"],
   "Class limits?": ["/mechanics/Roster/"],
-  "Can I import old saves?": ["/library/"],
+  "Can I import old saves?": ["/mechanics/MovingSaves/"],
   "What do red priests do?": [
     "/buildings/RedChurch/",
     "/buildings/RedChurchCathedral/",
@@ -71,6 +76,7 @@ export const playerQuestions: Record<string, string[]> = {
   "Why can't I see Burning Cave?": ["/raids/BurningCave/"],
   "Is the first WAIR worth 9k?": ["/mechanics/WAIR/"],
   "Why do hired mercenaries level slowly?": [
+    "/mechanics/Expertise/",
     "/mechanics/Adventures/",
     "/mercenaries/",
   ],
@@ -89,7 +95,7 @@ export const playerQuestions: Record<string, string[]> = {
   ],
   "Why are mages so weak?": ["/classes/Mage/"],
   "When and why should I reset?": ["/mechanics/Reset/"],
-  "Does damage raise healing?": [],
+  "Does damage raise healing?": ["/mechanics/Healing/"],
   "Why is my warrior not tanking?": ["/skills/", "/automation/"],
   "how much does a mine worker cost": [
     "/mechanics/Workers/",
@@ -101,7 +107,12 @@ export const playerQuestions: Record<string, string[]> = {
   "mercanary guild": ["/buildings/MercenaryGuild/"],
   "how to beat the oxen": ["/enemies/FrozenCoast-ox"],
   "what should i buy first": ["/mechanics/Wisdom/"],
-  "how to salvage items": ["/quests/", "/buildings/CraftersShop/", "/items/"],
+  "how to salvage items": [
+    "/mechanics/SpareGear/",
+    "/quests/",
+    "/buildings/CraftersShop/",
+    "/items/",
+  ],
   "best mage build": ["/classes/Mage/"],
   "why are mages so terrible": ["/classes/Mage/"],
   "party order": ["/party/"],

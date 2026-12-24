@@ -35,6 +35,12 @@ export function Contract({ id }: { id: string }) {
           plain
           page={get("Buildings", "MercenaryGuild")}
           label="Rehire and auto-extend rules"
+        />{" "}
+        ·{" "}
+        <Link
+          plain
+          page={get("Mechanics", "Expertise")}
+          label="XP per Expertise level"
         />
       </p>
       {data.kits
