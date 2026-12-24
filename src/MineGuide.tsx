@@ -131,14 +131,13 @@ export function MineGuide() {
         gold in wages.
       </p>
       <p>
-        The next rank always takes this long, because the mine speeds up as the
-        cost rises. Your workers keep digging while you're{" "}
-        <Link plain page={get("Mechanics", "Offline")} label="offline" />.
+        While you're{" "}
+        <Link plain page={get("Mechanics", "Offline")} label="offline" />, your
+        workers keep digging and you keep paying them.
       </p>
       <p>
-        With Lucky Strike, your workers have a chance to find Mysterious Stones
-        for every hour of work they put in together. For five workers, that's
-        every 12 minutes.
+        Lucky Strike gives you one chance per worker every hour to find
+        Mysterious Stones.
       </p>
     </>
   );
