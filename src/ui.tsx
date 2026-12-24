@@ -115,6 +115,41 @@ export const LinkedText = ({ parts }: { parts: readonly Part[] }) =>
 export const Wair = () => (
   <Link page={get("Mechanics", "WAIR")} plain label="WAIR" />
 );
+// The game's limit stands beside the choice. An older draft can exceed it.
+export const RankSelect = ({
+  name,
+  info,
+  n,
+  min = 0,
+  max,
+  set,
+}: {
+  name: string;
+  info?: string;
+  n: number;
+  min?: number;
+  max: number;
+  set: (n: number) => void;
+}) => (
+  <select
+    className="rankChoice"
+    aria-label={name}
+    aria-describedby={info}
+    value={n}
+    onChange={(e) => set(Number(e.target.value))}
+  >
+    {n > max && (
+      <option disabled value={n}>
+        {n}
+      </option>
+    )}
+    {Array.from({ length: max + 1 - min }, (_, i) => (
+      <option key={i} value={min + i}>
+        {min + i} / {max}
+      </option>
+    ))}
+  </select>
+);
 export const Num = ({
   context,
   name,

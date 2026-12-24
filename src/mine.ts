@@ -4,18 +4,21 @@ import { cost } from "./rules.ts";
 export const mineUpgrades = [
   {
     key: "veins",
+    icon: "Obsidian",
     name: "Deeper Veins",
     levels: 10,
     effect: ["+10% ", { label: "Obsidian", id: "Obsidian" }, " and +10% wages"],
   },
   {
     key: "shafts",
+    icon: "ui-mine",
     name: "More Shafts",
     levels: 5,
     effect: ["+1 ", { label: "worker slot", id: "Workers" }],
   },
   {
     key: "prospect",
+    icon: "VariousMetals",
     name: "Prospecting",
     levels: 10,
     effect: [
@@ -26,6 +29,7 @@ export const mineUpgrades = [
   },
   {
     key: "lucky",
+    icon: "MysteryStone",
     name: "Lucky Strike",
     levels: 5,
     effect: [
@@ -34,9 +38,16 @@ export const mineUpgrades = [
       ", and up to one more per find",
     ],
   },
-  { key: "union", name: "Union Contract", levels: 5, effect: ["-5% wages"] },
+  {
+    key: "union",
+    icon: "ui-coin",
+    name: "Union Contract",
+    levels: 5,
+    effect: ["-5% wages"],
+  },
 ] as const satisfies readonly {
   key: string;
+  icon: string;
   name: string;
   levels: number;
   effect: readonly Part[];
@@ -45,9 +56,9 @@ export type MineLevels = Record<(typeof mineUpgrades)[number]["key"], number>;
 export type Mine = MineLevels & { workers: number };
 
 const freeSlots = 5,
-  farmWorkers = 4,
-  shafts = 5;
-export const maxWorkers = freeSlots + farmWorkers + shafts;
+  farmWorkers = 4;
+// The most workers you can hire once you've found the one on each farm.
+export const workerLimit = (shafts: number) => freeSlots + farmWorkers + shafts;
 export const newMine: Mine = {
   workers: freeSlots,
   veins: 0,

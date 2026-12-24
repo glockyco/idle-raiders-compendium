@@ -1,9 +1,5 @@
-import {
-  type Upgrade,
-  rankLimit,
-  upgrades,
-} from "./rules.ts";
-import { useSite, Link, Icon } from "./ui";
+import { type Upgrade, rankLimit, upgrades } from "./rules.ts";
+import { useSite, Link, Icon, RankSelect } from "./ui";
 import { upgradePages, upgradeBonus } from "./town";
 import { get } from "./index.ts";
 
@@ -43,23 +39,13 @@ function UpgradeRow({ id }: { id: Upgrade }) {
         )}
       </span>
       <label className="rankSelect">
-        <select
-          aria-label={name + " rank"}
-          aria-describedby={info}
-          value={rank}
-          onChange={(e) => change({ ...p, [id]: Number(e.target.value) })}
-        >
-          {rank > max && (
-            <option disabled value={rank}>
-              {rank}
-            </option>
-          )}
-          {Array.from({ length: max + 1 }, (_, n) => (
-            <option key={n} value={n}>
-              {n} / {max}
-            </option>
-          ))}
-        </select>
+        <RankSelect
+          name={name + " rank"}
+          info={info}
+          n={rank}
+          max={max}
+          set={(n) => change({ ...p, [id]: n })}
+        />
       </label>
     </div>
   );
