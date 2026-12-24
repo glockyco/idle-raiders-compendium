@@ -1,6 +1,6 @@
 .mechanicsIndex {
   display: grid;
-  column-gap: var(--section-gap);
+  gap: var(--block-gap) var(--section-gap);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .mechanicsIndex h2 {
@@ -29,18 +29,8 @@
 .mechanicsIndex a:hover span {
   text-decoration: underline;
 }
-.mechanicsIndex > div {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 4;
-}
 @media (max-width: 56rem) {
-  .mechanicsIndex > div {
-    display: block;
-  }
-
   .mechanicsIndex {
-    row-gap: var(--block-gap);
     grid-template-columns: 1fr;
   }
 }
