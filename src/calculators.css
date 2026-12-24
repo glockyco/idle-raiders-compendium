@@ -200,3 +200,34 @@
 .guideColumns > section > .referenceAction {
   padding: 0;
 }
+
+.mineUpgrades {
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mineUpgrades li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem;
+  align-items: center;
+  gap: var(--row-gap);
+  padding-block: var(--row-gap);
+}
+.mineUpgrades li + li {
+  border-top: 1px solid var(--edge);
+}
+.mineUpgrades strong {
+  display: block;
+}
+.mineUpgrades li > :only-child {
+  grid-column: 1 / -1;
+}
+.mineUpgrades .numberField {
+  display: grid;
+}
+.mineUpgrades input {
+  width: 100%;
+  min-width: 0;
+  min-height: max(40px, 2.5rem);
+}

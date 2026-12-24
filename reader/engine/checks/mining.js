@@ -74,4 +74,55 @@ for (const row of result) {
     ...(stones ? [["MysteryStone", stones]] : []),
   ]);
 }
-console.log("Verified", result.length, "mine payouts");
+
+// The mine calculator uses these rates.
+const rates = await inspect((page) =>
+  page.evaluate(() => {
+    const m = lab.scene.miningSystem,
+      d = lab.scene.miningDeps,
+      c = lab.scene.craftingSystem,
+      rows = [];
+    lab.scene.enableMine();
+    for (const rank of [0, 10, 100, 500])
+      for (const veins of [0, 1, 3, 10])
+        for (const union of [0, 1, 5])
+          for (const workers of [1, 5, 14]) {
+            c.unlockedEquipmentStatImprovements = rank;
+            m.deserialize(
+              {
+                miners: Array.from({ length: workers }, () => ({
+                  sw: 0,
+                  isActive: true,
+                })),
+                upgrades: { veins, union, shafts: 5 },
+              },
+              true,
+              d,
+            );
+            m.recomputeDefaultObsidianRate(d);
+            rows.push({
+              veins,
+              union,
+              workers: m.getTotalActiveMiners(),
+              need: d.getNecessaryObsidianForNextLevel(),
+              hourly: m.getObsidianPerSecond() * 3600,
+              wage: m.getMinerCost(),
+              slots: m.getMaxMinersActive(),
+            });
+          }
+    return rows;
+  }),
+);
+for (const { veins, union, workers, need, hourly, wage, slots } of rates) {
+  const expected = (workers * need * (1 + veins / 10)) / 4800;
+  assert(Math.abs(hourly / expected - 1) < 1e-9);
+  assert.equal(wage, Math.round(10000 * (1 + veins / 10) * (1 - union / 20)));
+  assert.equal(slots, 10);
+}
+console.log(
+  "Verified",
+  result.length,
+  "mine payouts and",
+  rates.length,
+  "rates",
+);

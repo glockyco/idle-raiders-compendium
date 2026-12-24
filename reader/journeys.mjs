@@ -286,7 +286,7 @@ for (const [engine, width] of [
           .locator('main a[href="/buildings/MiningCave/"]')
           .first()
           .click();
-        await check("/buildings/MiningCave/", "12 minutes", "mine");
+        await check("/buildings/MiningCave/", "in wages", "mine");
       }
     }
     await page.goto(origin + "/loot/1/");

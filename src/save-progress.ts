@@ -1,3 +1,4 @@
+import { maxWorkers, mineLevels, type Mine } from "./mine.ts";
 import { guildRanks, type GuildRanks } from "./guild.ts";
 import { readHiring, restoreHiring, type Hiring } from "./hiring.ts";
 import { check, data, raids, fields } from "./rules.ts";
@@ -15,6 +16,7 @@ type QuestLog = Partial<Record<string, QuestState>>;
 export type Progress = {
   raiderLevel?: number;
   guild?: GuildRanks;
+  mine?: Mine;
   hiring?: Hiring;
   quests?: QuestLog;
   // Legacy library entries do not record trader offers or paid farm rewards.
@@ -198,6 +200,11 @@ function positiveCounts(counts: unknown, names: string[]) {
     return value > 0;
   });
 }
+function workerCount(n: unknown) {
+  return Number.isInteger(n)
+    ? Math.min(Math.max(n as number, 0), maxWorkers)
+    : 0;
+}
 // A newer game version can add levels to a guild upgrade.
 function savedRanks(levels: GuildRanks): GuildRanks {
   return Object.fromEntries(
@@ -228,6 +235,12 @@ export function readProgress(d: any, level?: number): Progress | undefined {
     raiderLevel: savedLevel(level),
     guild: d.meta.mercAdventures
       ? guildRanks(savedRanks(d.meta.mercAdventures.upgrades?.levels ?? {}))
+      : undefined,
+    mine: d.meta.mining
+      ? {
+          ...mineLevels(d.meta.mining.upgrades ?? {}),
+          workers: workerCount(d.meta.mining.miners?.length),
+        }
       : undefined,
     hiring: readHiring(d),
     quests: questLog(d.meta),
@@ -261,6 +274,10 @@ export function restoreProgress(p: Progress): Progress {
   return {
     raiderLevel: savedLevel(p.raiderLevel),
     guild: p.guild === undefined ? undefined : guildRanks(p.guild),
+    mine:
+      p.mine === undefined
+        ? undefined
+        : { ...mineLevels(p.mine), workers: workerCount(p.mine.workers) },
     hiring: restoreHiring(p.hiring),
     quests: restoreQuests(p.quests),
     offers: restoreOffers(p.offers),

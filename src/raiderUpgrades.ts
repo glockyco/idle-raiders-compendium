@@ -14,7 +14,8 @@ export function upgradeBudget(id: string, stock?: Stock) {
 }
 // Shared by the directory, planner, detail pages and hover previews.
 // Keep the game titles. Several in-game descriptions round or omit thresholds.
-type Part = string | { label: string; id: string };
+// An ID names an item or a page in Mechanics.
+export type Part = string | { label: string; id: string };
 export const upgradeDescriptions: Record<string, Part[]> = {
   ChallengingCryUpgrade: [
     "Warriors wait until at least two enemies are in taunt range before using ",

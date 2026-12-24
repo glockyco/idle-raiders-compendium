@@ -1,4 +1,5 @@
 import { Mastery } from "./Mastery";
+import { MineGuide } from "./MineGuide";
 import { CompatibleSkills } from "./CompatibleSkills";
 import { RitualAlternative } from "./AvailabilityNote";
 import { ritualUnavailable } from "./crafting.ts";
@@ -13,7 +14,7 @@ import { brianPath, goalLabel } from "./goals.ts";
 import { upgradeBudget, upgradeDescriptions } from "./raiderUpgrades.ts";
 import { QuestDetail } from "./QuestDetail";
 import { type Page, get, enemy, sources, product, brian } from "./index.ts";
-import { useSite, ItemLink, Link, Icon, pct, effect } from "./ui";
+import { useSite, ItemLink, Link, LinkedText, Icon, pct, effect } from "./ui";
 import {
   data,
   items,
@@ -479,30 +480,7 @@ function Detail({ page }: { page: Page }) {
           {id === "EternalArchive" && <Mastery />}
           {id === "MiningCave" && (
             <>
-              <p>
-                Your workers dig up <ItemLink id="Obsidian" /> all the time,
-                even while you’re offline. The amount grows with the cost of
-                your next <Link page={get("Mechanics", "WAIR")} label="WAIR" />{" "}
-                rank.
-              </p>
-              <p>
-                <Link page={get("Mechanics", "Workers")} />
-              </p>
-              <h2>Mine upgrades</h2>
-              <p>
-                <ItemLink id="VariousMetals" /> · Each rank of{" "}
-                <strong>Prospecting</strong> adds 10 metals per hour for each
-                working miner.
-              </p>
-              <p>
-                <ItemLink id="MysteryStone" /> · Each rank of{" "}
-                <strong>Lucky Strike</strong> adds a 1% chance to find stones.
-                At rank 5, you have a 5% chance to find 1–5 stones.
-              </p>
-              <p>
-                Miners pool their time. You get one roll per hour with one
-                working miner, or one every 12 minutes with five.
-              </p>
+              <MineGuide />
             </>
           )}
         </>
@@ -602,18 +580,7 @@ function Detail({ page }: { page: Page }) {
     return (
       <>
         <p>
-          {upgradeDescriptions[id].map((part) =>
-            typeof part === "string" ? (
-              part
-            ) : (
-              <Link
-                key={part.id}
-                plain
-                page={product(part.id)}
-                label={part.label}
-              />
-            ),
-          )}
+          <LinkedText parts={upgradeDescriptions[id]} />
         </p>
         {id === "OverHealUpgrade" && (
           <p>

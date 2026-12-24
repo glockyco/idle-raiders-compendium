@@ -11,6 +11,7 @@ import {
 import type { Plan, Entry } from "./io.ts";
 import { createContext, useContext } from "react";
 import { type Page, product, get } from "./index.ts";
+import type { Part } from "./raiderUpgrades.ts";
 import { statName, gearKeys, equipmentUrl, lowerBetter } from "./equipment.ts";
 
 export const initialEditor = {
@@ -98,6 +99,19 @@ export function Link({
 export const ItemLink = ({ id }: { id: string }) => (
   <Link page={product(id)} label={product(id)?.name ?? pretty(id)} />
 );
+export const LinkedText = ({ parts }: { parts: readonly Part[] }) =>
+  parts.map((part) =>
+    typeof part === "string" ? (
+      part
+    ) : (
+      <Link
+        key={part.id}
+        plain
+        page={product(part.id) ?? get("Mechanics", part.id)}
+        label={part.label}
+      />
+    ),
+  );
 export const Wair = () => (
   <Link page={get("Mechanics", "WAIR")} plain label="WAIR" />
 );
