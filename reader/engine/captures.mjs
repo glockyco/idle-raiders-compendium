@@ -104,6 +104,31 @@ function prepare() {
     for (const kind of Object.values(s.combat.combatTexts.kinds))
       kind.enabled = enabled;
   };
+  // The game's own clock keeps running at normal speed. Effects fade by that
+  // clock, so marks and hearts pile up while run() pushes the game ahead. Let
+  // it settle before a picture, until every effect is from the last moments.
+  globalThis.settle = (seconds = 3) =>
+    new Promise((done) => setTimeout(done, seconds * 1000));
+  // Shows the middle of these points and this many tiles from side to side,
+  // in a picture of 600 by 312 pixels from the middle of the screen.
+  globalThis.centre = (points, tiles) => {
+    const camera = s.cameras.main,
+      size = s.activeInstance.built().tilemap.totalPixelSize;
+    camera.stopFollow();
+    s.camera.cameraFollow = false;
+    camera.setZoom((camera.width * 600) / 1440 / (tiles * 24));
+    // Stay inside the map, because everything around it is black.
+    const middle = (key, size, seen) => {
+      const values = points.map((p) => p[key]);
+      const at = (Math.min(...values) + Math.max(...values)) / 2;
+      return Math.max(seen / 2, Math.min(size - seen / 2, at));
+    };
+    const seen = tiles * 24;
+    camera.centerOn(
+      middle("x", size.x, seen),
+      middle("y", size.y, (seen * 312) / 600),
+    );
+  };
   globalThis.farm = async (level) => {
     s.progressionSystem._maxFarmUnlocked = level;
     s.farm.deployToFarmLevel(level);
@@ -428,24 +453,23 @@ await group("efreet", async (page) => {
         near().length >= raiders && near().every((p) => Math.abs(p.x - x) > 24)
       );
     };
-    // Advances the game until the condition holds. The effects of a fight
-    // fade in real time, so they would pile up if the game ran ahead.
+    // Waits at normal speed until the condition holds.
     globalThis.until = async (condition, seconds) => {
-      for (let i = 0; i < 60 * seconds; i++) {
+      const end = performance.now() + 1000 * seconds;
+      while (performance.now() < end) {
         if (condition()) return true;
         // Other monsters would cover the raiders.
         for (const m of [...lab.scene.activeInstance.monsters])
           if (m.creature !== globalThis.efreet)
             lab.scene.removeMonsterSprite(m);
-        run(1 / 60);
-        if (i % 8 === 0) await frame();
+        await frame();
       }
       return false;
     };
     globalThis.call = async () => {
       if (globalThis.efreet) event.onEnd();
       run(30);
-      await until(() => false, 6);
+      await until(() => false, 3);
       event.onBegin();
       globalThis.efreet = event.efreet.creature();
       efreet.maxHp = efreet.hp = 50000;
@@ -456,11 +480,7 @@ await group("efreet", async (page) => {
     if (!found) throw Error("No good moment for " + name);
     await page.evaluate(() => {
       const all = [efreet.getPosition(), ...near()];
-      const middle = (key) => {
-        const values = all.map((p) => p[key]);
-        return (Math.min(...values) + Math.max(...values)) / 2;
-      };
-      lab.scene.cameras.main.centerOn(middle("x"), middle("y"));
+      centre(all, 9);
     });
     await page.waitForTimeout(60);
     await save(page, name, map);
@@ -510,19 +530,6 @@ await group("quests", async (page) => {
     const s = lab.scene;
     // Strong enough to stay alive while the picture is taken.
     for (const { creature } of s.raiders) creature.maxHp = creature.hp = 1e9;
-    globalThis.centre = (points) => {
-      const middle = (key) => {
-        const values = points.map((p) => p[key]);
-        return (Math.min(...values) + Math.max(...values)) / 2;
-      };
-      const camera = s.cameras.main;
-      camera.stopFollow();
-      s.camera.cameraFollow = false;
-      // Half as close as the game's 150%, so the place stays recognizable.
-      s.camera.setMapZoom(150);
-      camera.setZoom(camera.zoom / 2);
-      camera.centerOn(middle("x"), middle("y"));
-    };
     globalThis.enter = async (raid) => {
       if (!s.deployRaidFromActivity(lab.raidIndex(raid))) throw Error(raid);
       for (let n = 0; n < 360 && !s.activeInstance.raidPopulated; n++)
@@ -530,14 +537,18 @@ await group("quests", async (page) => {
       s.viewPick(s.activeMapKey);
     };
     // Plays until raiders fight one of these, then centres on the fight.
-    globalThis.fight = async (types, seconds = 0.7) => {
+    globalThis.fight = async (types, tiles = 16) => {
       // New monsters appear on farms, so look again every time.
       const targets = () =>
         s.activeInstance.monsters
           .map((m) => m.creature)
           .filter((c) => types.includes(c.type));
+      // The target survives and everything else dies quickly. Otherwise a boss
+      // would summon dozens of helpers on the way to the picture.
       const spare = () => {
-        for (const target of targets()) target.maxHp = target.hp = 1e9;
+        for (const { creature } of s.activeInstance.monsters)
+          if (types.includes(creature.type)) creature.maxHp = creature.hp = 1e9;
+          else creature.hp = Math.min(creature.hp, 1);
       };
       const near = (target) => {
         const { x, y } = target.getPosition();
@@ -553,11 +564,10 @@ await group("quests", async (page) => {
       }
       const target = reached();
       if (!target) throw Error("Nobody reached " + types);
-      for (let i = 0; i < 60 * seconds; i++) {
-        run(1 / 60);
-        await new Promise(requestAnimationFrame);
-      }
-      centre([target.getPosition(), ...near(target)]);
+      const sparing = setInterval(spare, 50);
+      await settle();
+      clearInterval(sparing);
+      centre([target.getPosition(), ...near(target)], tiles);
     };
   }, party);
   await page.addStyleTag({
@@ -584,31 +594,53 @@ await group("quests", async (page) => {
       await new Promise(requestAnimationFrame);
     }
 
-    await fight([...new Set(living().map((m) => m.creature.type))], 5);
+    await fight([...new Set(living().map((m) => m.creature.type))], 16);
   });
   await scene("quest-runesmith", async () => {
     await farm(23);
     const { townNpcs, npcSystem } = lab.scene;
     if (!townNpcs.blacksmithCount()) townNpcs.spawnBlacksmith();
-    await new Promise((done) => setTimeout(done, 500));
     const smith = npcSystem.getNPCs("Blacksmith")[0];
     const { x, y } = smith.getEntity().getPosition();
-    centre([{ x, y: y + 10 }]);
+    // Play until some of the raiders are close to him.
+    const close = () =>
+      lab.scene.raiders
+        .map((r) => r.creature.getPosition())
+        .filter((p) => Math.abs(p.x - x) < 260 && p.y < 260).length;
+    // Raiders walk to monsters, so only those near him stay.
+    const tidy = () => {
+      for (const m of [...lab.scene.activeInstance.monsters]) {
+        const at = m.creature.getPosition();
+        if (Math.abs(at.x - x) < 170 && at.y > y + 40 && at.y < y + 150)
+          m.creature.maxHp = m.creature.hp = 1e9;
+        else lab.scene.removeMonsterSprite(m);
+      }
+    };
+    for (let i = 0; i < 4 * 900 && close() < 7; i++) {
+      tidy();
+      run(1 / 4);
+      if (i % 8 === 0) await new Promise(requestAnimationFrame);
+    }
+    if (close() < 7) throw Error("The raiders never reached the Runesmith");
+    const tidying = setInterval(tidy, 50);
+    await settle();
+    clearInterval(tidying);
+    centre([{ x, y: y + 75 }], 26);
   });
-  for (const [name, raid, boss, seconds] of [
+  for (const [name, raid, boss] of [
     ["quest-skeletor", "crypt", ["skeletor"]],
-    ["quest-magadom", "core2", ["magadom"], 4],
+    ["quest-magadom", "core2", ["magadom"]],
     ["quest-essence", "core", ["raidmob_ele"]],
     ["quest-ox", "winterRaid", ["ox1", "ox2", "wolfman3", "lizard1"]],
     ["quest-undying", "castleOfTheUndying", ["zombieboss"]],
   ])
     await scene(
       name,
-      async ([raid, boss, seconds]) => {
+      async ([raid, boss]) => {
         await enter(raid);
-        await fight(boss, seconds);
+        await fight(boss);
       },
-      [raid, boss, seconds],
+      [raid, boss],
     );
 
   // The seal and the essences in the bag, and the recipe at the Runesmith.

@@ -315,7 +315,7 @@ function ReigniteTheSeal() {
             name: "quest-essence",
             size: map,
             alt: "The raiders fighting a group of fire puppies",
-            caption: "Guards in Burning Cave.",
+            caption: "Guards that drop the essences in Burning Cave.",
           },
         ]}
       >
@@ -390,7 +390,7 @@ function BuildTheBeastSlayer() {
             name: "quest-ox",
             size: map,
             alt: "The raiders fighting a huge lizard in the snow",
-            caption: "The first bosses in Frozen Coast.",
+            caption: "A boss in Frozen Coast.",
           },
         ]}
       >
