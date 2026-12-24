@@ -18,17 +18,16 @@ export function SpareGear() {
       <p>
         You can't sell gear. The{" "}
         <Link plain page={get("Buildings", "CraftersShop")} label="Runesmith" />{" "}
-        turns it into materials instead. Complete{" "}
+        can turn it into materials instead. Complete{" "}
         <Link page={get("Quests", "FindCrafterDwarf")} /> to unlock him.
       </p>
       <Screenshot
         name="runesmith"
-        size={[885, 451]}
+        size={[885, 450]}
         phone={[330, 356]}
         alt="Crafting window with three pieces of gear under Extract Resources"
       >
-        Put items under Extract Resources. Below them you see the materials
-        you'll get.
+        Put items under Extract Resources to see which materials you'll get.
       </Screenshot>
       <Table cols={["One item", "What you get"]}>
         {examples.map(([label, id]) => (
@@ -48,13 +47,13 @@ export function SpareGear() {
         ))}
       </Table>
       <p>
-        A few items give different amounts. Each item's page shows exactly what
-        you get for it.
+        A few items give more or less than this. Check the item's page to be
+        sure.
       </p>
       <h2>Before you extract an item</h2>
       <p>
-        Extracting destroys the item. Check its page first to see whether a{" "}
-        <a href="/recipes/">recipe</a> needs it or it belongs to a{" "}
+        You lose the item when you extract it. Look it up here first in case you
+        need it for a <a href="/recipes/">recipe</a> or a{" "}
         <a href="/sets/">set</a>.
       </p>
     </>

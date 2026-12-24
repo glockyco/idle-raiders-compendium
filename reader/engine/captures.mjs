@@ -220,8 +220,15 @@ await inspect(
     await page.waitForTimeout(300);
     const tabs = await box(page, "dragbar-tabs"),
       meter = await box(page, "damageMeter");
+    // The close button sticks out of the window's corner.
     const meters = around(
-      { ...tabs, height: meter.y + meter.height - tabs.y },
+      {
+        x: meter.x,
+        y: tabs.y,
+        width: meter.width,
+        height: meter.y + meter.height - tabs.y,
+      },
+      16,
       8,
     );
     await shoot(page, "combat-meter", meters);
@@ -294,11 +301,10 @@ await inspect(
         .locator('[data-name^="slot-inv-"][data-item="' + item + '"]')
         .first()
         .click({ modifiers: ["Control"] });
-    await shoot(
-      page,
-      "runesmith",
-      around(await box(page, "craftingBackground"), 26),
-    );
+    await shoot(page, "runesmith", {
+      ...around(await box(page, "craftingBackground"), 26),
+      height: 450,
+    });
     await shoot(page, "runesmith-phone", {
       ...around(await box(page, "extract-scroll"), 65, 36),
       height: 356,
@@ -347,6 +353,7 @@ const tricksters = [
   party[0],
   ["Priest", party[3][1], ["SkillbookBasicHeal", "SkillbookFlashHealLevel2"]],
   ["Archer", party[6][1], [charm, charm, charm]],
+  ["Archer", party[7][1], [charm, charm, charm]],
   ["Mage", party[8][1], ["SkillbookFireballActiveLevel1"]],
 ];
 await inspect(
@@ -359,7 +366,7 @@ await inspect(
       await farm(9);
       lab.scene.camera.setMapZoom(150);
     }, tricksters);
-    const map = { x: 420, y: 285, width: 600, height: 330 };
+    const map = { x: 420, y: 294, width: 600, height: 312 };
     await page.addStyleTag({
       content:
         part("hudFx") + "," + part("toast:layer") + "{visibility:hidden}",
@@ -371,16 +378,10 @@ await inspect(
     const dark = await windowsOnly(page);
     await page.waitForTimeout(400);
     await shoot(page, "efreet-quest", {
-      x: 236,
-      y: 150,
-      width: 970,
-      height: 600,
-    });
-    await shoot(page, "efreet-quest-phone", {
       x: 642,
       y: 249,
       width: 508,
-      height: 345,
+      height: 264,
     });
     await page.keyboard.press("Escape");
 
@@ -388,23 +389,24 @@ await inspect(
     await page.waitForTimeout(600);
     const books = await box(page, "raiderSkillViewNode");
     await shoot(page, "efreet-books", {
-      x: books.x + 14,
+      x: books.x + 8,
       y: books.y + 26,
-      width: 424,
-      height: 176,
+      width: 436,
+      height: 227,
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
     await dark.evaluate((style) => style.remove());
 
-    // An Archer without the charm for the first picture.
+    // Archers without the charm for the first picture.
     const equip = (book) =>
       page.evaluate((book) => {
         const { loadout, raiders } = lab.scene;
-        for (let slot = 0; slot < 3; slot++) {
-          loadout.addItemToInventory(loadout.createItemByName(book));
-          loadout.learnSkillToSlot(raiders[2].creature, book, slot);
-        }
+        for (const { creature } of raiders.slice(2, 4))
+          for (let slot = 0; slot < 3; slot++) {
+            loadout.addItemToInventory(loadout.createItemByName(book));
+            loadout.learnSkillToSlot(creature, book, slot);
+          }
       }, book);
     await equip("SkillbookQuickShot");
 
@@ -421,12 +423,12 @@ await inspect(
           .filter((p) => Math.abs(p.x - x) < 55 && Math.abs(p.y - y) < 26);
       };
       const frame = () => new Promise(requestAnimationFrame);
-      // At least two raiders stand near the Efreet and none covers it.
-      globalThis.clear = () => {
+      // Enough raiders stand near the Efreet and none covers it.
+      globalThis.clear = (raiders = 2) => {
         const { x, y } = efreet.getPosition();
         return (
-          near().length > 1 &&
-          near().every((p) => Math.abs(p.x - x) > 18 || Math.abs(p.y - y) > 18)
+          near().length >= raiders &&
+          near().every((p) => Math.abs(p.x - x) > 24)
         );
       };
       // Advances the game until the condition holds. The effects of a fight
@@ -497,7 +499,7 @@ await inspect(
         const before = strengthened();
         await until(() => strengthened() > before, 8);
         await until(() => false, 0.25);
-        if (strengthened() > before && clear()) return true;
+        if (strengthened() > before && clear(1)) return true;
       }
     });
   },

@@ -1,43 +1,116 @@
-.questSteps {
+/* The steps stand in a reading column. What you need and the reward stand
+   beside them, and above them on narrow screens. */
+.questGuide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  gap: var(--section-gap);
+  align-items: start;
+  margin-top: var(--section-gap);
+}
+.questGuide > aside {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: var(--section-gap);
+  display: grid;
+  gap: var(--section-gap);
+}
+.questGuide > section {
+  grid-column: 1;
+  grid-row: 1;
+}
+.questGuide h2 {
+  margin-top: 0;
+}
+.questGuide section {
+  margin: 0;
+}
+.questGuide aside :is(ul, p) {
+  margin: 0;
+}
+.questGuide aside ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--row-gap);
+}
+.questGuide aside li {
+  margin: 0;
+}
+.questGuide aside small {
+  display: block;
+  margin: 4px 0 0 calc(28px + var(--icon-gap));
+  color: var(--mute);
+}
+.questGuide ol {
   margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: step;
-  display: grid;
-  gap: var(--row-gap);
 }
-.questSteps > li {
+.questGuide ol > li {
+  --step-size: 2rem;
   counter-increment: step;
+  position: relative;
   margin: 0;
-  padding: var(--panel-inset);
-  border: 1px solid var(--edge);
-  border-radius: var(--panel-radius);
-  background: var(--panel);
+  padding: var(--panel-inset) 0;
+  padding-left: calc(var(--step-size) + var(--row-gap));
+}
+.questGuide ol > li {
+  border-top: 1px solid var(--edge);
+}
+.questGuide ol > li:last-child {
+  padding-bottom: 0;
+}
+.questGuide ol > li::before {
+  content: counter(step);
+  position: absolute;
+  top: var(--panel-inset);
+  left: 0;
+  width: var(--step-size);
+  height: var(--step-size);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--section-gap);
-  align-items: start;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--edge);
+  font-weight: var(--weight-heading);
 }
-.questSteps h3 {
+.questGuide h3 {
   margin: 0;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
 }
-.questSteps h3::before {
-  content: counter(step) ". ";
-  color: var(--accent);
-}
-.questSteps p:last-child {
-  margin-bottom: 0;
+.questGuide ol p {
+  margin: var(--icon-gap) 0 0;
 }
 .stepPictures {
+  margin-top: var(--block-gap);
   display: grid;
   gap: var(--block-gap);
 }
 .stepPictures .screenshot {
   margin: 0;
+  width: 100%;
+}
+.stepPictures img {
+  width: 100%;
+}
+@media (max-width: 860px) {
+  .questGuide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .questGuide > :is(aside, section) {
+    position: static;
+    grid-column: 1;
+    grid-row: auto;
+  }
 }
 @media (max-width: 700px) {
-  .questSteps > li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--block-gap);
+  .questGuide ol > li {
+    padding-left: 0;
+  }
+  .questGuide h3 {
+    padding-left: calc(var(--step-size) + var(--row-gap));
   }
 }

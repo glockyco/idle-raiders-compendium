@@ -5,33 +5,31 @@ export function MeterGuide() {
   return (
     <>
       <p>
-        The Combat Meter shows how much damage and healing each raider and{" "}
-        <a href="/mercenaries/">mercenary</a> does. The Income Meter shows how
-        much gold, XP and loot your current <a href="/farms/">farm</a> brings
-        in. Press <strong>C</strong> for the first and{" "}
-        <strong>Shift + C</strong> for the second, or switch between their tabs.
+        Press <strong>C</strong> to see how much damage and healing each raider
+        and <a href="/mercenaries/">mercenary</a> does. Press{" "}
+        <strong>Shift + C</strong> to see how much gold, XP and loot you get
+        from your <a href="/farms/">farm</a>.
       </p>
       <div className="screenshots">
         <Screenshot
           name="combat-meter"
-          size={[268, 341]}
+          size={[302, 349]}
           alt="Combat Meter with a bar for each raider, sorted by damage"
         >
           Total damage, with damage per second in brackets.
         </Screenshot>
         <Screenshot
           name="income-meter"
-          size={[268, 341]}
+          size={[302, 349]}
           alt="Income Meter with kills, XP, gold and items on farm level 9"
         >
-          Totals on this farm, with the amount per minute in brackets.
+          Totals for this farm, with the amount per minute in brackets.
         </Screenshot>
       </div>
       <h2>Combat Meter</h2>
       <p>
-        The button with three lines changes what the bars show. The colors stand
-        for the classes: red for Warriors, white for Priests, orange for Archers
-        and blue for Mages.
+        Click the button with three lines to choose what the bars show. Warriors
+        are red, Priests white, Archers orange and Mages blue.
       </p>
       <Table cols={["Choice", "What it shows"]}>
         <tr>
@@ -40,15 +38,15 @@ export function MeterGuide() {
         </tr>
         <tr>
           <td>Healing</td>
-          <td>Health that was restored</td>
+          <td>HP healed, without overheal</td>
         </tr>
         <tr>
           <td>Healing (with overheal)</td>
-          <td>All healing, including what went to raiders at full health</td>
+          <td>All healing, even on allies who were already at full HP</td>
         </tr>
         <tr>
           <td>Damage Taken</td>
-          <td>Damage each raider received</td>
+          <td>Damage each raider took</td>
         </tr>
         <tr>
           <td>Kills</td>
@@ -56,14 +54,14 @@ export function MeterGuide() {
         </tr>
       </Table>
       <p>
-        The list above the bars switches between everything since the last
-        reset, the current fight and your last 10 fights.
+        In the list above the bars, choose the current fight, one of your last
+        10 fights or everything since you last reset the meter.
       </p>
       <h2>Income Meter</h2>
       <p>
-        The menu switches the amounts between per second, per minute and per
-        hour. <strong>Maps</strong> compares your last 10 farm maps, so you can
-        see which one earns the most for your party.
+        Click the button with three lines to see the amounts per second, minute
+        or hour. Click <strong>Maps</strong> to compare your last 10 farms and
+        find the one that earns you the most.
       </p>
     </>
   );

@@ -5,22 +5,32 @@ import { Screenshot } from "./Screenshot";
 import { ItemLink, Link } from "./ui";
 import "./questGuide.css";
 
+// Every picture of a guide has the same proportions.
+type Picture = { name: string; size: [number, number]; alt: string };
+const map: [number, number] = [600, 312];
+
 function Step({
   title,
   children,
-  pictures,
+  pictures = [],
 }: {
   title: string;
   children: ReactNode;
-  pictures?: ReactNode;
+  pictures?: (Picture & { caption: string })[];
 }) {
   return (
     <li>
-      <div>
-        <h3>{title}</h3>
-        {children}
-      </div>
-      {pictures && <div className="stepPictures">{pictures}</div>}
+      <h3>{title}</h3>
+      {children}
+      {pictures.length > 0 && (
+        <div className="stepPictures">
+          {pictures.map(({ caption, ...picture }) => (
+            <Screenshot key={picture.name} {...picture}>
+              {caption}
+            </Screenshot>
+          ))}
+        </div>
+      )}
     </li>
   );
 }
@@ -29,114 +39,132 @@ function TrickAnEfreet() {
   return (
     <>
       <p>
-        An Efreet is a red genie that visits your farm map and strengthens the
-        monsters there. Charm it, and it strengthens your raiders instead.
+        An Efreet is a red genie that shows up on your farm and buffs the
+        monsters. Charm it with an Archer and it buffs your raiders instead.
       </p>
-      <h2>Walkthrough</h2>
-      <ol className="questSteps">
-        <Step
-          title="Read the scroll"
-          pictures={
-            <Screenshot
-              name="efreet-quest"
-              size={[970, 600]}
-              phone={[508, 345]}
-              alt="Quest Log with Trick an Efreet in progress"
+      <div className="questGuide">
+        <aside>
+          <section>
+            <h2>What you need</h2>
+            <ul>
+              <li>
+                <ItemLink id="ProphecyScrollTrickAnEfreet" />
+              </li>
+              <li>
+                <ItemLink id="SkillbookCharmingShot" />
+              </li>
+              <li>
+                <ItemLink id="SummonEfreet" />
+                <small>Optional</small>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h2>Reward</h2>
+            <p>
+              None, but the{" "}
+              <Link
+                plain
+                page={get("Items", "SummonEfreet")}
+                label="Efreet's buff"
+              />{" "}
+              lasts 30 minutes.
+            </p>
+          </section>
+        </aside>
+        <section>
+          <h2>Walkthrough</h2>
+          <ol>
+            <Step
+              title="Read the scroll"
+              pictures={[
+                {
+                  name: "efreet-quest",
+                  size: [508, 264],
+                  alt: "Trick an Efreet in the Quest Log, still without success",
+                  caption: "The quest in your Quest Log.",
+                },
+              ]}
             >
-              The Quest Log lists the prophecy until you succeed.
-            </Screenshot>
-          }
-        >
-          <p>
-            <ItemLink id="ProphecyScrollTrickAnEfreet" /> is a rare drop. Read
-            it before you charm an Efreet, because the game forgets earlier
-            tries when you close it.
-          </p>
-        </Step>
-        <Step
-          title="Equip Charming Shot"
-          pictures={
-            <Screenshot
-              name="efreet-books"
-              size={[424, 176]}
-              alt="Four raiders with their skills. The Archer has three copies of Charming Shot"
+              <p>
+                <ItemLink id="ProphecyScrollTrickAnEfreet" /> is a rare drop
+                from any enemy that isn't a boss. Double-click it to start the
+                quest before you go after an Efreet.
+              </p>
+            </Step>
+            <Step
+              title="Equip Charming Shot"
+              pictures={[
+                {
+                  name: "efreet-books",
+                  size: [436, 227],
+                  alt: "Skills of five raiders. Both Archers have three copies of Charming Shot",
+                  caption:
+                    "Two Archers with three copies of Charming Shot each.",
+                },
+              ]}
             >
-              This Archer has three copies of Charming Shot.
-            </Screenshot>
-          }
-        >
-          <p>
-            Give an Archer <ItemLink id="SkillbookCharmingShot" />. Put copies
-            into several skill slots and on a second Archer if you can. Then
-            your chance to charm the Efreet is higher.
-          </p>
-        </Step>
-        <Step title="Pick a harder farm map">
-          <p>
-            Your Archers charm the enemy they're shooting at, and that isn't
-            always the Efreet. On an easy <a href="/farms/">farm map</a>, your
-            raiders kill it within seconds. Choose a map where monsters survive
-            for a while, and turn off Automatic Farm Map Increase so that your
-            raiders stay there.
-          </p>
-        </Step>
-        <Step
-          title="Bring an Efreet"
-          pictures={
-            <Screenshot
-              name="efreet-appears"
-              size={[600, 330]}
-              alt="A red Efreet next to the raiders on a farm map"
+              <p>
+                Give <ItemLink id="SkillbookCharmingShot" /> to an Archer. The
+                more copies you equip, the better your chances, so fill several
+                skill slots and use a second Archer if you can.
+              </p>
+            </Step>
+            <Step title="Pick a harder farm">
+              <p>
+                Archers use Charming Shot on whatever they're attacking, which
+                is often another monster. On an easy <a href="/farms/">farm</a>,
+                the Efreet dies before they get to it. Pick a farm where
+                monsters survive for a while, and turn off Automatic Farm Map
+                Increase so you stay there.
+              </p>
+            </Step>
+            <Step
+              title="Summon an Efreet"
+              pictures={[
+                {
+                  name: "efreet-appears",
+                  size: map,
+                  alt: "A red Efreet next to the raiders on a farm map",
+                  caption: "An Efreet on a farm.",
+                },
+              ]}
             >
-              The Efreet comes to your raiders on its own.
-            </Screenshot>
-          }
-        >
-          <p>
-            Use <ItemLink id="SummonEfreet" />. You can use it again after 10
-            minutes. Without it, an Efreet has a 15% chance to appear every five
-            minutes while you farm. It leaves after five minutes.
-          </p>
-        </Step>
-        <Step
-          title="Keep fighting until it's charmed"
-          pictures={
-            <>
-              <Screenshot
-                name="efreet-charmed"
-                size={[600, 330]}
-                alt="Pink hearts above the charmed Efreet"
-              >
-                Hearts rise when the Efreet is charmed.
-              </Screenshot>
-              <Screenshot
-                name="efreet-strengthens"
-                size={[600, 330]}
-                alt="The charmed Efreet next to a Mage who glows blue"
-              >
-                The raiders with a blue glow just got its bonus.
-              </Screenshot>
-            </>
-          }
-        >
-          <p>
-            The charm lasts {items.SkillbookCharmingShot.options.buffDuration}{" "}
-            seconds. The quest is complete as soon as the Efreet strengthens a
-            raider next to it. If it dies or leaves first, try again with the
-            next one.
-          </p>
-        </Step>
-      </ol>
-      <h2>Rewards</h2>
-      <p>
-        The quest itself gives no reward. The{" "}
-        <Link
-          plain
-          page={get("Items", "SummonEfreet")}
-          label="bonus from the Efreet"
-        />{" "}
-        stays on your raiders for 30 minutes.
-      </p>
+              <p>
+                Use <ItemLink id="SummonEfreet" />, which has a 10-minute
+                cooldown. If you don't have one, just keep farming. Every five
+                minutes, there's a 15% chance that an Efreet shows up. It leaves
+                after five minutes.
+              </p>
+            </Step>
+            <Step
+              title="Charm it"
+              pictures={[
+                {
+                  name: "efreet-charmed",
+                  size: map,
+                  alt: "Pink hearts above the charmed Efreet",
+                  caption: "Hearts appear when the Efreet is charmed.",
+                },
+                {
+                  name: "efreet-strengthens",
+                  size: map,
+                  alt: "The charmed Efreet next to raiders who glow blue",
+                  caption: "Raiders glow blue when they get the buff.",
+                },
+              ]}
+            >
+              <p>
+                Keep fighting until an Archer charms the Efreet. It then stays
+                on your side for{" "}
+                {items.SkillbookCharmingShot.options.buffDuration} seconds. As
+                soon as it buffs one of your raiders, the quest is done. If it
+                dies or leaves first, try again with the next one.
+              </p>
+            </Step>
+          </ol>
+        </section>
+      </div>
     </>
   );
 }
