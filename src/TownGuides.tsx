@@ -3,7 +3,7 @@ import { fmt } from "./rules.ts";
 import { ResourceName } from "./ResourceCost";
 import { numericColumn, Table } from "./Table";
 import { churchUpgrades, smithIncome, taxes } from "./townIncome.ts";
-import { Link } from "./ui";
+import { Icon, Link } from "./ui";
 
 const townHall = <Link plain page={get("Buildings", "TownHall")} />;
 const sum = (list: readonly number[]) => list.reduce((a, b) => a + b, 0);
@@ -30,7 +30,10 @@ export function Taxes() {
           <tr key={id}>
             <th scope="row">
               {id === "RedChurch" ? (
-                "Red Church (up to six)"
+                <span className="entityLink">
+                  <Icon id="town-SmallRedChurch" />
+                  Red Church (up to six)
+                </span>
               ) : (
                 <Link page={get("Buildings", id)} />
               )}
@@ -57,7 +60,7 @@ const churchEffects: Record<string, React.ReactNode> = {
   Offertory: (
     <>
       Each heal has a 10% chance per level to bring in 0.5 gold per level. You
-      get it with your next taxes, so you need a {townHall}. Each church holds
+      get it with your next taxes, so you need a {townHall}. The Cathedral holds
       up to 300 gold until then, or 375 at tier 4.
     </>
   ),

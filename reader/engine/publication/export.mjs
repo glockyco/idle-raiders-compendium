@@ -560,9 +560,12 @@ const smiths = town.smiths.map(({ id, name, description, cost, max }) => ({
   max,
 }));
 for (const [name, { rect: v, imageUrl }] of Object.entries(town.art)) {
+  // The Cathedral's building plan is called BuildingPlanRedChurch.
   const id =
-    town.buildings.find((b) => b.name === name)?.id.slice(12) ??
-    name.replaceAll(" ", "");
+    name === "Red Church"
+      ? "SmallRedChurch"
+      : (town.buildings.find((b) => b.name === name)?.id.slice(12) ??
+        name.replaceAll(" ", ""));
   const sheet = entries.get("web/" + imageUrl);
   assert(sheet, name);
   await sharp(sheet)

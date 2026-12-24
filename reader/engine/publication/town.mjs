@@ -61,6 +61,7 @@ const records = await inspect((p) =>
         ...new Set([
           ...buildings.map((t) => t.name),
           "Armory",
+          "Red Church",
           "Red Church Cathedral",
           "War Tent",
           "Armor Forge",
