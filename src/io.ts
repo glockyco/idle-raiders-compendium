@@ -29,11 +29,14 @@ import {
   type Stock,
 } from "./rules.ts";
 import { builds } from "./build-versions.ts";
+import { keepKnownParty, keepKnownStock } from "./keepKnown.ts";
 import lz from "lz-string";
 export type Plan = {
   originalVersion?: string;
   party: Party;
   loadouts: Record<string, Party>;
+  // Names of things this version doesn't have.
+  skipped?: string[];
 };
 export type Entry = Plan & {
   savedAt?: number;
@@ -83,6 +86,7 @@ function unpack(
   tuple: unknown[],
   compact: boolean,
   { keys, resolve }: BuildTable,
+  removed: Set<string>,
 ) {
   const [values, actors, mercs, ai, kits, tower] = tuple;
   check(
@@ -94,7 +98,7 @@ function unpack(
       values.length === keys.length &&
       Array.isArray(actors),
   );
-  return project({
+  const party = {
     ...Object.fromEntries(keys.map((k, i) => [k, values[i]])),
     roster: actors.map(([role, gear, skills, variants]) => ({
       role,
@@ -106,6 +110,7 @@ function unpack(
         if (!Array.isArray(v?.enchants) || v.enchants.length < 2) return v;
         check(v.enchants.length <= 32, "Too many legacy enchantments");
         const id = compact ? resolve(skills[i]) : skills[i];
+        if (!Object.hasOwn(items, id)) return v;
         for (const enchant of v.enchants)
           variant(id, { options: {}, enchants: [enchant] });
         return { ...v, enchants: v.enchants.slice(-1) };
@@ -115,7 +120,8 @@ function unpack(
     ai,
     kits,
     towerPieces: tower?.map(resolve),
-  } as Party);
+  } as Party;
+  return project(keepKnownParty(party, removed));
 }
 export function syncTower(plan: Plan, stock: Stock): Plan {
   return {
@@ -173,18 +179,22 @@ export function decode(text: string): Plan {
   );
   const table = builds.forVersion(version);
   check(Array.isArray(list) && list.length <= targets.length);
-  const loadouts: Record<string, Party> = {};
+  const loadouts: Record<string, Party> = {},
+    removed = new Set<string>();
   for (const [k, p] of list) {
-    check(
-      typeof k === "string" && targets.includes(k),
-      "Raid or boss assignment no longer available: " + String(k).slice(0, 100),
-    );
+    check(typeof k === "string", "Invalid raid assignment");
+    if (!targets.includes(k)) {
+      removed.add("Loadout for " + pretty(k.slice(0, 80)));
+      continue;
+    }
     check(!Object.hasOwn(loadouts, k), "Repeated raid assignment");
-    loadouts[k] = unpack(p, format === 2, table);
+    loadouts[k] = unpack(p, format === 2, table, removed);
   }
+  const active = unpack(party, format === 2, table, removed);
   return {
-    party: unpack(party, format === 2, table),
+    party: active,
     loadouts,
+    ...(removed.size && { skipped: [...removed] }),
     ...(version === data.version ? {} : { originalVersion: version }),
   };
 }
@@ -569,7 +579,9 @@ export function backup(entry: Entry) {
 }
 export function restore(text: string) {
   check(text.length <= 2100000, "Backup is too large");
-  const { format, build, stock, snapshot } = JSON.parse(text);
+  const { format, build, stock: stored, snapshot } = JSON.parse(text);
+  let stock = stored;
+  const removed = new Set<string>();
   check(
     typeof build === "string" &&
       (stock === undefined ||
@@ -578,6 +590,12 @@ export function restore(text: string) {
   );
   check(format === "IR-local-1" && typeof snapshot === "boolean");
   if (stock) {
+    for (const table of [stock.counts, stock.enchanted])
+      check(
+        table && typeof table === "object" && !Array.isArray(table),
+        "Invalid inventory",
+      );
+    stock = keepKnownStock(stock, removed);
     checkArtifacts(stock.pendingArtifacts);
     if (stock.progress !== undefined)
       stock.progress = restoreProgress(stock.progress);
@@ -608,11 +626,6 @@ export function restore(text: string) {
     check(
       [stock.gold, stock.wisdom].every((n) => Number.isFinite(n) && n >= 0),
     );
-    for (const table of [stock.counts, stock.enchanted])
-      check(
-        table && typeof table === "object" && !Array.isArray(table),
-        "Invalid inventory",
-      );
     validateDropCopies(stock);
     validateExtractionStock(stock);
     const totals = new Map<string, number>();
@@ -660,5 +673,12 @@ export function restore(text: string) {
     );
   }
   const plan = decode(build);
-  return { ...plan, ...(stock ? syncTower(plan, stock) : {}), stock, snapshot };
+  for (const name of plan.skipped ?? []) removed.add(name);
+  return {
+    ...plan,
+    ...(stock ? syncTower(plan, stock) : {}),
+    ...(removed.size && { skipped: [...removed] }),
+    stock,
+    snapshot,
+  };
 }

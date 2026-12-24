@@ -1,3 +1,4 @@
+import { leftOut } from "./keepKnown.ts";
 import { useState } from "react";
 import { get } from "./index.ts";
 import { type Entry, supportsBuild } from "./io.ts";
@@ -223,6 +224,7 @@ export function SaveLibrary({
                   </small>
                 </div>
               )}
+              {!!e.skipped?.length && <p>{leftOut(e.skipped)}</p>}
               {!supported && (
                 <p>This version can’t open or export this copy.</p>
               )}

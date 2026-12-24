@@ -7,6 +7,7 @@ import {
   readDraft,
   type Draft,
 } from "./draftStorage.ts";
+import { leftOut } from "./keepKnown.ts";
 import { library, LibraryBlocked, type LibraryRead } from "./library.ts";
 export function revision(v?: string) {
   return v && v !== data.version
@@ -24,6 +25,7 @@ export function sharedBuild(notify: (message: string) => void) {
     const stores = browserStores();
     notify(
       revision(plan.originalVersion) +
+        leftOut(plan.skipped ?? []) +
         "Shared build opened as a temporary copy." +
         (stores && hasOwnDraft(stores)
           ? " Your own draft is still there when you open the planner in a new tab."
@@ -100,7 +102,11 @@ export function useLibrary(
         try {
           const stores = browserStores();
           draft = stores && readDraft(stores);
-          if (draft) notify(revision(draft.session.originalVersion));
+          if (draft)
+            notify(
+              revision(draft.session.originalVersion) +
+                leftOut(draft.skipped ?? []),
+            );
         } catch {
           notify("Couldn’t reopen your last draft, so this is a new party.");
         }

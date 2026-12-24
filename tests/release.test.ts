@@ -726,7 +726,9 @@ test("private backups reject inconsistent copy counts and invalid enchantments",
   input.stock.enchanted[id] = 2;
   assert.throws(() => restore(JSON.stringify(input)), /copies/);
   input.stock.enchanted = { [id + "/not-an-enchantment"]: 2 };
-  assert.throws(() => restore(JSON.stringify(input)), /enchantment/);
+  assert.deepEqual(restore(JSON.stringify(input)).stock!.enchanted, {
+    [id]: 2,
+  });
   assert.throws(() => restore(" ".repeat(2100001)), /large/);
   assert.throws(() => decode(" ".repeat(250001)), /large/);
 });
@@ -1124,12 +1126,10 @@ test("Old links use the writer's slot and setting order even after a catalog cha
     keys: ["wair", "level"],
     ids: ["", "New", "Sword"],
   };
-  const tables = buildVersions(
-    [original, replacement],
-    "next",
-    { New: true, Sword: true },
-    { level: 0, wair: 0 },
-  );
+  const tables = buildVersions([original, replacement], "next", {
+    level: 0,
+    wair: 0,
+  });
   const a = tables.forVersion("first"),
     b = tables.forVersion("next");
   assert.equal(a.resolve(1), "Sword");
@@ -1138,11 +1138,11 @@ test("Old links use the writer's slot and setting order even after a catalog cha
   assert.equal(a.code("Sword"), 1);
   assert.equal(a.keys[0], "level");
   assert.equal(b.keys[0], "wair");
-  assert.throws(() => a.resolve(2), /no longer available: Removed/);
+  assert.equal(a.resolve(2), "Removed");
   assert.throws(() => a.code("New"), /absent/);
   assert.throws(() => tables.forVersion("future"));
   assert.throws(
-    () => buildVersions([original, original, replacement], "next", {}, {}),
+    () => buildVersions([original, original, replacement], "next", {}),
     /Repeated/,
   );
 });

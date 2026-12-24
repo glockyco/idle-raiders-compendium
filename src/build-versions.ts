@@ -1,5 +1,5 @@
 import initial from "./build-index.json" with { type: "json" };
-import { check, data, fields, items } from "./rules.ts";
+import { check, data, fields } from "./rules.ts";
 
 type Layout = { versions: string[]; ids: string[]; keys: string[] };
 // Append one layout for each future group of compatible releases. A
@@ -7,7 +7,6 @@ type Layout = { versions: string[]; ids: string[]; keys: string[] };
 export function buildVersions(
   layouts: Layout[],
   current: string,
-  catalog: object,
   settings: object,
 ) {
   const tables = new Map<string, ReturnType<typeof table>>();
@@ -30,12 +29,7 @@ export function buildVersions(
           Number.isSafeInteger(n) && n >= 0 && n < ids.length,
           "Unknown catalog id",
         );
-        const id = ids[n];
-        check(
-          !id || Object.hasOwn(catalog, id),
-          "Item no longer available: " + id,
-        );
-        return id;
+        return ids[n];
       },
     };
   }
@@ -68,4 +62,4 @@ export function buildVersions(
   }
   throw Error("No build table for " + current);
 }
-export const builds = buildVersions([initial], data.version, items, fields);
+export const builds = buildVersions([initial], data.version, fields);

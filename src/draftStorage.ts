@@ -7,7 +7,11 @@ type Stored = Pick<
   Session,
   "owned" | "entryId" | "inventorySource" | "shared"
 > & { dirty: boolean; backup: string };
-export type Draft = { session: Session; dirty: boolean };
+export type Draft = {
+  session: Session;
+  dirty: boolean;
+  skipped?: string[];
+};
 
 export function packDraft({ session, dirty }: Draft) {
   const { party, loadouts, stock, owned, entryId, inventorySource, shared } =
@@ -34,8 +38,9 @@ export function packDraft({ session, dirty }: Draft) {
 // the page on every visit.
 export function unpackDraft(text: string): Draft {
   const { backup, dirty, owned, ...source } = JSON.parse(text) as Stored;
-  const { party, loadouts, stock, originalVersion } = restore(backup);
+  const { party, loadouts, stock, originalVersion, skipped } = restore(backup);
   return {
+    skipped,
     dirty: !!dirty,
     session: {
       ...source,
