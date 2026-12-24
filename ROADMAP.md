@@ -13,23 +13,22 @@ The developer announced 2.2 for the end of 2026, as a patch with player suggesti
 
 ## Next
 
-3. **Compare a party with a fight.** Let players choose a raid boss in the planner and show whether each raider survives its [hardest hit](src/fightNumbers.ts) after damage reduction. The planner can't predict damage per second, so point to the Combat Meter for that.
-4. **Show parties that players used.** Put them under "What players recommend" on the raid pages, with level and WAIR and a link that opens the party in the planner. Leave out names.
+3. **Show parties that players used.** Put them under "What players recommend" on the raid pages, with level and WAIR and a link that opens the party in the planner. Leave out names.
 
 ## When 2.3 is announced
 
 The developer plans a large change to combat for 2.3 and starts its polls and test build in the new year. Until then, don't spend time on work that depends on how fights play out.
 
-5. **Review everything about combat.** Compare skills, roles, bosses and Boss Enrage with the test build, record the fight numbers again and check every tip in the [boss sections](src/BossGuide.tsx).
-6. **Explain more bosses.** Icy Caverns, Sarkophagus and Pharao come first.
-7. **Decide whether to predict fights.** Two trials didn't match real fights well enough to base advice on. Try again only if the new combat code makes it easier.
+4. **Review everything about combat.** Compare skills, roles, bosses and Boss Enrage with the test build, record the fight numbers again and check every tip in the [boss sections](src/BossGuide.tsx).
+5. **Explain more bosses.** Icy Caverns, Sarkophagus and Pharao come first.
+6. **Decide whether to predict fights.** Two trials didn't match real fights well enough to base advice on. Try again only if the new combat code makes it easier.
 
 ## Later
 
-8. **Decide on a guide for resets and purchases.** The pages for the [town](src/TownGuides.tsx), WAIR and Ancient Wisdom give the costs and gains. Recommend an order only if calculations support one, and otherwise show the comparison.
-9. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
-10. **Check the planner against the game in every extraction.** This includes WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
-11. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
+7. **Decide on a guide for resets and purchases.** The pages for the [town](src/TownGuides.tsx), WAIR and Ancient Wisdom give the costs and gains. Recommend an order only if calculations support one, and otherwise show the comparison.
+8. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
+9. **Check the planner against the game in every extraction.** This includes WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
+10. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
 
 ## Not planned
 

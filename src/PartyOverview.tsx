@@ -1,3 +1,4 @@
+import { FightCheck } from "./FightCheck";
 import { GameWindow } from "./GameWindow";
 import { PartyImpact } from "./PartyImpact";
 import { moveFocus } from "./keyboard";
@@ -450,6 +451,7 @@ export function PartyOverview() {
             <p>No set pieces equipped.</p>
           )}
         </section>
+        <FightCheck />
       </GameWindow>
       <p className="muted">
         {town ? "Town" : "Raid"} stats after reload. Conditional effects and

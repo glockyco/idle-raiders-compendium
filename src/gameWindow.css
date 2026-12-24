@@ -117,7 +117,7 @@
     inset -1px -1px #fff1;
 }
 /* The window is the frame, so its sections don't draw another one. */
-.wideWindow > section,
+.wideWindow > section:not(.partySets),
 .wideWindow > .editor > section:first-child {
   margin: 0;
   padding: 0;

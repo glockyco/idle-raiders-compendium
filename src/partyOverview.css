@@ -352,3 +352,29 @@
     width: 10.96rem;
   }
 }
+.fightCheck {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.6rem;
+}
+.fightCheck label {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 26rem;
+}
+.fightCheck > * {
+  min-width: 0;
+}
+.fightCheck select {
+  width: 100%;
+  min-width: 0;
+}
+.fightCheck th .entityLink {
+  white-space: nowrap;
+}
+.fightCheck td b {
+  color: #fff;
+}
+.fightCheck td .fallen {
+  color: #ff8a70;
+}
