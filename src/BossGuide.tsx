@@ -18,6 +18,7 @@ type Guide = {
   picture: [name: string, alt: string, caption: string];
   meter: { title: string; rows: Row[]; note: ReactNode };
   tips: Tip[];
+  players: ReactNode[];
 };
 
 const Skill = ({ id, label }: { id: string; label: string }) => (
@@ -46,21 +47,52 @@ const beforeEnrage = (damage: number, who = "him") => (
 );
 const raiders = ["ui-Warrior", "ui-priest", "ui-archer", "ui-mage"];
 
-const groupTaunt = (enemies: string): Tip => ({
-  icon: <Icon id="ai-GroupTauntUpgrade" />,
-  title: "Share the hits",
+const taunt = <Skill id="TauntActive" label="Taunt" />;
+const bulwark = <Skill id="Bulwark" label="Bulwark" />;
+const wearBulwark: Tip = {
+  icon: book("Bulwark"),
+  title: "Protect your tank with Bulwark",
   text: (
     <>
-      Give all three Warriors <Skill id="TauntActive" label="Taunt" /> and
-      activate <Upgrade id="GroupTauntUpgrade" />. Each Warrior then takes one
-      of the {enemies}.
+      {bulwark} lowers the damage your tank takes by 75% for 10 seconds.{" "}
+      <Link
+        plain
+        page={get("Recipes", "EnchantmentBlessing")}
+        label="Blessing"
+      />{" "}
+      makes that 15 seconds.
     </>
   ),
-});
+};
+// What players recommend comes from guides, Steam and Discord. It isn't
+// checked in the game, so the page shows it under its own heading.
+const oneTank = (
+  <>
+    Use one tank and let the other two Warriors deal damage or buff the party.
+    Give the tank two or three Bulwarks and some combat speed, so that one of
+    them is always active. Then turn off the{" "}
+    <Link
+      plain
+      page={get("Raider Upgrades", "BulwarkUpgrade")}
+      label="Bulwark upgrade"
+    />
+    , because it makes him wait.
+  </>
+);
+const hits = (rows: [id: string, label: string, value: number][]): Row[] => {
+  const most = Math.max(...rows.map(([, , value]) => value));
+  return rows.map(([id, label, value]) => ({
+    label,
+    icons: ["enemy-" + id],
+    value,
+    tone: value === most ? "bad" : undefined,
+  }));
+};
 
-// The numbers come from reader/engine/boss-fights.mjs, which records these
-// fights in the running game. The damage a party needs killed the boss before
-// 5:00 in every recording. Damage on raiders is before damage reduction.
+// The damage a party needs comes from reader/engine/boss-fights.mjs, which
+// records these fights in the running game. It killed the boss before 5:00 in
+// every recording. For Frozen Coast, it is the enemies' HP divided by 300
+// seconds. Hits are before damage reduction.
 const anubis: Guide = {
   title: "Anubis",
   lead: "About every three seconds, Anubis heals 5,000 HP for each raider, mercenary and summon in the fight. If your party deals less damage than that, he never dies.",
@@ -105,6 +137,17 @@ const anubis: Guide = {
       text: "Weighing of the Heart can take 90% of a raider's HP. The next Life Steal AOE deals 1,500 damage to everyone and can kill that raider.",
     },
   ],
+  players: [
+    <>
+      Get more levels and WAIRs first. Most players who are stuck here don't
+      deal enough damage yet.
+    </>,
+    <>
+      Bring fewer raiders. One player won at WAIR 6 with a single strong Warrior
+      who had two Mighty Blows, Primal Rage and Blood Lust, while everyone else
+      was dead.
+    </>,
+  ],
 };
 const zombie: Guide = {
   title: "the Zombie Boss",
@@ -125,16 +168,16 @@ const zombie: Guide = {
   tips: [
     {
       icon: book("ChallengingCry"),
-      title: "Keep the zombies on your Warriors",
+      title: "Keep the zombies on your tank",
       text: (
         <>
-          With one Taunt, about a third of their hits land on Priests, Archers
-          and Mages. Add <Skill id="ChallengingCry" label="Challenging Cry" />,
-          or use Taunt on all three Warriors with{" "}
-          <Upgrade id="GroupTauntUpgrade" />, and almost none do.
+          {taunt} only pulls one enemy at a time.{" "}
+          <Skill id="ChallengingCry" label="Challenging Cry" /> makes all
+          enemies near your Warrior attack him.
         </>
       ),
     },
+    wearBulwark,
     {
       icon: <Icon id="ui-Warrior" />,
       title: "Bring a Warrior who survives 4,500 damage",
@@ -145,6 +188,14 @@ const zombie: Guide = {
         </>
       ),
     },
+  ],
+  players: [
+    oneTank,
+    <>
+      Kill the zombies quickly with{" "}
+      <Skill id="HailOfArrows" label="Hail of Arrows" /> or{" "}
+      <Skill id="ExplosionArrow" label="Explosion Arrow" />.
+    </>,
   ],
 };
 const vampire: Guide = {
@@ -158,12 +209,11 @@ const vampire: Guide = {
   meter: {
     title: "Damage per second you need",
     rows: [
-      { label: "No Calming Shot", value: 4250, tone: "bad" },
       {
-        label: "2 Calming Shots, Remove Buffs",
-        icons: ["SkillbookCalmingShot", "ai-RemoveBuffsActive"],
-        value: 3750,
-        tone: "good",
+        label: "Without Calming Shot",
+        icons: ["enemy-vampireboss"],
+        value: 4250,
+        tone: "bad",
       },
     ],
     note: meterHint,
@@ -185,43 +235,27 @@ const vampire: Guide = {
       text: (
         <>
           With <Upgrade id="RemoveBuffsActive" />, Archers save the shot for
-          Suck Blood. Without it, they shoot too early and it hardly helps.
+          Suck Blood.
         </>
       ),
     },
   ],
+  players: [<>Give your Archers four Calming Shots in total.</>],
 };
 const werewolf: Guide = {
   title: "the Werewolf Boss",
-  lead: "The Werewolf Boss deals more than 9,000 damage per second to the raider he attacks. Every 20 seconds, he leaves your Warrior and attacks a Priest, Archer or Mage.",
+  lead: "The Werewolf Boss deals more than 9,000 damage per second to the raider he attacks. Every 20 seconds, he leaves your tank and attacks a Priest, Archer or Mage.",
   picture: [
     "boss-werewolf",
     "The Werewolf Boss fights three Warriors while the other raiders stand behind them",
     "The Werewolf Boss, back on the Warriors.",
   ],
   meter: {
-    title: "Damage per second on a weaker raider",
+    title: "Damage per second you need",
     rows: [
-      {
-        label: "1 Taunt",
-        icons: ["SkillbookTauntActive"],
-        value: 2700,
-        tone: "bad",
-      },
-      {
-        label: "2 Taunts, Group Taunt",
-        icons: ["SkillbookTauntActive", "ai-GroupTauntUpgrade"],
-        value: 200,
-        tone: "good",
-      },
-      {
-        label: "Taunt and Saving Throw",
-        icons: ["SkillbookTauntActive", "SkillbookSavingThrow"],
-        value: 150,
-        tone: "good",
-      },
+      { label: "Werewolf Boss", icons: ["enemy-werewolfboss"], value: 2400 },
     ],
-    note: beforeEnrage(2400),
+    note: meterHint,
   },
   tips: [
     {
@@ -229,144 +263,111 @@ const werewolf: Guide = {
       title: "Pull him back right away",
       text: (
         <>
-          Give a second Warrior <Skill id="SavingThrow" label="Saving Throw" />.
-          He pulls the werewolf off your weaker raiders and stuns him for 5
-          seconds.
+          Give your tank <Skill id="SavingThrow" label="Saving Throw" /> as well
+          as {taunt}. When the werewolf attacks a weaker raider, your tank pulls
+          him back and stuns him for 5 seconds.
         </>
       ),
     },
-    {
-      icon: <Icon id="ai-GroupTauntUpgrade" />,
-      title: "Or use two Taunts",
-      text: (
-        <>
-          With <Upgrade id="GroupTauntUpgrade" />, two Warriors with{" "}
-          <Skill id="TauntActive" label="Taunt" /> work just as well. Without
-          the upgrade, a second Taunt doesn't help.
-        </>
-      ),
-    },
+    wearBulwark,
   ],
-};
-const oxen: Guide = {
-  title: "the three oxen",
-  lead: "All three oxen fight you at the same time. With only one Taunt, they all attack the same Warrior and deal about 1,000 damage per second to him.",
-  picture: [
-    "boss-oxen",
-    "Three oxen stand side by side and fight the Warriors",
-    "Ox 1, 2 and 3 in Frozen Coast.",
-  ],
-  meter: {
-    title: "Damage per second on one Warrior",
-    rows: [
-      {
-        label: "1 Taunt",
-        icons: ["SkillbookTauntActive"],
-        value: 1000,
-        tone: "bad",
-      },
-      {
-        label: "3 Taunts, Group Taunt",
-        icons: ["SkillbookTauntActive", "ai-GroupTauntUpgrade"],
-        value: 500,
-        tone: "good",
-      },
-    ],
-    note: beforeEnrage(230, "all three"),
-  },
-  tips: [
-    groupTaunt("oxen"),
-    {
-      icon: <Icon id="enemy-ox3" />,
-      title: "Ox 3 is the most dangerous",
-      text: "He deals 1,000 damage per hit. Ox 2 deals 700 and sometimes attacks twice in a row. Ox 1 deals 400, but he can hit everyone near his target for 540 more.",
-    },
-  ],
-};
-const wolfmen: Guide = {
-  title: "the three wolfmen",
-  lead: "All three wolfmen fight you at the same time. With only one Taunt, all three can end up on the same Warrior and deal up to 780 damage per second to him.",
-  picture: [
-    "boss-wolfmen",
-    "Three wolfmen with long spears attack the Warriors",
-    "Wolfman 1, 2 and 3 in Frozen Coast.",
-  ],
-  meter: {
-    title: "Highest damage per second on one Warrior",
-    rows: [
-      {
-        label: "1 Taunt",
-        icons: ["SkillbookTauntActive"],
-        value: 780,
-        tone: "bad",
-      },
-      {
-        label: "3 Taunts, Group Taunt",
-        icons: ["SkillbookTauntActive", "ai-GroupTauntUpgrade"],
-        value: 480,
-        tone: "good",
-      },
-    ],
-    note: beforeEnrage(180, "all three"),
-  },
-  tips: [
-    groupTaunt("wolfmen"),
-    {
-      icon: <Icon id="enemy-wolfman3" />,
-      title: "Wolfman 3 is the most dangerous",
-      text: "He deals 850 damage per hit and sometimes attacks twice in a row. The other two deal 400, but they can hit everyone near their target for 540 more.",
-    },
-  ],
+  players: [oneTank],
 };
 const lizards: Guide = {
   title: "the three lizards",
-  lead: "All three lizards fight you at the same time. With only one Taunt, one of them often gets past your Warriors and attacks a Priest, Archer or Mage.",
+  lead: "All three lizards fight you at the same time. Lizard 3 hits the hardest.",
   picture: [
     "boss-lizards",
     "Three lizards with a spear, a shield and a bow fight the party",
     "Lizard 1, 2 and 3 in Frozen Coast.",
   ],
   meter: {
-    title: "Highest damage per second on a weaker raider",
-    rows: [
-      {
-        label: "1 Taunt",
-        icons: ["SkillbookTauntActive"],
-        value: 340,
-        tone: "bad",
-      },
-      {
-        label: "3 Taunts, Group Taunt",
-        icons: ["SkillbookTauntActive", "ai-GroupTauntUpgrade"],
-        value: 50,
-        tone: "good",
-      },
-    ],
+    title: "Damage per hit",
+    rows: hits([
+      ["lizard1", "Lizard 1", 200],
+      ["lizard2", "Lizard 2", 200],
+      ["lizard3", "Lizard 3", 900],
+    ]),
     note: beforeEnrage(110, "all three"),
   },
   tips: [
-    groupTaunt("lizards"),
     {
-      icon: <Icon id="enemy-lizard3" />,
-      title: "Lizard 3 is the most dangerous",
-      text: "He deals 900 damage per hit. The other two deal 200, but Lizard 1 can hit everyone near his target for 270 more and Lizard 2 shoots at several raiders at once.",
+      icon: <Icon id="enemy-lizard1" />,
+      title: "Watch out for their other attacks",
+      text: "Lizard 1 can hit everyone near his target for 270 more. Lizard 2 shoots at several raiders at once.",
     },
+    wearBulwark,
   ],
+  players: [oneTank],
+};
+const wolfmen: Guide = {
+  title: "the three wolfmen",
+  lead: "All three wolfmen fight you at the same time. Wolfman 3 hits the hardest.",
+  picture: [
+    "boss-wolfmen",
+    "Three wolfmen with long spears attack the Warriors",
+    "Wolfman 1, 2 and 3 in Frozen Coast.",
+  ],
+  meter: {
+    title: "Damage per hit",
+    rows: hits([
+      ["wolfman1", "Wolfman 1", 400],
+      ["wolfman2", "Wolfman 2", 400],
+      ["wolfman3", "Wolfman 3", 850],
+    ]),
+    note: beforeEnrage(180, "all three"),
+  },
+  tips: [
+    {
+      icon: <Icon id="enemy-wolfman1" />,
+      title: "Watch out for their other attacks",
+      text: "Wolfman 1 and 2 can hit everyone near their target for 540 more. Wolfman 3 sometimes attacks twice in a row.",
+    },
+    wearBulwark,
+  ],
+  players: [oneTank],
+};
+const oxen: Guide = {
+  title: "the three oxen",
+  lead: "All three oxen fight you at the same time. Ox 3 hits the hardest.",
+  picture: [
+    "boss-oxen",
+    "Three oxen stand side by side and fight the Warriors",
+    "Ox 1, 2 and 3 in Frozen Coast.",
+  ],
+  meter: {
+    title: "Damage per hit",
+    rows: hits([
+      ["ox1", "Ox 1", 400],
+      ["ox2", "Ox 2", 700],
+      ["ox3", "Ox 3", 1000],
+    ]),
+    note: beforeEnrage(230, "all three"),
+  },
+  tips: [
+    {
+      icon: <Icon id="enemy-ox1" />,
+      title: "Watch out for their other attacks",
+      text: "Ox 1 can hit everyone near his target for 540 more. Ox 2 sometimes attacks twice in a row.",
+    },
+    wearBulwark,
+  ],
+  players: [oneTank],
 };
 const guides: Record<string, Guide> = {
   lizard1: lizards,
   lizard2: lizards,
   lizard3: lizards,
-  anubis,
-  zombieboss: zombie,
-  vampireboss: vampire,
-  werewolfboss: werewolf,
-  ox1: oxen,
-  ox2: oxen,
-  ox3: oxen,
   wolfman1: wolfmen,
   wolfman2: wolfmen,
   wolfman3: wolfmen,
+  ox1: oxen,
+  ox2: oxen,
+  ox3: oxen,
+  zombieboss: zombie,
+  vampireboss: vampire,
+  werewolfboss: werewolf,
+  anubis,
 };
 
 // Looks like the game's Combat Meter, where players read their own numbers.
@@ -429,6 +430,21 @@ export function BossGuide({ type }: { type: string }) {
           </li>
         ))}
       </ul>
+      <section className="bossPlayers">
+        <h3>What players recommend</h3>
+        <ul>
+          {guide.players.map((text, i) => (
+            <li key={i}>{text}</li>
+          ))}
+        </ul>
+        <p>
+          Something wrong or missing?{" "}
+          <a href="https://github.com/glockyco/idle-raiders-compendium/issues">
+            Tell us on GitHub
+          </a>
+          .
+        </p>
+      </section>
     </div>
   );
 }

@@ -8,29 +8,20 @@ import { party, prepare } from "./staging.js";
 // their skills. Nobody dies, so every recording shows the same fight. Pass a
 // part of a name to record only those fights.
 const taunt = "SkillbookTauntActive",
-  cry = "SkillbookChallengingCry",
-  save = "SkillbookSavingThrow",
-  shots = { Archer: ["SkillbookCalmingShot"] },
-  blow = ["SkillbookMightyBlowLevel1"],
-  one = { 0: [taunt], 1: blow, 2: blow },
-  all = { Warrior: [taunt] },
-  shared = ["GroupTauntUpgrade"];
-const trio = (kind) => [1, 2, 3].map((n) => kind + n);
+  save = "SkillbookSavingThrow";
 // Finds out whether the boss dies before 5:00 with this damage per second.
 const needs = (name, raid, bosses, damages, setup) =>
   damages.map((damage) => ({ name, raid, bosses, damage, ...setup }));
 // Records who gets hurt, before damage reduction.
-const hurts = (name, raid, bosses, books, upgrades = []) => ({
+const hurts = (name, raid, bosses, books) => ({
   name,
   raid,
   bosses,
   books,
-  upgrades,
   seconds: 200,
 });
 const tomb = "tombofthepharao",
-  castle = "castleOfTheUndying",
-  coast = "winterRaid";
+  castle = "castleOfTheUndying";
 const recordings = [
   ...needs("anubis", tomb, ["anubis"], [20000, 21000, 22000]),
   ...needs("anubis, Brian", tomb, ["anubis"], [22000, 23000], {
@@ -40,44 +31,12 @@ const recordings = [
     mercenaries: ["Necromancer"],
   }),
   ...needs("zombie", castle, ["zombieboss"], [1800, 1900]),
-  hurts("zombie, taunt", castle, ["zombieboss"], { 0: [taunt] }),
-  hurts("zombie, cry", castle, ["zombieboss"], { 0: [taunt, cry] }),
-  hurts("zombie, group taunt", castle, ["zombieboss"], all, shared),
   ...needs("vampire", castle, ["vampireboss"], [4000, 4250]),
-  ...needs("vampire, shots", castle, ["vampireboss"], [3500, 4250], {
-    books: shots,
-  }),
-  ...needs(
-    "vampire, saved shots",
-    castle,
-    ["vampireboss"],
-    [3250, 3500, 3600, 3750],
-    {
-      books: shots,
-      upgrades: ["RemoveBuffsActive"],
-    },
-  ),
   ...needs("werewolf", castle, ["werewolfboss"], [2300, 2400]),
   hurts("werewolf, taunt", castle, ["werewolfboss"], { 0: [taunt] }),
-  hurts("werewolf, 2 taunts", castle, ["werewolfboss"], {
-    0: [taunt],
-    1: [taunt],
+  hurts("werewolf, taunt and saving throw", castle, ["werewolfboss"], {
+    0: [taunt, save],
   }),
-  hurts(
-    "werewolf, 2 taunts, group taunt",
-    castle,
-    ["werewolfboss"],
-    { 0: [taunt], 1: [taunt] },
-    shared,
-  ),
-  hurts("werewolf, saving throw", castle, ["werewolfboss"], {
-    0: [taunt],
-    1: [save],
-  }),
-  ...["ox", "wolfman", "lizard"].flatMap((kind) => [
-    hurts(kind + ", taunt", coast, trio(kind), one),
-    hurts(kind + ", group taunt", coast, trio(kind), all, shared),
-  ]),
 ];
 
 async function record([party, recording]) {
@@ -87,21 +46,12 @@ async function record([party, recording]) {
     damage,
     seconds = 300,
     books = {},
-    upgrades = [],
     mercenaries = [],
   } = recording;
   recruit(
     party.map(([type, , own], i) => [type, [], books[i] ?? books[type] ?? own]),
   );
   const s = lab.scene;
-  for (const name of upgrades) {
-    s.permanentUpgradeSystem.setPoints(1e5);
-    if (
-      !s.aiUpgradeSystem.unlockUpgrade(name) ||
-      !s.aiUpgradeSystem.activateUpgrade(name)
-    )
-      throw Error("Could not activate " + name);
-  }
   const hired = mercenaries.map((id) => {
     const { x, y } = s.raiders[0].creature.getPosition();
     const { def } = s.mercenarySystem.getMercenary(id);

@@ -13,7 +13,7 @@ The developer plans 2.2 before the end of 2026. The site for it was made from th
 
 ## Next
 
-3. **Explain more bosses.** Frozen Coast, Castle of the Undying and Anubis have a section on [how to beat them](src/BossGuide.tsx), with numbers recorded in the game. Add the other bosses that stop players, starting with Icy Caverns, Sarkophagus and Pharao.
+3. **Make the party planner look like the game.** Show equipment, skills and inventory in the same places and slots as the game's windows, like the [Scout Tower](src/ScoutTower.tsx) page. Keep everything the planner can do now.
 4. **Read the main pages as a player.** Rewrite text that is clipped, vague or hard to follow, starting with the pages players ask about most.
 
 ## Advice
@@ -28,7 +28,7 @@ The developer plans 2.2 before the end of 2026. The site for it was made from th
 8. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
 9. **Compare the planner with the game.** Read raider stats from the running game for a range of levels and upgrades, and compare them with the planner's formulas in every extraction. This includes the open check of WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
 10. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
-11. **Make the party planner look like the game.** Show equipment, skills and inventory in the same places and slots as the game's windows, like the [Scout Tower](src/ScoutTower.tsx) page. Keep everything the planner can do now.
+11. **Explain more bosses.** Frozen Coast, Castle of the Undying and Anubis have a section on [how to beat them](src/BossGuide.tsx). Icy Caverns, Sarkophagus and Pharao would be next.
 
 ## Not planned
 

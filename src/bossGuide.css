@@ -116,6 +116,17 @@
 .bossTips h3 {
   font-size: var(--type-body);
 }
+.bossPlayers {
+  margin-top: var(--section-gap);
+}
+.bossPlayers h3 {
+  margin: 0;
+  font-size: var(--type-body);
+}
+.bossPlayers :is(ul, p) {
+  max-width: 76ch;
+  margin-block: var(--row-gap) 0;
+}
 @media (max-width: 860px) {
   .bossFight {
     grid-template-columns: minmax(0, 1fr);
