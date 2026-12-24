@@ -238,7 +238,7 @@ export const fightNumbers = {
   },
   "Bandit Castle Throne Room/raid_banditBoss+raid_banditCrown+raid_banditMage": {
     "need": 209650199,
-    "hit": 3500000,
+    "hit": 10000000,
     "taken": 3372286
   },
   "The rogue penguins/raid_penguinBaby": {
