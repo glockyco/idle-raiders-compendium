@@ -109,7 +109,13 @@ for (const [engine, width] of [
     }
     const input = page.getByRole("combobox").first();
     if (width >= 600) {
-      await page.keyboard.press("/");
+      // React attaches the shortcut shortly after the page becomes ready.
+      const focused = () =>
+        input.evaluate((el) => el === document.activeElement);
+      for (let i = 0; i < 50 && !(await focused()); i++) {
+        await page.keyboard.press("/");
+        await page.waitForTimeout(100);
+      }
       await page.keyboard.type("T10 bosses");
     } else await input.fill("T10 bosses");
     const option = page.getByRole("option").first();
