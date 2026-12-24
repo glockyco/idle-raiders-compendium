@@ -765,7 +765,7 @@ export function skillSummary(i: Item) {
       "× the Archer's damage",
     TauntActive: () => "Makes the Warrior's current target attack the Warrior",
     SavingThrow: () =>
-      `If an enemy targets a Priest, Mage, Archer or mercenary, the Warrior throws an axe that draws its attacks and stuns it for ${o.stunDuration} seconds`,
+      `If an enemy targets a Priest, Mage, Archer or mercenary, the Warrior throws an axe that pulls it back and stuns it for ${o.stunDuration} seconds`,
     CharmingShot: () =>
       `Makes one enemy fight for your party for ${o.buffDuration} seconds. Bosses and training dummies are immune`,
     WarCry: () =>

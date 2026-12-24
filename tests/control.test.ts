@@ -15,7 +15,7 @@ test("Control skills distinguish raid bosses and mercenary targets", () => {
   );
   assert.match(
     skillSummary(items.SkillbookSavingThrow),
-    /Priest, Mage, Archer or mercenary.*draws its attacks.*5 seconds/,
+    /Priest, Mage, Archer or mercenary.*pulls it back.*5 seconds/,
   );
   assert.match(upgradeEffects.SavingThrowUpgrade, /mercenary/);
 });
