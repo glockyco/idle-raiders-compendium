@@ -274,8 +274,9 @@ for (const [engine, width] of [
         await picker.selectOption("none");
         await page.reload();
         await ready();
-        assert.equal(await page.locator(".gearName").count(), 1);
+        // The page applies the filter from its address after it loads.
         await page.locator('.artifactRoutes a[href^="/quests/"]').waitFor();
+        assert.equal(await page.locator(".gearName").count(), 1);
       }
       if (file === "cooldown") {
         await page.locator("main details summary").first().click();
