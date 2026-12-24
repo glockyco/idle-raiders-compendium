@@ -51,10 +51,15 @@ export function costBetween(rule: WisdomRule, from: number, to: number) {
 }
 
 export function rankEffect(rule: WisdomRule, rank: number) {
-  if (rank === 1) return rule.description;
   const e = rule.effects;
-  if (e && e.values[rank - 1] !== undefined)
-    return e.prefix + e.values[rank - 1] + e.suffix;
+  const text =
+    rank === 1
+      ? rule.description
+      : e && e.values[rank - 1] !== undefined
+        ? e.prefix + e.values[rank - 1] + e.suffix
+        : undefined;
+  // The game groups thousands with a point.
+  return text?.replace(/(\d)\.(\d{3})(?=%)/g, "$1,$2");
 }
 
 // Class-specific upgrades. General party bonuses belong in the Wisdom directory.

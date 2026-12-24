@@ -645,6 +645,7 @@ test("Wisdom rank totals use the starting rank and reject invalid ranges", () =>
 
 test("Wisdom effects use the actual game strings up to the last observed rank", () => {
   assert.match(rankEffect(wisdom.PermanentUpgradeItem0, 3)!, /150%/);
+  assert.match(rankEffect(wisdom.PermanentUpgradeItem0, 20)!, / 1,000%/);
   assert.equal(rankEffect(wisdom.PermanentUpgradeItem0, 102), undefined);
   assert.equal(
     Object.values(wisdom).reduce(
