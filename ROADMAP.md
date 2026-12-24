@@ -13,7 +13,7 @@ The developer announced 2.2 for the end of 2026, as a patch with player suggesti
 
 ## Next
 
-3. **Make the party planner look like the game.** First compare its stats with the running game for a few real parties, because players will compare them with the fight numbers. Then show equipment, skills and inventory in the same places and slots as the game's windows, like the [Scout Tower](src/ScoutTower.tsx) page. Keep everything the planner can do now. Compare the party with the numbers of the fight it is planned for.
+3. **Compare a party with a fight.** Let players choose a raid boss in the planner and show whether each raider survives its [hardest hit](src/fightNumbers.ts) after damage reduction. The planner can't predict damage per second, so point to the Combat Meter for that.
 4. **Show parties that players used.** Put them under "What players recommend" on the raid pages, with level and WAIR and a link that opens the party in the planner. Leave out names.
 
 ## When 2.3 is announced

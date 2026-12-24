@@ -2203,7 +2203,7 @@ table:has(.gearName) .linkList a {
   height: 36px;
   margin: 0;
 }
-.partyStrip ~ .editor {
+.partyStrip ~ .gameWindow > .editor {
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 }
 .choices .capacity,
@@ -2277,7 +2277,7 @@ table:has(.gearName) .linkList a {
   }
 }
 @media (max-width: 700px) {
-  .partyStrip ~ .editor {
+  .partyStrip ~ .gameWindow > .editor {
     grid-template-columns: minmax(0, 1fr);
   }
   .partyStrip .roster button {

@@ -1,4 +1,4 @@
-import "./gameWindow.css";
+import { GameWindow } from "./GameWindow";
 import { PartyImpact } from "./PartyImpact";
 import { moveFocus } from "./keyboard";
 import {
@@ -351,8 +351,7 @@ export function PartyOverview() {
           ))}
         </details>
       )}
-      <div className="gameWindow kitWindow">
-        <div className="gameTitle">Equipment and Skills</div>
+      <GameWindow title="Equipment and Skills" className="wideWindow kitWindow">
         <div className="squad" onKeyDown={navigateParty}>
           <div className="squadHead">
             <span>Raider</span>
@@ -451,7 +450,7 @@ export function PartyOverview() {
             <p>No set pieces equipped.</p>
           )}
         </section>
-      </div>
+      </GameWindow>
       <p className="muted">
         {town ? "Town" : "Raid"} stats after reload. Conditional effects and
         enchantments are excluded.

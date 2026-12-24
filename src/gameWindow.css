@@ -28,3 +28,115 @@
     padding-inline: 0.75rem;
   }
 }
+.wideWindow {
+  width: auto;
+}
+.gameTitle:has(button) {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: 0.75rem;
+}
+.gameTitle h2 {
+  margin: 0;
+  font-size: var(--type-body);
+}
+.gameTitle button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 1.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.gameTitle button::before {
+  content: "";
+  width: 0.7rem;
+  height: 1.1rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.gameTitle button:first-child::before {
+  rotate: 180deg;
+}
+.gameTitle button:hover::before {
+  background: #e8e088;
+}
+/* Inside a window, the planner uses the game's colors. */
+.wideWindow {
+  --panel: #0d0a07;
+  --base: #0d0a07;
+  --edge: #3a2a22;
+}
+.wideWindow .stats {
+  background: #0d0a07;
+  border: 2px solid #3a2516;
+  border-radius: 0;
+  padding: 0 0 0.75rem;
+}
+.wideWindow .stats > .between:first-child {
+  min-height: 0;
+  padding: 0.3rem 0.6rem;
+  background: #583020;
+  border-bottom: 1px solid #d0a858;
+  color: #e8e088;
+}
+.wideWindow .stats > :not(.between:first-child) {
+  margin-inline: 0.75rem;
+}
+.wideWindow :is(.stats h4, .editor h3, .choices h2, .rankGroups h2) {
+  color: #d0a858;
+}
+.wideWindow .stats h4 {
+  margin-block: 0.75rem 0;
+  font-size: var(--type-label);
+  text-transform: uppercase;
+}
+.wideWindow .stats .entry {
+  padding-block: 4px;
+  border: 0;
+}
+.wideWindow .slot {
+  background: #1d1512;
+  border-color: #3a2516;
+  border-radius: 0;
+}
+.wideWindow .slot.picked {
+  background: #3b241c;
+  border-color: #d0a858;
+  box-shadow: inset 3px 0 #d0a858;
+}
+.wideWindow .kitStrip button {
+  background: #492c27;
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px #0005,
+    inset -1px -1px #fff1;
+}
+/* The window is the frame, so its sections don't draw another one. */
+.wideWindow > section,
+.wideWindow > .editor > section:first-child {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.raiderClass {
+  margin: 0 0 0.5rem;
+}
+.wideWindow :is(select, input:not([type="checkbox"])) {
+  background-color: #1d1512;
+  border-color: #5a3a28;
+  border-radius: 0;
+}
+.wideWindow :is(.entry, .row, .pickerEmpty) button:not(.gameTitle button) {
+  background-color: #583020;
+  border-color: #a5633f;
+  border-radius: 0;
+}
+.wideWindow .slot button:hover {
+  background: #ffffff14;
+}
