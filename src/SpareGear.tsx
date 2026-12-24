@@ -24,7 +24,7 @@ export function SpareGear() {
       <Screenshot
         name="runesmith"
         size={[885, 451]}
-        phone={[330, 360]}
+        phone={[330, 356]}
         alt="Crafting window with three pieces of gear under Extract Resources"
       >
         Put items under Extract Resources. Below them you see the materials

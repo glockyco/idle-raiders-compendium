@@ -3,10 +3,107 @@ import { join, resolve } from "node:path";
 import sharp from "sharp";
 import { inspect } from "./runtime.js";
 
-// Photographs the game's own windows for the guide pages. The party is made up
-// and the game runs off screen, so nobody's save appears in a picture.
+// Photographs the game for the guide pages. The parties are made up and the
+// game runs off screen, so nobody's save appears in a picture.
+//
+// A picture of a window shows the whole window with its frame, or only a part
+// inside the frame. A frame that is cut off looks like a mistake.
 const out = resolve(process.argv[2]);
 mkdirSync(out, { recursive: true });
+const view = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 };
+const part = (name) => '[data-name="' + name + '"]';
+const box = async (page, name) => {
+  const found = await page
+    .locator(part(name))
+    .first()
+    .boundingBox({ timeout: 5000 });
+  if (!found) throw Error(name + " is not on screen");
+  return found;
+};
+
+async function shoot(page, name, { x, y, width, height }) {
+  // The pointer would highlight what is under it.
+  await page.mouse.move(2, 890);
+  await page.waitForTimeout(900);
+  await save(page, name, { x, y, width, height });
+}
+async function save(page, name, area) {
+  // Windows can stand on half pixels.
+  const clip = Object.fromEntries(
+    Object.entries(area).map(([key, n]) => [key, Math.round(n)]),
+  );
+  await sharp(await page.screenshot({ clip }))
+    .webp({ lossless: true })
+    .toFile(join(out, name + ".webp"));
+  console.log(name, clip.width, clip.height);
+}
+const around = ({ x, y, width, height }, side, top = side, bottom = side) => ({
+  x: x - side,
+  y: y - top,
+  width: width + 2 * side,
+  height: height + top + bottom,
+});
+
+// Only the windows matter, so the map and the rest of the interface go dark.
+const windowsOnly = (page, hidden = []) =>
+  page.addStyleTag({
+    content:
+      ["mainHud", "quest-tracker", "hudFx", "toast:layer", "eventNotifications"]
+        .concat(hidden)
+        .map(part)
+        .concat("#game > canvas", '[data-name^="achievementNotice"]')
+        .join() +
+      "{visibility:hidden!important}body{background:#14121f!important}",
+  });
+
+// Runs in the page. The first raider exists already.
+function prepare() {
+  const s = lab.scene,
+    g = s.gameSystem,
+    l = s.loadout;
+  s.optionsUI.setShowTips(false);
+  s.tips.system.setEnabled(false);
+  // The welcome tour is already on screen.
+  for (const tip of document.querySelectorAll('[data-name="tip-layer"]'))
+    tip.style.display = "none";
+  for (let i = 1; i < 60; i++) g.doLevelUp(true);
+  g.setNumberOfUnlockedEquipmentSlots(4);
+  globalThis.run = (seconds) => {
+    for (let i = 0; i < 60 * seconds; i++) s.sim.advance(1000 / 60);
+  };
+  globalThis.recruit = (party) => {
+    const at = s.raiders[0].creature.getPosition();
+    for (const [type] of party.slice(s.raiders.length)) {
+      s.raiders.push(
+        s.spawnRaider(Math.floor(at.x / 24), Math.floor(at.y / 24), type),
+      );
+      s.partyClasses.push(type);
+    }
+    s.rebuildHudRoster();
+    party.forEach(([, gear, books], i) => {
+      const { creature } = s.raiders[i];
+      gear.forEach((name, slot) => {
+        if (!g.equipItem(creature, l.createItemByName(name), slot, true))
+          throw Error("Could not equip " + name);
+      });
+      books.forEach((name, slot) => {
+        l.addItemToInventory(l.createItemByName(name));
+        l.learnSkillToSlot(creature, name, slot);
+      });
+    });
+  };
+  // The game's own option for the numbers that rise from a fight.
+  globalThis.floatingNumbers = (enabled) => {
+    for (const kind of Object.values(s.combat.combatTexts.kinds))
+      kind.enabled = enabled;
+  };
+  globalThis.farm = async (level) => {
+    s.progressionSystem._maxFarmUnlocked = level;
+    s.farm.deployToFarmLevel(level);
+    await new Promise((done) => setTimeout(done, 1500));
+    s.viewPick(s.activeMapKey);
+  };
+}
 
 const party = [
   [
@@ -72,136 +169,112 @@ const party = [
 
 await inspect(
   async (page) => {
-    const problems = await page.evaluate(async (party) => {
-      const s = lab.scene,
-        g = s.gameSystem,
-        l = s.loadout,
-        problems = [];
-      s.optionsUI.setShowTips(false);
-      s.tips.system.setEnabled(false);
-      // The welcome tour is already on screen.
-      for (const tip of document.querySelectorAll('[data-name="tip-layer"]'))
-        tip.style.display = "none";
-      const at = s.raiders[0].creature.getPosition();
-      for (const [type] of party.slice(1)) {
-        s.raiders.push(
-          s.spawnRaider(Math.floor(at.x / 24), Math.floor(at.y / 24), type),
-        );
-        s.partyClasses.push(type);
-      }
-      s.rebuildHudRoster();
-      for (let i = 1; i < 60; i++) g.doLevelUp(true);
-      g.setNumberOfUnlockedEquipmentSlots(4);
-      party.forEach(([, gear, books], i) => {
-        const { creature } = s.raiders[i];
-        gear.forEach((name, slot) => {
-          if (!g.equipItem(creature, l.createItemByName(name), slot, true))
-            problems.push(name);
-        });
-        books.forEach((name, slot) => {
-          l.addItemToInventory(l.createItemByName(name));
-          l.learnSkillToSlot(creature, name, slot);
-        });
-      });
-      g.setGold(48250);
-      await new Promise((done) => setTimeout(done, 500));
-      s.progressionSystem._maxFarmUnlocked = 9;
-      s.farm.deployToFarmLevel(9);
-      await new Promise((done) => setTimeout(done, 1500));
-      for (let i = 0; i < 60 * 240; i++) s.sim.advance(1000 / 60);
-      return problems;
-    }, party);
-    if (problems.length) throw Error("Could not equip " + problems.join(", "));
-    await page.evaluate(() => lab.scene.viewPick(lab.scene.activeMapKey));
+    await page.evaluate(prepare);
 
-    // Only the windows matter, so the map and the rest of the interface go dark.
-    await page.addStyleTag({
-      content: `
-      #game > canvas, [data-name="mainHud"], [data-name="quest-tracker"],
-      [data-name="raiderSkillViewNode"], [data-name="hudFx"], [data-name="toast:layer"],
-      [data-name="eventNotifications"], [data-name^="achievementNotice"] {
-        visibility: hidden !important;
-      }
-      body { background: #14121f !important; }`,
-    });
-
-    // Crops to the named parts of a window, so a changed layout moves the crop.
-    async function shoot(
-      name,
-      parts,
-      { pad = 8, padTop = pad, width, height, same } = {},
-    ) {
-      await page.mouse.move(2, 890);
-      await page.waitForTimeout(900);
-      const boxes = [];
-      for (const part of parts) {
-        const box = await page.locator(part).first().boundingBox();
-        if (!box) throw Error(name + ": " + part + " is not on screen");
-        boxes.push(box);
-      }
-      const x = Math.min(...boxes.map((b) => b.x)) - pad,
-        y = Math.min(...boxes.map((b) => b.y)) - padTop;
-      const right = Math.max(...boxes.map((b) => b.x + b.width)) + pad,
-        bottom = Math.max(...boxes.map((b) => b.y + b.height)) + pad;
-      // Windows can stand on half pixels.
-      const clip = same ?? {
-        x: Math.max(0, Math.round(x)),
-        y: Math.max(0, Math.round(y)),
-        width: Math.round(width ?? right - x),
-        height: Math.round(height ?? bottom - y),
-      };
-      await sharp(await page.screenshot({ clip }))
-        .webp({ lossless: true })
-        .toFile(join(out, name + ".webp"));
-      console.log(name, clip.width, clip.height);
-      return clip;
-    }
-    const part = (name) => '[data-name="' + name + '"]';
-
-    await page.keyboard.press("c");
-    const same = await shoot("combat-meter", [
-      part("dragbar-tabs"),
-      part("damageMeter"),
-    ]);
-    await page.locator(part("meter-tab-income")).click();
-    await shoot("income-meter", [], { same });
-    await page.keyboard.press("Shift+KeyC");
-
-    await page.evaluate(() => {
+    // The portrait shows the raider on the map, so he stands there alone.
+    await page.evaluate(async (party) => {
+      recruit(party.slice(0, 1));
+      floatingNumbers(false);
+      await farm(1);
       const { loadout, raiders } = lab.scene;
       const looks = [
-        "Tier4UncommonWarriorHelmet",
-        "GoldenSword",
-        "Tier2RarePriestCloak",
+        [0, "Tier4UncommonWarriorHelmet"],
+        [1, "GoldenSword"],
+        [3, "Tier2RarePriestCloak"],
       ];
-      for (const [k, slot] of [
-        [0, 0],
-        [1, 1],
-        [2, 3],
-      ]) {
-        const item = loadout.createItemByName(looks[k]);
+      for (const [slot, name] of looks) {
+        const item = loadout.createItemByName(name);
         loadout.addItemToInventory(item);
         loadout.onCosmeticSlot(
-          raiders[1].creature,
+          raiders[0].creature,
           slot,
           { shift: false, right: false },
           item,
         );
       }
-      lab.scene.openRaiderStatsAt(1);
+      loadout.toggleEquipment();
+    }, party);
+    const dark = await windowsOnly(page, ["raiderSkillViewNode"]);
+    await shoot(page, "cosmetic-slots", around(await box(page, "Layer"), 26));
+    const sheet = await box(page, "stats-sheet");
+    await shoot(page, "cosmetic-slots-phone", {
+      x: sheet.x - 6,
+      y: sheet.y - 88,
+      width: 356,
+      height: 86,
     });
-    await page.waitForTimeout(600);
-    const stats = part("Layer");
-    await shoot("cosmetic-slots", [stats], { pad: 26 });
-    await shoot("cosmetic-slots-phone", [part("stats-sheet")], {
-      pad: 12,
-      padTop: 82,
-      width: 358,
-      height: 82,
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await dark.evaluate((style) => style.remove());
+
+    await page.evaluate(async (party) => {
+      recruit(party);
+      floatingNumbers(true);
+      lab.scene.gameSystem.setGold(48250);
+      await farm(9);
+      run(240);
+    }, party);
+    await windowsOnly(page);
+
+    await page.keyboard.press("c");
+    await page.waitForTimeout(300);
+    const tabs = await box(page, "dragbar-tabs"),
+      meter = await box(page, "damageMeter");
+    const meters = around(
+      { ...tabs, height: meter.y + meter.height - tabs.y },
+      8,
+    );
+    await shoot(page, "combat-meter", meters);
+    await page.locator(part("meter-tab-income")).click();
+    await shoot(page, "income-meter", meters);
+    await page.keyboard.press("Shift+KeyC");
+
+    // The first book of every raider has an enchantment from before WAIR.
+    await page.evaluate(() => {
+      const { loadout, raiders, craftingSystem, raiderSkillSystem } = lab.scene;
+      for (const { creature } of raiders) {
+        const book = raiderSkillSystem.getLearned(creature)[0].item;
+        for (const kind of ["Impact", "Grace", "Quckness"]) {
+          const enchantment = loadout.createItemByName("Enchantment" + kind);
+          if (!craftingSystem.isEnchantmentCompatible(enchantment, book))
+            continue;
+          const item = loadout.enchantedCopy(enchantment, book);
+          loadout.addItemToInventory(item);
+          loadout.learnSkillToSlot(creature, book.name, 0, item);
+          break;
+        }
+      }
+      for (const kind of ["Impact", "Grace", "Quckness"])
+        craftingSystem.learnRecipe("Enchantment" + kind);
+      loadout.runWairRescale(0, 3);
+      for (let i = 0; i < 3; i++)
+        craftingSystem.unlockEquipmentStatImprovement();
+      for (const name of ["VariousMetals", "MagicDust", "MysteryStone"])
+        for (let i = 0; i < 90; i++)
+          loadout.addItemToInventory(loadout.createItemByName(name));
+      loadout.toggleCrafting();
     });
+    await page.waitForTimeout(800);
+    await page.getByText("Renew", { exact: true }).first().click();
+    const craft = await box(page, "craftingBackground"),
+      raiders = await box(page, "raiderSkillViewNode");
+    await shoot(page, "renew", {
+      x: raiders.x - 26,
+      y: raiders.y - 26,
+      width: craft.x + craft.width - raiders.x + 52,
+      height: raiders.height + 40,
+    });
+    await shoot(page, "renew-phone", {
+      x: craft.x + 14,
+      y: craft.y + 14,
+      width: 275,
+      height: 334,
+    });
+    await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
 
+    await windowsOnly(page, ["raiderSkillViewNode"]);
     await page.evaluate(() => {
       const { loadout } = lab.scene;
       const spare = [
@@ -221,17 +294,14 @@ await inspect(
         .locator('[data-name^="slot-inv-"][data-item="' + item + '"]')
         .first()
         .click({ modifiers: ["Control"] });
-    await shoot("runesmith", [part("craftingBackground")], { pad: 26 });
-    await shoot("renew", [part("craftingBackground")], {
-      pad: 0,
-      width: 300,
-      height: 250,
-    });
-    await shoot("runesmith-phone", [part("extract-scroll")], {
-      pad: 60,
-      padTop: 40,
-      width: 330,
-      height: 360,
+    await shoot(
+      page,
+      "runesmith",
+      around(await box(page, "craftingBackground"), 26),
+    );
+    await shoot(page, "runesmith-phone", {
+      ...around(await box(page, "extract-scroll"), 65, 36),
+      height: 356,
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
@@ -239,9 +309,11 @@ await inspect(
     await page.keyboard.press("o");
     await page.waitForTimeout(700);
     await page.getByText("Savegame", { exact: true }).first().click();
-    await shoot("save-export", [part("loginNode")], { pad: 10, height: 290 });
-    await shoot("save-export-phone", [part("loginNode")], {
-      pad: 10,
+    await page.waitForTimeout(300);
+    const saves = await box(page, "loginNode");
+    await shoot(page, "save-export", { ...around(saves, 10), height: 290 });
+    await shoot(page, "save-export-phone", {
+      ...around(saves, 10),
       width: 322,
       height: 214,
     });
@@ -250,20 +322,187 @@ await inspect(
     await page.reload();
     await page.getByText("Keep muted").click();
     await page.waitForTimeout(800);
-    await shoot("save-import", [part("boot-panel")], {
-      pad: 43,
-      padTop: 8,
+    await shoot(page, "save-import", {
+      ...around(await box(page, "boot-panel"), 43, 8),
       height: 290,
     });
     await page.locator(part("boot-new-game")).click();
-    await shoot(
-      "game-modes",
-      [part("boot-pick-legacy"), part("boot-pick-adventures")],
-      { pad: 0 },
-    );
+    await page.waitForTimeout(300);
+    const legacy = await box(page, "boot-pick-legacy"),
+      adventures = await box(page, "boot-pick-adventures");
+    await shoot(page, "game-modes", {
+      ...legacy,
+      width: adventures.x + adventures.width - legacy.x,
+    });
   },
   undefined,
   null,
   null,
-  { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 },
+  view,
+);
+
+// Trick an Efreet, with a small party so that the map stays readable.
+const charm = "SkillbookCharmingShot";
+const tricksters = [
+  party[0],
+  ["Priest", party[3][1], ["SkillbookBasicHeal", "SkillbookFlashHealLevel2"]],
+  ["Archer", party[6][1], [charm, charm, charm]],
+  ["Mage", party[8][1], ["SkillbookFireballActiveLevel1"]],
+];
+await inspect(
+  async (page) => {
+    await page.evaluate(prepare);
+    await page.evaluate(async (party) => {
+      recruit(party);
+      lab.scene.prophecySystem.unlockProphecy("TrickAnEfreet");
+      floatingNumbers(false);
+      await farm(9);
+      lab.scene.camera.setMapZoom(150);
+    }, tricksters);
+    const map = { x: 420, y: 285, width: 600, height: 330 };
+    await page.addStyleTag({
+      content:
+        part("hudFx") + "," + part("toast:layer") + "{visibility:hidden}",
+    });
+
+    await page.keyboard.press("j");
+    await page.waitForTimeout(700);
+    await page.getByText("Trick an Efreet").first().click();
+    const dark = await windowsOnly(page);
+    await page.waitForTimeout(400);
+    await shoot(page, "efreet-quest", {
+      x: 236,
+      y: 150,
+      width: 970,
+      height: 600,
+    });
+    await shoot(page, "efreet-quest-phone", {
+      x: 642,
+      y: 249,
+      width: 508,
+      height: 345,
+    });
+    await page.keyboard.press("Escape");
+
+    await page.evaluate(() => lab.scene.loadout.toggleEquipment());
+    await page.waitForTimeout(600);
+    const books = await box(page, "raiderSkillViewNode");
+    await shoot(page, "efreet-books", {
+      x: books.x + 14,
+      y: books.y + 26,
+      width: 424,
+      height: 176,
+    });
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await dark.evaluate((style) => style.remove());
+
+    // An Archer without the charm for the first picture.
+    const equip = (book) =>
+      page.evaluate((book) => {
+        const { loadout, raiders } = lab.scene;
+        for (let slot = 0; slot < 3; slot++) {
+          loadout.addItemToInventory(loadout.createItemByName(book));
+          loadout.learnSkillToSlot(raiders[2].creature, book, slot);
+        }
+      }, book);
+    await equip("SkillbookQuickShot");
+
+    // Call Efreet until one stands beside the raiders in every picture.
+    await page.evaluate(() => {
+      const { gameEvents, raiders } = lab.scene;
+      const event = gameEvents.system.events.find(
+        (e) => e.name === "SpawnEfreetBuffEvent",
+      );
+      globalThis.near = () => {
+        const { x, y } = efreet.getPosition();
+        return raiders
+          .map((r) => r.creature.getPosition())
+          .filter((p) => Math.abs(p.x - x) < 55 && Math.abs(p.y - y) < 26);
+      };
+      const frame = () => new Promise(requestAnimationFrame);
+      // At least two raiders stand near the Efreet and none covers it.
+      globalThis.clear = () => {
+        const { x, y } = efreet.getPosition();
+        return (
+          near().length > 1 &&
+          near().every((p) => Math.abs(p.x - x) > 18 || Math.abs(p.y - y) > 18)
+        );
+      };
+      // Advances the game until the condition holds. The effects of a fight
+      // fade in real time, so they would pile up if the game ran ahead.
+      globalThis.until = async (condition, seconds) => {
+        for (let i = 0; i < 60 * seconds; i++) {
+          if (condition()) return true;
+          // Other monsters would cover the raiders.
+          for (const m of [...lab.scene.activeInstance.monsters])
+            if (m.creature !== globalThis.efreet)
+              lab.scene.removeMonsterSprite(m);
+          run(1 / 60);
+          if (i % 8 === 0) await frame();
+        }
+        return false;
+      };
+      globalThis.call = async () => {
+        if (globalThis.efreet) event.onEnd();
+        run(30);
+        await until(() => false, 6);
+        event.onBegin();
+        globalThis.efreet = event.efreet.creature();
+        efreet.maxHp = efreet.hp = 50000;
+      };
+    });
+    const picture = async (name, moment) => {
+      const found = await page.evaluate(moment);
+      if (!found) throw Error("No good moment for " + name);
+      await page.evaluate(() => {
+        const all = [efreet.getPosition(), ...near()];
+        const middle = (key) => {
+          const values = all.map((p) => p[key]);
+          return (Math.min(...values) + Math.max(...values)) / 2;
+        };
+        lab.scene.cameras.main.centerOn(middle("x"), middle("y"));
+      });
+      await page.waitForTimeout(60);
+      await save(page, name, map);
+    };
+    await picture("efreet-appears", async () => {
+      for (let tries = 0; tries < 60; tries++) {
+        await call();
+        if (await until(clear, 25)) return true;
+      }
+    });
+    await equip(charm);
+    await picture("efreet-charmed", async () => {
+      for (let tries = 0; tries < 60; tries++) {
+        await call();
+        await until(() => efreet.family !== "monsters", 40);
+        await until(() => false, 0.2);
+        if (await until(clear, 0.6)) return true;
+      }
+    });
+    await picture("efreet-strengthens", async () => {
+      for (let tries = 0; tries < 60; tries++) {
+        await call();
+        for (const { creature } of lab.scene.raiders)
+          for (const buff of [...creature.activeBuffs])
+            if (buff.name === "EfreetBuff") lab.scene.buffSystem.endBuff(buff);
+        await until(() => efreet.family !== "monsters", 40);
+        // The hearts fade first, then the next raider gets the bonus.
+        await until(() => false, 1.4);
+        const strengthened = () =>
+          lab.scene.raiders.filter(({ creature }) =>
+            creature.activeBuffs.some((buff) => buff.name === "EfreetBuff"),
+          ).length;
+        const before = strengthened();
+        await until(() => strengthened() > before, 8);
+        await until(() => false, 0.25);
+        if (strengthened() > before && clear()) return true;
+      }
+    });
+  },
+  undefined,
+  null,
+  null,
+  view,
 );

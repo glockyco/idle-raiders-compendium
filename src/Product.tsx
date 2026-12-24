@@ -279,8 +279,9 @@ export function Product({ id }: { id: string }) {
           )}
           {id === "SkillbookCharmingShot" && (
             <p>
-              Charm an <ItemLink id="SummonEfreet" /> and it strengthens your
-              raiders for 30 minutes.
+              A charmed Efreet strengthens your raiders for 30 minutes. See{" "}
+              <Link page={get("Quests", "TrickAnEfreet")} /> for how to catch
+              one.
             </p>
           )}
           {id === "SummonMerchant" && (

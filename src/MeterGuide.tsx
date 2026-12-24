@@ -14,14 +14,14 @@ export function MeterGuide() {
       <div className="screenshots">
         <Screenshot
           name="combat-meter"
-          size={[286, 341]}
+          size={[268, 341]}
           alt="Combat Meter with a bar for each raider, sorted by damage"
         >
           Total damage, with damage per second in brackets.
         </Screenshot>
         <Screenshot
           name="income-meter"
-          size={[286, 341]}
+          size={[268, 341]}
           alt="Income Meter with kills, XP, gold and items on farm level 9"
         >
           Totals on this farm, with the amount per minute in brackets.

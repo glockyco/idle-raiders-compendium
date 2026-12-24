@@ -17,7 +17,7 @@ export function Cosmetics() {
       <Screenshot
         name="cosmetic-slots"
         size={[716, 588]}
-        phone={[358, 82]}
+        phone={[356, 86]}
         alt="Stats of a Warrior with a helmet, weapon and cloak in the cosmetic slots"
       >
         The cosmetic slots are next to the portrait, under Looks only.

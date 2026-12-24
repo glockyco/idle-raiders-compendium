@@ -250,10 +250,11 @@ export function Mechanic({ id }: { id: string }) {
         </p>
         <Screenshot
           name="renew"
-          size={[300, 250]}
-          alt="Enchant panel with the buttons for the enchantments and Renew"
+          size={[1191, 563]}
+          phone={[275, 334]}
+          alt="Equipment and Skills next to the Crafting window with Renew chosen"
         >
-          Renew is the last button of the Enchant panel.
+          Choose Renew under Enchant. The books with an older enchantment glow.
         </Screenshot>
         <div className="calculatorRow">
           <Num name="Current rank" max={1000000} n={n} set={set} />

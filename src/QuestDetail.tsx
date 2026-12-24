@@ -4,11 +4,14 @@ import { Brian } from "./RecruitBrian";
 import { GoalMatches } from "./GoalContext";
 import { useSite, ItemLink, Link } from "./ui";
 import { bookDescription, bookStats, itemSummary } from "./ItemSummary";
+import { questGuides } from "./QuestGuide";
 import { useChoiceTitle, QuestRewards } from "./QuestRewards";
 export function QuestDetail({ id }: { id: string }) {
   const { goals } = useSite();
   const title = useChoiceTitle(id);
   const q = data.quests.find((q) => q.id === id)!;
+  const Guide = questGuides[id];
+  if (Guide) return <Guide />;
   return (
     <>
       {q.scroll && (
@@ -53,14 +56,6 @@ export function QuestDetail({ id }: { id: string }) {
           Complete this prophecy by obtaining{" "}
           <Link page={get("Recipes", "Beastslayer")} />. The schematics alone
           don’t count.
-        </p>
-      )}
-      {id === "TrickAnEfreet" && (
-        <p>
-          Efreet appear at random while you farm. You can also summon one with{" "}
-          <ItemLink id="SummonEfreet" />. Give an Archer{" "}
-          <ItemLink id="SkillbookCharmingShot" />. While the Efreet is charmed,
-          it strengthens your raiders, and that completes the prophecy.
         </p>
       )}
       {id === "ExtractMaterials" && (
