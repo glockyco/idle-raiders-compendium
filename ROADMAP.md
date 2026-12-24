@@ -4,31 +4,42 @@ The goal is the best possible reference for New Adventures players: correct, com
 
 ## When 2.2 is released
 
-The developer plans 2.2 before the end of 2026. The site for it was made from the public test build and is ready.
+The developer announced 2.2 for the end of 2026, as a patch with player suggestions and fixes. The site for it is on the local branch `release-2.2` and was made from the test build 2.2.0-PTR-3.
 
-1. **Publish the 2.2 site.** Extract the released build, compare it with the test build and review what differs. This also removes the Cartographer upgrade, which the game hides.
+1. **Publish the 2.2 site.** Extract the released build, compare it with the test build and review what differs. Record the [fight numbers](src/fightNumbers.ts) and take the guide pictures again. This also removes the Cartographer upgrade, which the game hides.
    Done when the updated site is live.
 2. **Check save import with a real 2.2 save.** The test build doesn't allow exports, so only edited saves have been tried.
    Done when a save exported from the released 2.2 imports.
 
 ## Next
 
-3. **Make the party planner look like the game.** Show equipment, skills and inventory in the same places and slots as the game's windows, like the [Scout Tower](src/ScoutTower.tsx) page. Keep everything the planner can do now. Compare the party with the numbers of the fight it is planned for.
-4. **Read the main pages as a player.** Rewrite text that is clipped, vague or hard to follow, starting with the pages players ask about most.
+3. **Explain gold, materials and drop chance.** Players ask about these every day, and the numbers are in the game's code.
+   - Red Church Cathedral: what each tier and upgrade does and how much gold it brings.
+   - Town Hall: how much tax each building pays.
+   - Smiths: how much gold crafting brings for the metals it uses, beside the metals that higher WAIR ranks cost.
+   - Drop chance: everything that raises it, on one page.
 
-## Advice
+   Check each fact in 2.2 too, because it changes the smiths and the Red Church.
+   Done when "how to boost drop rate", "is it worth crafting at the smiths for gold" and "what do the Red Cathedral tiers do" lead to pages that answer them.
 
-5. **Test whether fights can be predicted.** Run the game's own fight code offline and compare kill times and losses with fights that real games recorded. The first trial didn't match, so find out why before building on it. Stop if several parties still don't match.
-   The game's code belongs to its publisher, so the site shows results and never ships the code.
-6. **Add winning parties to the raid pages, if predictions match.** State the party, its level and WAIR, and link a shared build that opens in the planner. If they don't match, recommend no parties.
-7. **Decide on a guide for resets and purchases.** List every claim it needs and check each one. Costs and gains can be calculated. Recommend an order only if the calculations support one, and otherwise show the comparison.
+4. **Fix the searches that fail.** "vikar curse" and "explosive shot" find nothing, and "does cleave chance stack" lists enemies before the skill. Add them to `tests/player-questions.ts`.
+5. **Make the party planner look like the game.** First compare its stats with the running game for a few real parties, because players will compare them with the fight numbers. Then show equipment, skills and inventory in the same places and slots as the game's windows, like the [Scout Tower](src/ScoutTower.tsx) page. Keep everything the planner can do now. Compare the party with the numbers of the fight it is planned for.
+6. **Show parties that players used.** Put them under "What players recommend" on the raid pages, with level and WAIR and a link that opens the party in the planner. Leave out names.
+
+## When 2.3 is announced
+
+The developer plans a large change to combat for 2.3 and starts its polls and test build in the new year. Until then, don't spend time on work that depends on how fights play out.
+
+7. **Review everything about combat.** Compare skills, roles, bosses and Boss Enrage with the test build, record the fight numbers again and check every tip in the [boss sections](src/BossGuide.tsx).
+8. **Explain more bosses.** Icy Caverns, Sarkophagus and Pharao come first.
+9. **Decide whether to predict fights.** Two trials didn't match real fights well enough to base advice on. Try again only if the new combat code makes it easier.
 
 ## Later
 
-8. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
-9. **Compare the planner with the game.** Read raider stats from the running game for a range of levels and upgrades, and compare them with the planner's formulas in every extraction. This includes the open check of WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
-10. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
-11. **Explain more bosses.** Frozen Coast, Castle of the Undying and Anubis have a section on [how to beat them](src/BossGuide.tsx). Every boss page shows the [damage a party needs, the hardest hit and the damage it takes](src/KeyNumbers.tsx). Icy Caverns, Sarkophagus and Pharao would be next.
+10. **Decide on a guide for resets and purchases.** Item 3 gives the costs and gains. Recommend an order only if calculations support one, and otherwise show the comparison.
+11. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
+12. **Check the planner against the game in every extraction.** This includes WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
+13. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
 
 ## Not planned
 
@@ -36,7 +47,7 @@ The developer plans 2.2 before the end of 2026. The site for it was made from th
 - Promotion, search engine listings and traffic analysis. The player base is small, and more visitors don't make the wiki better.
 - Data or links from the developer. The extraction provides the facts.
 - A rewrite of the app or a new design. Pages load quickly and the design works.
-- A build optimizer, until predictions match recorded fights.
+- A build optimizer. Fights can't be predicted well enough.
 - New page addresses built from item names. They would break shared links for little gain.
 - The old patch comparison page.
 
