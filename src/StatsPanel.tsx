@@ -1,3 +1,4 @@
+import { TermLinks } from "./TermLinks";
 import { useState, useLayoutEffect } from "react";
 import { get } from "./index.ts";
 import { equipmentUrl, statName } from "./equipment.ts";
@@ -176,7 +177,9 @@ export function StatGuide() {
       </label>
       <div className="split">
         <div>
-          <p>{statNotes[stat]}</p>
+          <p>
+            <TermLinks text={statNotes[stat]} here={statUrl(stat)} />
+          </p>
           {critical && (
             <>
               <h2>What happens above 100%?</h2>

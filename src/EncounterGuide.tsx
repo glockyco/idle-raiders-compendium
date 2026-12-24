@@ -10,6 +10,7 @@ import { get, product } from "./index.ts";
 import { data, items, fmt, type Spawn } from "./rules.ts";
 import { Icon, Link, useSite } from "./ui";
 import { statUrl } from "./statGuide.ts";
+import { TermLinks } from "./TermLinks";
 import { enrageIcon } from "./topics.ts";
 
 const avoidance = data.automation.find((a) => a.id === "AvoidAOEUpgrade")!;
@@ -33,7 +34,9 @@ function AvoidanceAdvice({
             <span>{active ? "Active in draft" : "Inactive in draft"}</span>
           )}
         </div>
-        <p>{advice}</p>
+        <p>
+          <TermLinks text={advice} />
+        </p>
         <p>
           {owned ? (
             "Unlocked in your save. "
@@ -77,28 +80,6 @@ function AvoidanceAdvice({
       )}
     </>
   );
-}
-const terms: Record<string, string> = {
-  "Boss Enrage": get("Mechanics", "BossEnrage")!.path,
-  "damage reduction": statUrl("ALL_DEFENSE_MODIFIER"),
-};
-// Descriptions also serve search and previews, so they stay plain text. Link
-// the first mention of each term here.
-function Description({ text }: { text: string }) {
-  if (!text.includes("Boss Enrage")) return text;
-  const seen = new Set<string>();
-  return text.split(/(Boss Enrage|damage reduction)/i).map((part, i) => {
-    const term = Object.keys(terms).find(
-      (t) => t.toLowerCase() === part.toLowerCase(),
-    );
-    if (!term || seen.has(term)) return part;
-    seen.add(term);
-    return (
-      <a key={i} href={terms[term]}>
-        {part}
-      </a>
-    );
-  });
 }
 // Every raid boss shares this timer, so it isn't in the extracted abilities.
 function BossEnrage() {
@@ -150,7 +131,7 @@ export function EncounterGuide({
             <div className="abilityBody">
               {a.description && (
                 <p>
-                  <Description text={a.description} />
+                  <TermLinks text={a.description} />
                   {a.avoidanceLimit && (
                     <>
                       {" "}

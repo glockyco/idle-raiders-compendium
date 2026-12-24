@@ -6,6 +6,7 @@ import { conditions, counters, responses, type Book } from "./counters.ts";
 import { enemy, get, product } from "./index.ts";
 
 import { raiderLabel } from "./rules.ts";
+import { TermLinks } from "./TermLinks";
 import { Icon, Link, useSite } from "./ui";
 import { abilityDetails } from "./abilityPresentation.ts";
 
@@ -43,7 +44,9 @@ export function ResponseNote({
           <Equipped id={r.book} />
         )}
       </div>
-      <p>{r.note}</p>
+      <p>
+        <TermLinks text={r.note} />
+      </p>
     </div>
   ));
 }
@@ -188,7 +191,11 @@ export function RelatedFights({ id }: { id: string }) {
                           : "No effect"}
                       </strong>
                     )}
-                    {response.showNote && <p>{response.note}</p>}
+                    {response.showNote && (
+                      <p>
+                        <TermLinks text={response.note} />
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
