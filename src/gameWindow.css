@@ -1,0 +1,30 @@
+/* A window from the game: its frame, colors and slots. */
+.gameWindow {
+  width: fit-content;
+  max-width: 100%;
+  margin: calc(var(--section-gap) + 1rem) 0 var(--section-gap);
+  padding: 0 1.25rem 1.25rem;
+  border-image: url(/art/brownRect.png) 15 15 16 16 fill / 12px stretch;
+  image-rendering: pixelated;
+  color: #fff;
+}
+.gameTitle {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.45rem 1.75rem;
+  translate: 0 -50%;
+  border-image: url(/art/brownRect.png) 15 15 16 16 fill / 8px stretch;
+  font-weight: var(--weight-heading);
+}
+.gameSlot {
+  background: #492c27;
+  box-shadow:
+    inset 2px 2px #0005,
+    inset -1px -1px #fff1;
+}
+@media (max-width: 760px) {
+  .gameWindow {
+    width: auto;
+    padding-inline: 0.75rem;
+  }
+}

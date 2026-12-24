@@ -1,3 +1,4 @@
+import "./gameWindow.css";
 import { PartyImpact } from "./PartyImpact";
 import { moveFocus } from "./keyboard";
 import {
@@ -350,99 +351,112 @@ export function PartyOverview() {
           ))}
         </details>
       )}
-      <div className="squad" onKeyDown={navigateParty}>
-        <div className="squadHead">
-          <span>Raider</span>
-          <span>Equipment</span>
-          <span>Skill priority</span>
-          <span>Max HP</span>
-          <span>Damage</span>
-        </div>
-        {p.roster.map((raider, i) => {
-          const name = label(p, i),
-            attributes = stats(p, raider, town);
-          function slots(tab: string, ids: string[], n: number) {
-            const skill = tab === "Skills";
+      <div className="gameWindow kitWindow">
+        <div className="gameTitle">Equipment and Skills</div>
+        <div className="squad" onKeyDown={navigateParty}>
+          <div className="squadHead">
+            <span>Raider</span>
+            <span>Gear</span>
+            <span>Skills</span>
+            <span>Max HP</span>
+            <span>Damage</span>
+          </div>
+          {p.roster.map((raider, i) => {
+            const name = label(p, i),
+              attributes = stats(p, raider, town);
+            function slots(tab: string, ids: string[], n: number) {
+              const skill = tab === "Skills";
+              return (
+                <div
+                  className="squadSlots"
+                  role="group"
+                  aria-label={name + " " + tab}
+                >
+                  {Array.from({ length: n }, (_, k) => {
+                    const id = ids[k];
+                    // Skills form a dense priority queue. Every free cell adds to its end.
+                    const target = skill ? Math.min(k, ids.length) : k;
+                    return (
+                      <button
+                        key={k}
+                        aria-label={
+                          name +
+                          " " +
+                          (skill ? "skill" : "equipment") +
+                          " slot " +
+                          (k + 1) +
+                          (id
+                            ? ", " + product(id).name
+                            : target < k
+                              ? ", add at priority " + (target + 1)
+                              : ", empty")
+                        }
+                        data-product={id || undefined}
+                        onClick={() => open(i, tab, target)}
+                      >
+                        {id ? (
+                          <PageIcon page={product(id)} />
+                        ) : (
+                          <span aria-hidden="true">+</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            }
             return (
-              <div
-                className="squadSlots"
-                role="group"
-                aria-label={name + " " + tab}
-              >
-                {Array.from({ length: n }, (_, k) => {
-                  const id = ids[k];
-                  // Skills form a dense priority queue. Every free cell adds to its end.
-                  const target = skill ? Math.min(k, ids.length) : k;
-                  return (
-                    <button
-                      key={k}
-                      aria-label={
-                        name +
-                        " " +
-                        (skill ? "skill" : "equipment") +
-                        " slot " +
-                        (k + 1) +
-                        (id
-                          ? ", " + product(id).name
-                          : target < k
-                            ? ", add at priority " + (target + 1)
-                            : ", empty")
-                      }
-                      data-product={id || undefined}
-                      onClick={() => open(i, tab, target)}
-                    >
-                      {id ? (
-                        <PageIcon page={product(id)} />
-                      ) : (
-                        <span aria-hidden="true">+</span>
-                      )}
-                    </button>
-                  );
-                })}
+              <div key={i} className="squadRow">
+                <button
+                  className="squadActor"
+                  onClick={() => open(i, "Equipment")}
+                >
+                  <Icon id={"ui-" + icons[raider.role]} />
+                  {name}
+                </button>
+                {slots("Equipment", raider.gear, p.slots)}
+                {slots("Skills", raider.skills, 4)}
+                <span className="squadStat">
+                  <small>HP </small>
+                  <strong>{fmt(attributes.MAX_HP)}</strong>
+                </span>
+                <span className="squadStat">
+                  <small>Damage </small>
+                  <strong>{fmt(attributes.DAMAGE)}</strong>
+                </span>
               </div>
             );
-          }
-          return (
-            <div key={i} className="squadRow">
-              <button
-                className="squadActor"
-                onClick={() => open(i, "Equipment")}
-              >
-                <Icon id={"ui-" + icons[raider.role]} />
-                {name}
-              </button>
-              {slots("Equipment", raider.gear, p.slots)}
-              {slots("Skills", raider.skills, 4)}
-              <span className="squadStat">
-                <small>HP </small>
-                <strong>{fmt(attributes.MAX_HP)}</strong>
-              </span>
-              <span className="squadStat">
-                <small>Damage </small>
-                <strong>{fmt(attributes.DAMAGE)}</strong>
-              </span>
-            </div>
-          );
-        })}
+          })}
+        </div>
+        <section className="partySets">
+          <h3>Party sets</h3>
+          {active.length ? (
+            <ul>
+              {active.map(([id, set]) => {
+                const n = pieces(p, set);
+                return (
+                  <li key={id}>
+                    <Link plain page={get("Sets", id)} />
+                    <span className="setBar" aria-hidden="true">
+                      {set.ids.map((_, k) => (
+                        <i key={k} data-on={k < n || undefined} />
+                      ))}
+                    </span>
+                    {n}/{set.ids.length}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>No set pieces equipped.</p>
+          )}
+        </section>
       </div>
       <p className="muted">
         {town ? "Town" : "Raid"} stats after reload. Conditional effects and
         enchantments are excluded.
       </p>
       <RotatingDamageNote party={p} />
-      {active.length > 0 && (
-        <>
-          <h3>Equipment sets</h3>
-          <div className="row">
-            {active.map(([id, set]) => (
-              <span key={id}>
-                <Link page={get("Sets", id)} /> · {pieces(p, set)} /{" "}
-                {set.ids.length}
-              </span>
-            ))}
-          </div>
-        </>
-      )}
     </div>
   );
 }

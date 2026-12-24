@@ -3,6 +3,7 @@ import { get, product } from "./index.ts";
 import { data } from "./rules.ts";
 import { PageIcon, Link } from "./ui";
 import { useReferenceView } from "./useReferenceView";
+import "./gameWindow.css";
 import "./scoutTower.css";
 
 const tiers: Record<string, Record<string, string[]>> = data.scoutTower;
@@ -37,8 +38,8 @@ export function ScoutTower() {
         Every item is in the same slot as in the game. Point at an item to see
         its stats, or click it to see how to get it.
       </p>
-      <div className="towerWindow" role="group" aria-label="Scout Tower items">
-        <div className="towerTitle">Scout Tower</div>
+      <div className="gameWindow" role="group" aria-label="Scout Tower items">
+        <div className="gameTitle">Scout Tower</div>
         <div className="towerTier">
           <button
             aria-label="Previous tier"

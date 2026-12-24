@@ -246,3 +246,109 @@
   display: block;
   margin-left: 38px;
 }
+
+/* The Overview looks like the game's Equipment and Skills window. */
+.kitWindow {
+  width: auto;
+}
+.kitWindow .squadHead {
+  background: none;
+  border-color: #3a2a22;
+  color: #d0a858;
+  text-transform: uppercase;
+}
+.kitWindow .squadRow {
+  border-color: #3a2a22;
+}
+.kitWindow .squadRow:hover {
+  background: #ffffff0d;
+}
+.kitWindow .squadSlots button {
+  background: #492c27;
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px #0005,
+    inset -1px -1px #fff1;
+}
+/* The picture brings its rarity color, so it fills the slot. */
+.kitWindow .squadSlots img.icon {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 9%;
+  border-radius: 0;
+  object-fit: contain;
+}
+.kitWindow .squadSlots button:not([data-product]) {
+  color: #a98a7e;
+}
+.kitWindow .squadSlots button:hover {
+  box-shadow: inset 0 0 0 2px #e8e088;
+}
+.partySets {
+  margin: 1rem 0 0;
+  padding: 0;
+  background: #0d0a07;
+  border: 2px solid #3a2516;
+  border-radius: 0;
+}
+.partySets h3 {
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  background: #583020;
+  border-bottom: 1px solid #d0a858;
+  color: #e8e088;
+  font-size: var(--type-label);
+  text-transform: uppercase;
+}
+.partySets p,
+.partySets ul {
+  margin: 0;
+  padding: 0.6rem;
+}
+.partySets ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  list-style: none;
+}
+.partySets li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+.partySets li a {
+  color: #1fe01f;
+}
+.setBar {
+  display: flex;
+  gap: 2px;
+}
+.setBar i {
+  width: 0.6rem;
+  height: 0.6rem;
+  background: #241a14;
+}
+.setBar i[data-on] {
+  background: #d0a858;
+}
+.kitWindow .squadSlots button {
+  position: relative;
+  overflow: hidden;
+}
+.kitWindow .squadSlots img.icon {
+  position: absolute;
+  inset: 0;
+}
+@container (min-width: 49.01rem) {
+  .kitWindow :is(.squadHead, .squadRow) {
+    grid-template-columns: 1fr auto auto minmax(5rem, 0.6fr) minmax(5rem, 0.6fr);
+    column-gap: 1.5rem;
+  }
+  .kitWindow .squadHead span:nth-child(2),
+  .kitWindow .squadHead span:nth-child(3) {
+    width: 10.96rem;
+  }
+}
