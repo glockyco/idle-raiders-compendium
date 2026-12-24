@@ -23,8 +23,8 @@ export function SkillLinks({ id }: { id: string }) {
           <h2>Earth Shatter</h2>
           <p>
             At Expertise 85, <Link page={get("Mercenaries", "BlackKnight")} />{" "}
-            deals double damage with each Earth Shatter hit that lands during
-            the stun. This works even on bosses, which are immune to his own{" "}
+            deals double damage with Earth Shatter while the enemy is stunned.
+            This works on bosses too, but he can't stun them himself with{" "}
             <Link page={product("MercBookStunCry")} label="Stunning Shatter" />.
           </p>
         </>
@@ -111,7 +111,7 @@ export function SkillLinks({ id }: { id: string }) {
           {limit && bookLevel(id) !== limit.unconfirmed && (
             <p>
               {limit.bonusOnly && "The Scholar's Tower sells only level 1. "}
-              No confirmed source for level {limit.unconfirmed}.
+              There's no known way to get level {limit.unconfirmed}.
             </p>
           )}
         </>
@@ -124,8 +124,8 @@ export function SkillLinks({ id }: { id: string }) {
       )}
       {ability === "BasicHeal" && (
         <p>
-          <ItemLink id="PermanentUpgradeItem22" /> grants Priests a separate
-          automatic heal.
+          <ItemLink id="PermanentUpgradeItem22" /> gives Priests an extra heal
+          that they cast on their own.
         </p>
       )}
       {related.length > 0 && (
@@ -159,7 +159,7 @@ export function SkillLinks({ id }: { id: string }) {
                   <Link page={get("Sets", key)} />
                   <small>
                     {autohit
-                      ? "Autohit · No skill slot or resource cost. Can fire alongside other abilities."
+                      ? "Triggers on its own. Needs no skill slot and no Mana or Focus."
                       : "Uses no skill slot."}
                   </small>
                 </div>

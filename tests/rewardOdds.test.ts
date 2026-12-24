@@ -47,7 +47,7 @@ test("every list has a positive rate and its entries account for the full list",
 
 test("limits can differ between pieces of the same set", () => {
   assert.match(dropRequirement("SetOfTheSealerMageRing")!, /don’t have a copy/);
-  assert.match(dropRequirement("SetOfTheSealerArcherBow")!, /20 copies/);
+  assert.match(dropRequirement("SetOfTheSealerArcherBow")!, /once you have 20/);
   assert.equal(dropRequirement("StylishHat"), undefined);
 });
 

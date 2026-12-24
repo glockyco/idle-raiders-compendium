@@ -27,7 +27,7 @@ export function SetEffects({
                   : n + " " + b.who + (n === 1 ? "" : "s")}{" "}
               ·{" "}
               {b.autohit
-                ? "Autohit · No skill slot or resource cost"
+                ? "Triggers on its own, no skill slot needed"
                 : "No skill slot needed"}
             </small>
           </li>

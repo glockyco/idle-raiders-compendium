@@ -84,11 +84,11 @@ test("Bigtree can hit the same raider repeatedly and stack summons", () => {
   const details = abilityDetails(tree);
   assert.match(
     details.find((a) => a.title === "Rain of Thorns")!.description,
-    /3 hits for 240 damage/,
+    /all 3 hit the same raider, they deal 240 damage/,
   );
   assert.match(
     details.find((a) => a.title === "Saplings")!.description,
-    /Earlier summons stay.*one thorn for 70 damage/,
+    /Earlier ones stay.*one thorn for 70 damage/,
   );
 });
 
@@ -136,9 +136,9 @@ test("Damage attached on cast never offers a walk-out counter", () => {
 });
 test("Summons describe limits per type and the nest’s pre-wave check", () => {
   for (const [type, pattern] of Object.entries({
-    botanist: /replace only/,
-    druid: /two alive/,
-    raid_penguinNest: /six original penguins.*ten or more.*fourteen/,
+    botanist: /only replaces plants/,
+    druid: /two of each at once/,
+    raid_penguinNest: /Five penguins.*fewer than ten.*first six count/,
   })) {
     const actor = raids.flatMap((r) => r.spawns).find((s) => s.type === type)!;
     const wave = abilityDetails(actor).find((a) => a.summons.length)!;
@@ -161,7 +161,10 @@ test("Only linked partners share damage, including no link on the Icy Caverns co
       assert(table?.loot.length);
       assert.equal(
         table,
-        pairTable(r, r.spawns.find((other) => other.type === partner)!),
+        pairTable(
+          r,
+          r.spawns.find((other) => other.type === partner)!,
+        ),
       );
       assert.ok(r.spawns.some((v) => v.type === partner));
       assert.equal(linkedBoss(r.id, partner), s.type);
@@ -186,8 +189,8 @@ test("Form-specific search reaches the transformation and hides engine duration 
     assert.match(move.description, text);
     if (type === "druid") {
       assert.match(move.description, /\+2% damage for 5 seconds/);
-      assert.match(move.description, /does not stack/);
-      assert.match(move.description, /already summoned stay alive/);
+      assert.match(move.description, /doesn't stack/);
+      assert.match(move.description, /already there stay/);
     }
     if (type === "vampireboss") {
       assert.match(move.description, /4 to 6 times/);
@@ -268,9 +271,9 @@ test("Enemy effects are explained before any counter advice and stay scoped to t
     ["oldPriest", "Flash Heal", /3,050 HP/],
     ["oldPriest", "Great Heal", /30,500 HP/],
     ["oldPriest", "AOE Heal", /457\.5 HP/],
-    ["oldWarrior", "War Cry", /heals for 10% more/],
-    ["oldBerserker", "War Cry", /heals for 10% more/],
-    ["anubis", "Life Steal AOE", /5,000 HP per.*50,000 HP.*Boss Enrage/],
+    ["oldWarrior", "War Cry", /heal 10% more/],
+    ["oldBerserker", "War Cry", /heal 10% more/],
+    ["anubis", "Life Steal AOE", /5,000 HP for each.*50,000 HP.*Boss Enrage/],
     ["sawMonster", "Recharge", /2.5 times.*Charged.*2.1 times/],
   ] as const) {
     const spawn = raids.flatMap((r) => r.spawns).find((s) => s.type === type)!;
@@ -318,11 +321,11 @@ test("Show projectile overlap, clone stats and total damage on the correct caste
     ).find((a) => a.title === title)!;
   assert.match(
     move("centaurboss", "Multiple Shots").description,
-    /10%.*same allies.*Both Centaurs/,
+    /10%.*second volley.*same ones.*Both Centaurs/,
   );
   assert.match(
     move("oldArcher", "Quick Shot").description,
-    /normal shot first.*triple-damage shot.*basic attack/,
+    /normal one.*triple damage.*own cooldown/,
   );
   assert.equal(
     move("oldArcher", "Quick Shot").damageText,
@@ -330,7 +333,7 @@ test("Show projectile overlap, clone stats and total damage on the correct caste
   );
   assert.match(
     move("LordPumpkin", "Pumpkin Special").description,
-    /living raider.*fourth/,
+    /each living raider.*never more clones/,
   );
   assert.deepEqual(move("LordPumpkin", "Pumpkin Special").summons, [
     {
@@ -343,7 +346,7 @@ test("Show projectile overlap, clone stats and total damage on the correct caste
   assert.match(move("oneMouth", "Blow").damageText, /5 hits × 600 damage/);
   assert.match(
     move("banishedCow", "Rain of Daggers").description,
-    /dagger.*10 hits for 127,500/,
+    /dagger.*all 10 hit the same raider, they deal 127,500/,
   );
   assert.match(
     move("raid_banditMage", "Magic Missiles").damageText,

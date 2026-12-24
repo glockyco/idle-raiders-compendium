@@ -84,8 +84,8 @@ function ImportPanel({ ready, inspect }: Pick<Props, "ready" | "inspect">) {
         </small>
       </div>
       <p>
-        The planner keeps a copy in this browser. Your game stays unchanged.
-        Import a fresh save after playing to update your progress.
+        The planner keeps a copy in this browser and never changes your game.
+        Import your save again after playing to update it.
       </p>
       <details className="importScope">
         <summary>Which file do I need?</summary>

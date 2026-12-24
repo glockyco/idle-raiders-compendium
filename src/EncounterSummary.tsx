@@ -70,8 +70,8 @@ export function EnemyFacts({ raid, spawn }: { raid: Raid; spawn: Spawn }) {
           <div>
             <Link page={product("SkillbookSavingThrow")} label="Saving Throw" />
             <span>
-              If the enemy targets a non-Warrior raider or a mercenary, the
-              Warrior draws its attacks and stuns it for{" "}
+              If the enemy attacks a Priest, Archer, Mage or mercenary, a
+              Warrior pulls it away and stuns it for{" "}
               {items.SkillbookSavingThrow.options.stunDuration} seconds.
             </span>
           </div>
@@ -82,7 +82,7 @@ export function EnemyFacts({ raid, spawn }: { raid: Raid; spawn: Spawn }) {
                 "Bosses are immune to Götz’s stun."
               ) : (
                 <>
-                  Götz rolls once per cast to stun all guards in range for{" "}
+                  Each cast has a chance to stun all guards in range for{" "}
                   {shatterRanks[0].duration} seconds.
                   <span className="shatterRanks">
                     {shatterRanks.map(({ id, chance }, i) => (
@@ -116,9 +116,8 @@ export function EnemyFacts({ raid, spawn }: { raid: Raid; spawn: Spawn }) {
       {partner && (
         <p>
           Shares damage with <Link page={enemy(raid.id, partner)} />. While both
-          bosses live, each takes half of every hit before shields. Once one
-          dies, the survivor takes the full hit. Defeat both to get loot from
-          the pair.
+          are alive, every hit is split between them. You have to kill both to
+          get their loot.
         </p>
       )}
     </>

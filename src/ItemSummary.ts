@@ -98,13 +98,13 @@ export function itemSummary(id: string) {
   if (text && id !== "EquipmentStatUpgrade") return itemEffect(id, text);
   switch (id) {
     case "EquipmentStatUpgrade":
-      return "Each rank increases most equipment bonuses by 10% of their original value. A 5% bonus becomes 6% at rank 2.";
+      return "Each rank improves most bonuses on your gear by 10%. A sword with +20 damage has +22 at rank 1 and +24 at rank 2.";
     case "EssenceOfRage":
       return "Use three with the Burned Out Seal while viewing the Chamber of the Seal.";
     case "EquipmentSet":
-      return "Saved equipment, skills and priorities for the whole party.";
+      return "Saves the gear, skills and skill order of your whole party.";
     case "RaiderSnapshot":
-      return "Saved equipment, skills and priority order for one raider.";
+      return "Saves the gear, skills and skill order of one raider.";
     default:
       return data.cards[id]?.[1]?.text;
   }

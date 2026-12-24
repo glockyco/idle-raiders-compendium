@@ -4,7 +4,7 @@ import { useSite, Link, Num } from "./ui";
 import { Table } from "./Table";
 import { get } from "./index.ts";
 import { fmt, data } from "./rules.ts";
-import { cooldown, resetCost } from "./progression.ts";
+import { resetCost } from "./progression.ts";
 import {
   buildingRaids,
   templeId,
@@ -53,8 +53,7 @@ export function ResetGuide() {
           </div>
           <p>
             A soft reset converts all your unclaimed Ancient Artifacts into
-            Wisdom. You need at least one Artifact and 10 gold per Artifact.
-            Each gives you 1 Wisdom. Wait {cooldown} seconds between resets.
+            Wisdom. Each Artifact costs 10 gold and gives you 1 Wisdom.
           </p>
           <div className="calculatorRow">
             <Num
@@ -117,18 +116,19 @@ export function ResetGuide() {
         <section>
           <h2>What changes?</h2>
           <p>
-            Raiders and farms <strong>return to level 1</strong>. Raider XP,
-            farm kill progress and boss bounties reset.
+            Raiders and farms <strong>return to level 1</strong>. You also lose
+            your XP and farm kills, and bosses give Artifacts again.
           </p>
           <p>
-            <strong>You keep</strong> your gear, inventory, buildings, remaining
-            gold, first-clear credit, completed quests, Raider Upgrade slots and{" "}
+            <strong>You keep</strong> your gear, inventory, buildings, gold,
+            completed quests, Raider Upgrade slots and{" "}
             <a href="/mercenaries/">mercenary Expertise</a>.
           </p>
           <h2>Where to earn Artifacts</h2>
           <p>
-            Each boss pays once per reset. Bosses you fight together share one
-            bounty. You can also earn Artifacts on{" "}
+            You get Artifacts the first time you kill each boss after a reset.
+            Bosses you fight together count as one. You can also find Artifacts
+            on{" "}
             <Link
               page={get("Mechanics", "Adventures")}
               label="mercenary adventures"
@@ -136,8 +136,8 @@ export function ResetGuide() {
             .
           </p>
           <p>
-            Unlock farm level 10 for 100 Artifacts, level 20 for 200, and so on.
-            These rewards return after every reset.
+            You also get 100 Artifacts for unlocking farm level 10, 200 for
+            level 20, and so on. You can earn these again after every reset.
           </p>
           <a href={catalogUrl("Farms", { farmFilter: "artifacts" })}>
             Farms that award Ancient Artifacts
@@ -146,9 +146,9 @@ export function ResetGuide() {
       </div>
       <h2>Raid unlocks</h2>
       <p>
-        Clear each raid again to unlock the next. If you've opened the Crypt
-        before, you won't need another key. For repeat runs without a soft
-        reset, see <Link page={get("Mechanics", "RaidCooldown")} />.
+        You have to clear each raid again to unlock the next one. You don't need
+        another key for the Crypt. To run a raid again without a soft reset, see{" "}
+        <Link page={get("Mechanics", "RaidCooldown")} />.
       </p>
       <Table cols={["Clear this raid", "Unlocks"]}>
         {data.chain

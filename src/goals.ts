@@ -148,7 +148,7 @@ export function goalProgress(
     return "Already learned in your save";
   if (page.section === "Recipes") {
     if (ritualUnavailable(page.id, stock))
-      return "No confirmed source for the Ritual recipe";
+      return "No known way to get the Ritual recipe";
     const { known, held, left, missing } = recipeNeeds(
       data.recipes.find((r) => r.id === page.id)!,
       stock,

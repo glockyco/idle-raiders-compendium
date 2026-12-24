@@ -70,25 +70,21 @@ function KeepOptions({
               <span>Keep 1 of each</span>
             </label>
             <p>
-              The spare estimate uses one plain stack and sets aside copies for
-              saved loadouts, your draft and goals. Check the quantity in the
-              game before extracting.
+              Spare copies are the ones you don't need for your loadouts, your
+              draft or your goals. Check the amount in the game before you
+              extract.
             </p>
           </>
         ) : (
-          <p>
-            Import a fresh game save to see spare copies. This import combines
-            bag and equipped items.
-          </p>
+          <p>Import a new save to see your spare copies.</p>
         ))}
       <p>
-        Leave enchanted stacks out of the Extract grid to protect them. The game
-        checks equipped books by name, regardless of enchantment.
+        These options don't look at enchantments, so take enchanted skillbooks
+        you want to keep out of the Extract grid.
       </p>
       <p>
-        "Keep 1 of each" saves one copy per stack. "Keep loadout items" saves
-        enough for your most demanding loadout. If it needs three and you have
-        one equipped, both options together keep two per stack.
+        "Keep 1 of each" keeps one copy of every stack. "Keep loadout items"
+        keeps as many as your loadouts need.
       </p>
     </details>
   );
@@ -127,11 +123,11 @@ export function Extraction({ id }: { id: string }) {
       }}
     >
       <summary onClick={toggleReference(change)}>Runesmith extraction</summary>
-      <p>Extraction destroys the selected copies.</p>
+      <p>You lose the items you extract.</p>
       {bag && <BagNote row={bag} />}
 
       <label>
-        Copies needed in one stack
+        Copies to extract
         <input
           type="number"
           min="1"
@@ -161,9 +157,9 @@ export function Extraction({ id }: { id: string }) {
       </div>
       {rare && batch && (
         <p>
-          One stack of {batch} guarantees {Math.round(batch * rare.probability)}{" "}
-          × {product(rare.item).name}. Each copy extracted separately has a{" "}
-          {pct(rare.probability)} chance to give you one.
+          Each copy has a {pct(rare.probability)} chance to give you{" "}
+          {product(rare.item).name}. If you extract {batch} from the same stack
+          at once, you always get {Math.round(batch * rare.probability)}.
         </p>
       )}
       <KeepOptions
@@ -230,8 +226,8 @@ export function ExtractionSources({ id }: { id: string }) {
         Extract {product(id).name} at the Runesmith
       </summary>
       <p>
-        Extraction destroys the items. Enter an amount to see how many copies
-        you need in one stack, even if the bonus roll fails.
+        You lose the items you extract. Enter an amount to see how many copies
+        you need for it.
       </p>
       <div className="row extractionTarget">
         <label>
@@ -287,7 +283,7 @@ export function ExtractionSources({ id }: { id: string }) {
             {results.length > limit && limit + " of "}
             {results.length} {results.length === 1 ? "source" : "sources"}
             {" · "}
-            {valid ? "Copies needed in one stack" : "Yield per copy"}
+            {valid ? "Copies to extract" : "Yield per copy"}
           </>
         )}
       </p>

@@ -196,8 +196,9 @@ export function Product({ id }: { id: string }) {
           {id === "FarmMapSkipToken" && (
             <p>
               If your highest farm is 19 and you’re back at 4, the first token
-              takes you to 14 and the second to 19. At 19 the token stays in
-              your inventory. <a href="/farms/">Browse farms</a>
+              takes you to 14 and the second to 19. You can't use a token once
+              you're back at your highest farm.{" "}
+              <a href="/farms/">Browse farms</a>
             </p>
           )}
           {id === "RecipeSkillbookSacredRite" && (
@@ -216,9 +217,8 @@ export function Product({ id }: { id: string }) {
           {/^(Gold|XP)Boost(Normal|Rare|Artifact)$/.test(id) && (
             <>
               <p>
-                Each boost expires separately. If you start all three together,
-                the first expires after one hour of play, the second after four
-                hours and the last after twelve.
+                Each boost runs on its own. If you start all three at once, they
+                end after one, four and twelve hours of play.
               </p>
               <div className="linkList">
                 {["Normal", "Rare", "Artifact"]
@@ -236,9 +236,9 @@ export function Product({ id }: { id: string }) {
           {id === "SummonEfreet" && (
             <>
               <p>
-                Summons an Efreet on your <a href="/farms/">farm map</a>. It
-                walks up to monsters and strengthens them one by one. Kill it
-                for 50 gold and 1% of the{" "}
+                Summons an Efreet on your <a href="/farms/">farm</a>. It goes
+                from monster to monster and buffs them. Killing it gives you 50
+                gold and 1% of the{" "}
                 <Link
                   plain
                   page={get("Mechanics", "RaiderLevels")}
@@ -246,17 +246,16 @@ export function Product({ id }: { id: string }) {
                 />
                 .
               </p>
-              <h2>Use its bonus for your raiders</h2>
+              <h2>Get the buff for your raiders</h2>
               <p>
-                Charm the Efreet with <ItemLink id="SkillbookCharmingShot" />.
-                For the {items.SkillbookCharmingShot.options.buffDuration}{" "}
-                seconds it's on your side, it strengthens the raiders next to it
-                instead. This also completes the prophecy{" "}
-                <Link page={get("Quests", "TrickAnEfreet")} />.
+                If an Archer charms the Efreet with{" "}
+                <ItemLink id="SkillbookCharmingShot" />, it buffs your raiders
+                instead. See <Link page={get("Quests", "TrickAnEfreet")} /> for
+                how to do this.
               </p>
               <p>
-                Each Efreet brings one of these bonuses at random. It lasts 30
-                minutes, even after the Efreet is gone:
+                Each Efreet has one of these buffs at random. It lasts 30
+                minutes, even if the Efreet dies:
               </p>
               <ul>
                 <li>
@@ -267,21 +266,20 @@ export function Product({ id }: { id: string }) {
                 <li>10% less damage taken</li>
               </ul>
               <p>
-                A raider can only have one Efreet bonus at a time. Another
-                Efreet can't replace or extend it.
+                A raider can only have one Efreet buff at a time. A second
+                Efreet doesn't replace or extend it.
               </p>
-              <h2>Efreet without this item</h2>
+              <h2>Finding an Efreet without this item</h2>
               <p>
-                Efreet also appear on their own. While you farm, there's a 15%
-                chance every five minutes. An Efreet leaves after five minutes.
+                While you farm, there's a 15% chance every five minutes that an
+                Efreet shows up. It leaves after five minutes.
               </p>
             </>
           )}
           {id === "SkillbookCharmingShot" && (
             <p>
-              A charmed Efreet strengthens your raiders for 30 minutes. See{" "}
-              <Link page={get("Quests", "TrickAnEfreet")} /> for how to catch
-              one.
+              Use it on an Efreet to get a 30-minute buff for your raiders. See{" "}
+              <Link page={get("Quests", "TrickAnEfreet")} />.
             </p>
           )}
           {id === "SummonMerchant" && (
@@ -335,14 +333,13 @@ export function Product({ id }: { id: string }) {
                       <>
                         <h2>How the stun works</h2>
                         <p>
-                          Götz rolls once each time he casts Earth Shatter. If
-                          the roll succeeds, he stuns every guard in range.
-                          Bosses are immune to this stun.
+                          Each time Götz casts Earth Shatter, he has a chance to
+                          stun every guard in range. He can't stun bosses.
                         </p>
                         <p>
-                          At Expertise 85, Earth Shatter deals double damage on
-                          hits that land while the enemy is stunned. Against
-                          bosses, a Warrior can trigger this bonus with{" "}
+                          From Expertise 85 on, Earth Shatter deals double
+                          damage to stunned enemies. For bosses, a Warrior has
+                          to stun them with{" "}
                           <Link
                             page={product("SkillbookStunCry")}
                             label="Stun Cry"
@@ -465,8 +462,8 @@ export function Product({ id }: { id: string }) {
                 {ritualUnavailable(id, stock) && <RitualAlternative />}
 
                 <p>
-                  Each skillbook holds one enchantment. Applying another
-                  replaces it.
+                  A skillbook can have one enchantment. A new one replaces the
+                  old one.
                 </p>
                 {e.mods.map((m) => (
                   <p key={m.attribute}>
@@ -482,8 +479,8 @@ export function Product({ id }: { id: string }) {
                 <>
                   <h2>Compatible enchantments</h2>
                   <p>
-                    Each skillbook holds one enchantment. Applying another
-                    replaces it.
+                    A skillbook can have one enchantment. A new one replaces the
+                    old one.
                   </p>
                   <div className="compatibilityList">
                     {data.enchants
@@ -543,16 +540,16 @@ export function Product({ id }: { id: string }) {
           {(id === "MysteryStone" || id === "VariousMetals") && (
             <p>
               {id === "MysteryStone"
-                ? "Lucky Strike gives miners a chance to find stones in the "
-                : "Prospecting lets miners dig up metals in the "}
+                ? "With Lucky Strike, workers can find these in the "
+                : "With Prospecting, workers can dig these up in the "}
               <Link page={get("Buildings", "MiningCave")} />.
             </p>
           )}
           <ExtractionSources key={id} id={id} />
           {wisdom[id]?.known && (
             <p>
-              This upgrade is already discovered when you start New Adventures.
-              You can spend Wisdom on it without finding an unlock item.
+              You can buy this upgrade from the start. You don't have to find
+              anything first.
             </p>
           )}
           {(id === "EquipmentSet" || id === "RaiderSnapshot") && (
@@ -561,8 +558,8 @@ export function Product({ id }: { id: string }) {
               {id === "EquipmentSet"
                 ? "the party’s equipment set"
                 : "a snapshot for the selected raider"}
-              . Give it a unique name. The snapshot records equipped items,
-              skillbooks and skill priority.{" "}
+              . It includes gear, skillbooks and skill order. Give it a name you
+              haven't used yet.{" "}
               <Link
                 page={product(
                   id === "EquipmentSet" ? "RaiderSnapshot" : "EquipmentSet",
@@ -595,13 +592,14 @@ export function Product({ id }: { id: string }) {
           {id === "EquipmentBag" && (
             <p>
               Open the <Link page={get("Traders", "Market")} /> to buy
-              additional equipment slots for all raiders. The second, third and
-              fourth slots cost 400, 550 and 700 gold respectively. Bags in your
-              inventory count toward the limit.
+              additional equipment slots for all raiders. The second slot costs
+              400 gold, the third 550 and the fourth 700.
             </p>
           )}
           {basic.has(id) && (
-            <p>This attack is built in. You don’t need a skillbook for it.</p>
+            <p>
+              Raiders can always do this. You don’t need a skillbook for it.
+            </p>
           )}
           {books.has(id) && <TowerBooks book={id} />}
           {adventurePlans
@@ -614,8 +612,8 @@ export function Product({ id }: { id: string }) {
                   : b.kind === "decorationPlan"
                     ? "Decoration plan"
                     : "Building plan"}
-                . The game skips unlocked buildings and plans already in your
-                bags or carried by another adventurer.
+                . You don't get plans for buildings you've unlocked, plans you
+                have or plans another mercenary is bringing home.
               </p>
             ))}
           {pelt && <PeltSource events={pelt.events} />}
@@ -644,15 +642,15 @@ export function Product({ id }: { id: string }) {
             )}
           {starting[id] && (
             <p>
-              Starting skill for a <Link page={get("Classes", starting[id])} />{" "}
-              with no learned skills.
+              New <Link page={get("Classes", starting[id])} /> raiders start
+              with this skill.
             </p>
           )}
           {grants[id] && (
             <p>
               Activate <Link page={get("Raider Upgrades", grants[id])} /> to
-              receive this book. Turning the upgrade off in the game removes all
-              copies, including equipped ones.
+              receive this book. If you turn the upgrade off in the game, you
+              lose all copies, including equipped ones.
             </p>
           )}
           {bonus
@@ -725,10 +723,7 @@ export function Product({ id }: { id: string }) {
             </ItemSource>
           ))}
           {id === "OldCane" && (
-            <p>
-              {caneDrop} The rare global reward below gives you a second,
-              independent chance.
-            </p>
+            <p>{caneDrop} It's also one of the global rewards below.</p>
           )}
           <DropSources id={id} sharedShop={sharedShop} />
           {id.startsWith("ProphecyScroll") && (
@@ -741,8 +736,8 @@ export function Product({ id }: { id: string }) {
             id === "PermanentUpgradeItem8") && (
             <p>
               Clear <Link page={get("Raids", "GardensOfEternity")} /> to unlock
-              soft resets. Once you discover this upgrade the scroll stops
-              dropping.
+              soft resets. The scroll stops dropping once you've discovered the
+              upgrade.
             </p>
           )}
           {farms.map(({ farm: f, rolls, first, eligible, access, level }) => {

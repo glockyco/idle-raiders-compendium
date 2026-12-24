@@ -312,8 +312,8 @@ export function TryItem({ id, rank }: { id: string; rank: number }) {
           {owned && stock && issues.length > 0 && !conflicts(next).length && (
             <div className="referenceAction">
               <span>
-                Try this setup without inventory limits. Your saved copy stays
-                unchanged.
+                Try this setup without inventory limits? Your saved copy doesn't
+                change.
               </span>
               <button onClick={() => mode(false)}>
                 Switch draft to Unrestricted

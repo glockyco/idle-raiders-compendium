@@ -73,12 +73,12 @@ export function TowerBooks({
               ) : (
                 <Link page={get("Traders", "ScholarsTower")} />
               )}{" "}
-              before the mercenary returns.{" "}
+              before the mercenary comes back.{" "}
             </>
           )}
-          When an adventure adds a book to the Tower, the chance of a mercenary
-          book is {config.ownPct}%. The other {100 - config.ownPct}% are raider
-          books.
+          When a mercenary finds a book, it goes on sale at the Tower.{" "}
+          {config.ownPct}% of them are mercenary books and {100 - config.ownPct}
+          % are raider books.
         </p>
       )}
       {atTower ? (
@@ -106,8 +106,7 @@ function MercenaryOffers() {
         Normally, the book is either for the mercenary you sent or a shared book
         anyone can use. <strong>Forbidden knowledge events</strong> such as "A
         burnt library" can also give you books for other mercenaries you’ve
-        unlocked. Expertise and skill requirements only matter when equipping a
-        book.
+        unlocked. You can find books before you meet their requirements.
       </p>
       <details>
         <summary>What are the odds for each rank?</summary>
@@ -136,9 +135,8 @@ function MercenaryOffers() {
           </output>
         </div>
         <p>
-          After choosing a rank, the Tower favors skills you have fewer copies
-          of. It counts all three ranks together, including books in your bags,
-          equipped books and books for sale at the Tower.
+          You're more likely to get skills you have fewer books of. All three
+          ranks, equipped books and books for sale count.
         </p>
       </details>
       <details>
@@ -464,8 +462,8 @@ export function Expertise({ id, level }: { id: string; level: number }) {
             {talent.next && " Next rank at Expertise " + talent.next + "."}
           </p>
           <p>
-            You pay for each trip at departure. Running out of gold can prevent
-            the next trip, but the current one continues.{" "}
+            You pay when they leave. If you run out of gold, they still finish
+            the trip.{" "}
             <a href="/mechanics/Adventures/">Gold reserve and rewards&nbsp;→</a>
           </p>
           <h3>Finding books</h3>

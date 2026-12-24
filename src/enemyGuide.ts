@@ -28,7 +28,7 @@ export interface Ability {
 export const guide: Record<string, Ability[]> = raw;
 function effectDescription(type: string, a: Ability) {
   if (a.title === "Focus on the Weakest")
-    return "When the boss lands a hit, it can switch to the party member with the fewest HP left.";
+    return "When the boss hits someone, it can switch to whoever has the least HP left.";
   if (a.title === "Command")
     return "Other enemies already in combat switch to the boss's target.";
   const key = type + "/" + a.title;

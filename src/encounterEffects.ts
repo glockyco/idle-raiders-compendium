@@ -16,42 +16,43 @@ export const testedEffects: Readonly<Record<string, Effect>> = {
     seconds: 10,
     cap: 5,
     description:
-      "Both Puppies add to the same stack count on each raider. Each hit adds 5% more damage taken, up to 25% more damage at five stacks. All stacks wear off 10 seconds after the last hit.",
+      "Each hit from either Puppy makes the raider take 5% more damage, up to 25% after five hits. It wears off 10 seconds after the last hit.",
   },
   "blue_witch_copy1/Cold Focus": {
     seconds: 5,
     cap: 10,
     description:
-      "Each Frost Shard adds 2% to the witch’s damage. After ten shards she deals 20% more damage. Further shards keep the bonus at 20%. She loses the entire bonus 5 seconds after the last shard.",
+      "The witch deals 2% more damage for each Frost Shard she casts, up to 20% after ten. She loses all of it if she doesn't cast one for 5 seconds.",
   },
   "blue_witch_copy1/Chill": {
     seconds: 10,
     description:
-      "A Frost Shard can deal extra damage and reduce the target’s attack speed by 10% for 10 seconds. Another Chill restarts those 10 seconds without slowing attacks any further.",
+      "A Frost Shard can deal extra damage and make the target attack 10% slower for 10 seconds. This doesn't stack, but another Chill restarts the timer.",
   },
   "witch/Dwarfcast": {
     seconds: 30,
     description:
-      "Shrinks every raider and mercenary. While small, they take twice as much damage and gain 20% combat speed.",
+      "Shrinks all raiders and mercenaries. While they're small, they take twice as much damage but have 20% more combat speed.",
   },
   "machineDemon/Weakened": {
     seconds: 10,
     description:
-      "Each hit halves the target's damage. Further hits restart the timer without increasing the penalty.",
+      "A raider who gets hit deals half as much damage. This doesn't stack, but every hit restarts the timer.",
   },
   "oldBerserker/Disarm": {
     seconds: 5,
     description:
-      "The target can still attack but deals 10% less damage. Another Disarm from either Old Berserker restarts the timer without increasing the penalty.",
+      "The raider deals 10% less damage. This doesn't stack, but another Disarm restarts the timer.",
   },
   "oldArcher/Mark Enemy": {
     seconds: 15,
     description:
-      "The marked raider takes more damage. A new mark from any Old Archer restarts the timer without increasing the penalty.",
+      "The marked raider takes more damage. This doesn't stack, but another mark restarts the timer.",
   },
   "oneMouth/Bite": {
     seconds: 2,
-    description: "Bite can stun the target, preventing movement and attacks.",
+    description:
+      "Bite can stun the target. Stunned raiders can't move or attack.",
   },
   "pharao/Crowd Stun": { seconds: 5 },
 };
@@ -59,23 +60,23 @@ export const testedEffects: Readonly<Record<string, Effect>> = {
 // Base effects measured on these enemies. Player skillbooks with the same
 // names can have different modifiers, including the opposite sign.
 const rageTarget =
-  "Targets a non-Warrior raider or a mercenary within 180 pixels. A closer ally can be skipped. If no one qualifies, the target stays the same. Taunt can draw the enemy back.";
+  "Switches to a Priest, Archer, Mage or mercenary within 180 pixels, not always the closest one. If nobody is in range, it keeps its target. Use Taunt to pull it back.";
 
 export const combatDescriptions: Readonly<Record<string, string>> = {
   "little_white_wolf_copy1/Infected Bite":
-    "A bite can inflict two effects at once. Infected Wound deals physical damage over time. Decreased Healing reduces healing received by 25%.",
+    "A bite can cause two debuffs at once. Infected Wound deals physical damage over time. Decreased Healing makes the raider get 25% less from heals.",
   "minor_devil/Devilish Rage": rageTarget,
   "werewolfboss/Feral Rage": rageTarget,
   "oneMouth/EnrageBuff":
-    "When One Mouth enrages, it attacks faster but takes 10% more damage. Repeated triggers do not stack.",
+    "While enraged, One Mouth attacks faster but takes 10% more damage. This doesn't stack.",
   "oldBerserker/Primal Rage":
-    "The Berserker attacks faster but takes 10% more damage while enraged. Repeated triggers do not stack.",
+    "While enraged, the Berserker attacks faster but takes 10% more damage. This doesn't stack.",
   "sarkophagus/Enrage":
-    "Sarkophagus attacks twice as fast but takes 5% more damage while enraged. Repeated triggers do not stack.",
+    "While enraged, Sarkophagus attacks twice as fast but takes 5% more damage. This doesn't stack.",
   "eyeMonster/Death Stare":
-    "Hits a single target up to 100 pixels away for physical damage.",
+    "Deals physical damage to one target up to 100 pixels away.",
   "LordPumpkin/Pumpkin Special":
-    "Summons one clone per living raider until there are as many clones as raiders in your party. With four raiders and one down, the first cast creates three clones and the next can add a fourth.",
+    "Summons a clone for each living raider. There are never more clones than raiders in your party.",
   "machineDemon/Basic Heal": "Restores 55,050 HP to itself when wounded.",
   "mummy_priest/Basic Heal":
     "Heals the ally with the lowest percentage of HP left. A guard recovers 1,155 HP and a boss recovers 11,550 HP.",
@@ -84,17 +85,17 @@ export const combatDescriptions: Readonly<Record<string, string>> = {
     "Restores 10,000,050 HP to the most wounded ally.",
   "raid_viking_mage/Basic Heal":
     "Restores 260,000,050 HP to the most wounded ally.",
-  "oldPriest/Cleanse": "Clears all removable debuffs from one ally.",
+  "oldPriest/Cleanse": "Removes debuffs from one ally.",
   "oldBerserker/Rallying Cry":
-    "Restores 30 Rage to the Berserker and 10 energy to each other ally.",
+    "The Berserker gets 30 Rage and his allies get 10 energy.",
   "anubis/Weighing of the Heart":
-    "Anubis either deals physical damage based on the target's current HP or grants Immortality. A raider with Immortality still takes 10% of normal attack damage.",
+    "Anubis either deals physical damage based on the raider's current HP or gives the raider Immortality. With Immortality, normal attacks deal only 10% of their damage.",
   "anubis/Life Steal AOE":
-    "Anubis heals 5,000 HP per nearby party member hit (50,000 HP for ten raiders), even through damage reduction. Boss Enrage increases both damage and healing.",
+    "Anubis hits everyone near him and heals 5,000 HP for each, so 50,000 HP for ten raiders. Damage reduction doesn't lower the healing. With Boss Enrage, he deals more damage and heals more.",
   "oldWarrior/Bulwark": "The Warrior takes 90% less damage from attacks.",
   "oldWarrior/Shield Block": "The Warrior takes 10% less damage from attacks.",
   "oldPriest/Protective Shield":
-    "The Old Priest's shield makes one ally take 50% more damage from attacks.",
+    "This shield backfires. The ally who gets it takes 50% more damage from attacks.",
   "oldPriest/Flash Heal": "Quickly restores 3,050 HP to the most wounded ally.",
   "oldPriest/Great Heal":
     "After a long cast, restores 30,500 HP to the most wounded ally.",
@@ -102,5 +103,5 @@ export const combatDescriptions: Readonly<Record<string, string>> = {
     "Restores 457.5 HP to each ally around the most wounded ally.",
   "oldPriest/Rejuvenation": "Restores 457.5 HP per second to one wounded ally.",
   "sawMonster/Recharge":
-    "While recharging, Saw Monster takes 2.5 times the usual damage from attacks. It then gains Charged and deals 2.1 times its usual damage.",
+    "While it recharges, attacks deal 2.5 times their usual damage to Saw Monster. Afterwards it's Charged and deals 2.1 times its usual damage.",
 };

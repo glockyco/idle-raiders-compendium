@@ -73,12 +73,12 @@ function smiteExplanation(level: number) {
       return (
         "Deals " +
         smite(level, [])!.first +
-        "% of Brian’s damage. If the target survives the first hit, Smite cuts up to " +
+        "% of Brian’s damage. If the enemy survives, Smite shortens the cooldown of Holy Warrior Rage by up to " +
         smite(level, [])!.cut +
-        " seconds off Holy Warrior Rage’s remaining cooldown. Brian must still wait at least 25 seconds between uses of Holy Warrior Rage."
+        " seconds. There are always at least 25 seconds between two uses of it."
       );
     case 90:
-      return "Smite’s base cooldown drops from 8 seconds to 5. If the target survives the first hit, Brian gains one Holy Rage stack. Judgement Day’s second hit adds none. Holy Warrior Rage consumes all stacks. With three stacks, its damage bonus rises from 20% to 29% for Brian, other mercenaries and raiders.";
+      return "Smite’s base cooldown drops from 8 seconds to 5. Brian gets one stack of Holy Rage for each Smite the enemy survives, but not for the second hit from Judgement Day. Holy Warrior Rage uses up all stacks. With three, its damage bonus is 29% instead of 20%, for Brian, the other mercenaries and your raiders.";
   }
 }
 export const books = new Set(data.mercBooks.map((b) => b.id));
@@ -160,12 +160,12 @@ export const recruitment: Record<
   BlackKnight: {
     action: "Manually start",
     raid: "WoodsRaid",
-    note: "You can recruit Götz without clearing the raid.",
+    note: "You don't have to clear the raid.",
   },
   Druid: {
     action: "Clear",
     raid: "GreenHouseOfTheBotanist",
-    note: "The raid unlocks Amergin directly. No contract is required.",
+    note: "You don't need a contract for Amergin.",
   },
   Ranger: { action: "Clear", raid: "BanditCastle2" },
   ExperiencedBandit: {
@@ -179,6 +179,6 @@ export const recruitment: Record<
     action: "Collect at least 10 and use",
     item: "NinjaNekoCat",
     quantity: 10,
-    note: "Using the item consumes the entire stack, including any copies over ten.",
+    note: "Using it takes the whole stack, even if you have more than ten.",
   },
 };

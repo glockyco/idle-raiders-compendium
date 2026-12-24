@@ -136,7 +136,7 @@ export function MineGuide() {
         workers keep digging and you keep paying them.
       </p>
       <p>
-        Lucky Strike gives you one chance per worker every hour to find
+        With Lucky Strike, each worker has one chance per hour to find
         Mysterious Stones.
       </p>
     </>

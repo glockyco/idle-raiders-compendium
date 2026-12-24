@@ -35,7 +35,7 @@ export function Brian({ primary = false }: { primary?: boolean }) {
         </li>
         <li>
           Equip <Link plain page={product(cleaver)} /> on a Warrior. That
-          Warrior must land the killing blow on{" "}
+          Warrior has to land the killing blow on{" "}
           <Link plain page={pharao.guide} /> in{" "}
           <a href={pharao.mapUrl}>{pharao.map.name}</a>.
         </li>
@@ -46,7 +46,7 @@ export function Brian({ primary = false }: { primary?: boolean }) {
             page={product("MercenaryContractHolyWarrior")}
             label="Holy Warrior contract"
           />
-          . You can do this before killing Anubis.
+          . You don't have to kill Anubis first.
         </li>
       </ol>
       {!stock?.mercs.includes(brian) &&
@@ -59,7 +59,7 @@ export function Brian({ primary = false }: { primary?: boolean }) {
             </strong>
             <p>
               {blocked
-                ? "The Pharao loadout has conflicts. Check the Armory before starting the fight."
+                ? "Something in the Pharao loadout doesn't fit. Check the Armory before the fight."
                 : warriors.length
                   ? "Cleaver equipped by " + warriors.join(", ")
                   : "No Warrior has the Cleaver equipped."}

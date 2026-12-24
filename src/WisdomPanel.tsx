@@ -47,17 +47,15 @@ export function WisdomPanel({ id }: { id: string }) {
         </div>
         {id === "PermanentUpgradeItem9" && (
           <p>
-            After a reset, each boss’s first kill gives one regular loot roll
-            plus one per rank. At rank 2 that’s three rolls. Later kills use the
-            boss’s usual number of rolls.
+            The first time you kill a boss after a reset, it rolls for loot
+            once, plus once for each rank. With rank 2, that’s three rolls.
           </p>
         )}
         {id === "PermanentUpgradeItem2" && (
           <p>
-            Each rank adds half the original chance. For example, a 1% drop
-            becomes 1.5% at rank 1 and 2% at rank 2. This also improves{" "}
-            <a href="/loot/">tier rewards</a> from non-boss enemies. Boss drops,
-            Prophecy scrolls and the separate Old Cane roll stay the same.
+            For example, a 1% drop becomes 1.5% at rank 1 and 2% at rank 2. This
+            also works for <a href="/loot/">tier rewards</a>, but not for boss
+            drops, Prophecy scrolls or the Old Cane.
           </p>
         )}
         {books.length > 0 && (

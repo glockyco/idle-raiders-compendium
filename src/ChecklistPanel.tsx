@@ -37,8 +37,7 @@ export function ChecklistPanel({
               ) : title.startsWith("Affordable") ||
                 title === "Available mercenaries" ? (
                 <small>
-                  You can afford each option separately. Buying one may leave
-                  too little for the others.
+                  You can afford each of these, but maybe not all of them.
                 </small>
               ) : null}
               {rows.slice(0, limit).map(({ page, note }) => (

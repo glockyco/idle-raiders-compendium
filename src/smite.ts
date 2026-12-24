@@ -35,7 +35,7 @@ export function smite(level: number, books: string[]) {
 
 export function smiteBookNote(id: string) {
   if (share[id])
-    return "Judgement increases both hits. The second hit still lands if the enemy moves away or Brian is stunned. It’s lost if either dies. Only the first hit can grant a Holy Rage stack or shorten Holy Warrior Rage’s cooldown.";
+    return "Judgement makes both hits stronger. The second hit always lands unless Brian or the enemy dies first. Only the first hit gives Holy Rage or shortens the cooldown of Holy Warrior Rage.";
   if (bonus[id])
     return (
       "At Expertise 10, this raises Smite from 175% to " +

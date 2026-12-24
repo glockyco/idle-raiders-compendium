@@ -126,18 +126,15 @@ export function Missiles({ id }: { id: string }) {
       </div>
       {extras.length > 0 && (
         <p>
-          <strong>{volleyRequirement(base, extras)}</strong> After the base
-          cast, each book adds two missiles only if you have more than its cost
-          left.{" "}
-          {second && "The first book spends mana before the second can fire."}
+          <strong>{volleyRequirement(base, extras)}</strong> Each book adds two
+          missiles if you have more mana left than it costs.{" "}
+          {second && "The first book uses its mana before the second one."}
         </p>
       )}
       {barrage && (
-        <p>
-          Arcane Barrage resets the cooldown when the last missile launches.
-        </p>
+        <p>Arcane Barrage resets the cooldown after the last missile.</p>
       )}
-      <small>One cast with standard books and no mana regeneration.</small>
+      <small>For one cast without enchantments or mana regeneration.</small>
     </section>
   );
 }

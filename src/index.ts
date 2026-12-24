@@ -145,28 +145,24 @@ for (const r of data.recipes) add("Recipes", r.id, product(r.id).name, r.id);
 export const recruitmentKills = [10, 20, 35, 50, 65, 80, 95, 110, 125];
 const objectives: Record<string, string> = {
   RallyYourRaiders:
-    "Recruit 10 raiders. Build tents for the new recruits and defeat enemies on farm maps.",
+    "Recruit 10 raiders. New ones join when you have an empty tent and enough farm kills.",
   ToArms: "Equip one item on any raider.",
   AquireKnowledge:
-    "Equip a skillbook on any raider. Starter abilities do not count.",
+    "Equip a skillbook on any raider. The skills raiders start with don't count.",
   ClaimTheBurnedOutSeal:
-    "Defeat Magadom in Chamber of the Sealer for the Burned Out Seal. A Burning Seal also counts.",
+    "Get the Burned Out Seal from Magadom in Chamber of the Sealer. If you already have a Burning Seal, that counts too.",
   FindDawnFortress:
-    "Defeat Skeletor in the Crypt for the map, then use it to unlock Dawn Fortress.",
+    "Get the map from Skeletor in the Crypt and double-click it to unlock Dawn Fortress.",
   CommunionWithTheAncients:
-    "Build the Temple of the Ancients and perform a soft reset to claim Wisdom.",
+    "Build the Temple of the Ancients and do a soft reset.",
   FindStrangeDeviceSchematics:
-    "Clear Castle of the Undying in under 60 seconds, including the Werewolf fight.",
+    "Clear Castle of the Undying, with all three bosses, in under 60 seconds.",
 };
 export function questObjective(q: (typeof data.quests)[number]) {
   if (q.raider) {
     const kills = recruitmentKills[Number(q.id.slice("HireRaider".length)) - 2];
     if (kills)
-      return (
-        "Reach " +
-        kills +
-        " farm kills and have an empty tent for the new raider."
-      );
+      return "Reach " + kills + " kills on farms and have an empty tent.";
   }
   return objectives[q.id] ?? q.description;
 }

@@ -49,7 +49,7 @@ const groups: [string, [string, string][]][] = [
 export function Hotkeys() {
   return (
     <>
-      <p>You can change most keys in the options under Interface → Hotkeys.</p>
+      <p>To change a key, open Options → Interface → Hotkeys.</p>
       {groups.map(([title, keys]) => (
         <section key={title}>
           <h2>{title}</h2>

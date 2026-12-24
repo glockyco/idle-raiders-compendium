@@ -6,7 +6,7 @@ export function RitualAlternative() {
   return (
     <div className="availabilityNote">
       <p>
-        No confirmed source for the Ritual recipe.{" "}
+        There's no known way to get the Ritual recipe.{" "}
         <Link
           page={get("Recipes", "EnchantmentBlessing")}
           plain
@@ -36,8 +36,8 @@ export function AvailabilityNote({ id }: { id: string }) {
       ) : kind === "defaultRecipe" ? (
         <p>
           You start New Adventures with the{" "}
-          <Link page={get("Recipes", "EnchantmentLuck")} /> recipe. You can
-          craft it without finding this scroll.
+          <Link page={get("Recipes", "EnchantmentLuck")} /> recipe, so you don't
+          need this scroll.
         </p>
       ) : kind === "raidUnlock" ? (
         <p>
@@ -47,19 +47,19 @@ export function AvailabilityNote({ id }: { id: string }) {
         </p>
       ) : (
         <p>
-          No confirmed source in New Adventures.{" "}
+          There's no known way to get this in New Adventures.{" "}
           {rank && (
             <>
               {rank.bonusOnly
                 ? "The Scholar's Tower only offers "
-                : "The highest confirmed book is "}
+                : "The highest one you can get is "}
               <ItemLink id={rank.confirmed} />
               {rank.bonusOnly ? " (level 1), even at higher raid tiers." : "."}
             </>
           )}
           {kind === "exchange" && (
             <>
-              For a farmable alternative, <ItemLink id="Offering" /> exchanges
+              With <ItemLink id="Offering" />, which you can farm, you can trade
               25,000 gold for 1,000 Ancient Artifacts.
             </>
           )}
@@ -73,14 +73,12 @@ export function AvailabilityNote({ id }: { id: string }) {
               <ItemLink id="RecipeEnchantmentBlessing" /> for the scroll.
             </>
           )}
-          {kind === "skill" && (
-            <>You can still try this skill in an unrestricted draft.</>
-          )}
+          {kind === "skill" && <>You can still try it in the party planner.</>}
         </p>
       )}
       {(owner || kind === "defaultRecipe" || kind === "raidUnlock") && (
         <small>
-          No confirmed source for this{" "}
+          There's no known way to get this{" "}
           {kind === "defaultRecipe" ? "scroll" : "contract"} in New Adventures.
         </small>
       )}

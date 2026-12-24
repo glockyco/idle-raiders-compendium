@@ -30,7 +30,7 @@ test("Appearances count once per wearer for drops and never as usable stock", ()
   delete entry.stock.dropCopies;
   const legacy = restore(backup(entry)).stock;
   assert.equal(rewardBlock(id, legacy), undefined);
-  assert.match(dropRequirement(id, legacy)!, /20 copies/);
+  assert.match(dropRequirement(id, legacy)!, /once you have 20/);
 });
 
 test("Ancient Shield counts bag and equipped copies even without appearances", () => {
@@ -40,10 +40,7 @@ test("Ancient Shield counts bag and equipped copies even without appearances", (
   save.s_subsystems.equipment = [[id]];
   const { stock } = fromSave(save);
   assert.deepEqual(stock.dropCopies![id], { physical: 20, looks: 0 });
-  assert.match(
-    dropRequirement(id)!,
-    /bag and equipped by raiders.*raider or mercenary/,
-  );
+  assert.match(dropRequirement(id)!, /equipped copies and cosmetics/);
   assert.match(
     rewardBlock(id, stock)!,
     /20 copies in your bag or equipped by raiders/,

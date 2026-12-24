@@ -16,8 +16,8 @@ export function QuestDetail({ id }: { id: string }) {
     <>
       {q.scroll && (
         <p>
-          Read <ItemLink id={"ProphecyScroll" + id} /> to activate this
-          prophecy.
+          Double-click <ItemLink id={"ProphecyScroll" + id} /> to start this
+          quest.
         </p>
       )}
       {id === holy ? (
@@ -27,7 +27,7 @@ export function QuestDetail({ id }: { id: string }) {
           {questObjective(q)}{" "}
           <Link
             page={get("Mechanics", "Roster")}
-            label="Recruitment thresholds"
+            label="Kills for each raider"
           />
         </p>
       ) : id === "CommunionWithTheAncients" ? (
@@ -46,28 +46,26 @@ export function QuestDetail({ id }: { id: string }) {
       ) : id === "FindStrangeDeviceSchematics" ? (
         <p>
           Clear <Link page={get("Raids", "CastleOfTheUndying")} /> in under 60
-          seconds, including the Werewolf fight.
+          seconds.
         </p>
       ) : (
         questObjective(q) && <p>{questObjective(q)}</p>
       )}
       {id === "BuildTheBeastSlayer" && (
         <p>
-          Complete this prophecy by obtaining{" "}
-          <Link page={get("Recipes", "Beastslayer")} />. The schematics alone
-          don’t count.
+          The quest is done once you've crafted{" "}
+          <Link page={get("Recipes", "Beastslayer")} />.
         </p>
       )}
       {id === "ExtractMaterials" && (
         <p>
-          At 100 extractions the runesmith learns{" "}
-          <Link page={get("Recipes", "SkillbookSacredRite")} /> automatically.
+          After 100 items, the Runesmith can also craft{" "}
+          <Link page={get("Recipes", "SkillbookSacredRite")} />.
         </p>
       )}
       {id === "FindKeyToTheCrypt" && (
         <p>
-          Find the <ItemLink id="KeyToCrypt" /> or unlock the Crypt to complete
-          this quest. The quest itself gives no key.
+          The quest is done once you find the <ItemLink id="KeyToCrypt" />.
         </p>
       )}
       {id === "FindStrangeDeviceSchematics" && (

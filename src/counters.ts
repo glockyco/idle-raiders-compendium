@@ -4,13 +4,13 @@ export const counters = {
     listTitle: "What Cleanse can and can't remove",
     upgrade: "SmartCleanseUpgrade",
     terms: "dispel debuff remove stun decreased healing infected wound",
-    text: "Smart Cleanse saves Mana by skipping allies whose debuffs cannot be removed. When the Priest needs a new target, they choose the nearest eligible ally.",
+    text: "With Smart Cleanse, Priests don't waste Mana on debuffs that Cleanse can't remove.",
   },
   SkillbookCalmingShot: {
     listTitle: "Effects Calming Shot removes",
     upgrade: "RemoveBuffsActive",
     terms: "dispel remove enemy buffs purge enrage",
-    text: "With Remove Buffs active, the Archer waits until the target has a buff. The Archer can also remove buffs that make an enemy take more damage.",
+    text: "With Remove Buffs, Archers save the shot until an enemy has a buff. They also remove buffs that make the enemy take more damage.",
   },
 };
 export type Book = keyof typeof counters;
@@ -31,7 +31,7 @@ export const phaseResponses: (Response & { effect: string })[] = [
     result: "removed",
     showNote: true,
     effect: "Bear damage buff",
-    note: "Removes the damage bonus without ending bear form.",
+    note: "Removes the damage buff. The Druid stays a bear.",
   },
   {
     type: "vampireboss",
@@ -40,7 +40,7 @@ export const phaseResponses: (Response & { effect: string })[] = [
     result: "removed",
     showNote: true,
     effect: "Suck Blood healing",
-    note: "Stops the healing. Your party still takes damage. Remove Buffs helps save the shot for Suck Blood. If two Archers stop the first two heals, the bat can cast again before either shot is ready (30-second base cooldown).",
+    note: "Stops the healing, but your party still takes damage. Activate Remove Buffs so that Archers save the shot for Suck Blood. The shot has a 30-second cooldown, so two Archers can't stop every heal.",
   },
   {
     type: "vampireboss",
@@ -49,7 +49,7 @@ export const phaseResponses: (Response & { effect: string })[] = [
     result: "removed",
     showNote: true,
     effect: "Suck Blood damage",
-    note: "Stops the drain on one ally per cast. The bat keeps healing.",
+    note: "Each cast protects one ally from the damage. The bat still heals.",
   },
 ];
 export const responses: Response[] = [...phaseResponses];
@@ -78,83 +78,88 @@ record(
   "witch",
   "Dwarfcast",
   cleanse,
-  "Removes both the damage penalty and the speed bonus from one ally.",
+  "Makes one ally big again. They lose the speed bonus too.",
 );
-record("oneMouth", "Bite", cleanse, "Removes the stun if Bite triggers it.");
+record("oneMouth", "Bite", cleanse, "Removes the stun.");
 record(
   "pharao",
   "Crowd Stun",
   cleanse,
-  "A Priest outside the stun can free one stunned ally per cast.",
+  "A Priest who isn't stunned can free one ally with each cast.",
   { showNote: true },
 );
-record("machineDemon", "Weakened", cleanse, "Restores the ally's damage.");
+record(
+  "machineDemon",
+  "Weakened",
+  cleanse,
+  "The ally deals full damage again.",
+);
 record(
   "puppy",
   "Corrode Armor",
   cleanse,
-  "One cast clears every stack from one ally.",
+  "One cast removes all stacks from one ally.",
   { showNote: true },
 );
 record(
   "oldBerserker",
   "Disarm",
   cleanse,
-  "Restores the ally's damage and clears Mark Enemy from that same ally.",
+  "The ally deals full damage again. The same cast also removes Mark Enemy.",
 );
 record(
   "oldArcher",
   "Mark Enemy",
   cleanse,
-  "One cast clears both the mark and Disarm if the same raider has both.",
+  "Removes the mark. The same cast also removes Disarm.",
 );
 record(
   "blue_witch_copy1",
   "Chill",
   cleanse,
-  "Restores attack speed. The extra damage has already landed.",
+  "The ally attacks at full speed again.",
 );
 record(
   "little_white_wolf_copy1",
   "Infected Bite",
   cleanse,
-  "Removes Decreased Healing. Infected Wound keeps dealing damage.",
+  "Removes Decreased Healing but not Infected Wound.",
   { result: "partial", showNote: true },
 );
 record(
   "raid_Izerous",
   "Blue Acid Cloak",
   cleanse,
-  "The attack speed penalty lasts the full 10 seconds.",
+  "Cleanse can't remove the slow. It lasts 10 seconds.",
   { result: "remains", showNote: true },
 );
 record(
   "shroom1Raid shroom2Raid",
   "Poison",
   cleanse,
-  "The poison keeps dealing damage.",
+  "Cleanse can't remove the poison.",
   { result: "remains", showNote: true },
 );
 const calmRage =
-  "Ends the attack speed bonus, but your party also loses the extra damage against this enemy.";
+  "Ends the enrage. The enemy attacks at normal speed again, but no longer takes extra damage.";
 record("oneMouth", "EnrageBuff", shot, calmRage, {
   showNote: true,
   effect: "Enrage",
 });
 record("sarkophagus", "Enrage", shot, calmRage, { showNote: true });
 record("oldBerserker", "Primal Rage", shot, calmRage, { showNote: true });
-record("lavrador", "Enrage", shot, "Ends the attack speed bonus.");
+record("lavrador", "Enrage", shot, "The enemy attacks at normal speed again.");
 record(
   "banishedCow banishedOrc1",
   "Primal Rage",
   shot,
-  "Ends the attack speed bonus.",
+  "The enemy attacks at normal speed again.",
 );
 record(
   "oldWarrior oldBerserker",
   "War Cry",
   shot,
-  "Only the enemy hit loses the bonus. Its allies keep theirs.",
+  "Only the enemy you hit loses the buff.",
 );
 record("oldWarrior", "Bulwark", shot, "Removes Bulwark from the Warrior.");
 record("oldWarrior", "Shield Block", shot, "Ends the Warrior’s block.");
@@ -162,28 +167,24 @@ record(
   "oldPriest",
   "Protective Shield",
   shot,
-  "Removing this shield helps the enemy by ending the extra damage.",
+  "Don't remove this shield. The enemy takes more damage while it has it.",
   { showNote: true },
 );
 record(
   "oldPriest",
   "Rejuvenation",
   shot,
-  "Stops the remaining healing if the shot hits the ally receiving it.",
+  "Ends the heal if you hit the enemy who has it.",
   { showNote: true },
 );
-record(
-  "blue_witch_copy1",
-  "Cold Focus",
-  shot,
-  "Removes all stacks of Cold Focus with one shot.",
-  { showNote: true },
-);
+record("blue_witch_copy1", "Cold Focus", shot, "One shot removes all stacks.", {
+  showNote: true,
+});
 record(
   "sawMonster",
   "Recharge",
   shot,
-  "A shot during Recharge ends the vulnerability early. Saw Monster still gains Charged. A shot after Recharge removes the damage bonus instead.",
+  "Wait until Saw Monster is Charged, then use the shot to remove its damage bonus. If you use it during Recharge, you only lose the extra damage.",
   { showNote: true },
 );
 export const conditions = [
@@ -192,13 +193,13 @@ export const conditions = [
     requiresGear: true,
     raids: ["LastBotanicum", "GreenHouseOfTheBotanist"],
     name: "Spore Poisoning",
-    text: "Equip the collar on one Priest to protect the whole party. Without it, spores hit everyone each second for 1% of the highest max HP among your raiders or 20,000 damage, whichever is higher. Cleanse cannot remove spores.",
+    text: "If one Priest wears the collar, your whole party is safe. Without it, spores hit everyone each second for 20,000 damage, or for 1% of your highest raider's max HP if that's more. Cleanse can't remove them.",
   },
   {
     gear: "Tier14RareNidhoggItem",
     requiresGear: false,
     raids: ["TheManlyRaid", "TheManlyRaid2"],
     name: "Nidhogg's Blessing",
-    text: "In Steam 2.1.2, your party gets +15% max HP and +15% damage even without the tooth. Flat bonuses such as the Warrior Tent's +50 HP are added afterward. Equipping the tooth only lights up the blessing icons.",
+    text: "Your party gets +15% max HP and +15% damage here, even if nobody wears the tooth. Wearing it only lights up the icons.",
   },
 ];

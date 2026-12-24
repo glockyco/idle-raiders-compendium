@@ -39,8 +39,8 @@ export function Mechanic({ id }: { id: string }) {
             <h2>Sending a mercenary</h2>
             <p>
               Choose an unlocked <a href="/mercenaries/">mercenary</a> who isn't
-              hired. They gain Expertise and can bring back gold, materials and
-              Ancient Artifacts.
+              hired. They get Expertise XP and can bring back gold, materials
+              and Ancient Artifacts.
             </p>
             <p>
               Expertise survives a{" "}
@@ -50,12 +50,12 @@ export function Mechanic({ id }: { id: string }) {
             </p>
             <h2>Paying for a trip</h2>
             <p>
-              You pay at departure, even on automatic trips. Running out of gold
-              only stops the next trip.
+              You pay when the mercenary leaves. If you run out of gold, they
+              still finish the trip, but don't start another one.
             </p>
             <p>
-              With a 1,000 gold reserve, you need 1,500 gold to start a 500 gold
-              trip. You spend only 500.
+              Trips never use gold from your reserve. With a reserve of 1,000
+              gold, you need 1,500 gold to start a trip that costs 500.
             </p>
             <h2 id="heist" tabIndex={-1}>
               Heist and adventure gold
@@ -64,8 +64,7 @@ export function Mechanic({ id }: { id: string }) {
               <Link page={get("Mercenaries", "Bandit")} /> and{" "}
               <Link page={get("Mercenaries", "ExperiencedBandit")} /> both have
               Heist. It increases the gold from Heist events by 30% at rank 1
-              and 75% at rank 10. Other events on the trip use their own
-              talents.
+              and 75% at rank 10. It doesn't help with other events.
             </p>
             <p>
               Both brothers also get +1 on adventure dice rolls, up to 20. A
@@ -104,11 +103,10 @@ export function Mechanic({ id }: { id: string }) {
             ))}
             <h2>Hides and leather</h2>
             <p>
-              The game picks a map at departure. Some events give a specific
-              hide. Others pick from that map's hides. Build the{" "}
-              <Link page={get("Buildings", "Leatherworker")} /> to turn hides
-              into <ItemLink id="Leather" />. Select a material to see its
-              sources.
+              Each trip goes to a random map, and most hides depend on the map.
+              Build the <Link page={get("Buildings", "Leatherworker")} /> to
+              turn hides into <ItemLink id="Leather" />. Click a material to see
+              where to get it.
             </p>
             <Leather />
           </section>
@@ -122,35 +120,34 @@ export function Mechanic({ id }: { id: string }) {
           All <a href="/raids/">raids</a> share a{" "}
           <strong>one-hour timer</strong>. The first boss you kill starts it,
           even if other bosses in that raid are still alive. Later kills don’t
-          restart the clock.
+          restart it.
         </p>
         <h2>When can I run a raid again?</h2>
         <p>
-          Clearing a raid locks it until the timer expires. You can run other
-          unlocked raids while you wait. If you clear one with five minutes
-          left, it reopens in five minutes too.
+          When you clear a raid, it's locked until the timer runs out. You can
+          play other raids in the meantime. They reopen at the same time, so a
+          raid you clear with five minutes left is only locked for five minutes.
         </p>
         <p>
-          The timer also advances if you’re{" "}
-          <Link plain page={get("Mechanics", "Offline")} label="offline" /> for
-          at least 30 seconds.
+          The timer also runs while you’re{" "}
+          <Link plain page={get("Mechanics", "Offline")} label="offline" />, as
+          long as you're away for at least 30 seconds.
         </p>
         <h2>What resets?</h2>
         <p>
-          Defeated enemies return and cleared raids reopen together. A manual
-          raid in progress starts over. With automatic raids and farming, the
-          party goes back to town to rest.
+          All raids reopen and all their enemies come back. If you're in the
+          middle of a raid, you have to start it again. With automatic raids and
+          farming, your party goes back to town to rest.
         </p>
         <p>
-          First clears still count. To earn a boss’s Ancient Artifact bounty
-          again, you need a{" "}
+          Bosses don't give Ancient Artifacts again until you do a{" "}
           <Link page={get("Mechanics", "Reset")} label="soft reset" />.
         </p>
         <details>
           <summary>Why did my raid restart before I killed a boss?</summary>
           <p>
-            If the shared timer isn’t running, a separate one-hour limit
-            restarts a raid that hasn’t had a boss kill. Only that raid resets.
+            If you haven't killed a boss after one hour, the raid starts over.
+            This only affects that raid.
           </p>
         </details>
       </>
@@ -234,19 +231,22 @@ export function Mechanic({ id }: { id: string }) {
     return (
       <>
         <p>
-          Each WAIR rank adds 10% of an eligible item's base bonus. A 5% damage
-          reduction becomes 6% at rank 2. Minimum energy, cooldown modifiers and
-          some special effects stay fixed.
+          Each WAIR rank improves the bonuses on your gear by 10%. A sword with
+          +20 damage has +22 at rank 1 and +24 at rank 2. WAIR doesn't improve
+          cooldown reduction, minimum Rage, Focus or Mana, or some triggered
+          effects.
         </p>
         <p>
-          An enchantment keeps the WAIR rank it was made with. After you buy a
-          rank, use <strong>Renew</strong> at the{" "}
+          Enchantments in your inventory improve with every rank too. Once you
+          put one on a skillbook, it stops improving. To bring your equipped
+          skillbooks up to your current rank, choose <strong>Renew</strong> at
+          the{" "}
           <Link
             plain
             page={get("Buildings", "CraftersShop")}
             label="Runesmith"
-          />{" "}
-          to enchant your equipped skillbooks again at the new rank.
+          />
+          . Each book needs a new enchantment.{" "}
         </p>
         <Screenshot
           name="renew"
@@ -254,7 +254,7 @@ export function Mechanic({ id }: { id: string }) {
           phone={[275, 334]}
           alt="Equipment and Skills next to the Crafting window with Renew chosen"
         >
-          Choose Renew under Enchant. The books with an older enchantment glow.
+          With Renew selected, skillbooks with an outdated enchantment glow.
         </Screenshot>
         <div className="calculatorRow">
           <Num name="Current rank" max={1000000} n={n} set={set} />
@@ -344,9 +344,8 @@ export function Mechanic({ id }: { id: string }) {
             <h2>Effect on your party</h2>
             <WairImpact party={p} from={n} to={n + steps} />
             <p>
-              This preview shows your raid stats after a reload with your{" "}
-              <a href="/party/">current equipment</a>. It leaves your draft
-              unchanged.
+              These are your raid stats with your{" "}
+              <a href="/party/">current equipment</a>.
             </p>
           </>
         )}
@@ -385,18 +384,18 @@ export function Mechanic({ id }: { id: string }) {
           </div>
         </div>
         <p>
-          Rewards start after 30 seconds and stop after seven days. You earn
-          gold and XP, but no items. Estimates exclude bonuses and taxes.
+          You earn gold and XP while you're away, but no items. You need to be
+          away for at least 30 seconds and earn nothing more after seven days.
+          These numbers don't include bonuses or taxes.
         </p>
         <details>
           <summary>How are gold and XP calculated?</summary>
           <p>
-            Gold accrues at 1,000 per hour.{" "}
+            You earn 1,000 gold per hour.{" "}
             {level < 50 ? (
               <>
-                Below level 50, the first 20 hours give you{" "}
-                {fmt(offline(72000, level).xp)} XP in total at a steady rate.
-                After that you earn 5,000 XP per hour.
+                In the first 20 hours, you earn {fmt(offline(72000, level).xp)}{" "}
+                XP in total. After that, you earn 5,000 XP per hour.
               </>
             ) : (
               "You earn 5,000 XP per hour."
@@ -436,14 +435,14 @@ export function Mechanic({ id }: { id: string }) {
   return (
     <>
       <p>
-        Start with a Warrior. Building tents controls which class has room when
-        the next raider arrives. With several vacancies, the game checks
-        Warrior, Priest, Archer and Mage in order.
+        You start with a Warrior. When you've killed enough enemies on farms, a
+        new raider joins if you have an empty tent. If you have several, a
+        Warrior joins first, then a Priest, an Archer and a Mage.
       </p>
       <p>
         To change the order of your raiders in the game, drag their portraits.
       </p>
-      <h2>Recruitment thresholds</h2>
+      <h2>Kills for each raider</h2>
       <Table numeric cols={["Raider", "Farm kills", "With all tents"]}>
         {recruitmentKills.map((n, i) => (
           <tr key={n}>

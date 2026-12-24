@@ -49,7 +49,7 @@ test("Calming Shot also removes vulnerability on only three enraged enemies", ()
   const changes = responses.filter(
     (r) =>
       r.book === "SkillbookCalmingShot" &&
-      r.note.includes("loses the extra damage"),
+      r.note.includes("no longer takes extra damage"),
   );
   assert.deepEqual(
     new Set(changes.map((r) => r.type)),

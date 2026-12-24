@@ -18,43 +18,43 @@ export function upgradeBudget(id: string, stock?: Stock) {
 export type Part = string | { label: string; id: string };
 export const upgradeDescriptions: Record<string, Part[]> = {
   ChallengingCryUpgrade: [
-    "Warriors wait until at least two enemies are in taunt range before using ",
+    "Warriors only use ",
     { label: "Challenging Cry", id: "SkillbookChallengingCry" },
-    ".",
+    " when at least two enemies are in range.",
   ],
   RainOfArrowsUpgrade: [
-    "While active, gives you two ",
+    "You get two ",
     { label: "Hail of Arrows", id: "SkillbookHailOfArrows" },
-    " skillbooks. Equip one on each of two Archers so they can attack an area together.",
+    " skillbooks. Give them to two Archers, who then attack an area together.",
   ],
   AvoidEnemyContactUpgrade: [
-    "Raiders try to keep as much distance as they can while staying in attack range.",
+    "Raiders stay as far away from enemies as their attack range allows.",
   ],
   RemoveBuffsActive: [
     "Archers only use ",
     { label: "Calming Shot", id: "SkillbookCalmingShot" },
-    " on enemies with a buff. They can still remove a buff that helps your party.",
+    " on enemies with a buff. Some enemy buffs help your party, and Archers remove those too.",
   ],
   OverHealUpgrade: [
-    "Outside town, Priests normally wait until an ally is missing at least 1.5 times the expected heal. They can heal sooner if the ally is at or below 20% HP or likely to fall that low within a second.",
+    "Priests don't waste big heals on small wounds. They wait until an ally is missing 1.5 times the HP they'd heal. If the ally is at 20% HP or about to drop that low, they heal right away.",
   ],
   BulwarkUpgrade: [
     "Warriors use ",
     { label: "Bulwark", id: "SkillbookBulwark" },
-    " when four seconds of damage at the current rate would exceed their remaining HP. They wait for an active Bulwark to end before using it again.",
+    " when they'd otherwise die within four seconds. They don't use it again until the last one has run out.",
   ],
   SavingThrowUpgrade: [
-    "While active, gives you three ",
+    "You get three ",
     { label: "Saving Throw", id: "SkillbookSavingThrow" },
-    " skillbooks. A Warrior can stun an enemy targeting a Priest, Mage, Archer or mercenary for 5 seconds and draw its attacks.",
+    " skillbooks. When an enemy attacks a Priest, Mage, Archer or mercenary, a Warrior can stun it for 5 seconds and make it attack him instead.",
   ],
   ConcentrateAttackUpgrade: [
-    "While active, gives you one ",
+    "You get one ",
     { label: "Command", id: "SkillbookConcentrateAttack" },
-    " skillbook. When a raider uses Command, the others focus on that raider's target.",
+    " skillbook. When a raider uses Command, everyone else attacks the same enemy.",
   ],
   TankAheadUpgrade: [
-    "On raid maps with front positions, raiders with ",
+    "In raids where part of the party starts at the front, raiders with ",
     { label: "Taunt", id: "SkillbookTauntActive" },
     ", ",
     { label: "Shield Block", id: "SkillbookShieldBlockLevel1" },
@@ -62,18 +62,18 @@ export const upgradeDescriptions: Record<string, Part[]> = {
     { label: "Challenging Cry", id: "SkillbookChallengingCry" },
     " or ",
     { label: "Bulwark", id: "SkillbookBulwark" },
-    " start ahead of the party.",
+    " stand there.",
   ],
   GroupTauntUpgrade: [
     "Warriors use ",
     { label: "Taunt", id: "SkillbookTauntActive" },
-    " to spread attackers more evenly among the party's tanks.",
+    " so that each tank gets about the same number of attackers.",
   ],
   AvoidAOEUpgrade: [
-    "Raiders try to move out of lasting hazards. They can still take hits while escaping. Moving won't help against attacks that hit the whole map.",
+    "Raiders walk out of fire, beams and other areas that keep dealing damage. They can still get hit on the way out, and it doesn't help against attacks that hit the whole map.",
   ],
   HealingEnergyUpgrade: [
-    "In raids, a raider at 10% energy or less automatically uses a matching potion if one is ready. Warriors use a ",
+    "In raids, raiders drink a potion when they're down to 10% energy. Warriors use a ",
     { label: "Rage Potion", id: "WrathPotion" },
     ", Archers a ",
     { label: "Focus Potion", id: "FocusPotion" },
@@ -82,25 +82,25 @@ export const upgradeDescriptions: Record<string, Part[]> = {
     ".",
   ],
   GroupUpUpgrade: [
-    "After dying on a farm, raiders wait in town until everyone recovering there has at least 95% HP. This includes living mercenaries in town.",
+    "Raiders who die on a farm wait in town until everyone there is back at 95% HP, including mercenaries.",
   ],
   HealingPotionUpgrade: [
-    "In raids, a raider at 15% HP or less triggers a ",
+    "In raids, raiders drink a ",
     { label: "Healing Potion", id: "HealingPotion" },
-    " if you have one ready.",
+    " when they're down to 15% HP.",
   ],
   SmartRejuvenationUpgrade: [
-    "Priests prefer wounded allies without ",
+    "Priests cast ",
     { label: "Rejuvenation", id: "SkillbookRejuvenationLevel1" },
-    ". Casting it again on the same ally refreshes the duration without adding a second heal.",
+    " on wounded allies who don't have it yet. A second one on the same ally only restarts the timer.",
   ],
   SmartCleanseUpgrade: [
     "Raiders and mercenaries only cast ",
     { label: "Cleanse", id: "SkillbookCleanse" },
-    " on allies with at least one debuff they can remove.",
+    " when an ally has a debuff it can remove.",
   ],
   AlwaysWellRestedUpgrade: [
-    "Before a manual raid, raiders rest in town for up to 30 seconds. They leave early when each raider has at least 95% HP and 95% Mana or Focus. Warriors only need the HP.",
+    "When you start a raid yourself, raiders first rest in town for up to 30 seconds. They leave sooner if everyone is at 95% HP and Priests, Archers and Mages are at 95% Mana or Focus.",
   ],
 };
 export const upgradeEffects: Record<string, string> = Object.fromEntries(

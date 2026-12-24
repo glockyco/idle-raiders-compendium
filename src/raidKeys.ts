@@ -10,4 +10,4 @@ export function raidForKey(id: string) {
 
 // Separate global check, independent of the rare global reward list.
 export const caneDrop =
-  "While the raid is locked and you have no cane, each non-boss kill has a 1 in 50,000 chance to drop one.";
+  "Until you unlock the raid, every enemy that isn't a boss has a 1 in 50,000 chance to drop a cane if you don't have one.";

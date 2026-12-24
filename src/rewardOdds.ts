@@ -115,7 +115,7 @@ export function dropRequirement(id: string, stock?: Stock) {
         return (
           "Stops dropping at 20 copies. " + countedCopies(stock.dropCopies[id])
         );
-      return "Stops dropping at 20 copies. Count copies in your bag and equipped by raiders. Add one for each raider or mercenary using this appearance.";
+      return "Stops dropping once you have 20, including equipped copies and cosmetics.";
     case 3:
       return "Only while you have fewer than 3 Carrots in your bag.";
     case "raidNotUnlocked":
@@ -125,7 +125,7 @@ export function dropRequirement(id: string, stock?: Stock) {
     case "mercenaryNotUnlocked":
       return "Enemy drops stop when you unlock Hattori Hanzo.";
     case "mercenaryContract":
-      return "Unlock the Mercenary Guild first. Stops dropping once you have the contract or unlock the mercenary.";
+      return "Only drops after you unlock the Mercenary Guild, and until you have the contract or the mercenary.";
     case "terrainNotUnlocked":
       return "Until you unlock water tiles.";
     case "buildingNotUnlocked":
@@ -137,9 +137,9 @@ export function dropRequirement(id: string, stock?: Stock) {
         id === "RecipeSkillbookDivineIntervention" ||
         id === "RecipeSkillbookSacredRite"
       )
-        return "Only if you haven’t learned or collected the recipe and don’t have the skillbook.";
+        return "Only drops if you don’t have the recipe or the skillbook yet.";
       if (id === "RecipeBeastslayer")
-        return "Only if you haven’t learned or collected the recipe and don’t own Beast Slayer.";
+        return "Only drops if you don’t have the recipe or Beast Slayer yet.";
       return "Until you collect or learn this recipe.";
     case "essenceOfRage":
       return "Only while you have fewer than 3 in your bag.";

@@ -39,8 +39,8 @@ export function RaiderLevels() {
   return (
     <>
       <p>
-        All your raiders share one level. Enemies give you XP when you defeat
-        them, and you also earn some while you're{" "}
+        All your raiders have the same level. You get XP for killing enemies and
+        while you're{" "}
         <Link plain page={get("Mechanics", "Offline")} label="offline" />.
       </p>
       <div className="calculatorRow">
@@ -59,8 +59,8 @@ export function RaiderLevels() {
       </p>
       <h2>XP per level</h2>
       <p>
-        Levels get much more expensive at level 50. The step from 49 to 50 costs{" "}
-        {fmt(raiderXp(49))} XP, and the step from 50 to 51 costs{" "}
+        From level 50 on, you need much more XP. Going from 49 to 50 takes{" "}
+        {fmt(raiderXp(49))} XP, and going from 50 to 51 takes{" "}
         {fmt(raiderXp(50))}.
       </p>
       <LevelTable
@@ -81,8 +81,8 @@ export function ExpertiseLevels() {
   return (
     <>
       <p>
-        Each <a href="/mercenaries/">mercenary</a> has their own Expertise. The
-        first level already takes {fmt(expertiseXp(1))} XP.
+        Each <a href="/mercenaries/">mercenary</a> has their own Expertise
+        level.
       </p>
       <div className="calculatorRow">
         <Num
@@ -106,17 +106,16 @@ export function ExpertiseLevels() {
       </p>
       <h2>How mercenaries earn Expertise</h2>
       <p>
-        Hire a mercenary and keep them alive on the map where your party fights.
-        They get XP for every enemy defeated there. You can also send
-        mercenaries you haven't hired on{" "}
+        Mercenaries you've hired get XP for every enemy your party kills, as
+        long as they're alive. You can send the others on{" "}
         <Link plain page={get("Mechanics", "Adventures")} label="adventures" />.
       </p>
       <p>
-        Defeated enemies give 10% more Expertise XP for each raid tier you've
-        completed, counting up from tier 1. You don't need the optional raids
-        for this. You keep this bonus after a{" "}
-        <Link plain page={get("Mechanics", "Reset")} label="soft reset" />.
-        Mercenary Training adds 25% per level and is one of the{" "}
+        You get 10% more Expertise XP for each raid tier you've cleared,
+        starting at tier 1. Optional raids don't count. You keep this bonus
+        after a{" "}
+        <Link plain page={get("Mechanics", "Reset")} label="soft reset" />. Each
+        rank of Mercenary Training adds another 25%. It's one of the{" "}
         <Link
           plain
           page={get("Mechanics", "Wisdom")}

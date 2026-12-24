@@ -99,8 +99,8 @@ export function FarmComparison({ ready }: { ready: boolean }) {
         ),
       )}
       <p>
-        Enter the kills per minute you measured on each farm. Hourly estimates
-        use base rewards and exclude bonuses, events and clear rewards.
+        Enter how many enemies you kill per minute on each farm. The results
+        don't include bonuses, events or first clears.
       </p>
       {row("Kills per minute", (f) => (
         <input

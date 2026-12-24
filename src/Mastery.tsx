@@ -5,20 +5,20 @@ export function Mastery() {
     <>
       <h2>Mastery bonuses</h2>
       <p>
-        Switching off a bonus keeps your mastery intact. New kills still count,
-        and you get the full bonus when you switch it back on.
+        You can switch each bonus off and on again. You don't lose any mastery,
+        and kills still count while it's off.
       </p>
       <div className="split guideColumns">
         <section>
           <h3>How mastery grows</h3>
           <p>
-            Each raid tracks its enemy types separately. A boss that appears
-            once per run reaches maximum mastery at 1,000 kills. If two copies
-            appear, it takes 2,000 kills.
+            You have a separate mastery for each type of enemy in each raid. For
+            a boss, you need 1,000 kills to max it out, or 2,000 if the raid has
+            two of them.
           </p>
           <p>
-            For guards, one level takes as many kills as there are guards of
-            that type in the raid. Guard mastery caps at level 1,000.
+            For guards, you gain a level each time you've killed as many as
+            there are in the raid. The maximum is level 1,000.
           </p>
           <Table cols={["At maximum", "Boss", "Guard"]}>
             <tr>
@@ -41,23 +41,23 @@ export function Mastery() {
         <section>
           <h3>Which drops improve?</h3>
           <p>
-            Each fully mastered boss type adds 1% to the drop multiplier for
-            non-boss kills. Its own equipment drop table stays the same.
+            For each boss you've maxed out, all enemies that aren't bosses drop
+            items 1% more often. The boss's own drops don't get more likely.
           </p>
           <p>
-            Once you progress past that boss’s tier, its extra{" "}
-            <a href="/loot/">tier reward</a> roll improves every 50 kills for a
-            single boss, or 100 for a pair. Each step adds 5% of the base
-            chance, up to double.
+            Bosses below your current tier have an extra chance to drop a{" "}
+            <a href="/loot/">tier reward</a>. It improves by 5% for every 50
+            kills, or every 100 if the raid has two of the boss. At most, it
+            doubles.
           </p>
           <p>
-            The Extra drops switch controls separate mastery rewards such as
-            gold and Obsidian.
+            The Extra drops switch is for other mastery rewards, such as gold
+            and Obsidian.
           </p>
           <h3>Raid knowledge</h3>
           <p>
-            Each clear gives your raiders and mercenaries 1% more movement speed
-            in that raid, up to +100%. This has its own switch.
+            Each time you clear a raid, your raiders and mercenaries move 1%
+            faster in it, up to +100%. You can switch this off separately.
           </p>
         </section>
       </div>

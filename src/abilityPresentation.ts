@@ -90,16 +90,16 @@ export function abilityDetails(spawn: Spawn) {
         description =
           "Summons one of each plant (" +
           names +
-          "). Later casts replace only the plants you’ve killed.";
+          "). The next cast only replaces plants you’ve killed.";
       if (spawn.type === "druid")
         description =
           "Summons one of each animal (" +
           names +
-          "). Each type can have up to two alive at once. Later casts skip any type already at two.";
+          "). There can be two of each at once.";
     }
     if (spawn.type === "raid_penguinNest" && count) {
       description =
-        "Hatch counts the six original penguins and any living hatchlings. With ten or more alive, none hatch. With nine or fewer, five hatch at once, so nine can become fourteen.";
+        "Five penguins hatch at once, but only while fewer than ten are alive. The first six count too.";
     }
     if (thorns && a.amount !== null) {
       const hits = Number(thorns.value);
@@ -109,9 +109,9 @@ export function abilityDetails(spawn: Spawn) {
           : a.title === "Cactus Needles"
             ? "Each needle"
             : "Each thorn") +
-        " picks a random target. One raider can take all " +
+        " hits a random target. If all " +
         hits +
-        " hits for " +
+        " hit the same raider, they deal " +
         fmt(hits * a.amount) +
         " damage before defenses.";
     }
@@ -119,49 +119,49 @@ export function abilityDetails(spawn: Spawn) {
       const sapling = a.summons[0];
       if (count && sapling.name === "Liltree" && sapling.damage != null) {
         description +=
-          " Earlier summons stay in the fight. Each Liltree fires one thorn for " +
+          " Earlier ones stay in the fight. Each Liltree fires one thorn for " +
           fmt(sapling.damage) +
           " damage.";
       }
     }
     if (spawn.type === "druid" && a.title === "Transformation")
       description =
-        "The Druid keeps its HP and fights in melee as a bear for 15 seconds. Summoning stops, but animals already summoned stay alive. The bear can gain +2% damage for 5 seconds. This bonus does not stack. Stun Cry can delay the cast. Once the cast starts, stunning the Druid cannot interrupt it or prolong bear form.";
+        "The Druid turns into a bear for 15 seconds and fights in melee. It keeps its HP and doesn't summon more animals, but the ones already there stay. The bear can get +2% damage for 5 seconds, which doesn't stack. You can delay the transformation with Stun Cry, but you can't interrupt it once it has started.";
     if (spawn.type === "vampireboss" && a.title === "Bat Transformation")
-      description = `Turns into Count Bat for the rest of the fight and keeps its current HP. The bat attacks in melee and uses Suck Blood (7.5 s cooldown). Suck Blood lasts 5 seconds. Depending on when the first pulse lands, it pulses 4 to 6 times. Each pulse deals ${fmt(spawn.damage / 20)} damage to every raider and mercenary and heals the bat for ${fmt(spawn.damage)} HP before Boss Enrage. Damage reduction applies before shields. Neither reduces the healing.`;
+      description = `Turns into Count Bat for the rest of the fight and keeps its current HP. The bat attacks in melee and uses Suck Blood every 7.5 seconds. Suck Blood lasts 5 seconds and hits 4 to 6 times. Each hit deals ${fmt(spawn.damage / 20)} damage to every raider and mercenary and heals the bat for ${fmt(spawn.damage)} HP before Boss Enrage. Damage reduction and shields don't lower the healing.`;
     if (a.zone === "beam")
       description =
-        "Fires a beam straight ahead. The beam stays in place even if the boss moves.";
+        "Fires a beam straight ahead. It stays where it is, even if the boss moves.";
     if (a.selectedAtCast === "area")
       description =
-        "Hits raiders near the target when the cast lands. Raiders who move in afterward are safe from this cast.";
+        "Hits the target and all raiders near it. Raiders who walk in afterwards don't get hit.";
     if (a.selectedAtCast === "map")
-      description = "Hits every raider on the map repeatedly.";
+      description = "Hits every raider on the map several times.";
     const avoidanceLimit =
       a.selectedAtCast === "map"
-        ? "doesn’t help because the attack hits regardless of position."
+        ? "doesn’t help because the attack hits the whole map."
         : a.selectedAtCast === "area"
-          ? "can’t prevent later hits once a raider is caught."
+          ? "doesn’t help once a raider has been hit."
           : "";
     const avoidance =
       a.zone === "tracking"
-        ? "The fire follows its target. Other raiders can move out, but the marked raider carries the fire with them."
+        ? "The fire follows its target, who can't escape it. Other raiders can walk out."
         : a.zone === "pool"
-          ? "The area stays where it formed. Raiders try to walk out. Once outside, they avoid the remaining hits unless they step back in."
+          ? "Raiders try to walk out of the area. Once they're out, they don't get hit anymore."
           : a.zone === "beam"
             ? spawn.type === "pharao"
-              ? "Raiders try to leave the beam before the next hit. Walls can delay their escape. The Pharao’s separate Crowd Stun can stop them moving, but it doesn’t accompany every beam."
-              : "Raiders try to leave the beam unless stunned. Only raiders inside the beam at the moment of each hit take damage and lose energy."
+              ? "Raiders try to walk out of the beam. Walls can get in their way, and they can't move while stunned by Crowd Stun."
+              : "Raiders try to walk out of the beam. While they're in it, they take damage and lose energy."
             : "";
     const radius = areas[a.title]?.[spawn.type];
     if (radius) {
       if (a.title === "Cleave") {
         const trigger = second
-          ? "Each attack has two separate 10% chances to trigger Cleave. Both can hit. "
+          ? "Each attack has two 10% chances to trigger Cleave, and both can hit. "
           : "";
         description =
           trigger +
-          "Deals extra damage to the original target and anyone less than " +
+          "Deals extra damage to the target and everyone less than " +
           radius +
           " pixels from them.";
       } else if (a.title === "Ground Slam")
@@ -171,53 +171,51 @@ export function abilityDetails(spawn: Spawn) {
           " pixels from them.";
       else
         description =
-          "Hits everyone in your party less than " +
-          radius +
-          " pixels from the caster.";
+          "Hits everyone in your party less than " + radius + " pixels away.";
     }
     if (a.title === "Multiple Shots") {
       const arrows = a.stats.find((x) => x.label === "Extra arrows")!.value;
       description =
         "Fires up to " +
         arrows +
-        " extra arrows at different allies less than 100 pixels from the target. None hits the original target.";
+        " extra arrows at other raiders and mercenaries less than 100 pixels from the target.";
       if (second)
         description +=
-          " Each attack has a 10% chance to fire a second volley that can hit the same allies again. Both Centaurs can target the same group.";
+          " There's a 10% chance for a second volley, which can hit the same ones again. Both Centaurs can shoot at the same group.";
       if (spawn.type === "oldArcher")
         description +=
-          " Extra arrows deal base damage even when the main shot deals triple damage.";
+          " They always deal normal damage, even if the main shot deals triple damage.";
     }
     if (a.title === "Focused Shot")
-      description = "Takes 3 seconds to fire at its target.";
+      description = "A shot that takes 3 seconds to cast.";
     if (a.title === "Mighty Blow")
       description =
-        "A single melee hit for " +
+        "A melee hit that deals " +
         a.damage!.share +
         " times the enemy's base damage.";
     if (a.title === "War Cry")
       description =
         spawn.type === "oldWarrior" || spawn.type === "oldBerserker"
-          ? "The caster and its allies deal 10% more damage. The Old Priest also heals for 10% more while affected."
-          : "Increases damage for the caster and its allies.";
+          ? "The whole group deals 10% more damage. Old Priests also heal 10% more."
+          : "The caster and its allies deal more damage.";
     if (a.title === "Poison")
       description =
-        "Poisons every raider and mercenary on the map. Moving away cannot stop the remaining hits.";
+        "Poisons every raider and mercenary on the map. Walking away doesn't help.";
     if (a.title === "Quick Shot" && second)
       description =
-        "The Old Archer has two Quick Shots with separate cooldowns. Each takes 0.5 seconds. When both are ready, it uses the normal shot first. The triple-damage shot can follow immediately or after a basic attack.";
+        "The Old Archer has two Quick Shots, a normal one and one that deals triple damage. Each takes 0.5 seconds and has its own cooldown.";
     if (a.title === "Hit Streak")
       description = second
-        ? "Each basic attack gets two 8% chances to reset its cooldown. Even if both succeed, the attacker gets only one reset."
-        : "Resets the basic attack cooldown, allowing another attack. The next attack can trigger Hit Streak again.";
+        ? "Each basic attack has two 8% chances to let the enemy attack again right away. It can only happen once per attack."
+        : "Lets the enemy attack again right away. The extra attack can trigger Hit Streak too.";
     if (a.title === "Magic Missiles")
       description = "All three missiles aim at the same target.";
     if (a.title === "Fan of Ice")
       description =
-        "Frost Shard can hit up to three additional party members. Each gets one shard and can be chilled.";
+        "Frost Shard can hit up to three more raiders or mercenaries. It can chill all of them.";
     if (a.title === "Blow")
       description =
-        "Pushes back everyone on the side One Mouth faces, even far away. Moving behind it after the push does not stop the damage.";
+        "Pushes back everyone in front of One Mouth, no matter how far away. They keep taking damage even if they get behind it.";
     return {
       ...a,
       // Keep the guide key for counter matching and existing fragment links.

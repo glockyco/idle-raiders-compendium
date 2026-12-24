@@ -14,17 +14,12 @@ export function BuildingAccess({ id }: { id: string }) {
       "WarriorTent",
     ].includes(key)
   )
-    return (
-      <p>
-        You can build this as soon as you unlock construction. You don’t need a
-        plan.
-      </p>
-    );
+    return <p>You can build this without a plan.</p>;
   if (["MageTent", "PriestTent", "ArcherTent"].includes(key))
     return (
       <p>
-        Unlock <Link page={get("Farms", "deadforest")} /> (farm level 2) to open
-        the class tents.{" "}
+        Unlock <Link page={get("Farms", "deadforest")} /> (farm level 2) to
+        build tents for the other classes.{" "}
         <Link
           page={get("Mechanics", "Roster")}
           label="Recruitment order&nbsp;→"
@@ -34,13 +29,14 @@ export function BuildingAccess({ id }: { id: string }) {
   if (key === "GodsFingerTower")
     return (
       <>
-        <p>Kill 100 enemies by clicking them to upgrade the tower ruin.</p>
         <p>
-          Gear on God’s Finger counts toward your{" "}
-          <a href="/sets/">set bonuses</a>. For example, one piece of{" "}
-          <Link plain page={get("Sets", "SetOfTheSealer")} /> on the tower and a
-          different piece on a raider give all raiders +3 damage. A second copy
-          of the same piece counts only once.
+          Kill 100 enemies by clicking on them to turn the ruin into the tower.
+        </p>
+        <p>
+          Gear on God’s Finger counts for your <a href="/sets/">set bonuses</a>.
+          For example, if the tower and a raider each have a different piece of{" "}
+          <Link plain page={get("Sets", "SetOfTheSealer")} />, all raiders get
+          +3 damage. Two copies of the same piece only count as one.
         </p>
       </>
     );
@@ -58,7 +54,7 @@ export function BuildingAccess({ id }: { id: string }) {
     return (
       <p>
         Clear <Link page={get("Raids", buildingRaids[key])} /> once to unlock
-        this building. You keep access after a soft reset.
+        this building. It stays unlocked after a soft reset.
       </p>
     );
   return null;
@@ -68,9 +64,8 @@ export function Leather() {
     <>
       <h3>Leatherworker conversions</h3>
       <p>
-        The Leatherworker sets aside one <ItemLink id="OxHide" /> by default,
-        then converts as many full batches as possible. Leftover materials stay
-        in your bags.
+        The Leatherworker turns these materials into Leather. By default, he
+        keeps one <ItemLink id="OxHide" />.
       </p>
       <Table numeric cols={["Material", "Per batch", "Leather"]}>
         {pelts.map((b) => (

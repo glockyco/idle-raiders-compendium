@@ -10,9 +10,10 @@ export function HealingGuide() {
   return (
     <>
       <p>
-        More damage makes a{" "}
-        <Link plain page={get("Classes", "Priest")} label="Priest" /> heal for
-        more. A heal starts at 50 HP and gains 5 HP for each point of damage.
+        The more damage a{" "}
+        <Link plain page={get("Classes", "Priest")} label="Priest" /> has, the
+        more he heals. The base heal is 50 HP, plus 5 HP for each point of
+        damage.
       </p>
       <div className="calculatorRow">
         <Num name="Priest's damage" n={damage} set={setDamage} />
@@ -21,9 +22,9 @@ export function HealingGuide() {
         The base heal is <strong>{fmt(baseHeal(damage))} HP</strong>.
       </p>
       <p>
-        Each healing skill multiplies this base heal by its own percentage.
-        Bonuses to <a href={statUrl("HEALING_MODIFIER")}>healing</a> then
-        increase the result.
+        Each healing skill restores a percentage of the base heal. Bonuses to{" "}
+        <a href={statUrl("HEALING_MODIFIER")}>healing done</a> increase it
+        further.
       </p>
     </>
   );

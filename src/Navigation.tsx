@@ -334,8 +334,8 @@ export function About() {
           <p>
             You can browse without one. If you{" "}
             <a href="/library/">import a save</a>, your browser keeps a local
-            copy. The file stays on your device and changes here leave your game
-            untouched.
+            copy. The file never leaves your device, and nothing you do here
+            changes your game.
           </p>
         </div>
         <aside>

@@ -55,9 +55,8 @@ test("Public previews answer the lookup without leaking internal version strings
 });
 
 test("Unconfirmed items and ranks explain their status before effects", async () => {
-  const { availability, availabilityLabel } = await import(
-    "../src/acquisition.ts"
-  );
+  const { availability, availabilityLabel } =
+    await import("../src/acquisition.ts");
   const { itemSummary } = await import("../src/ItemSummary.ts");
   for (const [id, kind] of Object.entries(availability)) {
     const page = [...paths.values()].find(
@@ -65,8 +64,10 @@ test("Unconfirmed items and ranks explain their status before effects", async ()
     )!;
     const summary = metadata(page.path).description;
     assert.ok(summary.includes(availabilityLabel(id)!), id);
-    if (kind === "defaultRecipe") assert.match(itemSummary(id)!, /already knows/);
-    if (kind === "raidUnlock") assert.match(itemSummary(id)!, /without this contract/);
+    if (kind === "defaultRecipe")
+      assert.match(itemSummary(id)!, /already knows/);
+    if (kind === "raidUnlock")
+      assert.match(itemSummary(id)!, /without this contract/);
     if (kind === "hiddenContract") {
       assert.doesNotMatch(summary, /hirable/);
       assert.match(itemSummary(id)!, /does not add anyone/);

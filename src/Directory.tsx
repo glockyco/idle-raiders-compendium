@@ -663,13 +663,12 @@ export function Directory({
           <summary>Where do Artifact items drop?</summary>
           <p>
             Any kill, even on a farm, can give you gear from your current{" "}
-            <a href="/loot/">raid tier pool</a>. Before bonuses, the chance is 1
-            in 500,000 per kill, shared by all Artifacts in that pool.
+            <a href="/loot/">raid tier pool</a>. The chance for an Artifact is 1
+            in 500,000 per kill, before bonuses.
           </p>
           <p>
-            Bosses from earlier tiers get a second roll for their own tier. Use
-            the Source filter to separate raid enemies from tier pools. Some
-            gear appears in both. The{" "}
+            Bosses from earlier tiers can also drop gear from their own tier.
+            Use the Source filter to see what raid enemies drop themselves. The{" "}
             <Link page={get("Equipment", "BurningSeal")} /> comes from a quest.
           </p>
           <Link

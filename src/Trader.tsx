@@ -98,8 +98,8 @@ export function Trader({ id }: { id: string }) {
             Raider skillbooks
           </h2>
           <p>
-            Each restock adds one regular book. There’s also a 15% chance of a
-            second book, chosen equally from the seven bonus offers.{" "}
+            The Tower gets one regular book with each restock. There’s also a
+            15% chance that it gets one of the seven bonus books.{" "}
             <a href="#mercenary-books">Mercenary books</a> come from adventures.
           </p>
           <p>
@@ -109,23 +109,24 @@ export function Trader({ id }: { id: string }) {
                 .{" "}
               </strong>
             )}
-            Choose the first tier where you still have a required raid to clear
-            since your last reset. If you’ve cleared them all, use tier 16.
+            Your tier is the lowest one where you haven't cleared all required
+            raids since your last reset. If you’ve cleared them all, it's tier
+            16.
           </p>
           <details>
             <summary>How does the Tower choose a book?</summary>
             <p>
-              For a regular offer, the Tower picks a level first. If a skill
-              stops at a lower level, the Tower uses its highest level instead.
-              A skill with just one book can appear at any tier.
+              The Tower first picks a book level based on your tier. Skills that
+              don't have that level use their highest one. Skills with only one
+              level can appear at any tier.
             </p>
             <p>
-              It then favors books with fewer copies in your bags, on your
-              raiders and for sale at the Tower.
+              You're more likely to get books you have fewer copies of. Equipped
+              books and books for sale count too.
             </p>
             <p>
-              Bonus offers ignore tier and copy counts. Mark Enemy and Rallying
-              Cry are always level 1.
+              Bonus books don't depend on your tier or on what you have. Mark
+              Enemy and Rallying Cry are always level 1.
             </p>
           </details>
           <div className="refine">
@@ -186,7 +187,7 @@ export function Trader({ id }: { id: string }) {
         <>
           <p>
             Every 45 minutes the Market adds one of its nine regular items at
-            random. Each shipment also has a separate 15% chance to add a{" "}
+            random. There's also a 15% chance that it adds a{" "}
             <ItemLink id="ScrollOfHealing" />.
           </p>
           <p>
@@ -206,13 +207,12 @@ export function Trader({ id }: { id: string }) {
               ) : (
                 <a href="/loot/">current reward tier</a>
               )}
-              . Each shipment has a 2.5% chance to add an uncommon item for 250
-              gold.
+              . Every 45 minutes, there's a 2.5% chance for an uncommon item for
+              250 gold.
             </p>
             <p>
-              Tiers 1, 2, 13 and 15 also have a 2.5% chance for a common item at
-              125 gold instead. Tier 16 has neither kind of item, so shipments
-              there only contain regular stock.
+              At tiers 1, 2, 13 and 15, there's also a 2.5% chance for a common
+              item for 125 gold. At tier 16, you only get regular items.
             </p>
           </details>
           <h2>Regular stock</h2>
@@ -227,36 +227,31 @@ export function Trader({ id }: { id: string }) {
                   <ItemLink key={key} id={key} />
                 ))}
               </div>
-              <p>
-                These offers stay in your save after the Merchant leaves. Check
-                for him in town.
-              </p>
+              <p>He may have left since you exported this save.</p>
             </section>
           )}
           <h2>Possible offers</h2>
           <p>
-            On each visit the Merchant picks one item at random from the offers
-            you qualify for. Each rank of{" "}
-            <ItemLink id="PermanentUpgradeItem30" /> gives him another 50%
-            chance to bring an extra item.
+            The Merchant brings one random item each time he visits. Each rank
+            of <ItemLink id="PermanentUpgradeItem30" /> gives him a 50% chance
+            to bring one more.
           </p>
           <p>
             Clear <Link page={get("Raids", "GardensOfEternity")} /> to unlock
-            resets and start finding Ancient Wisdom scrolls. Each scroll stops
-            appearing when you discover its upgrade. The Merchant also stops
-            offering a building plan once you unlock that building.
+            resets and start finding Ancient Wisdom scrolls. He stops offering a
+            scroll once you've discovered its upgrade, and a building plan once
+            you've unlocked the building.
           </p>
           <details>
             <summary>When does the Merchant visit?</summary>
             <p>
-              The first regular visit requires construction unlocked, at least
-              101 farm monster kills and more than 15 minutes of play. The
-              Merchant stays for about 5 minutes. After he leaves, the next
-              visit takes at least 10 minutes.
+              He first visits after 15 minutes of play, once you can build and
+              have killed 101 monsters on farms. He stays for about 5 minutes
+              and comes back after 10 minutes or more.
             </p>
             <p>
-              He skips unique items already in stock, in your bag or equipped.
-              Each remaining item has the same chance per pick.
+              He doesn't offer unique items you already have. All other items
+              are equally likely.
             </p>
           </details>
         </>

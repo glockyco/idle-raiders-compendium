@@ -17,7 +17,9 @@ function Equipped({ id }: { id: string }) {
   );
   return (
     <small>
-      {names.length ? "Equipped by " + names.join(", ") : "Unequipped in draft"}
+      {names.length
+        ? "Equipped by " + names.join(", ")
+        : "Not equipped in draft"}
     </small>
   );
 }
@@ -98,16 +100,17 @@ export function RelatedFights({ id }: { id: string }) {
       <div className="responseNote">
         {id === "SkillbookTauntActive" ? (
           <p>
-            A boss can still switch targets after a taunt. If it goes after a
-            non-Warrior,{" "}
+            Some bosses switch targets even after a taunt. If one attacks a
+            Priest, Archer, Mage or mercenary,{" "}
             <Link page={product("SkillbookSavingThrow")} label="Saving Throw" />{" "}
-            can draw it back and stun it.
+            stuns it and pulls it back.
           </p>
         ) : (
           <p>
-            Saving Throw skips enemies attacking Warriors.{" "}
-            <Link page={product("SkillbookTauntActive")} label="Taunt" />{" "}
-            can still draw them away.
+            Warriors don't use Saving Throw on enemies that already attack a
+            Warrior.{" "}
+            <Link page={product("SkillbookTauntActive")} label="Taunt" /> works
+            on those too.
           </p>
         )}
         <details ref={list}>
@@ -145,9 +148,9 @@ export function RelatedFights({ id }: { id: string }) {
       <p>{text}</p>
       {book === "SkillbookCleanse" && (
         <p>
-          Put Cleanse above Flash Heal to remove debuffs first when both skills
-          are ready on the same ally. The Priest can still heal their current
-          target before switching to cleanse someone else.
+          If you want Priests to remove debuffs before they heal, put Cleanse
+          above Flash Heal. They may still finish healing one ally before they
+          cleanse another.
         </p>
       )}
       <details ref={list}>
@@ -202,9 +205,8 @@ export function AvoidanceLinks() {
     <>
       <h2>Attacks raiders try to avoid</h2>
       <p>
-        Activate before combat. Raiders react once they’re inside a hazard. They
-        can still take hits while moving or stunned. An instant area hit gives
-        them no zone to escape.
+        Activate the upgrade before the fight. Raiders can't avoid attacks that
+        hit an area all at once, and they can't walk away while stunned.
       </p>
       <RaidMoves include={(move) => !!move.zone} />
     </>

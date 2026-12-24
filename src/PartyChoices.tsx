@@ -91,8 +91,9 @@ function MercSetup({
           </span>
           {strike.cut > 0 && (
             <small>
-              If the target survives the first hit, Smite cuts up to{" "}
-              {strike.cut} seconds off Holy Warrior Rage’s cooldown
+              If the enemy survives, Smite shortens the cooldown of Holy Warrior
+              Rage by up to {strike.cut} seconds off Holy Warrior Rage’s
+              cooldown
               {strike.stacks ? " and adds one Holy Rage stack" : ""}.
               {strike.second > 0 && " The second hit deals damage only."}
             </small>

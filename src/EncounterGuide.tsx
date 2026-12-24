@@ -63,16 +63,16 @@ function AvoidanceAdvice({
               )}
               {avoidance.cost} Ancient Artifacts.{" "}
             </>
-          )}
-          Activate before combat.
+          )}{" "}
+          Activate it before the fight.{" "}
         </p>
       </div>
       {drain != null && (
         <p>
-          Each hit drains {fmt(drain)} energy without going below the raider’s{" "}
+          Each hit also takes {fmt(drain)} energy, down to the raider’s{" "}
           <a href={statUrl("MIN_ENERGY")}>minimum energy</a>.{" "}
           <a href={statUrl("ALL_DEFENSE_MODIFIER")}>Damage reduction</a> and
-          shields can’t prevent the drain.
+          shields don’t help against that.
         </p>
       )}
     </>
@@ -113,10 +113,10 @@ function BossEnrage() {
       </div>
       <div className="abilityBody">
         <p>
-          Gains 50% damage and 20%{" "}
+          The boss gets +50% damage and +20%{" "}
           <a href={statUrl("ATTACK_SPEED")}>combat speed</a> for 10 seconds at
-          3:00, 3:30 and 4:00. From 5:00 on, it keeps the bonus and gains
-          another every 30 seconds.{" "}
+          3:00, 3:30 and 4:00. At 5:00, it gets the same bonus until the fight
+          ends, and another one every 30 seconds after that.{" "}
           <Link
             plain
             page={get("Mechanics", "BossEnrage")}
@@ -177,14 +177,14 @@ export function EncounterGuide({
               {spawn.type === "anubis" && a.title === "Life Steal AOE" && (
                 <details>
                   <summary>Healing during Boss Enrage</summary>
-                  <p>Start timing when Anubis first takes damage.</p>
+                  <p>The timer starts when you first damage Anubis.</p>
                   <p>
-                    At 3:00, 3:30 and 4:00, each target restores 7,500 HP for 10
-                    seconds. Between these bursts, each restores 5,000 HP.
+                    At 3:00, 3:30 and 4:00, Anubis heals 7,500 HP per target
+                    instead of 5,000 for 10 seconds.
                   </p>
                   <p>
-                    At 5:00, healing rises to 7,500 HP per target and keeps
-                    increasing by 2,500 HP every 30 seconds.
+                    From 5:00 on, he always heals 7,500 HP per target, and 2,500
+                    HP more every 30 seconds.
                   </p>
                 </details>
               )}
@@ -192,8 +192,8 @@ export function EncounterGuide({
                 <div className="summoned">
                   <b>Second phase</b>
                   <p>
-                    Defeating the first boss summons another on the same spot.
-                    Defeat both to clear the encounter. Only the second drops
+                    When the first boss dies, another one appears in the same
+                    place. You have to kill both, and only the second one drops
                     loot.
                   </p>
                   <div>
@@ -207,8 +207,8 @@ export function EncounterGuide({
               {a.ticks && a.amount !== null && (
                 <p>
                   {spawn.type === "harpy"
-                    ? "Defeating Harpy stops the remaining hits. Stunning Harpy won't stop the beam."
-                    : "Once the attack starts, defeating the caster stops further hits. Stunning the caster won't stop them."}
+                    ? "The beam only stops early if you kill Harpy. A stun doesn't stop it."
+                    : "Once this has started, it only stops early if you kill the enemy. A stun doesn't stop it."}
                 </p>
               )}
               {a.avoidance && (
@@ -231,15 +231,14 @@ export function EncounterGuide({
               {a.summons.length > 0 && (
                 <>
                   <p>
-                    A stun can delay the cast. Once it starts, stunning or
-                    killing the caster won't stop the summons.
+                    You can delay this with a stun, but you can't stop it once
+                    the cast has started.
                   </p>
                   <p>
                     {spawn.type === "raid_penguinNest"
-                      ? "Defeat the six original penguins to clear their encounter. You can leave the hatchlings alive."
-                      : "You can clear the raid while summons are still alive."}{" "}
-                    Each summon you defeat counts as a monster kill and can drop
-                    regular monster loot.
+                      ? "You only have to kill the first six penguins to win, not the ones that hatch."
+                      : "You don't have to kill summoned enemies to clear the raid."}{" "}
+                    They count as normal kills and can drop loot.
                   </p>
                 </>
               )}
@@ -250,14 +249,14 @@ export function EncounterGuide({
                     page={product("SkillbookTauntActive")}
                     label="Taunt"
                   />{" "}
-                  draws the boss back to your Warrior but doesn't prevent
-                  another switch. If the boss is attacking a non-Warrior,{" "}
+                  pulls the boss back to your Warrior, but it can switch again.
+                  If it attacks a Priest, Archer, Mage or mercenary,{" "}
                   <Link
                     plain
                     page={product("SkillbookSavingThrow")}
                     label="Saving Throw"
                   />{" "}
-                  draws it back and stuns it for{" "}
+                  pulls it back and stuns it for{" "}
                   {items.SkillbookSavingThrow.options.stunDuration} seconds.
                 </p>
               )}
@@ -280,7 +279,8 @@ export function EncounterGuide({
       })}
       {spawn.kind === "boss" && <BossEnrage />}
       <small>
-        Damage is before defenses. Casts can start later than the listed timers.
+        Damage doesn't include your damage reduction. Enemies sometimes cast
+        later than the times shown.
       </small>
     </div>
   );

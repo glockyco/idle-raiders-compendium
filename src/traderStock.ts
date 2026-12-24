@@ -18,20 +18,20 @@ export function merchantRequirement(id: string) {
   if (id.startsWith("PermanentUpgradeItem")) return extraRequirements[id];
   if (id.startsWith("BuildingPlan")) return "Until you unlock the building.";
   if (id === "MercenaryContractPadreOrso")
-    return "Unlock the Mercenary Guild first. The contract stops appearing once you recruit Padre Orso.";
+    return "He offers this after you unlock the Mercenary Guild, until you recruit Padre Orso.";
   if (shopMaterials.has(id)) return "Build the Runesmith’s shop.";
 }
 export function stockHint(trader: string, id: string) {
   if (trader === "Market")
     return id === "ScrollOfHealing"
-      ? "1 in 9 chance per shipment, plus a separate 15% chance for another scroll."
-      : "Each shipment has a 1 in 9 chance to include this item.";
+      ? "Every 45 minutes, there's a 1 in 9 chance for this item and a 15% chance for an extra scroll."
+      : "Every 45 minutes, there's a 1 in 9 chance that the Market gets this item.";
   const condition = merchantRequirement(id);
   if (id.startsWith("PermanentUpgradeItem"))
     return [
       "Clear Gardens of Eternity to unlock resets.",
       condition,
-      "The Merchant can then offer this scroll until you discover the upgrade.",
+      "The Merchant offers this scroll until you discover the upgrade.",
     ]
       .filter(Boolean)
       .join(" ");

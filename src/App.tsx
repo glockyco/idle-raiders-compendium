@@ -707,7 +707,7 @@ export default function App({
                       ) : (
                         <p>
                           Save a copy in this browser to open your party in the
-                          planner. Your game stays unchanged.
+                          planner. This doesn't change your game.
                         </p>
                       )}
                     </>

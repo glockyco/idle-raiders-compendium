@@ -47,7 +47,7 @@ test("Recruitment quests distinguish empty tents from a full party", () => {
   const text = (id: string) =>
     questObjective(data.quests.find((q) => q.id === id)!)!;
   assert.match(text("RallyYourRaiders"), /10 raiders/);
-  assert.match(text("HireRaider2"), /10 farm kills/);
-  assert.match(text("HireRaider10"), /125 farm kills/);
-  assert.match(text("CommunionWithTheAncients"), /perform a soft reset/);
+  assert.match(text("HireRaider2"), /10 kills on farms/);
+  assert.match(text("HireRaider10"), /125 kills on farms/);
+  assert.match(text("CommunionWithTheAncients"), /do a soft reset/);
 });

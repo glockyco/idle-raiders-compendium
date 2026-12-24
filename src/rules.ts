@@ -894,13 +894,13 @@ export function previewTransfer(
 
 const timedSetEffects: Record<string, string> = {
   startBlizzard:
-    "Outside town, a blizzard has a 10% chance to start about every 12 seconds. It hits 10 times for 300 damage each, once per second. It affects the whole farm map or just the current raid fight.",
+    "Outside town, a blizzard has a 10% chance to start about every 12 seconds. It hits 10 times for 300 damage each, once per second. It hits the whole farm, or the current fight in a raid.",
   startMightyLog:
     "Every 10 seconds, the Mighty Log hits each enemy for 20% of its maximum HP. You must be watching the farm map your raiders are fighting on.",
   startElementalGolem:
-    "Summons an earth, ice or lava golem. Every 30 seconds a new golem replaces it. The game picks the element at random, so you can get the same one twice.",
+    "Summons an earth, ice or lava golem. Every 30 seconds a new golem replaces it. Which one you get is random.",
   startUndyingZombie:
-    "Summons a zombie every 10 seconds. Each lasts 20–40 seconds unless killed. Its hits reduce the target’s damage by 10% for 10 seconds. Further hits restart the timer without increasing the penalty.",
+    "Summons a zombie every 10 seconds. Each lasts 20–40 seconds unless it dies. Enemies it hits deal 10% less damage for 10 seconds. This doesn't stack, but every hit restarts the timer.",
 };
 function setModifier(e: SetRule["effects"][number]) {
   const n = e.value;

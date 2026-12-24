@@ -21,10 +21,7 @@ export function PeltSource({ events }: { events: Events }) {
           return (
             <div className="hideGroup" key={String(local)}>
               {local && (
-                <p>
-                  These events give a hide from the map. You may get a different
-                  hide if the map has several.
-                </p>
+                <p>These events give you a random hide from the map.</p>
               )}
               {rows.map(([title, entries]) => {
                 const e = entries[0];

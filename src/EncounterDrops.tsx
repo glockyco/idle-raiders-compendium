@@ -80,13 +80,10 @@ export function Drops({
           </Table>
           <p className="muted">
             {pair
-              ? "One regular loot roll for the pair."
+              ? "You get one loot roll for both bosses together."
               : s.draws === 1
-                ? "One regular loot roll per kill."
-                : s.draws + " regular loot rolls per kill."}{" "}
-            {s.loot.length > 1 &&
-              s.loot.some((l) => dropRequirement(l.id)) &&
-              "Chances assume all listed items can drop."}{" "}
+                ? "You get one loot roll per kill."
+                : s.draws + " loot rolls per kill."}{" "}
             {bonus.some((b) => b.type === s.type) &&
               "Bonus drops are separate."}
           </p>
@@ -94,13 +91,13 @@ export function Drops({
             <details>
               <summary>First kill after a reset</summary>
               <p>
-                You get one regular roll plus one per rank of{" "}
-                <ItemLink id="PermanentUpgradeItem9" />. That’s two rolls at
-                rank 1 and three at rank 2.{" "}
+                The boss rolls for loot once, plus once for each rank of{" "}
+                <ItemLink id="PermanentUpgradeItem9" />. With rank 2, that's
+                three rolls.{" "}
                 {s.draws === 2
-                  ? "With no ranks, the first kill gives just one roll. Later kills give two."
+                  ? "Without the upgrade, the first kill gives one roll. Later kills always give two."
                   : "Later kills give one roll."}{" "}
-                Each roll uses the same base chances above.
+                The chances above are for one roll.
               </p>
             </details>
           ) : s.kind === "guard" && s.loot.length === 1 && s.loot[0].p < 1 ? (
@@ -118,7 +115,7 @@ export function Drops({
         .filter((b) => b.type === s.type)
         .map((b) => (
           <p key={b.id}>
-            If you haven’t unlocked the building yet, this boss can also drop{" "}
+            Until you unlock the building, this boss also drops{" "}
             <ItemLink id={b.id} /> ({pct(b.chance)}).
           </p>
         ))}

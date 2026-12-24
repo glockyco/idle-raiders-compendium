@@ -43,12 +43,12 @@ export function Loot({ level }: { level: number }) {
                 "Tier 1 rewards are available from the start."
               ) : (
                 <>
-                  When you reach tier {level}, you still get{" "}
+                  You get{" "}
                   <Link
                     page={get("Loot", String(level - 1))}
                     label={"tier " + (level - 1) + " rewards"}
                   />{" "}
-                  until you defeat a boss in one of the raids below.
+                  until you kill a boss in one of these raids.
                 </>
               )}
             </p>
@@ -61,9 +61,9 @@ export function Loot({ level }: { level: number }) {
         </>
       ) : (
         <p>
-          Only non-boss enemies drop global rewards. Changing farm maps does not
-          change this list. <a href="/loot/">Tier rewards</a> depend on raid
-          progress and can drop on the same kill.
+          Every enemy that isn't a boss can drop these, on all farms and in all
+          raids. Enemies can also drop <a href="/loot/">tier rewards</a>, which
+          depend on your raid progress.
         </p>
       )}
       {!!level && hasLaterTier && (
@@ -86,70 +86,64 @@ export function Loot({ level }: { level: number }) {
       )}
       <p aria-live="polite">
         {!level ? (
-          "Every non-boss kill gets a chance at rare rewards and rare recipes. Enemies with their own loot list only roll for ordinary rewards and recipes if their own drops and both rare rolls miss."
+          "If an enemy has its own drops, it can only drop something from the ordinary lists when it drops nothing else."
         ) : earlier && access?.extra ? (
-          "The table shows only the extra roll for each boss you defeat in the raids above."
+          "These are the chances for each boss you kill in the raids above."
         ) : !earlier && access?.ordinary ? (
-          "These odds are separate from each enemy’s own drops."
+          "Enemies can drop these on top of their own drops."
         ) : earlier ? (
           <>
-            Once you reach tier {level + 1}, each boss in the raids above gets
-            an extra chance to drop a tier {level} item. The tables show just
-            that extra roll.
+            Once you reach tier {level + 1}, each boss in the raids above still
+            has a chance to drop a tier {level} item. These are the chances for
+            that.
           </>
         ) : (
           <>
-            While tier {level} is your current reward tier, every kill can give
-            you an item below, even outside these raids. This is separate from
-            the enemy’s own drops.
+            While you're at tier {level}, every enemy anywhere can drop these
+            items on top of its own drops.
           </>
         )}
       </p>
-      <p className="muted">
-        Base chances assume no bonuses and all items available.
-      </p>
+      <p className="muted">These chances don't include bonuses.</p>
       <details>
         <summary>What changes my odds?</summary>
         {earlier ? (
           <p>
-            Enable the boss’s drop bonus in the{" "}
-            <Link page={get("Buildings", "EternalArchive")} />. Every 50 defeats
-            add 5% of the original chance for a boss that appears once per raid.
-            If two copies appear, it takes 100 defeats per step. The bonus stops
-            at +100%. The Wisdom drop upgrade has no effect on bosses.
+            Turn on the boss’s drop bonus in the{" "}
+            <Link page={get("Buildings", "EternalArchive")} />. The chance
+            improves by 5% for every 50 kills, or every 100 if the raid has two
+            of the boss. At most, it doubles. The Ancient Wisdom upgrade for
+            drops doesn't work on bosses.
           </p>
         ) : (
           <p>
-            Each rank of <ItemLink id="PermanentUpgradeItem2" /> adds 50% of the
-            original chance for non-boss kills. Rank 1 gives 1.5 times the base
-            chance and rank 2 doubles it. Active drop bonuses from the{" "}
-            <Link page={get("Buildings", "EternalArchive")} /> add to that
-            increase.{" "}
+            With each rank of <ItemLink id="PermanentUpgradeItem2" />, enemies
+            that aren't bosses drop items 50% more often. A 1% chance becomes
+            1.5% at rank 1 and 2% at rank 2. Drop bonuses from the{" "}
+            <Link page={get("Buildings", "EternalArchive")} /> add to that.{" "}
             {level
-              ? "Bosses keep the base chance for your current tier."
-              : "These bonuses apply to the four lists below. Old Cane’s separate roll and Prophecy scrolls have fixed odds."}
+              ? "Neither helps with bosses at your current tier."
+              : "The chances for Old Cane and Prophecy scrolls never change."}
           </p>
         )}
         {rows.some((r) => dropRequirement(r.id)) && (
           <p>
-            If an item can’t drop, the remaining items on its list share its
-            chance in proportion to their original odds. If the entire list is
-            blocked, the roll gives nothing.
+            If an item on a list can't drop for you, the others on that list
+            become more likely.
           </p>
         )}
         {level === 1 && (
           <p>
-            For example, the artifact roll succeeds once in 500,000 kills on
-            average. Each of the three artifacts is equally likely, so the base
-            chance for a specific one is 1 in 1,500,000.
+            For example, you get an artifact once in 500,000 kills on average.
+            There are three, so a specific one takes 1,500,000 kills on average.
           </p>
         )}
       </details>
       {!level && (
         <p>
           Before you unlock <Link page={get("Raids", "ForgottenSanctuary")} />,
-          each non-boss kill also has a separate 1 in 50,000 chance to give you
-          an <ItemLink id="OldCane" /> if you don’t have one.
+          every enemy that isn't a boss also has a 1 in 50,000 chance to drop an{" "}
+          <ItemLink id="OldCane" /> if you don’t have one.
         </p>
       )}
       {[...new Set(rows.map((r) => r.rarity))].map((group) => (
@@ -201,9 +195,8 @@ export function Loot({ level }: { level: number }) {
         <>
           <h2>Prophecy scrolls</h2>
           <p>
-            Each non-boss kill has a 1 in 100,000 chance to drop a Prophecy
-            scroll if you meet the requirements for at least one. Each scroll
-            you qualify for has an equal chance.
+            Every enemy that isn't a boss has a 1 in 100,000 chance to drop a
+            Prophecy scroll. You get a random one whose requirements you meet.
           </p>
           {data.quests
             .filter((q) => q.scroll)

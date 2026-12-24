@@ -138,17 +138,17 @@ export function farmGuidance(id: string, stock?: Stock) {
   const page = get("Farms", first.farm.mapKey);
   if (id === "SkillbookGreatHeal" && p && p.frontier < first.level)
     return {
-      note: "Non-boss enemies can drop Great Heal. Farm levels 36–39 add a separate chance once you reach them.",
+      note: "All enemies except bosses can drop Great Heal. You have a better chance on farm levels 36–39.",
       step: {
-        label: "Non-boss drops · Global rewards",
+        label: "Global rewards",
         page: get("Loot", "0"),
       },
     };
   return {
     note:
       id === "KeyToCrypt"
-        ? "Defeat enemies on farm levels 3 or 4. Finding the key completes the quest."
-        : "Farm levels 36–39 give a separate chance to find Great Heal on top of the rare global drop from non-boss enemies.",
+        ? "Kill enemies on farm levels 3 or 4."
+        : "Kill enemies on farm levels 36–39. All other enemies except bosses can also drop it, but rarely.",
     step: goalStep(
       (p && p.frontier < first.level ? "Reach farm" : "Farm") +
         " level " +

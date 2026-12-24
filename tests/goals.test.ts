@@ -190,7 +190,7 @@ test("Recipe steps distinguish known skills, held scrolls, placement and missing
   assert.match(nextStep(recipe, p, s)!.label, /^Craft at/);
   const ritual = get("Recipes", "EnchantmentRitual");
   for (const save of [undefined, s]) {
-    assert.match(goalProgress(ritual, p, save)!, /No confirmed source/);
+    assert.match(goalProgress(ritual, p, save)!, /No known way/);
     assert.equal(nextStep(ritual, p, save)?.page.id, "EnchantmentBlessing");
   }
   s.counts.RecipeEnchantmentRitual = 1;

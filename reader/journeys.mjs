@@ -154,13 +154,13 @@ for (const [engine, width] of [
       [
         "protective shield drop",
         "/skills/SkillbookProtectiveShield/",
-        "No confirmed source",
+        "no known way",
         "shield",
       ],
       [
         "rejuvenation III",
         "/skills/SkillbookRejuvenationLevel3/",
-        "No confirmed source",
+        "no known way",
         "rejuvenation",
       ],
       ["bartering", "/buildings/WeaponForge/", "20% more or less", "barter"],
@@ -180,7 +180,7 @@ for (const [engine, width] of [
       [
         "tower set bonus",
         "/buildings/GodsFingerTower/",
-        "give all raiders",
+        "all raiders get",
         "finger",
       ],
       [
@@ -202,12 +202,7 @@ for (const [engine, width] of [
         "one-hour timer",
         "cooldown",
       ],
-      [
-        "mastery bonus",
-        "/buildings/EternalArchive/",
-        "Guard mastery",
-        "mastery",
-      ],
+      ["mastery bonus", "/buildings/EternalArchive/", "For guards", "mastery"],
       [
         "heist",
         "/mechanics/Adventures/#heist",

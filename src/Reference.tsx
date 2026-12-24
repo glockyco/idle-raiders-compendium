@@ -389,11 +389,10 @@ function Detail({ page }: { page: Page }) {
             <p>Equip gear on God’s Finger to increase your click damage.</p>
           ) : id === "Graveyard" ? (
             <p>
-              Click the Graveyard to turn Halloween on or off. While it's on,{" "}
-              <Link page={get("Raids", "HalloweenSpecial")} /> appears in the
-              raid list without requiring a soul. In town, the game replenishes
-              the group to five ghosts every five seconds. Every 100th ghost you
-              kill drops a <ItemLink id="HalloweenSoulOfGirl" />.
+              Click the Graveyard to turn Halloween on or off. While it's on,
+              you can play <Link page={get("Raids", "HalloweenSpecial")} />{" "}
+              without a soul, and up to five ghosts haunt your town. Every 100th
+              ghost you kill drops a <ItemLink id="HalloweenSoulOfGirl" />.
             </p>
           ) : (
             <p>{structure.description}</p>
@@ -453,21 +452,20 @@ function Detail({ page }: { page: Page }) {
             <>
               <h2>What happens when a mercenary dies?</h2>
               <p>
-                In training, they return for free. Otherwise, choose{" "}
-                <strong>Re-hire</strong> at the Guild while there’s still time
-                on the contract. You need a free slot and 10% of the hourly
-                price, less any rehire discount.
+                If there's still time on the contract, choose{" "}
+                <strong>Re-hire</strong> at the Guild to get them back for 10%
+                of the hourly price. You need a free slot. In training, they
+                come back for free.
               </p>
               <p>
-                The clock keeps running while they wait. Once the hour runs out,
-                you’ll need a new contract at the full hourly price.
+                The hour keeps running while they're dead. Once it's over, you
+                have to hire them again at the full price.
               </p>
               <h3>Automatic rehiring</h3>
               <p>
-                Tick <strong>Re-hire</strong> before a fight to pay
-                automatically. If that would dip into your gold reserve, you can
-                still pay manually. Automatic extension also respects the
-                reserve.
+                Tick <strong>Re-hire</strong> before a fight to do this
+                automatically. Automatic rehiring and extending never use gold
+                from your reserve, but you can still pay by hand.
               </p>
             </>
           )}
@@ -592,10 +590,8 @@ function Detail({ page }: { page: Page }) {
         </p>
         {id === "OverHealUpgrade" && (
           <p>
-            For a 20 HP heal, a Priest normally waits until the ally is missing
-            30 HP. The Priest can heal sooner if the ally has 20% HP or less, or
-            if one more second of damage at the current rate would put them
-            there.
+            For example, a Priest who heals 20 HP waits until an ally is missing
+            30 HP.
           </p>
         )}
         <div className="referenceAction">
@@ -627,8 +623,8 @@ function Detail({ page }: { page: Page }) {
           .filter(([, k]) => k === id)
           .map(([item]) => (
             <p key={item}>
-              Turning this upgrade off in the game removes all copies of{" "}
-              <ItemLink id={item} /> from your bags and raiders.
+              If you turn this upgrade off in the game, you lose all copies of{" "}
+              <ItemLink id={item} />, including equipped ones.
             </p>
           ))}
         <UpgradeFights id={id} />
@@ -641,9 +637,9 @@ function Detail({ page }: { page: Page }) {
 function Bartering() {
   return (
     <p>
-      <strong>Bartering</strong> raises sale prices by 5% per rank. The range
-      shown in town already includes that bonus. A visitor can pay up to 20%
-      more or less, so a sale can fall outside the range.
+      <strong>Bartering</strong> raises prices by 5% per rank, which the prices
+      shown in town already include. Visitors pay up to 20% more or less than
+      that.
     </p>
   );
 }
