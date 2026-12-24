@@ -18,7 +18,7 @@ export const playerQuestions: Record<string, string[]> = {
     "/quests/FindCrafterDwarf/",
     "/buildings/CraftersShop/",
   ],
-  "Is there a DPS meter?": ["/mechanics/Hotkeys/"],
+  "Is there a DPS meter?": ["/mechanics/Meters/"],
   "Class limits?": ["/mechanics/Roster/"],
   "Can I import old saves?": ["/mechanics/MovingSaves/"],
   "What do red priests do?": [
@@ -31,6 +31,7 @@ export const playerQuestions: Record<string, string[]> = {
   "Can I shorten the raid timer?": ["/mechanics/RaidCooldown/"],
   "Best way to farm Ancient Artifacts?": ["/mechanics/Reset/"],
   "What do Efreet do?": ["/items/SummonEfreet/"],
+  "How do I trick an Efreet?": ["/quests/TrickAnEfreet/"],
   "What materials do I need for Beast Slayer?": [
     "/recipes/",
     "/equipment/Beastslayer/",

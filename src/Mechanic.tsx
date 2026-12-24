@@ -4,6 +4,8 @@ import { HealingGuide } from "./HealingGuide";
 import { ModeGuide } from "./ModeGuide";
 import { SpareGear } from "./SpareGear";
 import { Hotkeys } from "./Hotkeys";
+import { MeterGuide } from "./MeterGuide";
+import { Screenshot } from "./Screenshot";
 import { Cosmetics, MovingSaves } from "./InterfaceGuides";
 import { templeBudget } from "./buildingRequirements.ts";
 import { useSite, Link, ItemLink, Num, Icon, effect } from "./ui";
@@ -246,6 +248,13 @@ export function Mechanic({ id }: { id: string }) {
           />{" "}
           to enchant your equipped skillbooks again at the new rank.
         </p>
+        <Screenshot
+          name="renew"
+          size={[300, 250]}
+          alt="Enchant panel with the buttons for the enchantments and Renew"
+        >
+          Renew is the last button of the Enchant panel.
+        </Screenshot>
         <div className="calculatorRow">
           <Num name="Current rank" max={1000000} n={n} set={set} />
           <Num name="Ranks to buy" min={1} max={1000} n={steps} set={count} />
@@ -417,6 +426,7 @@ export function Mechanic({ id }: { id: string }) {
   if (id === "RaiderLevels") return <RaiderLevels />;
   if (id === "Expertise") return <ExpertiseLevels />;
   if (id === "Hotkeys") return <Hotkeys />;
+  if (id === "Meters") return <MeterGuide />;
   if (id === "Cosmetics") return <Cosmetics />;
   if (id === "MovingSaves") return <MovingSaves />;
   if (id === "Healing") return <HealingGuide />;

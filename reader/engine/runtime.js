@@ -10,6 +10,7 @@ export async function inspect(
   source = snapshot,
   slot = null,
   importTime = null,
+  view = {},
 ) {
   const { entries, meta } = restore(source);
   const lab = bindings(meta.names);
@@ -26,6 +27,7 @@ export async function inspect(
     const context = await browser.newContext({
       serviceWorkers: "block",
       acceptDownloads: false,
+      ...view,
     });
     const origin = "https://game.invalid";
     const blocked = [],
@@ -88,7 +90,7 @@ export async function inspect(
           menu.startGame({
             newGame: true,
             ruleset: "adventures",
-            newGameName: "Isolated test",
+            newGameName: "My party",
           });
       }, slot);
       await p.waitForFunction(

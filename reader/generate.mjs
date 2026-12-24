@@ -40,6 +40,17 @@ const [archive, partyArchive = archive] = args.filter(
   (arg) => !arg.startsWith("--"),
 );
 const failures = [];
+// The guide pages show windows of the running game. Like the social image,
+// the pictures vary between runs and stay out of the checksum.
+const capture = () =>
+  execFileSync(
+    process.execPath,
+    [join(repo, "reader/engine/captures.mjs"), join(repo, "public/guide")],
+    {
+      env: { ...process.env, STEAM_ARCHIVE: resolve(archive) },
+      stdio: "inherit",
+    },
+  );
 const repo = fileURLToPath(new URL("../", import.meta.url));
 if (archive) verifyArchive(fs.readFileSync(archive));
 const dir = join(repo, ".local");
@@ -52,6 +63,7 @@ if (!draft && fs.existsSync(join(repo, "release.json"))) {
       "Generated data differs from this checkout. Use a fresh checkout to regenerate.",
     );
   if (!fs.existsSync(join(repo, "public/compendium.png"))) await cover(repo);
+  if (archive && !fs.existsSync(join(repo, "public/guide"))) capture();
   console.log("Verified existing game data");
   process.exit(0);
 }
@@ -161,5 +173,6 @@ if (draft) {
 }
 install(site, repo, pin);
 await cover(repo);
+capture();
 fs.rmSync(temp, { recursive: true });
 console.log("Verified and installed game data");

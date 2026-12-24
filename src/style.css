@@ -12,6 +12,7 @@
 @import "./raidProgress.css";
 @import "./itemSource.css";
 @import "./stats.css";
+@import "./screenshot.css";
 * {
   box-sizing: border-box;
 }

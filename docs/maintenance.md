@@ -6,7 +6,7 @@ The [main repository](https://github.com/glockyco/idle-raiders-compendium) conta
 
 [generate.mjs](../reader/generate.mjs) stages the work under `.local/`. The static reader checks the archive digest before parsing it. The runtime checks run game code in sandboxed Chromium with fresh browser storage. The browser serves the game from memory and blocks outside requests. Use only a trusted local installation.
 
-The [inventory](../scripts/game-data.mjs) checks the release, seven catalogs, three supplemental files and every game sprite against [one checksum](../game-data.sha256). The social image is rendered separately with the site's CSS. Its pixels can vary by platform. The site logo, avatar and links to other projects have their own checks in [check-source.mjs](../scripts/check-source.mjs).
+The [inventory](../scripts/game-data.mjs) checks the release, seven catalogs, three supplemental files and every game sprite against [one checksum](../game-data.sha256). The social image is rendered separately with the site's CSS, and [captures.mjs](../reader/engine/captures.mjs) photographs the game's windows for the guide pages. Both can vary between runs, so they have no checksum. To retake the screenshots, delete `public/guide` and run `bun run extract <archive>`. The site logo, avatar and links to other projects have their own checks in [check-source.mjs](../scripts/check-source.mjs).
 
 Run `bun run extract` to verify an existing installation. Supplying an archive checks its digest too. Use a fresh clone to regenerate everything. If a probe fails, look in the staging directory printed at startup for its log. Keep the directory local.
 

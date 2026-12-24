@@ -1,3 +1,4 @@
+import { Screenshot } from "./Screenshot";
 import { Table } from "./Table";
 
 export function Cosmetics() {
@@ -13,6 +14,14 @@ export function Cosmetics() {
         slots. There is one each for a helmet, weapon, shield, cloak, torso and
         bowstring. An item that fits says "Can also be used as a Cosmetic".
       </p>
+      <Screenshot
+        name="cosmetic-slots"
+        size={[716, 588]}
+        phone={[358, 82]}
+        alt="Stats of a Warrior with a helmet, weapon and cloak in the cosmetic slots"
+      >
+        The cosmetic slots are next to the portrait, under Looks only.
+      </Screenshot>
       <p>
         A cosmetic covers the look of the item your raider has equipped. The
         equipped item keeps working.
@@ -42,6 +51,23 @@ export function MovingSaves() {
           paste the text.
         </li>
       </ol>
+      <div className="screenshots">
+        <Screenshot
+          name="save-export"
+          size={[717, 290]}
+          phone={[322, 214]}
+          alt="Options window with the Export button under Savegame"
+        >
+          Export is in the options under Savegame.
+        </Screenshot>
+        <Screenshot
+          name="save-import"
+          size={[716, 290]}
+          alt="Title screen with the Import Savegame button"
+        >
+          Import Savegame is on the title screen.
+        </Screenshot>
+      </div>
       <p>
         This makes a copy. Progress you make in one version doesn't appear in
         the other.

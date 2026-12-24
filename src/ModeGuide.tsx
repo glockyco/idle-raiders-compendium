@@ -1,4 +1,5 @@
 import { get } from "./index.ts";
+import { Screenshot } from "./Screenshot";
 import { Link } from "./ui";
 
 export function ModeGuide() {
@@ -8,6 +9,13 @@ export function ModeGuide() {
         You choose the mode when you start a new game. This site covers New
         Adventures.
       </p>
+      <Screenshot
+        name="game-modes"
+        size={[1035, 450]}
+        alt="The choice between Legacy and New Adventures"
+      >
+        You see this choice after New Game on the title screen.
+      </Screenshot>
       <h2>Legacy</h2>
       <p>
         Legacy plays like the original game on Kongregate, with a better

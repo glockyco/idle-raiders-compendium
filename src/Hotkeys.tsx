@@ -1,18 +1,15 @@
+import { get } from "./index.ts";
 import { Table } from "./Table";
+import { Link } from "./ui";
 
 const groups: [string, [string, string][]][] = [
-  [
-    "Meters",
-    [
-      ["C", "Combat Meter"],
-      ["Shift + C", "Income Meter"],
-    ],
-  ],
   [
     "Windows",
     [
       ["E, K or U", "Equipment and stats"],
       ["I", "Inventory"],
+      ["C", "Combat Meter"],
+      ["Shift + C", "Income Meter"],
       ["R", "Raids"],
       ["J", "Quest Log"],
       ["G", "Guide"],
@@ -52,12 +49,6 @@ const groups: [string, [string, string][]][] = [
 export function Hotkeys() {
   return (
     <>
-      <p>
-        The Combat Meter shows how much damage and healing each raider and{" "}
-        <a href="/mercenaries/">mercenary</a> does. The Income Meter shows how
-        much gold, XP and loot your current <a href="/farms/">farm</a> brings
-        in.
-      </p>
       <p>You can change most keys in the options under Interface → Hotkeys.</p>
       {groups.map(([title, keys]) => (
         <section key={title}>
@@ -68,7 +59,17 @@ export function Hotkeys() {
                 <td>
                   <strong>{key}</strong>
                 </td>
-                <td>{text}</td>
+                <td>
+                  {text.endsWith("Meter") ? (
+                    <Link
+                      plain
+                      page={get("Mechanics", "Meters")}
+                      label={text}
+                    />
+                  ) : (
+                    text
+                  )}
+                </td>
               </tr>
             ))}
           </Table>

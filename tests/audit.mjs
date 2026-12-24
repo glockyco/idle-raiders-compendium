@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import sharp from "sharp";
 import { paths, product, routes } from "../src/index.ts";
 const expected = new Set(routes.map((route) => route.slice(1) + "index.html"));
 expected.add("404.html");
@@ -19,6 +20,8 @@ assert.equal(digest("src/enemyGuide.json"), release.enemyGuide);
 assert.equal(digest("src/verified.json"), release.verified);
 assert.equal(digest("src/wisdom.json"), release.wisdom);
 let links = 0;
+const pictures = new Set();
+const shown = new Map();
 for (const f of files) {
   const path = "dist/" + f;
   if (f === "_redirects") {
@@ -26,6 +29,11 @@ for (const f of files) {
       fs.readFileSync(path, "utf8"),
       "/mechanics/History/ /about/ 301\n/mechanics/History /about/ 301\n",
     );
+    continue;
+  }
+  if (f.startsWith("guide/")) {
+    assert.match(f, /^guide\/[a-z-]+\.webp$/);
+    pictures.add("/" + f);
     continue;
   }
   if (f.startsWith("art/")) {
@@ -115,12 +123,24 @@ for (const f of files) {
     if (!src.includes('rel="canonical"') || f === "library/index.html")
       assert(src.includes('name="robots" content="noindex"'), f);
   }
+  for (const [tag, url] of src.matchAll(
+    /<(?:img|source)\b[^>]*?(?:src|srcset)="(\/guide\/[^"]*)"[^>]*>/gi,
+  ))
+    shown.set(url, tag);
   for (const [, url] of src.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const [path] = url.split(/[?#]/);
     const target = path.slice(1) + (path.endsWith("/") ? "index.html" : "");
     assert(exact.has(target), "Broken link " + f + " → " + url);
     links++;
   }
+}
+// The guide pages state the size of each screenshot. Its file has two pixels
+// for each of theirs.
+assert.deepEqual([...shown.keys()].sort(), [...pictures].sort());
+for (const [url, tag] of shown) {
+  const { width, height } = await sharp("dist" + url).metadata();
+  const size = (key) => Number(tag.match(new RegExp(key + '="(\\d+)"'))[1]);
+  assert.deepEqual([size("width") * 2, size("height") * 2], [width, height], url);
 }
 for (const f of Object.keys(release.art))
   assert(fs.existsSync("dist/art/" + f), f);

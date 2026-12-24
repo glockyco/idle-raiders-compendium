@@ -101,7 +101,7 @@ try {
     second = join(temp, "second");
   const beside = { recursive: true, force: false };
   cpSync(live, first, { recursive: true });
-  for (const dir of ["_astro", "art"])
+  for (const dir of ["_astro", "art", "guide"])
     cpSync(join("dist", dir), join(first, dir), beside);
   cpSync("dist", second, { recursive: true });
   cpSync(join(live, "_astro"), join(second, "_astro"), beside);
@@ -120,7 +120,7 @@ try {
       await new Promise((done) => setTimeout(done, 5000));
     }
     const added = files("dist").filter(
-      (f) => f.startsWith("art/") && !existsSync(join(live, f)),
+      (f) => /^(art|guide)\//.test(f) && !existsSync(join(live, f)),
     );
     await serves("dist", ["sitemap.xml", ...added]);
     // Cloudflare adds its own lines to robots.txt.

@@ -1,6 +1,7 @@
 import { extraction } from "./extraction.ts";
 import { get } from "./index.ts";
 import { ResourceName } from "./ResourceCost";
+import { Screenshot } from "./Screenshot";
 import { Table } from "./Table";
 import { Link, pct } from "./ui";
 
@@ -20,6 +21,15 @@ export function SpareGear() {
         turns it into materials instead. Complete{" "}
         <Link page={get("Quests", "FindCrafterDwarf")} /> to unlock him.
       </p>
+      <Screenshot
+        name="runesmith"
+        size={[885, 451]}
+        phone={[330, 360]}
+        alt="Crafting window with three pieces of gear under Extract Resources"
+      >
+        Put items under Extract Resources. Below them you see the materials
+        you'll get.
+      </Screenshot>
       <Table cols={["One item", "What you get"]}>
         {examples.map(([label, id]) => (
           <tr key={id}>

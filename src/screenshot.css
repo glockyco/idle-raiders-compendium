@@ -1,0 +1,33 @@
+.screenshot {
+  margin: var(--block-gap) 0;
+  width: fit-content;
+  max-width: 100%;
+}
+.screenshot :is(a, img) {
+  display: block;
+  max-width: 100%;
+}
+.screenshot img {
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: var(--panel-radius);
+}
+.screenshot figcaption {
+  /* The caption wraps at the picture's edge instead of widening the figure. */
+  contain: inline-size;
+  margin-top: var(--icon-gap);
+  color: var(--mute);
+  font-size: var(--type-label);
+  text-wrap: pretty;
+}
+/* A pair shares the width. Narrow screens stack it. */
+.screenshots {
+  display: flex;
+  align-items: start;
+  gap: 0 var(--section-gap);
+}
+@media (max-width: 700px) {
+  .screenshots {
+    flex-direction: column;
+  }
+}
