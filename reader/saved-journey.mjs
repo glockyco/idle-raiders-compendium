@@ -160,6 +160,9 @@ export async function savedJourney(page, origin, ready, capture) {
   await page.reload();
   await ready();
   await mid.getByText(/Draft source/).waitFor();
-  assert.equal(await copies.getByText(/Inventory source/).count(), 0);
+  await copies
+    .first()
+    .getByText(/Inventory source/)
+    .waitFor();
   console.log("Save transitions passed", page.viewportSize().width);
 }

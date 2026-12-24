@@ -34,6 +34,8 @@ export type Context = {
   hasDraft: boolean;
   draftStatus: string;
   dirty: boolean;
+  // The draft survives closing the tab.
+  kept: boolean;
   editor: typeof initialEditor;
   focusEditor: (value: Partial<typeof initialEditor>) => void;
   p: Party;
@@ -54,13 +56,18 @@ export const Site = createContext<Context>(null!);
 export const useSite = () => useContext(Site);
 
 export function DraftStatus() {
-  const { draftStatus, dirty } = useSite();
+  const { draftStatus, dirty, kept } = useSite();
   if (!draftStatus && !dirty) return null;
   return (
     <small className="draftStatus">
       {draftStatus}
       {draftStatus && dirty && " · "}
-      {dirty && <strong>Unsaved changes</strong>}
+      {dirty &&
+        (kept ? (
+          "Draft kept in this browser"
+        ) : (
+          <strong>Unsaved changes</strong>
+        ))}
     </small>
   );
 }

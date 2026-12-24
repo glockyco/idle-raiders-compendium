@@ -131,7 +131,7 @@ export function SaveLibrary({
   onCompare,
   onBackup,
 }: Props) {
-  const { p, save, share, dirty } = useSite();
+  const { p, save, share, dirty, kept } = useSite();
   return (
     <>
       <div className="between libraryHeading">
@@ -152,7 +152,9 @@ export function SaveLibrary({
           <DraftStatus />
           <p>
             {dirty
-              ? "Save a copy to keep your edits after reload. The original stays unchanged."
+              ? kept
+                ? "It opens again on your next visit. Save a copy before you start another party."
+                : "Save a copy to keep your changes after you close this tab."
               : "Saving creates a separate copy in this browser."}
           </p>
           <div className="actionGrid">
@@ -177,7 +179,8 @@ export function SaveLibrary({
         <p>
           Open a copy to edit it in the planner. Download a{" "}
           <strong>private backup</strong> before clearing browser data or
-          switching devices.
+          switching devices. Safari can also delete them if you don’t visit for
+          a week.
         </p>
       )}
       {problem === null ? (

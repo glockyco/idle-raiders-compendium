@@ -1,3 +1,4 @@
+import { draftJourney } from "./draft-journey.mjs";
 import { savedJourney } from "./saved-journey.mjs";
 import { chromium, webkit } from "playwright-core";
 import assert from "node:assert/strict";
@@ -365,6 +366,10 @@ for (const [engine, width] of [
       await capture(route.replace("/", "-"));
     }
     await savedJourney(page, origin, ready, capture);
+    await draftJourney(browser, origin, {
+      viewport: { width, height: 820 },
+      hasTouch: width < 600,
+    });
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

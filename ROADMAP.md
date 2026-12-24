@@ -14,7 +14,7 @@ The developer plans 2.2 before the end of 2026. The site for it was made from th
 
 ## Next
 
-4. **Stop losing player work.** Save the planner draft automatically and ask the browser to keep stored data. Open a shared link that is pasted into a tab already showing the planner. Then open stored parties that contain unknown items, and keep goals whose page has moved.
+4. **Keep damaged saves and moved goals usable.** Open stored parties that contain items the site no longer knows, where they now show a blank page. Keep goals whose page has moved.
 5. **Write one guide, on when to reset and what to buy.** It builds on costs and rules the site already has. Decide on the format of further guides after players have read this one.
 6. **Read the main pages as a player.** Rewrite text that is clipped, vague or hard to follow, starting with the pages players ask about most.
 7. **Get listed in Bing** and look at the traffic figures. Use them to choose the guides after the first one.

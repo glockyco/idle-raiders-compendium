@@ -1,32 +1,47 @@
 import { useState, useEffect, useRef } from "react";
 import { data } from "./rules.ts";
 import { decode, type Entry } from "./io.ts";
+import {
+  browserStores,
+  hasOwnDraft,
+  readDraft,
+  type Draft,
+} from "./draftStorage.ts";
 import { library, LibraryBlocked, type LibraryRead } from "./library.ts";
-import { openEntry, type Session } from "./usePartyDraft";
-const selectedKey = "raiders.activeEntry";
-export function rememberEntry(id?: string) {
-  try {
-    if (id) sessionStorage.setItem(selectedKey, id);
-    else sessionStorage.removeItem(selectedKey);
-  } catch {
-    /* The library still works without per-tab storage. */
-  }
-}
-function selectedEntry() {
-  try {
-    return sessionStorage.getItem(selectedKey);
-  } catch {
-    return null;
-  }
-}
 export function revision(v?: string) {
   return v && v !== data.version
     ? "Built for " + v + ". Stats use " + data.version + ". "
     : "";
 }
 
+// Read a build from the address and remove it, so that a reload keeps edits.
+export function sharedBuild(notify: (message: string) => void) {
+  if (!location.hash.startsWith("#build=")) return;
+  const { hash } = location;
+  history.replaceState(history.state, "", location.pathname + location.search);
+  try {
+    const plan = decode(hash);
+    const stores = browserStores();
+    notify(
+      revision(plan.originalVersion) +
+        "Shared build opened as a temporary copy." +
+        (stores && hasOwnDraft(stores)
+          ? " Your own draft is still there when you open the planner in a new tab."
+          : ""),
+    );
+    return { ...plan, shared: true, owned: false };
+  } catch (err) {
+    notify(
+      "Unable to open this build. " +
+        (err instanceof Error && err.name === "Error"
+          ? err.message
+          : "Check that you copied the whole link."),
+    );
+  }
+}
+
 export function useLibrary(
-  restoreSession: (s: Session) => void,
+  restoreSession: (draft?: Draft) => void,
   notify: (message: string) => void,
 ) {
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -77,45 +92,24 @@ export function useLibrary(
     setReady(true);
     setProblem(null);
     let cancelled = false;
-    let id = selectedEntry();
-    if (location.hash.startsWith("#build=")) {
-      try {
-        const plan = decode(location.hash);
-        id = null;
-        rememberEntry();
-        const shared = { ...plan, shared: true, owned: false };
-        restoreSession(shared);
-        notify(
-          revision(plan.originalVersion) +
-            "Shared build opened as a temporary copy. Your library is unchanged.",
-        );
-      } catch (err) {
-        notify(
-          "Unable to open this build. " +
-            (err instanceof Error && err.name === "Error"
-              ? err.message
-              : "Check that you copied the whole link."),
-        );
-      }
-      history.replaceState({}, "", location.pathname);
+    if (!attempt) {
+      const shared = sharedBuild(notify);
+      let draft: Draft | undefined;
+      if (shared) draft = { session: shared, dirty: false };
+      else
+        try {
+          const stores = browserStores();
+          draft = stores && readDraft(stores);
+          if (draft) notify(revision(draft.session.originalVersion));
+        } catch {
+          notify("Couldn’t reopen your last draft, so this is a new party.");
+        }
+      restoreSession(draft);
+      setRestoring(false);
     }
-    setRestoring(!!id && !attempt);
     library()
       .then((result) => {
-        if (cancelled) return;
-        showCopies(result);
-        if (attempt || !id) return;
-        const entry = result.entries.find((e) => e.id === id);
-        if (!entry || entry.version !== data.version) {
-          if (!entry && result.skipped)
-            notify(
-              "Couldn’t reopen the selected party. Check the save library before editing.",
-            );
-          rememberEntry();
-          return;
-        }
-        const opened = openEntry(entry);
-        restoreSession(opened);
+        if (!cancelled) showCopies(result);
       })
       .catch((err) => {
         if (cancelled) return;
@@ -124,13 +118,6 @@ export function useLibrary(
             ? err.message
             : "Couldn’t read this browser’s save library. You can still export your draft as a file.";
         setProblem(reason);
-        if (id && !attempt)
-          notify(
-            "Couldn’t reopen your saved party. Check the save library before editing.",
-          );
-      })
-      .finally(() => {
-        if (!cancelled) setRestoring(false);
       });
     return () => {
       cancelled = true;
@@ -139,13 +126,14 @@ export function useLibrary(
 
   async function saveEntry(entry: Entry) {
     showCopies(await library(entry));
+    // Ask the browser not to clear the library when it runs out of space.
+    navigator.storage?.persist?.().catch(() => {});
     changes.current?.postMessage("changed");
   }
   async function deleteEntry(id: string) {
     try {
       showCopies(await library(undefined, id));
       changes.current?.postMessage("changed");
-      if (selectedEntry() === id) rememberEntry();
     } catch (err) {
       notify(
         err instanceof LibraryBlocked

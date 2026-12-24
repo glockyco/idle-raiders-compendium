@@ -29,7 +29,7 @@ import {
   syncTower,
 } from "./io.ts";
 import { initial, openEntry, usePartyDraft } from "./usePartyDraft";
-import { rememberEntry, revision, useLibrary } from "./useLibrary";
+import { revision, sharedBuild, useLibrary } from "./useLibrary";
 import { usePartyImport } from "./usePartyImport";
 import { paths, title, directory, groups } from "./index.ts";
 import { Site, initialEditor } from "./ui.tsx";
@@ -69,6 +69,7 @@ export default function App({
     change,
     mode,
     dirty,
+    kept,
     allowReplacement,
     update,
     markClean,
@@ -123,7 +124,6 @@ export default function App({
   function load(v: Entry) {
     setEditor(initialEditor);
     const opened = openEntry(v);
-    rememberEntry(v.id);
     markClean(opened);
     update(opened);
     go("/party/");
@@ -173,6 +173,21 @@ export default function App({
     ready,
     restoring,
   } = useLibrary(restoreSession, notify);
+  // Pasting a shared link into an open tab only changes its fragment.
+  useEffect(() => {
+    function open() {
+      let message = "";
+      const shared = sharedBuild((text) => (message = text));
+      if (shared) {
+        if (!allowReplacement("Open the shared build")) return;
+        markClean(shared);
+        update(shared);
+      }
+      if (message) notify(message);
+    }
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  });
   const sharing = { party: p, loadouts: include ? loadouts : {} };
   const link =
     modal === "Share build"
@@ -203,7 +218,7 @@ export default function App({
         stock.progress.raiderLevel +
         " · Draft level " +
         p.level,
-    draftSource && !selected ? "Temporary until reload" : "",
+    session.shared ? "Only kept in this tab until you save a copy" : "",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -212,6 +227,7 @@ export default function App({
     hasDraft,
     draftStatus,
     dirty,
+    kept,
     ...goalState,
     openGoals: dock.visible ? focusDock : () => show("My goals"),
     docked: dock.visible,
@@ -225,10 +241,7 @@ export default function App({
     change,
     go: (url: string, focusId?: string, returnId?: string) =>
       go(url, undefined, focusId, returnId),
-    undo: () => {
-      const prior = undo();
-      if (prior) rememberEntry(entries.find((e) => e.id === prior.entryId)?.id);
-    },
+    undo,
     prev,
     notify,
     load,
@@ -421,7 +434,6 @@ export default function App({
                 }}
                 onNew={() => {
                   if (!allowReplacement("Start a new party")) return;
-                  rememberEntry();
                   const blank = initial();
                   markClean(blank);
                   update(blank);

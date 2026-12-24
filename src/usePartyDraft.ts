@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { fresh, fillRoster, conflicts, project, type Stock } from "./rules.ts";
 import type { Plan, Entry } from "./io.ts";
+import { browserStores, writeDraft, type Draft } from "./draftStorage.ts";
 export type Session = Plan & {
   stock?: Stock;
   owned: boolean;
@@ -31,16 +32,48 @@ export function usePartyDraft(notify: (text: string) => void) {
   const [clean, markClean] = useState(session);
   const dirty =
     clean.party !== p || clean.loadouts !== loadouts || clean.stock !== stock;
+  const hasDraft = !session.starter || dirty;
+  const edited = useRef(false);
+  // Don't write before the stored draft has been read.
+  const [restored, setRestored] = useState(false);
+  const [kept, setKept] = useState(true);
   useEffect(() => {
-    if (!dirty) return;
+    if (!restored) return;
+    let waiting = true;
+    function write() {
+      if (!waiting || (!hasDraft && !edited.current)) return;
+      waiting = false;
+      try {
+        const stores = browserStores();
+        setKept(
+          !!stores &&
+            writeDraft(stores, hasDraft ? { session, dirty } : undefined),
+        );
+      } catch {
+        // Storage is full or blocked. The page warns before it closes instead.
+        setKept(false);
+      }
+    }
+    const timer = setTimeout(write, 250);
+    // A phone can discard a hidden tab without another event.
+    const hide = () => document.visibilityState === "hidden" && write();
+    window.addEventListener("pagehide", write);
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("pagehide", write);
+      document.removeEventListener("visibilitychange", hide);
+    };
+  }, [session, dirty, hasDraft, restored]);
+  useEffect(() => {
+    if (!dirty || kept) return;
     const warn = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = true;
     };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
-  const edited = useRef(false);
+  }, [dirty, kept]);
   function update(next: Session) {
     edited.current = true;
     setPast((h) => [...h.slice(-49), { session, clean }]);
@@ -54,7 +87,6 @@ export function usePartyDraft(notify: (text: string) => void) {
       markClean(previous.clean);
       setPast(past.slice(0, -1));
       notify("Change undone.");
-      return previous.clean;
     }
   }
   function change(party: Plan["party"], plans = loadouts) {
@@ -86,19 +118,23 @@ export function usePartyDraft(notify: (text: string) => void) {
       );
     else update({ ...session, owned: x });
   };
-  function restoreSession(value: Session) {
-    if (edited.current) return;
-    markClean(value);
-    setSession(value);
+  function restoreSession(draft?: Draft) {
+    setRestored(true);
+    if (!draft || edited.current) return;
+    const { session, dirty } = draft;
+    // An older version of the party keeps the draft marked as changed.
+    markClean(dirty ? { ...session, party: { ...session.party } } : session);
+    setSession(session);
   }
   return {
     session,
-    hasDraft: !session.starter || dirty,
+    hasDraft,
     prev: past.at(-1)?.session.party,
     undo,
     change,
     mode,
     dirty,
+    kept,
     allowReplacement,
     update,
     markClean,
