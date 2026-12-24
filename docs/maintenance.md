@@ -12,6 +12,8 @@ Run `bun run extract` to verify an existing installation. Supplying an archive c
 
 ## Reviewing a Steam patch
 
+[A scheduled workflow](../.github/workflows/game-version.yml) opens an issue when a new Steam build or web version appears.
+
 1. Keep the previous release's archive, because Steam overwrites it and the next steps compare with it. To prepare before a release, pack the public test build or web version with `node reader/fetch-web.mjs <game URL> <output.asar>`. Test builds change often, so repeat the comparison on the released build.
 2. Run `node reader/engine/rebind.mjs <27427371 archive> <new archive> [Steam build]`. It adds the build to the [release table](../reader/releases.json) with the new names of the game functions that the [bindings](../reader/engine/bindings.js) use. Read the functions it lists for review in both builds before you run the game's code. If it can't find one, look it up and add its name to the table.
 
@@ -41,7 +43,13 @@ python3 -m http.server 4321 --bind 127.0.0.1 --directory dist
 
 With the server running, run `node reader/journeys.mjs`, `node reader/accessibility.mjs` and `node reader/readiness.mjs` in a second terminal. Inspect the screenshots under `.local/journeys/`. Check touched pages with and without saved progress. The hosted source checks use fictional records and cannot verify gameplay.
 
-For production, use [the static Worker configuration](../wrangler.production.jsonc). Record the active version first. Check the upload with `bun x wrangler@4.175.0 deploy --dry-run --config wrangler.production.jsonc`. Keep the prior build's hashed files available for open tabs. Deploy only the reviewed dist directory. Repeat the journeys with the public origin as the argument. Check redirects, sitemap, artwork and a missing URL. If the live checks fail, restore the previous Worker version and repeat them.
+## Publishing
+
+Get approval first, then push `main` and run `bun run deploy "<what changed>"`. [The command](../scripts/deploy.mjs) builds the site and uploads the new files beside the current pages before it uploads the new pages. It then checks the live files, redirects and a missing page, and runs the browser journeys on the live site. Add `--dry-run` to rehearse without publishing.
+
+It prints the command that restores the previous version. If a check fails, run that command and look for the cause.
+
+The command keeps the published release in `.local/live`, because the next deployment needs its files. If that folder is missing or doesn't match the live site, build the published commit in a separate checkout and copy its `dist` there. The live version's message in `bun x wrangler@4.175.0 deployments status --config wrangler.production.jsonc` names the commit.
 
 ## What the checks cover
 
