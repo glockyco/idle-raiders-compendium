@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pages, searchPages } from "../src/index.ts";
+import { findPages, pages, searchPages } from "../src/index.ts";
 test("Player questions lead to the relevant action or effect", () => {
   for (const [q, path] of Object.entries({
     "How do I recruit Brian?": "/mercenaries/HolyWarrior/",
@@ -307,7 +307,7 @@ test("Combat symptoms resolve within the named encounter before other fights in 
   assert.equal(searchPages("witch cleanse")[0].name, "Dwarfcast · Witch");
   assert.equal(searchPages("harpy dodge")[0].name, "Green Ray · Harpy");
   assert.equal(searchPages("axe throw")[0].id, "SkillbookSavingThrow");
-  assert.deepEqual(searchPages("harpy taunt"), []);
+  assert.equal(findPages("harpy taunt").exact, false);
 });
 
 test("Progression tasks lead to unlock conditions, stat sources and costs", () => {

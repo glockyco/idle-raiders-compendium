@@ -6,6 +6,7 @@ export function searchSubject(
 ) {
   if (known(query)) return query;
   const task = query
+    .replace(/^(?:(?:what|which|who) (?:is|are) )?(?:the )?best /, "")
     .replace(/^what does (.+) do$/, "$1")
     .replace(
       /^(?:what (?:is|are)|how (?:do i|can i|to)|can i|where (?:do i|can i|to|is|are)) /,

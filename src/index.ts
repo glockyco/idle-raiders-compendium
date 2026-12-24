@@ -321,7 +321,7 @@ for (const group of names.values()) {
   }
 }
 const index = createSearch(pages, get);
-export const searchPages = index.searchPages;
+export const { searchPages, findPages } = index;
 const pending = index.prepare();
 export function warmSearch() {
   const { port1, port2 } = new MessageChannel();

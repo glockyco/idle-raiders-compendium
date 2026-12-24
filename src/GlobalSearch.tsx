@@ -1,7 +1,7 @@
 import { availabilityLabel } from "./acquisition.ts";
 import { ResultStatus } from "./ResultStatus";
 import { useEffect, useRef, useState } from "react";
-import { warmSearch, searchPages } from "./index.ts";
+import { warmSearch, findPages } from "./index.ts";
 import { Icon } from "./ui";
 
 function SearchIcon() {
@@ -77,7 +77,7 @@ export function GlobalSearch({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, []);
-  const results = searchPages(query);
+  const { results, exact } = findPages(query);
   return (
     <>
       <button
@@ -135,8 +135,8 @@ export function GlobalSearch({
             ? ""
             : results.length
               ? results.length === 1
-                ? "1 suggestion"
-                : results.length + " suggestions"
+                ? "1 " + (exact ? "suggestion" : "close match")
+                : results.length + (exact ? " suggestions" : " close matches")
               : "No search results."}
         </ResultStatus>
         {!query && <kbd>/</kbd>}
@@ -149,6 +149,11 @@ export function GlobalSearch({
             aria-label="Search results"
             onMouseDown={(e) => e.preventDefault()}
           >
+            {!exact && results.length > 0 && (
+              <div className="closeMatches" role="presentation">
+                No exact match. These pages come closest.
+              </div>
+            )}
             {results.length ? (
               results.map((r, i) => (
                 <a

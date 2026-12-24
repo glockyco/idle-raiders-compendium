@@ -12,6 +12,7 @@ import { data, items } from "./rules.ts";
 import { statKeys, statUrl } from "./statGuide.ts";
 import { templeId } from "./buildingRequirements.ts";
 import { switchesTarget } from "./targetChanges.ts";
+import { closestPages } from "./closestPages.ts";
 import { searchSubject } from "./searchIntent.ts";
 import { catalogUrl } from "./catalogRoute.ts";
 import {
@@ -124,6 +125,9 @@ export function createSearch(
     "clicker equipment",
     "clicker sets",
   );
+  for (const id of ["Warrior", "Priest", "Archer", "Mage"])
+    add(get("Classes", id), id + " build", id + " builds");
+  add(get("Items", "MysteryStone"), "mystery stone", "mystery stones");
   add(
     get("Mechanics", "Reset"),
     "what resets on prestige",
@@ -622,7 +626,46 @@ export function createSearch(
   const farmNumber = /^(?:farm(?: map| level)?|map) ([1-9]\d*)$/;
   const known = (q: string) =>
     names.has(q) || subjects.has(q) || shortcuts.has(q) || farmNumber.test(q);
-  function searchPages(query: string) {
+  const closest = closestPages(function* () {
+    const phrases = new Map<Page, string[]>(pages.map((p) => [p, []]));
+    const byPath = new Map(pages.map((p) => [p.path, p]));
+    for (const { key, links } of aliases)
+      for (const link of links) {
+        const page = byPath.get(link.path) ?? link;
+        const list = phrases.get(page);
+        if (list) list.push(key);
+        else {
+          phrases.set(page, [key]);
+          byPath.set(page.path, page);
+        }
+      }
+    for (const [page, keys] of phrases) {
+      // The raid's own page says more than the quest to clear it.
+      if (page.section === "Quests" && page.id.startsWith("ClearRaid"))
+        continue;
+      yield {
+        page,
+        name: normalize(page.name),
+        phrases: keys,
+        terms: normalize(page.terms),
+      };
+    }
+  });
+  // Say whether these pages match or only come close.
+  function findPages(query: string) {
+    const place = normalize(query).match(
+      /\b(?:farm|map) (?:level |map )?\d+\b/,
+    );
+    const results = matchPages(query);
+    return results.length
+      ? { results, exact: true }
+      : {
+          results: place ? matchPages(place[0]) : closest(normalize(query)),
+          exact: false,
+        };
+  }
+  const searchPages = (query: string) => findPages(query).results;
+  function matchPages(query: string) {
     const task = searchSubject(normalize(query), known);
     const numberedFarm = task.match(farmNumber);
     if (numberedFarm) {
@@ -802,5 +845,5 @@ export function createSearch(
     collect(ranks.slice(6));
     return results;
   }
-  return { searchPages, prepare };
+  return { searchPages, findPages, prepare };
 }

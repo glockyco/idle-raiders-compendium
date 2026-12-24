@@ -574,7 +574,11 @@ main:focus {
   padding: 9px 10px;
   cursor: pointer;
 }
-.results [aria-disabled="true"] {
+.results .closeMatches {
+  border-bottom: 1px solid var(--edge);
+  font-size: var(--type-label);
+}
+.results :is([aria-disabled="true"], .closeMatches) {
   cursor: default;
   color: var(--mute);
 }
