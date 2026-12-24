@@ -60,8 +60,14 @@ for (const path of files) {
   );
   const bytes = readFileSync(path);
   assert(!bytes.includes(0) && bytes.length < 512 * 1024, path);
+  // Links to Discord posts belong in the list of sources and nowhere else.
   assert(
-    !/(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|https?:\/\/discord\.com\/channels\/\d+|\/(?:Users|home)\/[^/\s]+\/(?:Documents|Library|Desktop)\/)/.test(
+    path === "src/sources.ts" ||
+      !/https?:\/\/discord\.com\/channels\/\d+/.test(bytes.toString()),
+    path,
+  );
+  assert(
+    !/(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|\/(?:Users|home)\/[^/\s]+\/(?:Documents|Library|Desktop)\/)/.test(
       bytes.toString(),
     ),
     path,

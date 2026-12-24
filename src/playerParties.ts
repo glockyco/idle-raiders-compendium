@@ -1,4 +1,5 @@
 import type { Actor } from "./rules.ts";
+import type { SourceId } from "./sources.ts";
 
 // Parties from screenshots that players posted on Discord, together with the
 // fight they won. Add one only if the player says so. The items were matched
@@ -6,6 +7,7 @@ import type { Actor } from "./rules.ts";
 // from the higher tier.
 export type PlayerParty = {
   raids: string[];
+  from: SourceId;
   level?: number;
   wair?: number;
   roster: [role: Actor["role"], gear: string[], skills: string[]][];
@@ -20,6 +22,7 @@ const raider = (
 export const playerParties = {
   botanicum: {
     raids: ["LastBotanicum"],
+    from: "botanicumParty",
     level: 271,
     wair: 22,
     roster: [
@@ -152,6 +155,7 @@ export const playerParties = {
   },
   penguins: {
     raids: ["Penguin1"],
+    from: "penguinParty",
     wair: 65,
     roster: [
       raider(
@@ -268,6 +272,7 @@ export const playerParties = {
   },
   werewolf: {
     raids: ["CastleOfTheUndying", "TombOfThePharao", "LairOfTheSeer"],
+    from: "werewolfParty",
     roster: [
       raider(
         "Warrior",

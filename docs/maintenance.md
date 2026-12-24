@@ -10,6 +10,10 @@ The [inventory](../scripts/game-data.mjs) checks the release, seven catalogs, th
 
 Run `bun run extract` to verify an existing installation. Supplying an archive checks its digest too. Use a fresh clone to regenerate everything. If a probe fails, look in the staging directory printed at startup for its log. Keep the directory local.
 
+## What comes from players
+
+Tips and parties from players name their posts with `Cite`, and [sources.ts](../src/sources.ts) holds the links. Leave out advice without a source. Discord links only open for members of the game's server, so keep a copy of the text and pictures outside Git. Don't name the players.
+
 ## Reviewing a Steam patch
 
 [A scheduled workflow](../.github/workflows/game-version.yml) opens an issue when a new Steam build or web version appears.
@@ -26,6 +30,8 @@ Run `bun run extract` to verify an existing installation. Supplying an archive c
    If a boss with a section in [BossGuide.tsx](../src/BossGuide.tsx) or a skill it recommends changed, record the fights again with `STEAM_ARCHIVE=<archive> node reader/engine/boss-fights.mjs` and correct the numbers. The same fight varies a little, so repeat a result that is close to a limit.
 
    Run `node scripts/compare-release.mjs previous-checkout candidate-checkout` locally. The candidate may also be the staged compendium directory. The report lists additions (+), removals (-) and changed fields (~). Check changed drops, enemy abilities and names against the affected pages and search terms. For format and save changes replay the synthetic imports and shared builds. If the report says source is missing, compare the reader bindings and save parser in Git. Review game code separately even when the data matches. The report cannot detect a change in behavior from identical tables.
+
+   Then read the posts in [sources.ts](../src/sources.ts) again. Change or remove advice for fights and skills that work differently now, and set `sourcesReadFor` to the new version. A [test](../tests/sources.test.ts) fails until you do.
 
 5. Keep game archives, generated catalogs, artwork, debug logs and player saves out of Git. Run the source check against the staged files before committing.
 

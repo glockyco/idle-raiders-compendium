@@ -1,16 +1,19 @@
 import type { ReactNode } from "react";
 import { get, product } from "./index.ts";
 import { Icon, Link, PageIcon } from "./ui";
+import { Cite } from "./Cite";
 import { Screenshot } from "./Screenshot";
+import type { SourceId } from "./sources.ts";
 import "./bossGuide.css";
 
 type Tip = { icon: ReactNode; title: string; text: ReactNode };
+type Advice = { text: ReactNode; from: SourceId[] };
 type Guide = {
   title: string;
   lead: ReactNode;
   picture: [name: string, alt: string, caption: string];
   tips: Tip[];
-  players: ReactNode[];
+  players: Advice[];
 };
 
 const Skill = ({ id, label }: { id: string; label: string }) => (
@@ -43,26 +46,32 @@ const wearBulwark: Tip = {
 };
 // What players recommend comes from guides, Steam and Discord. It isn't
 // checked in the game, so the page shows it under its own heading.
-const oneTank = (
-  <>
-    Use one tank and let the other two Warriors deal damage or buff the party.
-    Give the tank two or three Bulwarks and some combat speed, so that one of
-    them is always active. Then turn off the{" "}
-    <Link
-      plain
-      page={get("Raider Upgrades", "BulwarkUpgrade")}
-      label="Bulwark upgrade"
-    />
-    , because it makes him wait.
-  </>
-);
+const oneTank: Advice = {
+  text: (
+    <>
+      Use one tank and let the other two Warriors deal damage or buff the party.
+      Give the tank two or three Bulwarks and some combat speed, so that one of
+      them is always active. Then turn off the{" "}
+      <Link
+        plain
+        page={get("Raider Upgrades", "BulwarkUpgrade")}
+        label="Bulwark upgrade"
+      />
+      , because it makes him wait.
+    </>
+  ),
+  from: ["oneTank", "bulwarkUpgradeOff", "castleGuide"],
+};
 
-const party = (raid: string) => (
-  <>
-    <a href={get("Raids", raid).path + "#player-party"}>Look at a party</a> that
-    beat him.
-  </>
-);
+const party = (raid: string): Advice => ({
+  text: (
+    <>
+      <a href={get("Raids", raid).path + "#player-party"}>Look at a party</a>{" "}
+      that beat him.
+    </>
+  ),
+  from: ["werewolfParty"],
+});
 // The numbers for Anubis with mercenaries come from
 // reader/engine/boss-fights.mjs, which records those fights in the running
 // game. Hits are before damage reduction.
@@ -92,15 +101,20 @@ const anubis: Guide = {
     },
   ],
   players: [
-    <>
-      Get more levels and WAIRs first. Most players who are stuck here don't
-      deal enough damage yet.
-    </>,
-    <>
-      Bring fewer raiders. One player won at WAIR 6 with a single strong Warrior
-      who had two Mighty Blows, Primal Rage and Blood Lust, while everyone else
-      was dead.
-    </>,
+    {
+      text: <>Get more levels and WAIRs first.</>,
+      from: ["anubisLevels"],
+    },
+    {
+      text: (
+        <>
+          Bring fewer raiders. One player won at WAIR 6 with a single strong
+          Warrior who had two Mighty Blows, Primal Rage and Blood Lust, while
+          everyone else was dead.
+        </>
+      ),
+      from: ["anubisAlone"],
+    },
     party("TombOfThePharao"),
   ],
 };
@@ -139,11 +153,16 @@ const zombie: Guide = {
   ],
   players: [
     oneTank,
-    <>
-      Kill the zombies quickly with{" "}
-      <Skill id="HailOfArrows" label="Hail of Arrows" /> or{" "}
-      <Skill id="ExplosionArrow" label="Explosion Arrow" />.
-    </>,
+    {
+      text: (
+        <>
+          Kill the zombies quickly with{" "}
+          <Skill id="HailOfArrows" label="Hail of Arrows" /> or{" "}
+          <Skill id="ExplosionArrow" label="Explosion Arrow" />.
+        </>
+      ),
+      from: ["castleGuide"],
+    },
   ],
 };
 const vampire: Guide = {
@@ -176,7 +195,12 @@ const vampire: Guide = {
       ),
     },
   ],
-  players: [<>Give your Archers four Calming Shots in total.</>],
+  players: [
+    {
+      text: <>Give your Archers four Calming Shots in total.</>,
+      from: ["castleGuide"],
+    },
+  ],
 };
 const werewolf: Guide = {
   title: "the Werewolf Boss",
@@ -306,8 +330,10 @@ export function BossGuide({ type }: { type: string }) {
       <section className="bossPlayers">
         <h3>What players recommend</h3>
         <ul>
-          {guide.players.map((text, i) => (
-            <li key={i}>{text}</li>
+          {guide.players.map(({ text, from }, i) => (
+            <li key={i}>
+              {text} <Cite from={from} />
+            </li>
           ))}
         </ul>
         <p>

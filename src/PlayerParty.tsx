@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { get, icons, product } from "./index.ts";
+import { Cite } from "./Cite";
 import { GameWindow } from "./GameWindow";
 import { playerParties, type PlayerParty as Known } from "./playerParties.ts";
 import { fresh } from "./rules.ts";
@@ -66,7 +67,9 @@ export function PlayerParty({ raid }: { raid: string }) {
       <h2 id="player-party" tabIndex={-1}>
         A party that won
       </h2>
-      <p>{stories[raid]}</p>
+      <p>
+        {stories[raid]} <Cite from={[known.from]} />
+      </p>
       <GameWindow title="Equipment and Skills">
         <div className="playerKits">
           <div className="playerKit" aria-hidden="true">
