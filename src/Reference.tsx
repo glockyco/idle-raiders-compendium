@@ -34,6 +34,7 @@ import { MapView } from "./RaidMap";
 import { encounterLayout, pairTable } from "./enemyGuide.ts";
 import { EnemyFacts } from "./EncounterSummary";
 import { BossGuide } from "./BossGuide";
+import { KeyNumbers } from "./KeyNumbers";
 import { EncounterGuide } from "./EncounterGuide";
 import { Brian } from "./RecruitBrian";
 import { Drops } from "./EncounterDrops";
@@ -68,6 +69,7 @@ function Detail({ page }: { page: Page }) {
     return (
       <>
         <EnemyFacts raid={r} spawn={spawn} />
+        <KeyNumbers raid={r} type={spawn.type} />
         <BossGuide type={spawn.type} />
         <EncounterGuide spawn={spawn} replacement={second} />
         {spawn.type === "pharao" && <Brian />}

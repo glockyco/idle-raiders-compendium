@@ -1,0 +1,67 @@
+.keyNumbers,
+.raidFights {
+  margin-block: var(--section-gap);
+}
+:is(.keyNumbers, .raidFights) > h2 {
+  margin-top: 0;
+}
+:is(.keyNumbers, .raidFights) > small {
+  display: block;
+  max-width: 76ch;
+  margin-top: var(--row-gap);
+}
+/* The frame and colors of the game's Combat Meter. */
+.keyNumbers dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.35rem;
+  background: #0d0a07;
+  border: 3px solid #925c3d;
+  color: #fff;
+}
+.keyNumbers dl > div {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #925c3d;
+}
+.keyNumbers dt {
+  color: #e2b04e;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-action);
+}
+.keyNumbers dd {
+  margin: 0;
+}
+.keyNumbers strong {
+  font-size: var(--type-section);
+}
+.keyNumbers dd p {
+  margin: 0;
+  color: #d8d3cc;
+  font-size: var(--type-label);
+}
+@media (max-width: 640px) {
+  .keyNumbers dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* On a phone, the names get a line of their own above the numbers. */
+@media (max-width: 640px) {
+  .raidFights tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .raidFights :is(th, td):first-child {
+    grid-column: 1 / -1;
+  }
+  .raidFights th:first-child {
+    display: none;
+  }
+  .raidFights td:not(:first-child) {
+    padding-top: 0;
+  }
+  .raidFights td:first-child {
+    border-bottom: 0;
+  }
+}

@@ -1,22 +1,14 @@
 import type { ReactNode } from "react";
 import { get, product } from "./index.ts";
 import { Icon, Link, PageIcon } from "./ui";
-import { fmt } from "./rules.ts";
 import { Screenshot } from "./Screenshot";
 import "./bossGuide.css";
 
-type Row = {
-  label: string;
-  icons?: string[];
-  value: number;
-  tone?: "good" | "bad";
-};
 type Tip = { icon: ReactNode; title: string; text: ReactNode };
 type Guide = {
   title: string;
   lead: ReactNode;
   picture: [name: string, alt: string, caption: string];
-  meter: { title: string; rows: Row[]; note: ReactNode };
   tips: Tip[];
   players: ReactNode[];
 };
@@ -28,24 +20,9 @@ const Upgrade = ({ id }: { id: string }) => (
   <Link plain page={get("Raider Upgrades", id)} />
 );
 const book = (id: string) => <PageIcon page={product("Skillbook" + id)} />;
-const meterHint = (
-  <>
-    Press C in the game to open the{" "}
-    <Link plain page={get("Mechanics", "Meters")} label="Combat Meter" />. Add
-    up the numbers in brackets to get your party's damage per second.
-  </>
-);
 const reduction = (
   <Link plain page={get("Mechanics", "Stats")} label="damage reduction" />
 );
-const beforeEnrage = (damage: number, who = "him") => (
-  <>
-    Before {reduction}. To kill {who} before{" "}
-    <Link plain page={get("Mechanics", "BossEnrage")} /> stays on at 5:00, your
-    party has to deal {fmt(damage)} damage per second.
-  </>
-);
-const raiders = ["ui-Warrior", "ui-priest", "ui-archer", "ui-mage"];
 
 const taunt = <Skill id="TauntActive" label="Taunt" />;
 const bulwark = <Skill id="Bulwark" label="Bulwark" />;
@@ -79,20 +56,10 @@ const oneTank = (
     , because it makes him wait.
   </>
 );
-const hits = (rows: [id: string, label: string, value: number][]): Row[] => {
-  const most = Math.max(...rows.map(([, , value]) => value));
-  return rows.map(([id, label, value]) => ({
-    label,
-    icons: ["enemy-" + id],
-    value,
-    tone: value === most ? "bad" : undefined,
-  }));
-};
 
-// The damage a party needs comes from reader/engine/boss-fights.mjs, which
-// records these fights in the running game. It killed the boss before 5:00 in
-// every recording. For Frozen Coast, it is the enemies' HP divided by 300
-// seconds. Hits are before damage reduction.
+// The numbers for Anubis with mercenaries come from
+// reader/engine/boss-fights.mjs, which records those fights in the running
+// game. Hits are before damage reduction.
 const anubis: Guide = {
   title: "Anubis",
   lead: "About every three seconds, Anubis heals 5,000 HP for each raider, mercenary and summon in the fight. If your party deals less damage than that, he never dies.",
@@ -101,30 +68,11 @@ const anubis: Guide = {
     "Anubis fights ten raiders while the red and yellow sparks of Life Steal AOE cover the room",
     "Anubis uses Life Steal AOE.",
   ],
-  meter: {
-    title: "Damage per second you need",
-    rows: [
-      { label: "10 raiders", icons: raiders, value: 21000 },
-      {
-        label: "10 raiders, 1 mercenary",
-        icons: ["merc-HolyWarrior"],
-        value: 23000,
-        tone: "bad",
-      },
-      {
-        label: "10 raiders, Vikar, 3 skeletons",
-        icons: ["merc-Necromancer"],
-        value: 28000,
-        tone: "bad",
-      },
-    ],
-    note: meterHint,
-  },
   tips: [
     {
       icon: <Icon id="merc-Necromancer" />,
       title: "Leave weak helpers at home",
-      text: "Each mercenary or summon adds about 2,000 to the damage you need. Only bring those who deal more than that.",
+      text: "Each mercenary or summon adds about 2,000 to the damage you need. With Vikar and his three skeletons, you need 28,000 per second. Only bring those who deal more than they add.",
     },
     {
       icon: <Icon id="ui-sword" />,
@@ -157,14 +105,6 @@ const zombie: Guide = {
     "The Zombie Boss and five smaller zombies fight ten raiders",
     "The Zombie Boss with his first five zombies.",
   ],
-  meter: {
-    title: "Damage per second you need",
-    rows: [
-      { label: "Zombie Boss alone", icons: ["enemy-zombieboss"], value: 1900 },
-      { label: "with all his zombies", value: 2600, tone: "bad" },
-    ],
-    note: meterHint,
-  },
   tips: [
     {
       icon: book("ChallengingCry"),
@@ -173,7 +113,8 @@ const zombie: Guide = {
         <>
           {taunt} only pulls one enemy at a time.{" "}
           <Skill id="ChallengingCry" label="Challenging Cry" /> makes all
-          enemies near your Warrior attack him.
+          enemies near your Warrior attack him. If you have to kill every
+          zombie, you need 2,600 damage per second.
         </>
       ),
     },
@@ -206,18 +147,6 @@ const vampire: Guide = {
     "The bat form of the Vampire Boss fights ten raiders between candles and blood",
     "The Vampire Boss as a bat.",
   ],
-  meter: {
-    title: "Damage per second you need",
-    rows: [
-      {
-        label: "Without Calming Shot",
-        icons: ["enemy-vampireboss"],
-        value: 4250,
-        tone: "bad",
-      },
-    ],
-    note: meterHint,
-  },
   tips: [
     {
       icon: book("CalmingShot"),
@@ -244,19 +173,12 @@ const vampire: Guide = {
 };
 const werewolf: Guide = {
   title: "the Werewolf Boss",
-  lead: "The Werewolf Boss deals more than 9,000 damage per second to the raider he attacks. Every 20 seconds, he leaves your tank and attacks a Priest, Archer or Mage.",
+  lead: "The Werewolf Boss hits harder than anyone else in this raid. Every 20 seconds, he leaves your tank and attacks a Priest, Archer or Mage.",
   picture: [
     "boss-werewolf",
     "The Werewolf Boss fights three Warriors while the other raiders stand behind them",
     "The Werewolf Boss, back on the Warriors.",
   ],
-  meter: {
-    title: "Damage per second you need",
-    rows: [
-      { label: "Werewolf Boss", icons: ["enemy-werewolfboss"], value: 2400 },
-    ],
-    note: meterHint,
-  },
   tips: [
     {
       icon: book("SavingThrow"),
@@ -281,20 +203,11 @@ const lizards: Guide = {
     "Three lizards with a spear, a shield and a bow fight the party",
     "Lizard 1, 2 and 3 in Frozen Coast.",
   ],
-  meter: {
-    title: "Damage per hit",
-    rows: hits([
-      ["lizard1", "Lizard 1", 200],
-      ["lizard2", "Lizard 2", 200],
-      ["lizard3", "Lizard 3", 900],
-    ]),
-    note: beforeEnrage(110, "all three"),
-  },
   tips: [
     {
       icon: <Icon id="enemy-lizard1" />,
-      title: "Watch out for their other attacks",
-      text: "Lizard 1 can hit everyone near his target for 270 more. Lizard 2 shoots at several raiders at once.",
+      title: "Watch out for the other two",
+      text: "Lizard 1 and 2 only hit for 200, but Lizard 1 can also hit everyone near his target for 270. Lizard 2 shoots at several raiders at once.",
     },
     wearBulwark,
   ],
@@ -308,20 +221,11 @@ const wolfmen: Guide = {
     "Three wolfmen with long spears attack the Warriors",
     "Wolfman 1, 2 and 3 in Frozen Coast.",
   ],
-  meter: {
-    title: "Damage per hit",
-    rows: hits([
-      ["wolfman1", "Wolfman 1", 400],
-      ["wolfman2", "Wolfman 2", 400],
-      ["wolfman3", "Wolfman 3", 850],
-    ]),
-    note: beforeEnrage(180, "all three"),
-  },
   tips: [
     {
       icon: <Icon id="enemy-wolfman1" />,
-      title: "Watch out for their other attacks",
-      text: "Wolfman 1 and 2 can hit everyone near their target for 540 more. Wolfman 3 sometimes attacks twice in a row.",
+      title: "Watch out for the other two",
+      text: "Wolfman 1 and 2 only hit for 400, but they can also hit everyone near their target for 540. Wolfman 3 sometimes attacks twice in a row.",
     },
     wearBulwark,
   ],
@@ -335,20 +239,11 @@ const oxen: Guide = {
     "Three oxen stand side by side and fight the Warriors",
     "Ox 1, 2 and 3 in Frozen Coast.",
   ],
-  meter: {
-    title: "Damage per hit",
-    rows: hits([
-      ["ox1", "Ox 1", 400],
-      ["ox2", "Ox 2", 700],
-      ["ox3", "Ox 3", 1000],
-    ]),
-    note: beforeEnrage(230, "all three"),
-  },
   tips: [
     {
       icon: <Icon id="enemy-ox1" />,
-      title: "Watch out for their other attacks",
-      text: "Ox 1 can hit everyone near his target for 540 more. Ox 2 sometimes attacks twice in a row.",
+      title: "Watch out for the other two",
+      text: "Ox 1 only hits for 400, but he can also hit everyone near his target for 540. Ox 2 hits for 700 and sometimes attacks twice in a row.",
     },
     wearBulwark,
   ],
@@ -370,34 +265,6 @@ const guides: Record<string, Guide> = {
   anubis,
 };
 
-// Looks like the game's Combat Meter, where players read their own numbers.
-function FightMeter({ title, rows, note }: Guide["meter"]) {
-  const most = Math.max(...rows.map((r) => r.value));
-  return (
-    <div className="fightMeter">
-      <h3>{title}</h3>
-      <ul>
-        {rows.map(({ label, icons = [], value, tone }) => (
-          <li key={label} data-tone={tone}>
-            <span
-              className="fightBar"
-              style={{ width: `calc((100% - 4.5rem) * ${value / most})` }}
-            />
-            <span className="fightLabel">
-              {icons.map((id) => (
-                <Icon key={id} id={id} />
-              ))}
-              {label}
-            </span>
-            <strong>{fmt(value)}</strong>
-          </li>
-        ))}
-      </ul>
-      <p>{note}</p>
-    </div>
-  );
-}
-
 export function BossGuide({ type }: { type: string }) {
   const guide = guides[type];
   if (!guide) return null;
@@ -417,19 +284,18 @@ export function BossGuide({ type }: { type: string }) {
         <Screenshot name={name} size={[600, 312]} alt={alt}>
           {caption}
         </Screenshot>
-        <FightMeter {...guide.meter} />
+        <ul className="bossTips">
+          {guide.tips.map((tip) => (
+            <li key={tip.title}>
+              {tip.icon}
+              <div>
+                <h3>{tip.title}</h3>
+                <p>{tip.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="bossTips">
-        {guide.tips.map((tip) => (
-          <li key={tip.title}>
-            {tip.icon}
-            <div>
-              <h3>{tip.title}</h3>
-              <p>{tip.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
       <section className="bossPlayers">
         <h3>What players recommend</h3>
         <ul>

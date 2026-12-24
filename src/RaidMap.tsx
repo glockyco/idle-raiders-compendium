@@ -8,6 +8,7 @@ import { Icon } from "./ui";
 import { MapEffect } from "./EncounterCounters";
 import { EncounterSummary } from "./EncounterSummary";
 import { Brian } from "./RecruitBrian";
+import { RaidFights } from "./KeyNumbers";
 import { RaidEntry, RaidProgress } from "./RaidProgress";
 
 // Keep the hit areas independent of selection. Displaced markers point back to their tile.
@@ -67,8 +68,8 @@ function placeMarkers(markers: Spawn[], r: Raid, w: number, h: number) {
 }
 export function MapView({ r }: { r: Raid }) {
   const { markers, replacement } = encounterLayout(r.spawns);
-  const types = encounterTypes(r).map(
-    (type) => markers.find((s) => s.type === type)!,
+  const types = encounterTypes(r).map((type) =>
+    markers.find((s) => s.type === type)!,
   );
   const [selection, setSelection] = useState("");
   const current =
@@ -257,6 +258,7 @@ export function MapView({ r }: { r: Raid }) {
         </section>
       </div>
       {current.type === "pharao" && <Brian />}
+      <RaidFights raid={r} />
       <GoalDrops place={get("Raids", r.id)} />
       <RaidProgress id={r.id} />
     </>
