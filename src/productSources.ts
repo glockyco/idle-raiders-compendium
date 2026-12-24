@@ -52,7 +52,7 @@ export function unconfirmedChoices(id: string, stock?: Stock) {
       q.pick?.includes(id) && stock?.progress?.quests?.[q.id] === undefined,
   );
 }
-const farmsFor = indexByItem(
+export const farmsFor = indexByItem(
   data.farms.map((farm, i) => ({
     farm,
     level: i + 1,
