@@ -236,9 +236,27 @@ export function Product({ id }: { id: string }) {
           {id === "SummonEfreet" && (
             <>
               <p>
-                Summons an Efreet on your <a href="/farms/">farm map</a>. When
-                you defeat it, your party gets one of these bonuses at random
-                for 30 minutes:
+                Summons an Efreet on your <a href="/farms/">farm map</a>. It
+                walks up to monsters and strengthens them one by one. Kill it
+                for 50 gold and 1% of the{" "}
+                <Link
+                  plain
+                  page={get("Mechanics", "RaiderLevels")}
+                  label="XP for your next level"
+                />
+                .
+              </p>
+              <h2>Use its bonus for your raiders</h2>
+              <p>
+                Charm the Efreet with <ItemLink id="SkillbookCharmingShot" />.
+                For the {items.SkillbookCharmingShot.options.buffDuration}{" "}
+                seconds it's on your side, it strengthens the raiders next to it
+                instead. This also completes the prophecy{" "}
+                <Link page={get("Quests", "TrickAnEfreet")} />.
+              </p>
+              <p>
+                Each Efreet brings one of these bonuses at random. It lasts 30
+                minutes, even after the Efreet is gone:
               </p>
               <ul>
                 <li>
@@ -249,17 +267,21 @@ export function Product({ id }: { id: string }) {
                 <li>10% less damage taken</li>
               </ul>
               <p>
-                It also gives 1% of the{" "}
-                <Link
-                  plain
-                  page={get("Mechanics", "RaiderLevels")}
-                  label="XP for your next level"
-                />
-                . Efreet can appear on their own too. While you farm, there's a
-                15% chance every five minutes. An Efreet leaves after five
-                minutes.
+                A raider can only have one Efreet bonus at a time. Another
+                Efreet can't replace or extend it.
+              </p>
+              <h2>Efreet without this item</h2>
+              <p>
+                Efreet also appear on their own. While you farm, there's a 15%
+                chance every five minutes. An Efreet leaves after five minutes.
               </p>
             </>
+          )}
+          {id === "SkillbookCharmingShot" && (
+            <p>
+              Charm an <ItemLink id="SummonEfreet" /> and it strengthens your
+              raiders for 30 minutes.
+            </p>
           )}
           {id === "SummonMerchant" && (
             <Link

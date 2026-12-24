@@ -55,6 +55,14 @@ export function QuestDetail({ id }: { id: string }) {
           don’t count.
         </p>
       )}
+      {id === "TrickAnEfreet" && (
+        <p>
+          Efreet appear at random while you farm. You can also summon one with{" "}
+          <ItemLink id="SummonEfreet" />. Give an Archer{" "}
+          <ItemLink id="SkillbookCharmingShot" />. While the Efreet is charmed,
+          it strengthens your raiders, and that completes the prophecy.
+        </p>
+      )}
       {id === "ExtractMaterials" && (
         <p>
           At 100 extractions the runesmith learns{" "}
