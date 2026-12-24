@@ -151,8 +151,8 @@ export function Mechanic({ id }: { id: string }) {
     return (
       <>
         <p>
-          <a href="/raids/">Raid bosses</a> get stronger in long fights. The
-          timer starts with the first damage.
+          The longer you fight a <a href="/raids/">raid boss</a>, the stronger
+          it gets. The timer starts when you first damage it.
         </p>
         <Table cols={["Fight time", "Boss Enrage"]}>
           <tr>

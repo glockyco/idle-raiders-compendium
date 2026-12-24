@@ -43,10 +43,11 @@ export function MineGuide() {
     <>
       <h2>What does the mine produce?</h2>
       <p>
-        Output grows with your{" "}
-        <Link plain page={get("Mechanics", "WAIR")} label="WAIR rank" />. Five{" "}
-        <Link plain page={get("Mechanics", "Workers")} label="workers" /> fit at
-        first. Four farms each hide one more.
+        You can hire five{" "}
+        <Link plain page={get("Mechanics", "Workers")} label="workers" /> right
+        away, and four more once you've found them on farms. The higher your{" "}
+        <Link plain page={get("Mechanics", "WAIR")} label="WAIR rank" />, the
+        more Obsidian they dig up.
       </p>
       <div className="calculatorRow">
         <Num name="Current WAIR rank" max={1000000} n={rank} set={setRank} />
@@ -124,17 +125,20 @@ export function MineGuide() {
         </tr>
       </Table>
       <p>
-        The {fmt(need)} Obsidian for WAIR rank {fmt(rank + 1)} take{" "}
-        <strong>{fmt(+(hours / 24).toFixed(1))} days</strong> and{" "}
-        {fmt(Math.round(hours * wages))} gold in wages.
+        At this pace, you'll have the {fmt(need)} Obsidian for WAIR rank{" "}
+        {fmt(rank + 1)} in <strong>{fmt(+(hours / 24).toFixed(1))} days</strong>
+        . Until then, you'll pay a total of {fmt(Math.round(hours * wages))}{" "}
+        gold in wages.
       </p>
       <p>
-        The wait is the same at every rank. The mine also runs{" "}
+        The next rank always takes this long, because the mine speeds up as the
+        cost rises. Your workers keep digging while you're{" "}
         <Link plain page={get("Mechanics", "Offline")} label="offline" />.
       </p>
       <p>
-        Lucky Strike rolls once per hour of work. Five workers get a roll every
-        12 minutes.
+        With Lucky Strike, your workers have a chance to find Mysterious Stones
+        for every hour of work they put in together. For five workers, that's
+        every 12 minutes.
       </p>
     </>
   );
