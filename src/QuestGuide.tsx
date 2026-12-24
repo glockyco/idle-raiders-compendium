@@ -118,7 +118,17 @@ function FindKeyToTheCrypt() {
         </>
       }
     >
-      <Step title={"Farm on level " + first.level}>
+      <Step
+        title={"Farm on level " + first.level}
+        pictures={[
+          {
+            name: "quest-key",
+            size: map,
+            alt: "Raiders fighting skeletons between graves",
+            caption: "Skeletons on Graveyard Entrance.",
+          },
+        ]}
+      >
         <p>
           The skeletons on level {first.level} drop the key with a chance of{" "}
           {pct(first.chance)}. On{" "}
@@ -163,7 +173,17 @@ function FindCrafterDwarf() {
           to clear it.
         </p>
       </Step>
-      <Step title="Click the dwarf">
+      <Step
+        title="Click the dwarf"
+        pictures={[
+          {
+            name: "quest-runesmith",
+            size: map,
+            alt: "A dwarf with a red beard and a hammer near the top edge of the farm",
+            caption: "The Runesmith on farm level 23.",
+          },
+        ]}
+      >
         <p>
           He stands near the top of the map. You can see the exact spot on the{" "}
           <Link
@@ -199,7 +219,17 @@ function FindDawnFortress() {
       }
     >
       <ReadScroll id="FindDawnFortress" />
-      <Step title="Kill Skeletor">
+      <Step
+        title="Kill Skeletor"
+        pictures={[
+          {
+            name: "quest-skeletor",
+            size: map,
+            alt: "The raiders fighting a huge skeleton with a shield",
+            caption: "Skeletor in the Crypt.",
+          },
+        ]}
+      >
         <p>
           <Enemy raid="Crypt" type="skeletor" /> drops the{" "}
           <ItemLink id="MapToDawnFortress" /> with a chance of{" "}
@@ -233,7 +263,17 @@ function ClaimTheBurnedOutSeal() {
       }
     >
       <ReadScroll id="ClaimTheBurnedOutSeal" />
-      <Step title="Kill Magadom">
+      <Step
+        title="Kill Magadom"
+        pictures={[
+          {
+            name: "quest-magadom",
+            size: map,
+            alt: "The raiders fighting a giant made of fire",
+            caption: "Magadom is the giant made of fire.",
+          },
+        ]}
+      >
         <p>
           <Enemy raid="ChamberOfTheSeal" type="magadom" /> drops the seal with a
           chance of {dropChance("ChamberOfTheSeal", "magadom", "BurnedOutSeal")}
@@ -268,7 +308,17 @@ function ReigniteTheSeal() {
           <Link page={get("Quests", "ClaimTheBurnedOutSeal")} />.
         </p>
       </Step>
-      <Step title="Collect three Essences of Rage">
+      <Step
+        title="Collect three Essences of Rage"
+        pictures={[
+          {
+            name: "quest-essence",
+            size: map,
+            alt: "The raiders fighting a group of fire puppies",
+            caption: "Guards in Burning Cave.",
+          },
+        ]}
+      >
         <p>
           <Enemy raid="BurningCave" type="raidmob_ele" /> and{" "}
           <Enemy raid="BurningCave" type="raidmob_puppy" /> in{" "}
@@ -277,7 +327,17 @@ function ReigniteTheSeal() {
           find more while you have three in your inventory.
         </p>
       </Step>
-      <Step title="Use the seal in the Chamber Of The Sealer">
+      <Step
+        title="Use the seal in the Chamber Of The Sealer"
+        pictures={[
+          {
+            name: "quest-seal",
+            size: map,
+            alt: "The Burned Out Seal and three Essences of Rage in the inventory",
+            caption: "The Burned Out Seal and three Essences of Rage.",
+          },
+        ]}
+      >
         <p>
           Start <Raid id="ChamberOfTheSeal" /> and double-click the Burned Out
           Seal in your inventory while you're looking at the raid.
@@ -323,7 +383,17 @@ function BuildTheBeastSlayer() {
           them to teach the Runesmith.
         </p>
       </Step>
-      <Step title="Collect the materials">
+      <Step
+        title="Collect the materials"
+        pictures={[
+          {
+            name: "quest-ox",
+            size: map,
+            alt: "The raiders fighting a huge lizard in the snow",
+            caption: "The first bosses in Frozen Coast.",
+          },
+        ]}
+      >
         <p>
           These bosses in <Raid id="FrozenCoast" /> have what you need:
         </p>
@@ -331,8 +401,8 @@ function BuildTheBeastSlayer() {
           {parts.map(([type, item]) => (
             <li key={item}>
               <ItemLink id={item} /> from{" "}
-              <Link plain page={enemy("FrozenCoast", type)} />,{" "}
-              {dropChance("FrozenCoast", type, item)}
+              <Link plain page={enemy("FrozenCoast", type)} /> (
+              {dropChance("FrozenCoast", type, item)} chance)
             </li>
           ))}
         </ul>
@@ -346,7 +416,17 @@ function BuildTheBeastSlayer() {
           by default.
         </p>
       </Step>
-      <Step title="Craft it">
+      <Step
+        title="Craft it"
+        pictures={[
+          {
+            name: "quest-craft",
+            size: [666, 346],
+            alt: "The recipe card of the Beast Slayer with its price",
+            caption: "The price is at the bottom of the card.",
+          },
+        ]}
+      >
         <p>
           Craft the <Link page={get("Recipes", "Beastslayer")} /> at the
           Runesmith. He forgets the recipe afterwards.
@@ -382,7 +462,17 @@ function FindStrangeDeviceSchematics() {
           and moves 1% faster each time you clear the raid.
         </p>
       </Step>
-      <Step title="Clear the raid">
+      <Step
+        title="Clear the raid"
+        pictures={[
+          {
+            name: "quest-undying",
+            size: map,
+            alt: "The raiders fighting a zombie in a green hall",
+            caption: "The first boss in Castle of the Undying.",
+          },
+        ]}
+      >
         <p>
           The time starts when the raid starts. When you clear{" "}
           <Raid id="CastleOfTheUndying" /> in under 60 seconds, the schematics
