@@ -57,6 +57,12 @@ const oneTank = (
   </>
 );
 
+const party = (raid: string) => (
+  <>
+    <a href={get("Raids", raid).path + "#player-party"}>Look at a party</a> that
+    beat him.
+  </>
+);
 // The numbers for Anubis with mercenaries come from
 // reader/engine/boss-fights.mjs, which records those fights in the running
 // game. Hits are before damage reduction.
@@ -95,6 +101,7 @@ const anubis: Guide = {
       who had two Mighty Blows, Primal Rage and Blood Lust, while everyone else
       was dead.
     </>,
+    party("TombOfThePharao"),
   ],
 };
 const zombie: Guide = {
@@ -193,7 +200,7 @@ const werewolf: Guide = {
     },
     wearBulwark,
   ],
-  players: [oneTank],
+  players: [oneTank, party("CastleOfTheUndying")],
 };
 const lizards: Guide = {
   title: "the three lizards",

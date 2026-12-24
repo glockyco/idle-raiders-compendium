@@ -1,0 +1,72 @@
+.playerParty > :is(p, small) {
+  display: block;
+  max-width: 76ch;
+}
+.playerParty > small {
+  margin-top: var(--row-gap);
+}
+.playerParty .gameWindow {
+  margin-bottom: var(--block-gap);
+}
+.playerKits {
+  display: grid;
+  gap: 4px;
+}
+.playerKit {
+  display: grid;
+  grid-template-columns: 2.5rem auto auto;
+  align-items: center;
+  gap: 1.25rem;
+}
+.playerKit > .icon {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+}
+.playerKit > strong {
+  width: calc(4 * 2.75rem + 12px);
+  color: #d0a858;
+}
+.playerSlots {
+  display: grid;
+  grid-template-columns: repeat(4, 2.75rem);
+  gap: 4px;
+}
+.playerSlots a {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+}
+.playerSlots a .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+}
+.playerSlots a:hover {
+  outline: 2px solid #e8e088;
+}
+@media (max-width: 760px) {
+  .playerKit {
+    grid-template-columns: 1.25rem repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .playerKit > .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .playerKit > strong {
+    width: auto;
+  }
+  .playerSlots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .playerSlots a {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .playerSlots a .icon {
+    width: 90%;
+    height: 90%;
+  }
+}

@@ -9,6 +9,7 @@ import { MapEffect } from "./EncounterCounters";
 import { EncounterSummary } from "./EncounterSummary";
 import { Brian } from "./RecruitBrian";
 import { RaidFights } from "./KeyNumbers";
+import { PlayerParty } from "./PlayerParty";
 import { RaidEntry, RaidProgress } from "./RaidProgress";
 
 // Keep the hit areas independent of selection. Displaced markers point back to their tile.
@@ -259,6 +260,7 @@ export function MapView({ r }: { r: Raid }) {
       </div>
       {current.type === "pharao" && <Brian />}
       <RaidFights raid={r} />
+      <PlayerParty raid={r.id} />
       <GoalDrops place={get("Raids", r.id)} />
       <RaidProgress id={r.id} />
     </>
