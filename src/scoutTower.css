@@ -1,0 +1,21 @@
+.towerSlots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--section-gap);
+  margin-block: var(--section-gap);
+  align-items: start;
+}
+.towerSlots section {
+  margin: 0;
+}
+.towerSlots h3 {
+  margin-top: 0;
+}
+.towerSlots ol {
+  margin: 0;
+  padding-left: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.towerSlots li::marker {
+  color: var(--mute);
+}

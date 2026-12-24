@@ -71,7 +71,7 @@ export const playerQuestions: Record<string, string[]> = {
     "/skills/SkillbookFireball",
   ],
   "Are other mage builds better?": ["/classes/Mage/"],
-  "What is T2 Rare 3?": ["/loot/2/"],
+  "What is T2 Rare 3?": ["/buildings/ScoutTower/"],
   "Is the mine worth it?": ["/buildings/MiningCave/"],
   "Explain double crit": ["/mechanics/Stats/"],
   "Why can't I see Burning Cave?": ["/raids/BurningCave/"],

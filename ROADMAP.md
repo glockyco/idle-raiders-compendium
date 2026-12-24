@@ -13,25 +13,21 @@ The developer plans 2.2 before the end of 2026. The site for it was made from th
 
 ## Next
 
-3. **Finish the missing facts.** Still open are the Scout Tower's hints about items you haven't found, how farm and raid loadouts switch, where adventure rewards for the Market and Scholar's Tower go, and what players mean by names such as "T2 Rare 3" and "Hell 3".
-   Done when the 42 factual questions from the audit each lead to a complete answer.
-4. **Turn the quest pages into guides.** [Trick an Efreet](src/QuestGuide.tsx) shows each step with a picture from the game and says what goes wrong. Do the same for the other prophecies and for quests such as the dwarfen runesmith and the key to the Crypt. Read what players tried on Discord, then test it in the game.
-   Done when every quest that takes more than one action has such a guide.
-5. **Explain the bosses that stop players.** Show what kills a party, when it happens and what counters it, using only mechanics checked in the game. Start with Tier 3, Castle of the Undying and Anubis.
-6. **Read the main pages as a player.** Rewrite text that is clipped, vague or hard to follow, starting with the pages players ask about most.
+3. **Explain the bosses that stop players.** Show what kills a party, when it happens and what counters it, using only mechanics checked in the game. Start with Tier 3, Castle of the Undying and Anubis.
+4. **Read the main pages as a player.** Rewrite text that is clipped, vague or hard to follow, starting with the pages players ask about most.
 
 ## Advice
 
-7. **Test whether fights can be predicted.** Run the game's own fight code offline and compare kill times and losses with fights that real games recorded. The first trial didn't match, so find out why before building on it. Stop if several parties still don't match.
+5. **Test whether fights can be predicted.** Run the game's own fight code offline and compare kill times and losses with fights that real games recorded. The first trial didn't match, so find out why before building on it. Stop if several parties still don't match.
    The game's code belongs to its publisher, so the site shows results and never ships the code.
-8. **Add winning parties to the raid pages, if predictions match.** State the party, its level and WAIR, and link a shared build that opens in the planner. If they don't match, recommend no parties.
-9. **Decide on a guide for resets and purchases.** List every claim it needs and check each one. Costs and gains can be calculated. Recommend an order only if the calculations support one, and otherwise show the comparison.
+6. **Add winning parties to the raid pages, if predictions match.** State the party, its level and WAIR, and link a shared build that opens in the planner. If they don't match, recommend no parties.
+7. **Decide on a guide for resets and purchases.** List every claim it needs and check each one. Costs and gains can be calculated. Recommend an order only if the calculations support one, and otherwise show the comparison.
 
 ## Later
 
-10. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
-11. **Compare the planner with the game.** Read raider stats from the running game for a range of levels and upgrades, and compare them with the planner's formulas in every extraction. This includes the open check of WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
-12. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
+8. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
+9. **Compare the planner with the game.** Read raider stats from the running game for a range of levels and upgrades, and compare them with the planner's formulas in every extraction. This includes the open check of WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
+10. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
 
 ## Not planned
 

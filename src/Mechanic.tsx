@@ -71,6 +71,25 @@ export function Mechanic({ id }: { id: string }) {
               trip can still cost more than it pays. Check the Adventures tab on
               a mercenary’s page for their current bonus and next rank.
             </p>
+            <h2 id="finds" tabIndex={-1}>
+              Where do my rewards go?
+            </h2>
+            <ul>
+              <li>
+                Gear, potions and scrolls go on sale at the{" "}
+                <Link page={get("Buildings", "Market")} />. You still have to
+                buy them.
+              </li>
+              <li>
+                Skillbooks go on sale at the{" "}
+                <Link page={get("Buildings", "ScholarsTower")} />.
+              </li>
+              <li>Materials and building plans go into your bags.</li>
+            </ul>
+            <p>
+              This happens at the end of the trip. If you haven't unlocked the
+              Market or the Tower by then, you lose what would go on sale there.
+            </p>
             <h2>Skillbooks</h2>
             <TowerBooks />
             <a href="/mercenary-books/">Compare books by mercenary&nbsp;→</a>

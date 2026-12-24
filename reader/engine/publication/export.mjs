@@ -450,6 +450,10 @@ assert.equal(pools.hash, pin);
 assert.equal(pools.checks, 689);
 const lootTiers = JSON.parse(fs.readFileSync("private/loot-" + pin + ".json"));
 assert.equal(lootTiers.asar, pin);
+// The slots of the Scout Tower, in the order its window shows them.
+const { tiers: scoutTower } = JSON.parse(
+  fs.readFileSync("private/reports/" + pin + "/compendium-links.json"),
+);
 const buckets = [];
 for (const [level, entries] of [
   ...Object.entries(pools.tiers),
@@ -614,6 +618,7 @@ const catalog = {
   kits,
   traders,
   buckets,
+  scoutTower,
   tierRoutes: lootTiers.rows.map(({ id, chainTier, lootTier, eligible }) => ({
     id,
     chainTier,

@@ -135,6 +135,18 @@ export function createSearch(
     "what do i keep after prestige",
     "what do i lose on reset",
   );
+  add(
+    get("Buildings", "ScoutTower"),
+    "locked item",
+    "unknown item",
+    "locked unknown item",
+    "scout tower slots",
+    ...Object.keys(data.scoutTower).flatMap((tier) =>
+      ["artifact", "rare", "uncommon", "common"].map(
+        (rarity) => "t" + tier + " " + rarity,
+      ),
+    ),
+  );
   for (const id of ["Armory", "WarTent"])
     add(get("Buildings", id), "armory and war tent", "upgrade buildings");
   add(
@@ -362,6 +374,27 @@ export function createSearch(
     "adventure profit",
     "adventure income",
     "mercenary heist",
+  );
+  destination(
+    "Switching loadouts",
+    "/buildings/Armory/#switching",
+    "ui-party",
+    "loadouts",
+    "switch loadouts",
+    "loadout per boss",
+    "raid loadout",
+    "farm loadout",
+    "automatic loadouts",
+  );
+  destination(
+    "Adventure rewards",
+    "/mechanics/Adventures/#finds",
+    "ui-book",
+    "adventure rewards",
+    "adventure loot",
+    "where did my adventure rewards go",
+    "mercenary finds",
+    "market to return found items",
   );
   for (const t of topics) add(get("Mechanics", t.id), ...t.aliases);
   add(

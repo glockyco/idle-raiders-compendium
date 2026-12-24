@@ -1,3 +1,5 @@
+import { LoadoutGuide } from "./LoadoutGuide";
+import { ScoutTower } from "./ScoutTower";
 import { Mastery } from "./Mastery";
 import { MineGuide } from "./MineGuide";
 import { CompatibleSkills } from "./CompatibleSkills";
@@ -483,6 +485,7 @@ function Detail({ page }: { page: Page }) {
               />
             </p>
           )}
+          {id === "ScoutTower" && <ScoutTower />}
           {id === "EternalArchive" && <Mastery />}
           {id === "MiningCave" && (
             <>
@@ -532,6 +535,7 @@ function Detail({ page }: { page: Page }) {
             ))}
           </section>
         ))}
+        {id === "Armory" && <LoadoutGuide />}
       </>
     );
   }
