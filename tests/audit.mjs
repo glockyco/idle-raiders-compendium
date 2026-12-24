@@ -36,6 +36,7 @@ for (const f of files) {
   else
     assert(
       f === "sitemap.xml" ||
+        f === "robots.txt" ||
         f === "compendium.png" ||
         f === "dragon-book.png" ||
         f === "dragon-16.png" ||
@@ -123,6 +124,13 @@ for (const f of files) {
 }
 for (const f of Object.keys(release.art))
   assert(fs.existsSync("dist/art/" + f), f);
+const origin = process.env.COMPENDIUM_ORIGIN;
+if (origin)
+  assert(
+    fs
+      .readFileSync("dist/robots.txt", "utf8")
+      .includes("\nSitemap: " + new URL("/sitemap.xml", origin).href + "\n"),
+  );
 assert.equal(expected.size, 0);
 console.log({
   routes: routes.length,
