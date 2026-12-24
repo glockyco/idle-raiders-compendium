@@ -1,0 +1,124 @@
+.bossGuide {
+  margin-block: var(--section-gap);
+}
+.bossGuide > h2 {
+  margin-top: 0;
+}
+.bossGuide > p {
+  max-width: 76ch;
+  margin: 0;
+}
+.bossFight {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--section-gap);
+  align-items: start;
+  margin-top: var(--block-gap);
+}
+.bossFight .screenshot {
+  margin: 0;
+}
+.bossFight .screenshot img {
+  width: 100%;
+}
+/* The game's Combat Meter: its frame, colors and bars. */
+.fightMeter {
+  padding: 0.35rem;
+  background: #0d0a07;
+  border: 3px solid #925c3d;
+  color: #fff;
+}
+.fightMeter h3 {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #925c3d;
+  color: #e2b04e;
+  font-size: var(--type-compact);
+}
+.fightMeter ul {
+  display: grid;
+  gap: 2px;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fightMeter li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--icon-gap);
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  font-size: var(--type-compact);
+  text-shadow:
+    1px 1px #000,
+    -1px -1px #000,
+    1px -1px #000,
+    -1px 1px #000;
+}
+.fightBar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(#ff7a1c, #d95a00);
+}
+[data-tone="bad"] > .fightBar {
+  background: linear-gradient(#e80000, #a80000);
+}
+[data-tone="good"] > .fightBar {
+  background: linear-gradient(#179c00, #0f6b00);
+}
+.fightLabel,
+.fightMeter li strong {
+  position: relative;
+}
+.fightLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.fightMeter .icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+}
+.fightMeter p {
+  margin: 0;
+  padding: 0.6rem;
+  color: #d8d3cc;
+  font-size: var(--type-label);
+}
+.bossTips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--block-gap) var(--section-gap);
+  margin: var(--section-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bossTips li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--row-gap);
+  align-items: start;
+  margin: 0;
+}
+.bossTips li > .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+}
+.bossTips :is(h3, p) {
+  margin: 0;
+}
+.bossTips h3 {
+  font-size: var(--type-body);
+}
+@media (max-width: 860px) {
+  .bossFight {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--block-gap);
+  }
+}

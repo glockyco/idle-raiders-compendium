@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import sharp from "sharp";
 import { inspect } from "./runtime.js";
+import { party, prepare } from "./staging.js";
 
 // Photographs the game for the guide pages. The parties are made up and the
 // game runs off screen, so nobody's save appears in a picture.
@@ -9,7 +10,7 @@ import { inspect } from "./runtime.js";
 // A picture of a window shows the whole window with its frame, or only a part
 // inside the frame. A frame that is cut off looks like a mistake.
 //
-// Pass windows, efreet or quests as the second argument to take only those.
+// Pass windows, efreet, bosses or quests as the second argument to take only those.
 const out = resolve(process.argv[2]);
 const only = process.argv[3];
 const group = (name, take) =>
@@ -62,142 +63,6 @@ const windowsOnly = (page, hidden = []) =>
         .join() +
       "{visibility:hidden!important}body{background:#14121f!important}",
   });
-
-// Runs in the page. The first raider exists already.
-function prepare() {
-  const s = lab.scene,
-    g = s.gameSystem,
-    l = s.loadout;
-  s.optionsUI.setShowTips(false);
-  s.tips.system.setEnabled(false);
-  // The welcome tour is already on screen.
-  for (const tip of document.querySelectorAll('[data-name="tip-layer"]'))
-    tip.style.display = "none";
-  for (let i = 1; i < 60; i++) g.doLevelUp(true);
-  g.setNumberOfUnlockedEquipmentSlots(4);
-  globalThis.run = (seconds) => {
-    for (let i = 0; i < 60 * seconds; i++) s.sim.advance(1000 / 60);
-  };
-  globalThis.recruit = (party) => {
-    const at = s.raiders[0].creature.getPosition();
-    for (const [type] of party.slice(s.raiders.length)) {
-      s.raiders.push(
-        s.spawnRaider(Math.floor(at.x / 24), Math.floor(at.y / 24), type),
-      );
-      s.partyClasses.push(type);
-    }
-    s.rebuildHudRoster();
-    party.forEach(([, gear, books], i) => {
-      const { creature } = s.raiders[i];
-      gear.forEach((name, slot) => {
-        if (!g.equipItem(creature, l.createItemByName(name), slot, true))
-          throw Error("Could not equip " + name);
-      });
-      books.forEach((name, slot) => {
-        l.addItemToInventory(l.createItemByName(name));
-        l.learnSkillToSlot(creature, name, slot);
-      });
-    });
-  };
-  // The game's own option for the numbers that rise from a fight.
-  globalThis.floatingNumbers = (enabled) => {
-    for (const kind of Object.values(s.combat.combatTexts.kinds))
-      kind.enabled = enabled;
-  };
-  // The game's own clock keeps running at normal speed. Effects fade by that
-  // clock, so marks and hearts pile up while run() pushes the game ahead. Let
-  // it settle before a picture, until every effect is from the last moments.
-  globalThis.settle = (seconds = 3) =>
-    new Promise((done) => setTimeout(done, seconds * 1000));
-  // Shows the middle of these points and this many tiles from side to side,
-  // in a picture of 600 by 312 pixels from the middle of the screen.
-  globalThis.centre = (points, tiles) => {
-    const camera = s.cameras.main,
-      size = s.activeInstance.built().tilemap.totalPixelSize;
-    camera.stopFollow();
-    s.camera.cameraFollow = false;
-    camera.setZoom((camera.width * 600) / 1440 / (tiles * 24));
-    // Stay inside the map, because everything around it is black.
-    const middle = (key, size, seen) => {
-      const values = points.map((p) => p[key]);
-      const at = (Math.min(...values) + Math.max(...values)) / 2;
-      return Math.max(seen / 2, Math.min(size - seen / 2, at));
-    };
-    const seen = tiles * 24;
-    camera.centerOn(
-      middle("x", size.x, seen),
-      middle("y", size.y, (seen * 312) / 600),
-    );
-  };
-  globalThis.farm = async (level) => {
-    s.progressionSystem._maxFarmUnlocked = level;
-    s.farm.deployToFarmLevel(level);
-    await new Promise((done) => setTimeout(done, 1500));
-    s.viewPick(s.activeMapKey);
-  };
-}
-
-const party = [
-  [
-    "Warrior",
-    [
-      "Tier4UncommonWarriorHelmet",
-      "Tier2RareWarriorAxe",
-      "Tier3ArtifactWarriorShield",
-      "Tier2WarriorCloak",
-    ],
-    ["SkillbookTauntActive", "SkillbookBulwark", "SkillbookShieldBlockLevel2"],
-  ],
-  [
-    "Warrior",
-    ["Tier3RareWarriorHelmet", "AncientSword"],
-    ["SkillbookMightyBlowLevel2", "SkillbookPrimalRage"],
-  ],
-  [
-    "Warrior",
-    ["Tier3UncommonWarriorHelmet", "Tier2WarriorCloak"],
-    ["SkillbookMightyBlowLevel1", "SkillbookAttackAOEPassive"],
-  ],
-  [
-    "Priest",
-    ["Tier4RarePriestStaff", "Tier4RarePriestTorso"],
-    [
-      "SkillbookBasicHeal",
-      "SkillbookFlashHealLevel2",
-      "SkillbookProtectiveShield",
-    ],
-  ],
-  [
-    "Priest",
-    ["Tier3RarePriestTorso", "Tier3RarePriestArmlet"],
-    ["SkillbookBasicHeal", "SkillbookHealAOEActiveLevel1"],
-  ],
-  [
-    "Priest",
-    ["Tier2PriestHelmet", "Tier3UncommonPriestCloak"],
-    ["SkillbookBasicHeal", "SkillbookRejuvenationLevel1"],
-  ],
-  [
-    "Archer",
-    ["Tier4RareArcherCrossbow", "Tier4UncommonArcherTorso"],
-    ["SkillbookQuickShot", "SkillbookFocusedShotLevel2"],
-  ],
-  [
-    "Archer",
-    ["Tier2ArtifactArcherBow", "Tier3RareArcherHelmet"],
-    ["SkillbookQuickShot", "SkillbookMarkEnemyLevel1"],
-  ],
-  [
-    "Mage",
-    ["Tier4RareMageBook", "Tier3RareMageTorso"],
-    ["SkillbookFireballActiveLevel2", "SkillbookIgnite"],
-  ],
-  [
-    "Mage",
-    ["Tier2RareMageStaff", "Tier3UncommonMageCloak"],
-    ["SkillbookFireballActiveLevel1", "SkillbookFrostShardActiveLevel1"],
-  ],
-];
 
 await group("windows", async (page) => {
   await page.evaluate(prepare);
@@ -521,15 +386,24 @@ await group("efreet", async (page) => {
   });
 });
 
-// The places and fights of the other quests that take several steps.
-await group("quests", async (page) => {
+// Sets up raids and farms for pictures of fights and returns a function that
+// takes one picture.
+async function fights(page) {
   await page.evaluate(prepare);
   await page.evaluate((party) => {
     recruit(party);
     floatingNumbers(false);
     const s = lab.scene;
-    // Strong enough to stay alive while the picture is taken.
-    for (const { creature } of s.raiders) creature.maxHp = creature.hp = 1e9;
+    // Nobody in the party gets hurt, or they would run back from town.
+    const { combatSystem } = s;
+    const hit = combatSystem.applyDamage.bind(combatSystem);
+    combatSystem.applyDamage = (from, to, amount, ...rest) =>
+      hit(
+        from,
+        to,
+        amount > 0 && s.raiders.some((r) => r.creature === to) ? 0 : amount,
+        ...rest,
+      );
     globalThis.enter = async (raid) => {
       if (!s.deployRaidFromActivity(lab.raidIndex(raid))) throw Error(raid);
       for (let n = 0; n < 360 && !s.activeInstance.raidPopulated; n++)
@@ -537,7 +411,12 @@ await group("quests", async (page) => {
       s.viewPick(s.activeMapKey);
     };
     // Plays until raiders fight one of these, then centres on the fight.
-    globalThis.fight = async (types, tiles = 16) => {
+    // Helpers are monsters that stay alive too, and the picture waits for a
+    // crowd of them.
+    globalThis.fight = async (
+      types,
+      { tiles = 16, all = false, helpers = [], crowd = 0 } = {},
+    ) => {
       // New monsters appear on farms, so look again every time.
       const targets = () =>
         s.activeInstance.monsters
@@ -547,8 +426,11 @@ await group("quests", async (page) => {
       // would summon dozens of helpers on the way to the picture.
       const spare = () => {
         for (const { creature } of s.activeInstance.monsters)
-          if (types.includes(creature.type)) creature.maxHp = creature.hp = 1e9;
-          else creature.hp = Math.min(creature.hp, 1);
+          if (types.includes(creature.type)) {
+            creature.maxHp = 1e9;
+            creature.hp = 5e8;
+          } else if (!helpers.includes(creature.type))
+            creature.hp = Math.min(creature.hp, 1);
       };
       const near = (target) => {
         const { x, y } = target.getPosition();
@@ -556,7 +438,8 @@ await group("quests", async (page) => {
           .map((r) => r.creature.getPosition())
           .filter((p) => Math.abs(p.x - x) < 60 && Math.abs(p.y - y) < 30);
       };
-      const reached = () => targets().find((t) => near(t).length > 2);
+      const reached = () =>
+        targets().find((t) => near(t).length > (all ? 0 : 1));
       for (let i = 0; i < 4 * 600 && !reached(); i++) {
         spare();
         run(1 / 4);
@@ -566,15 +449,22 @@ await group("quests", async (page) => {
       if (!target) throw Error("Nobody reached " + types);
       const sparing = setInterval(spare, 50);
       await settle();
+      const crowded = () =>
+        s.activeInstance.monsters.filter((m) =>
+          helpers.includes(m.creature.type),
+        ).length >= crowd;
+      for (let i = 0; i < 60 && !crowded(); i++) await settle(1);
+      if (crowd) await settle(4);
       clearInterval(sparing);
-      centre([target.getPosition(), ...near(target)], tiles);
+      const seen = all ? targets() : [target];
+      centre([...seen.map((c) => c.getPosition()), ...near(target)], tiles);
     };
   }, party);
   await page.addStyleTag({
     content: part("hudFx") + "," + part("toast:layer") + "{visibility:hidden}",
   });
   const map = { x: 420, y: 294, width: 600, height: 312 };
-  const scene = async (name, action, ...args) => {
+  return async (name, action, ...args) => {
     // One failed scene shouldn't hide what the others look like.
     try {
       await page.evaluate(action, ...args);
@@ -585,6 +475,39 @@ await group("quests", async (page) => {
       process.exitCode = 1;
     }
   };
+}
+
+// The bosses whose pages explain the fight.
+await group("bosses", async (page) => {
+  const scene = await fights(page);
+  const trio = (kind) => [1, 2, 3].map((n) => kind + n);
+  for (const [name, raid, types, options] of [
+    ["boss-lizards", "winterRaid", trio("lizard"), { all: true }],
+    ["boss-wolfmen", "winterRaid", trio("wolfman"), { all: true }],
+    ["boss-oxen", "winterRaid", trio("ox"), { all: true }],
+    [
+      "boss-zombie",
+      "castleOfTheUndying",
+      ["zombieboss"],
+      { helpers: ["zombieboss_add"], crowd: 4 },
+    ],
+    ["boss-bat", "castleOfTheUndying", ["vampireboss"], {}],
+    ["boss-werewolf", "castleOfTheUndying", ["werewolfboss"], {}],
+    ["boss-anubis", "tombofthepharao", ["anubis"], {}],
+  ])
+    await scene(
+      name,
+      async ([raid, types, options]) => {
+        await enter(raid);
+        await fight(types, options);
+      },
+      [raid, types, options],
+    );
+});
+
+// The places and fights of the other quests that take several steps.
+await group("quests", async (page) => {
+  const scene = await fights(page);
 
   await scene("quest-key", async () => {
     await farm(3);
@@ -594,7 +517,7 @@ await group("quests", async (page) => {
       await new Promise(requestAnimationFrame);
     }
 
-    await fight([...new Set(living().map((m) => m.creature.type))], 16);
+    await fight([...new Set(living().map((m) => m.creature.type))]);
   });
   await scene("quest-runesmith", async () => {
     await farm(23);
@@ -606,7 +529,7 @@ await group("quests", async (page) => {
     const close = () =>
       lab.scene.raiders
         .map((r) => r.creature.getPosition())
-        .filter((p) => Math.abs(p.x - x) < 260 && p.y < 260).length;
+        .filter((p) => Math.abs(p.x - x) < 260 && p.y < 300).length;
     // Raiders walk to monsters, so only those near him stay.
     const tidy = () => {
       for (const m of [...lab.scene.activeInstance.monsters]) {

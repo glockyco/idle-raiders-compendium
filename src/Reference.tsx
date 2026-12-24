@@ -68,7 +68,7 @@ function Detail({ page }: { page: Page }) {
     return (
       <>
         <EnemyFacts raid={r} spawn={spawn} />
-        <BossGuide type={spawn.type} name={page.name} />
+        <BossGuide type={spawn.type} />
         <EncounterGuide spawn={spawn} replacement={second} />
         {spawn.type === "pharao" && <Brian />}
         <Drops

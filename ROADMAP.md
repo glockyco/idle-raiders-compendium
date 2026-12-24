@@ -13,7 +13,7 @@ The developer plans 2.2 before the end of 2026. The site for it was made from th
 
 ## Next
 
-3. **Explain the bosses that stop players.** Show what kills a party, when it happens and what counters it, using only mechanics checked in the game. Start with Tier 3, Castle of the Undying and Anubis.
+3. **Explain more bosses.** Frozen Coast, Castle of the Undying and Anubis have a section on [how to beat them](src/BossGuide.tsx), with numbers recorded in the game. Add the other bosses that stop players, starting with Icy Caverns, Sarkophagus and Pharao.
 4. **Read the main pages as a player.** Rewrite text that is clipped, vague or hard to follow, starting with the pages players ask about most.
 
 ## Advice
