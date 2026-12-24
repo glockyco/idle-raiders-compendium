@@ -1,3 +1,4 @@
+export const enrageIcon = "SkillbookPrimalRage";
 // The directory filter and global search share the same task names.
 export const topics = [
   {
@@ -87,7 +88,7 @@ export const topics = [
     group: "Progression",
     id: "BossEnrage",
     title: "Boss Enrage",
-    icon: "ui-raid",
+    icon: enrageIcon,
     summary: "See when raid bosses enrage and how much stronger they get.",
     aliases: ["enrage", "enrage timer", "boss timer", "raid boss enrage"],
   },

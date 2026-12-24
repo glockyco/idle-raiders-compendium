@@ -12,6 +12,7 @@ import { Leather } from "./BuildingAccess";
 import { Table } from "./Table";
 import { data, fmt, items, offline, classes } from "./rules.ts";
 import { researchBudget } from "./research.ts";
+import { statUrl } from "./statGuide.ts";
 import { WairImpact } from "./PartyImpact";
 
 export function Mechanic({ id }: { id: string }) {
@@ -150,13 +151,16 @@ export function Mechanic({ id }: { id: string }) {
     return (
       <>
         <p>
-          Every raid boss gets stronger if the fight lasts too long. The timer
-          starts when the boss first takes damage.
+          <a href="/raids/">Raid bosses</a> get stronger in long fights. The
+          timer starts with the first damage.
         </p>
         <Table cols={["Fight time", "Boss Enrage"]}>
           <tr>
             <td>3:00, 3:30 and 4:00</td>
-            <td>+50% damage and +20% combat speed for 10 seconds</td>
+            <td>
+              +50% damage and +20%{" "}
+              <a href={statUrl("ATTACK_SPEED")}>combat speed</a> for 10 seconds
+            </td>
           </tr>
           <tr>
             <td>From 5:00</td>
@@ -186,7 +190,8 @@ export function Mechanic({ id }: { id: string }) {
           strike.
         </p>
         <p>
-          Click the worker on each farm below to unlock one extra slot per farm.
+          Click the worker on each <a href="/farms/">farm</a> below to unlock
+          one extra slot per farm.
         </p>
         <Table cols={["First level", "Farm", "Tile from top left"]}>
           {data.workers.map((w) => (
