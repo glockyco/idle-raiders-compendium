@@ -1,7 +1,7 @@
 import { useReferenceView } from "./useReferenceView";
 import { product } from "./index.ts";
 import type { Raid } from "./rules.ts";
-import { Icon, ItemLink } from "./ui";
+import { PageIcon, ItemLink } from "./ui";
 
 // Show the same loot on the home page and in the raid directory. The map
 // follows one encounter at a time, so it cannot serve as a full drop list.
@@ -19,7 +19,7 @@ export function RaidDropPreview({ raid }: { raid: Raid }) {
             const item = product(id);
             return (
               <a key={id} href={item.path} aria-label={item.name}>
-                <Icon id={item.icon} />
+                <PageIcon page={item} />
               </a>
             );
           })}

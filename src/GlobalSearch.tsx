@@ -2,7 +2,7 @@ import { availabilityLabel } from "./acquisition.ts";
 import { ResultStatus } from "./ResultStatus";
 import { useEffect, useRef, useState } from "react";
 import { warmSearch, findPages } from "./index.ts";
-import { Icon } from "./ui";
+import { PageIcon } from "./ui";
 
 function SearchIcon() {
   return (
@@ -165,7 +165,7 @@ export function GlobalSearch({
                   id={"match-" + i}
                   onMouseMove={() => highlight(i)}
                 >
-                  <Icon eager id={r.icon} />
+                  <PageIcon eager page={r} />
                   <span className="suggestionName">
                     {r.name}
                     {r.context && " · " + r.context}

@@ -82,7 +82,7 @@ export const data = {
   ),
 } as unknown as Omit<
   typeof raw,
-  "cards" | "items" | "sets" | "raids" | "resources"
+  "cards" | "items" | "sets" | "raids" | "resources" | "rarities"
 > & {
   cards: Record<
     string,
@@ -97,6 +97,7 @@ export const data = {
     }[]
   >;
   items: Record<string, Item>;
+  rarities: Record<string, string>;
   sets: Record<string, SetRule>;
   raids: Raid[];
   resources: Record<

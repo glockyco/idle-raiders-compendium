@@ -1,6 +1,13 @@
 import { PartyImpact } from "./PartyImpact";
 import { moveFocus } from "./keyboard";
-import { useSite, Icon, ItemLink, Link, RotatingDamageNote } from "./ui";
+import {
+  useSite,
+  Icon,
+  PageIcon,
+  ItemLink,
+  Link,
+  RotatingDamageNote,
+} from "./ui";
 import { useState } from "react";
 import {
   type Party,
@@ -100,7 +107,7 @@ export function RaiderKit({ index, skill }: { index: number; skill: boolean }) {
               }
               onClick={() => focusEditor({ tab: other, slot: k, term: "" })}
             >
-              {ids[k] ? <Icon id={ids[k]} /> : "+"}
+              {ids[k] ? <PageIcon page={product(ids[k])} /> : "+"}
             </button>
           ),
         )}
@@ -385,7 +392,7 @@ export function PartyOverview() {
                       onClick={() => open(i, tab, target)}
                     >
                       {id ? (
-                        <Icon id={id} />
+                        <PageIcon page={product(id)} />
                       ) : (
                         <span aria-hidden="true">+</span>
                       )}

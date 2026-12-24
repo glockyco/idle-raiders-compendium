@@ -48,7 +48,9 @@ export function QuestRewards({
             return (
               <li key={id}>
                 <a href={target.path} className="entityLink">
-                  {target.icon && <Icon id={target.icon} />}
+                  {target.icon && (
+                    <Icon id={target.icon} rarity={target.rarity} />
+                  )}
                   {target.name}
                 </a>
               </li>

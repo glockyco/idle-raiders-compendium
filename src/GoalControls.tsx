@@ -21,7 +21,7 @@ import {
   targetLimit,
   type GoalAction,
 } from "./goalList.ts";
-import { useSite, Icon, DraftStatus } from "./ui";
+import { useSite, Icon, PageIcon, DraftStatus } from "./ui";
 import { statusFor } from "./ReferenceStatus";
 import { data, fmt } from "./rules.ts";
 import { get, directory, type Page } from "./index.ts";
@@ -350,7 +350,7 @@ export function Goals({
         aria-current={page.path === currentPath ? "page" : undefined}
         href={destination(page)}
       >
-        <Icon eager id={page.icon} />
+        <PageIcon eager page={page} />
         {goalLabel(page)}
         {quantities?.[page.path] ? " × " + fmt(quantities[page.path]) : ""}
       </a>
@@ -481,7 +481,7 @@ export function Goals({
                     className="entityLink goalName"
                     href={item.path}
                   >
-                    <Icon id={item.icon} />
+                    <PageIcon page={item} />
                     {item.name}
                   </a>
                 ))}
@@ -527,7 +527,7 @@ export function Goals({
               <div key={key} className="goalGroup">
                 {step ? (
                   <a className="entityLink" href={key}>
-                    <Icon eager id={step.page.icon} />
+                    <PageIcon eager page={step.page} />
                     {prerequisite ??
                       (actions.size === 1 ? step.label : step.page.name)}
                     &nbsp;→

@@ -12,6 +12,7 @@ import {
   useSite,
   Num,
   Icon,
+  PageIcon,
   Link,
   StatFilters,
   displayStat,
@@ -382,7 +383,7 @@ export function PartyEditor() {
                         <span className="slotNumber">{k + 1}</span>
                         {id ? (
                           <>
-                            <Icon id={id} />
+                            <PageIcon page={product(id)} />
                             {product(id).name}
                           </>
                         ) : skill ? (

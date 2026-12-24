@@ -74,16 +74,23 @@ export function DraftStatus() {
 export const Icon = ({
   id,
   eager = false,
+  rarity,
 }: {
   id: string;
   eager?: boolean;
+  rarity?: string;
 }) => (
   <img
     alt=""
     className="icon"
+    data-rarity={rarity}
     loading={eager ? "eager" : "lazy"}
     src={"/art/" + id + (id.endsWith(".webp") ? "" : ".png")}
   />
+);
+// An item stands in a slot with the color of its rarity, like in the game.
+export const PageIcon = ({ page, eager }: { page: Page; eager?: boolean }) => (
+  <Icon id={page.icon} eager={eager} rarity={page.rarity} />
 );
 export function Link({
   page,
@@ -96,7 +103,7 @@ export function Link({
 }) {
   return page ? (
     <a className={plain ? undefined : "entityLink"} href={page.path}>
-      {!plain && <Icon id={page.icon} />}
+      {!plain && <PageIcon page={page} />}
       {label ?? page.name}
     </a>
   ) : (

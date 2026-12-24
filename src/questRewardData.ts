@@ -8,6 +8,7 @@ export function rewardTarget(id: string) {
       path: "/automation/",
       name: "+1 Raider Upgrade slot",
       icon: undefined,
+      rarity: undefined,
     };
   const page =
     id === "AncientArtifacts"
@@ -22,6 +23,7 @@ export function rewardTarget(id: string) {
     path: page.path,
     name: id === "AncientArtifacts" ? "Ancient Artifacts" : page.name,
     icon: page.icon,
+    rarity: page.rarity,
   };
 }
 

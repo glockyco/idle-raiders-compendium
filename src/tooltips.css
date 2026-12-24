@@ -71,18 +71,6 @@
   padding: 10px 12px;
   position: relative;
 }
-.tip-frame[data-rarity="normal"] {
-  --plate: #3f221d;
-}
-.tip-frame[data-rarity="uncommon"] {
-  --plate: #19c800;
-}
-.tip-frame[data-rarity="rare"] {
-  --plate: #8520c6;
-}
-.tip-frame[data-rarity="artifact"] {
-  --plate: #ff8300;
-}
 :is(.gearTip, .bookTip) .tip-frame {
   padding: 26px 14px 14px;
 }

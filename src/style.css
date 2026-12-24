@@ -105,6 +105,44 @@ img.icon {
   vertical-align: middle;
   margin-right: 10px;
 }
+/* The game's own slot colors. */
+:is([data-rarity="normal"], [data-rarity="common"]) {
+  --plate: #3f221d;
+}
+[data-rarity="uncommon"] {
+  --plate: #19c800;
+}
+[data-rarity="rare"] {
+  --plate: #8520c6;
+}
+[data-rarity="artifact"] {
+  --plate: #ff8300;
+}
+img.icon[data-rarity] {
+  padding: 2px;
+  background: var(--plate);
+  box-shadow: inset 0 0 0 1px #0006;
+}
+/* These boxes are slots themselves, so the color fills them. */
+:is(.artRow, .squadSlots, .kitStrip) img.icon[data-rarity] {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  max-height: none;
+  padding: 12%;
+  border-radius: 4px;
+}
+.artRow img.icon[data-rarity] {
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+}
+/* Bright squares would make sentences harder to read. */
+p img.icon[data-rarity] {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
 /* Keep the game's black silhouettes legible on dark surfaces. */
 img.icon:is(
     [src$="/HalloweenSoulOfGirl.png"],

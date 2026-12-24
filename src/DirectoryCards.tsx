@@ -14,7 +14,7 @@ import {
 } from "./rules.ts";
 import { bossTypes } from "./fightOrder.ts";
 import { get, enemy, product, type Page } from "./index.ts";
-import { Link, Icon, useSite } from "./ui";
+import { Link, Icon, PageIcon, useSite } from "./ui";
 import { SaveStatus } from "./ReferenceStatus";
 
 import { Recruitment } from "./Classes";
@@ -71,7 +71,7 @@ export function RaidRows({ list }: { list: Raid[] }) {
 export function ArtLink({ page }: { page: Page }) {
   return page ? (
     <a href={page.path} aria-label={page.name}>
-      <Icon id={page.icon} />
+      <PageIcon page={page} />
     </a>
   ) : null;
 }

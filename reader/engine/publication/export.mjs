@@ -608,6 +608,21 @@ const mercNames = Object.fromEntries(
     ),
 );
 assert.deepEqual(Object.keys(mercNames).sort(), Object.keys(mercs).sort());
+// Equipment has its rarity in the rules. Books and other items also have one,
+// and the game colors their slots by it.
+const rarities = Object.fromEntries(
+  Object.entries(r.atlas.items)
+    .filter(
+      ([id, t]) =>
+        t.rarity &&
+        !d.variants[id] &&
+        (resources[id] || (items[id] && items[id].kind !== "Equipment")),
+    )
+    .map(([id, t]) => [
+      id,
+      ["normal", "rare", "artifact", "uncommon"][t.rarity],
+    ]),
+);
 const catalog = {
   mapSprites,
   mercNames,
@@ -636,6 +651,7 @@ const catalog = {
     })),
   })),
   resources,
+  rarities,
   structures,
   automation,
   farmLoot,

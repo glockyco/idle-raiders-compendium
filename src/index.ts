@@ -31,6 +31,8 @@ export type Page = {
   section: string;
   path: string;
   icon: string;
+  // Items only. The game colors their slots by rarity.
+  rarity?: string;
   terms: string;
   context?: string;
 };
@@ -141,7 +143,16 @@ for (const [id, t] of Object.entries(data.resources))
       id,
       () => productSearch(id).directory,
     );
-for (const r of data.recipes) add("Recipes", r.id, product(r.id).name, r.id);
+for (const { id, section } of pages)
+  if (product(id)?.section === section)
+    product(id).rarity =
+      (section === "Equipment" && items[id].rarity?.toLowerCase()) ||
+      data.rarities[id] ||
+      "normal";
+for (const r of data.recipes) {
+  add("Recipes", r.id, product(r.id).name, r.id);
+  get("Recipes", r.id).rarity = product(r.id).rarity;
+}
 export const recruitmentKills = [10, 20, 35, 50, 65, 80, 95, 110, 125];
 const objectives: Record<string, string> = {
   RallyYourRaiders:

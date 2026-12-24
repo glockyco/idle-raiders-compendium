@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
 import { get, product } from "./index.ts";
 import { data } from "./rules.ts";
-import { Icon, Link } from "./ui";
+import { PageIcon, Link } from "./ui";
 import { useReferenceView } from "./useReferenceView";
 import "./scoutTower.css";
 
@@ -76,7 +76,7 @@ export function ScoutTower() {
                     return (
                       <li key={id}>
                         <a href={page.path} aria-label={page.name}>
-                          <Icon id={page.icon} />
+                          <PageIcon page={page} />
                         </a>
                       </li>
                     );

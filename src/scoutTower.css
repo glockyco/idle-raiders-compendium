@@ -65,21 +65,11 @@
   gap: 1rem;
 }
 .towerPanels section {
-  --slot: #492c27;
   margin: 0;
   padding: 0;
   background: #0d0a07;
   border: 2px solid #3a2516;
   border-radius: 0;
-}
-.towerPanels [data-rarity="artifact"] {
-  --slot: #ff8300;
-}
-.towerPanels [data-rarity="rare"] {
-  --slot: #8520c6;
-}
-.towerPanels [data-rarity="uncommon"] {
-  --slot: #19a800;
 }
 .towerPanels h3 {
   display: flex;
@@ -111,7 +101,7 @@
     inset -1px -1px #fff1;
 }
 .towerPanels li:not([aria-hidden]) {
-  background: var(--slot);
+  background: var(--plate);
 }
 .towerPanels li a {
   display: grid;
@@ -129,6 +119,7 @@
   width: 82%;
   height: 82%;
   margin: 0;
+  padding: 0;
   object-fit: contain;
 }
 @media (max-width: 760px) {

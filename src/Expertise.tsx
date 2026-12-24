@@ -8,7 +8,7 @@ import { useRef } from "react";
 import { bookStatValue, data } from "./rules.ts";
 import { product, get } from "./index.ts";
 import { adventureTalent, milestones, config } from "./progression.ts";
-import { Icon, Link, useSite } from "./ui";
+import { PageIcon, Link, useSite } from "./ui";
 import "./expertise.css";
 
 import { towerBook } from "./productSources";
@@ -273,7 +273,7 @@ function Books({ id, level }: { id: string; level?: number }) {
           return (
             <article key={first.family}>
               <div className="familyHeader">
-                <Icon id={product(first.id).icon} />
+                <PageIcon page={product(first.id)} />
                 <strong>
                   {bookName(first.id).replace(/ I$/, "")}
                   {level === undefined &&

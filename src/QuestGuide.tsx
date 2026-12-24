@@ -62,7 +62,7 @@ function Guide({
           </section>
           <section>
             <h2>Reward</h2>
-            <p>{reward}</p>
+            {reward}
           </section>
         </aside>
         <section>
@@ -113,9 +113,9 @@ function FindKeyToTheCrypt() {
       intro="Skeletons on two early farms drop the key to your first raid, the Crypt."
       need={[<Link page={get("Farms", first.farm.mapKey)} />]}
       reward={
-        <>
+        <p>
           The <ItemLink id="KeyToCrypt" /> itself, which opens the Crypt.
-        </>
+        </p>
       }
     >
       <Step
@@ -156,9 +156,9 @@ function FindCrafterDwarf() {
         <Link page={get("Farms", "corefarmmap")} />,
       ]}
       reward={
-        <>
+        <p>
           You can build the <Link page={get("Buildings", "CraftersShop")} />.
-        </>
+        </p>
       }
     >
       <Step title="Clear the Chamber Of The Sealer">
@@ -213,9 +213,9 @@ function FindDawnFortress() {
         <Raid id="Crypt" />,
       ]}
       reward={
-        <>
+        <p>
           You can play <Raid id="DawnFortress" />.
-        </>
+        </p>
       }
     >
       <ReadScroll id="FindDawnFortress" />
@@ -256,10 +256,10 @@ function ClaimTheBurnedOutSeal() {
         <Raid id="ChamberOfTheSeal" />,
       ]}
       reward={
-        <>
+        <p>
           The <ItemLink id="BurnedOutSeal" /> itself and the next quest,{" "}
           <Link page={get("Quests", "ReigniteTheSeal")} />.
-        </>
+        </p>
       }
     >
       <ReadScroll id="ClaimTheBurnedOutSeal" />
@@ -508,7 +508,7 @@ function TrickAnEfreet() {
         </>,
       ]}
       reward={
-        <>
+        <p>
           None, but the{" "}
           <Link
             plain
@@ -516,7 +516,7 @@ function TrickAnEfreet() {
             label="Efreet's buff"
           />{" "}
           lasts 30 minutes.
-        </>
+        </p>
       }
     >
       <Step
