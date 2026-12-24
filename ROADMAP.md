@@ -28,7 +28,7 @@ The developer plans 2.2 before the end of 2026. The site for it was made from th
 
 ## Later
 
-10. **Answer the basics.** Add short pages for selling and keeping old gear, cosmetic slots, experience per level, tax income, smith and church upgrades, moving saves between Steam, web and Kongregate, hotkeys and achievements. Link the developer's FAQ where it already answers a question.
+10. **Answer the basics.** Add short pages for selling and keeping old gear, cosmetic slots, experience per level, tax income, smith and church upgrades, moving saves between Steam, web and Kongregate, achievements, and hotkeys together with the game's Combat Meter and Income Meter. Let players find the meters as "DPS meter" too. Link the developer's FAQ where it already answers a question.
 11. **Name the mode where it matters.** Say "New Adventures" beside numbers that differ in Legacy, and add one page that compares the modes. Full Legacy data waits for demand.
 12. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
 13. **Compare the planner with the game.** Read raider stats from the running game for a range of levels and upgrades, and compare them with the planner's formulas in every extraction. This includes the open check of WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
