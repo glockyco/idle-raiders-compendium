@@ -20,6 +20,7 @@ try {
       "/buildings/MercenaryGuild/",
       "/buildings/GodsFingerTower/",
       "/buildings/Armory/",
+      "/buildings/ScoutTower/",
       "/mercenaries/Bandit/",
       "/raids/Crypt/",
       "/raids/BanishedWarriors/?enemy=banishedOrc2",

@@ -28,6 +28,7 @@ The developer plans 2.2 before the end of 2026. The site for it was made from th
 8. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
 9. **Compare the planner with the game.** Read raider stats from the running game for a range of levels and upgrades, and compare them with the planner's formulas in every extraction. This includes the open check of WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
 10. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
+11. **Make the party planner look like the game.** Show equipment, skills and inventory in the same places and slots as the game's windows, like the [Scout Tower](src/ScoutTower.tsx) page. Keep everything the planner can do now.
 
 ## Not planned
 
