@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { fresh, fillRoster, conflicts, project, type Stock } from "./rules.ts";
+import {
+  fresh,
+  fillRoster,
+  conflicts,
+  newConflicts,
+  project,
+  type Stock,
+} from "./rules.ts";
 import type { Plan, Entry } from "./io.ts";
 import { browserStores, writeDraft, type Draft } from "./draftStorage.ts";
 export type Session = Plan & {
@@ -92,7 +99,7 @@ export function usePartyDraft(notify: (text: string) => void) {
   function change(party: Plan["party"], plans = loadouts) {
     try {
       const clean = project(party),
-        issues = conflicts(clean, owned ? stock : undefined);
+        issues = newConflicts(p, clean, owned ? stock : undefined);
       if (issues.length) throw Error(issues[0]);
       update({ ...session, party: clean, loadouts: plans });
     } catch (e) {

@@ -20,6 +20,7 @@ import {
   bookFamilies,
   blank,
   conflicts,
+  newConflicts,
   parameterLabel,
 } from "./rules.ts";
 import { lowerBetter } from "./equipment.ts";
@@ -214,7 +215,7 @@ export function TryItem({ id, rank }: { id: string; rank: number }) {
       }
   }
   if (!skill) next.wair = rank;
-  const issues = conflicts(next, owned ? stock : undefined, {
+  const issues = newConflicts(p, next, owned ? stock : undefined, {
     edited: i,
     slot: skill ? next.roster[i].gear.length + pos : pos,
   });

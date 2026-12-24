@@ -475,6 +475,17 @@ const capacityLabels = {
   aiSlots: "Raider Upgrade slots",
   mercSlots: "Mercenary slots",
 };
+// The problems an edit causes. A party can already have others, such as a book
+// whose Raider Upgrade is off, and those must not block unrelated edits.
+export function newConflicts(
+  before: Party,
+  after: Party,
+  stock?: Stock,
+  options: { edited?: number; slot?: number } = {},
+) {
+  const old = new Set(conflicts(before, stock, options));
+  return conflicts(after, stock, options).filter((issue) => !old.has(issue));
+}
 export function conflicts(
   p: Party,
   stock?: Stock,
