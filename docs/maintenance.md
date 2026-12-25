@@ -63,6 +63,7 @@ The command keeps the published release in `.local/live`, because the next deplo
 
 ## What the checks cover
 
+- [The planner check](../reader/engine/planner.mjs) loads parties of different strength in the game, swaps their gear at random and compares every stat, the mercenaries and the refused items with the planner. It also runs against a test build.
 - [Game checks](../reader/engine/checks/interactions.js) cover Fireball critical hits, rehire costs, reserve limits and WAIR prices. [Reference checks](../reader/engine/checks/reference.js) cover raid timers, adventure talents, mastery bonuses, Artifact rolls and gear split between a raider and God's Finger. Keep them in sync with the browser journeys.
 - [Browser journeys](../reader/journeys.mjs) cover building upgrades, farm levels, mercenaries and skills. [Synthetic saves](../reader/saved-journey.mjs) exercise imports, keeping a draft, replacing inventory, goals and a soft reset. Repeat them when search, saved progress or item data changes.
 - Run the [accessibility scan](../reader/accessibility.mjs) and the [loading and recovery checks](../reader/readiness.mjs) when changing navigation, controls or release packaging.

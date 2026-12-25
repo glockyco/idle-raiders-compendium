@@ -160,6 +160,8 @@ fs.copyFileSync(
   join(cwd, "private/extraction-profiles.json"),
   join(site, "src/extraction.json"),
 );
+run("planner.mjs", site);
+if (failures.length) process.exit(1);
 
 const manifest = inventory(site);
 fs.writeFileSync(
