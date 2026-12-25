@@ -1,0 +1,9 @@
+.adviceUpgrade {
+  min-width: 9.5rem;
+}
+.adviceUpgrade + .adviceUpgrade {
+  margin-top: var(--row-gap);
+}
+.adviceUpgrade small {
+  display: block;
+}

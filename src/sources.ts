@@ -39,6 +39,32 @@ export const sources = {
     "app/5267090/discussions/1/743820496266793014/#c743820756921692321",
   ),
   resetGuide: steam("2026-12-13", "sharedfiles/filedetails/?id=3854286481"),
+  nightlyDrops: discord(
+    "2026-12-04",
+    "1550612445847101460/1578208393611575377",
+  ),
+  nightlyGold: discord("2026-09-27", "1550612445847101460/1553578939056656388"),
+  resetsNeedYou: discord(
+    "2026-12-16",
+    "1551297424440688650/1582668552945532941",
+  ),
+  climbLimit: discord("2026-12-18", "1583496041544687616/1583496041544687616"),
+  classUpgrades: discord(
+    "2026-12-20",
+    "1551297424440688650/1584259395678769323",
+  ),
+  mercenarySlot: discord(
+    "2026-12-13",
+    "1551297424440688650/1581812956239495300",
+  ),
+  firstKillLoot: discord(
+    "2026-10-03",
+    "1551297424440688650/1555955108590784513",
+  ),
+  forbiddenKnowledge: discord(
+    "2026-12-07",
+    "1550612445847101460/1579613102847299605",
+  ),
   moreGold: discord("2026-12-14", "1580193030374293604/1581860438357057650"),
   castleGuide: steam("2026-12-07", "sharedfiles/filedetails/?id=3852433441"),
 } satisfies Record<string, Source>;

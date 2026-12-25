@@ -59,10 +59,6 @@ export function RunArtifacts() {
               " runs like this."
           : "this run doesn't get you there."}
       </p>
-      <Link
-        page={get("Mechanics", "Wisdom")}
-        label="Compare Ancient Wisdom upgrades"
-      />
     </section>
   );
 }

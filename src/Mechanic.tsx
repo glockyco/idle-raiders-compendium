@@ -1,3 +1,4 @@
+import { IdleGuide } from "./IdleGuide";
 import { ResetGuide } from "./ResetGuide";
 import { ExpertiseLevels, RaiderLevels } from "./LevelGuide";
 import { HealingGuide } from "./HealingGuide";
@@ -388,6 +389,8 @@ export function Mechanic({ id }: { id: string }) {
     const rewards = offline(hours * 3600, level);
     return (
       <>
+        <IdleGuide />
+        <h2>What do you get while the game is closed?</h2>
         <div className="calculatorRow">
           <Num name="Hours away" n={hours} set={time} />
           <Num name="Level" n={level} min={1} set={lvl} />
@@ -403,9 +406,8 @@ export function Mechanic({ id }: { id: string }) {
           </div>
         </div>
         <p>
-          You earn gold and XP while you're away, but no items. You need to be
-          away for at least 30 seconds and earn nothing more after seven days.
-          These numbers don't include bonuses or taxes.
+          You need to be away for at least 30 seconds and earn nothing more
+          after seven days. These numbers don't include bonuses or taxes.
         </p>
         <details>
           <summary>How are gold and XP calculated?</summary>

@@ -188,17 +188,26 @@
   }
 }
 
+.boxStack {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--section-gap);
+}
+.boxStack > section {
+  min-width: 0;
+  margin: 0;
+}
 .split.guideColumns {
   align-items: stretch;
   gap: var(--section-gap);
 }
-.guideColumns > section > h2:first-child {
+:is(.guideColumns, .boxStack) > section > h2:first-child {
   margin-top: 0;
 }
-.guideColumns > section > :last-child {
+:is(.guideColumns, .boxStack) > section > :last-child {
   margin-bottom: 0;
 }
-.guideColumns > section > .referenceAction {
+:is(.guideColumns, .boxStack) > section > .referenceAction {
   padding: 0;
 }
 
