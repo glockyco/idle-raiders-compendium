@@ -5,7 +5,7 @@ export type WisdomRule = {
   description: string;
   effects?: { prefix: string; values: string[]; suffix: string };
 } & ({ prices: number[] } | { base: number; step: number; quadratic: number });
-export const wisdom: Record<string, WisdomRule> = extracted;
+export const wisdom = extracted as Record<string, WisdomRule>;
 export type Discoveries = Record<
   string,
   { rank: number; active: boolean; discovered: boolean }

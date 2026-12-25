@@ -40,7 +40,7 @@ test("Every required mercenary ability uses its in-game Expertise milestone name
       assert.ok(
         milestones[b.owner].some(
           (row) =>
-            row.level === b.first && row.title === mercSkillTitles[b.skill],
+            row.level === b.first && row.title === mercSkillTitles[b.skill!],
         ),
         b.id,
       );

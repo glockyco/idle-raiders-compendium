@@ -6,7 +6,8 @@
     "dev": "bun --bun astro dev",
     "example": "bun --bun astro dev --config example/astro.config.mjs",
     "example:build": "bun --bun astro build --config example/astro.config.mjs",
-    "build": "bun --bun tsc --noEmit && bun --bun astro build && node tests/audit.mjs && node tests/coverage.mjs",
+    "types": "node scripts/data-types.mjs && bun x prettier@3 --write src/*.d.json.ts",
+    "build": "node scripts/data-types.mjs --check && bun --bun tsc --noEmit && bun --bun astro build && node tests/audit.mjs && node tests/coverage.mjs",
     "deploy": "node scripts/deploy.mjs",
     "test:source": "node --test tests/game-data.test.mjs tests/check-version.test.mjs tests/tier-filter.test.ts tests/save-size.test.ts tests/typography.test.ts",
     "test": "node --test tests/*.test.ts tests/*.test.mjs"

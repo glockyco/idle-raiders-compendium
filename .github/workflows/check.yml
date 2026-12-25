@@ -19,6 +19,7 @@ jobs:
           bun-version: 1.4.5
       - run: node scripts/check-source.mjs
       - run: bun install --frozen-lockfile
+      - run: bun x tsc --noEmit
       - run: bun run test:source
       - run: bun run example:build
       - working-directory: reader
