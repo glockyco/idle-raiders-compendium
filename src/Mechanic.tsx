@@ -19,7 +19,7 @@ import { TowerBooks } from "./Expertise";
 import { adventurePlans } from "./progression.ts";
 import { Leather } from "./BuildingAccess";
 import { Table } from "./Table";
-import { data, fmt, items, offline, classes } from "./rules.ts";
+import { data, fmt, items, classes } from "./rules.ts";
 import { researchBudget } from "./research.ts";
 import { statUrl } from "./statGuide.ts";
 import { WairImpact } from "./PartyImpact";
@@ -27,9 +27,7 @@ import { WairImpact } from "./PartyImpact";
 export function Mechanic({ id }: { id: string }) {
   const { p, stock, hasDraft } = useSite(),
     [n, set] = usePreview(p.wair),
-    [steps, count] = useState(1),
-    [hours, time] = useState(8),
-    [level, lvl] = usePreview(p.level);
+    [steps, count] = useState(1);
   if (id === "Stats") return <StatGuide />;
   if (id === "Wisdom") return <WisdomDirectory />;
   if (id === "Adventures")
@@ -385,64 +383,7 @@ export function Mechanic({ id }: { id: string }) {
       </>
     );
   }
-  if (id === "Offline") {
-    const rewards = offline(hours * 3600, level);
-    return (
-      <>
-        <IdleGuide />
-        <h2>What do you get while the game is closed?</h2>
-        <div className="calculatorRow">
-          <Num name="Hours away" n={hours} set={time} />
-          <Num name="Level" n={level} min={1} set={lvl} />
-        </div>
-        <div className="offlineTotals" role="status" aria-atomic="true">
-          <div>
-            <Icon id="ui-coin" />
-            <strong>{fmt(rewards.gold)}</strong> gold
-          </div>
-          <div>
-            <Icon id="ui-xp" />
-            <strong>{fmt(rewards.xp)}</strong> XP
-          </div>
-        </div>
-        <p>
-          You need to be away for at least 30 seconds and earn nothing more
-          after seven days. These numbers don't include bonuses or taxes.
-        </p>
-        <details>
-          <summary>How are gold and XP calculated?</summary>
-          <p>
-            You earn 1,000 gold per hour.{" "}
-            {level < 50 ? (
-              <>
-                In the first 20 hours, you earn {fmt(offline(72000, level).xp)}{" "}
-                XP in total. After that, you earn 5,000 XP per hour.
-              </>
-            ) : (
-              "You earn 5,000 XP per hour."
-            )}
-          </p>
-        </details>
-        <h2>Time away at level {level}</h2>
-        <Table numeric cols={["Time away", "Gold", "XP"]}>
-          {Array.from(new Set([1, 8, 20, 24, 72, 168, hours]))
-            .sort((a, b) => a - b)
-            .map((h) => {
-              const totals = offline(h * 3600, level);
-              return (
-                <tr key={h} className={h === hours ? "currentRow" : ""}>
-                  <td>
-                    {h} {h === 1 ? "hour" : "hours"}
-                  </td>
-                  <td>{fmt(totals.gold)}</td>
-                  <td>{fmt(totals.xp)}</td>
-                </tr>
-              );
-            })}
-        </Table>
-      </>
-    );
-  }
+  if (id === "Offline") return <IdleGuide current={p.level} />;
   if (id === "Reset") return <ResetGuide />;
   if (id === "RaiderLevels") return <RaiderLevels />;
   if (id === "Expertise") return <ExpertiseLevels />;

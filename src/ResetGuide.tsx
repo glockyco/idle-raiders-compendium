@@ -177,8 +177,7 @@ export function ResetGuide() {
                 plain
                 page={get("Mechanics", "Offline")}
                 label="What to do while you're away →"
-              />{" "}
-              <Cite from={["resetsNeedYou"]} />
+              />
             </p>
           </section>
           <RunArtifacts />

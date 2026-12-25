@@ -1,0 +1,149 @@
+.idleSlider {
+  display: grid;
+  gap: 0;
+}
+.idleSlider > span {
+  display: flex;
+  justify-content: space-between;
+}
+.idleSlider input {
+  width: 100%;
+  height: max(40px, 2.5rem);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.idleControls {
+  display: grid;
+  grid-template-columns: 3fr 3fr 2fr 2fr;
+  gap: var(--section-gap);
+  align-items: start;
+  margin-top: var(--block-gap);
+}
+.idleControls .numberField input {
+  width: 100%;
+}
+.idleSides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--section-gap);
+}
+.idleSide {
+  margin-bottom: var(--block-gap);
+}
+.idleMap {
+  display: block;
+  width: 100%;
+  height: 8.5rem;
+  object-fit: cover;
+  border: 2px solid #3a2516;
+}
+.idleClosed .idleMap {
+  filter: grayscale(1) brightness(0.35);
+}
+.idleTotals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-block: 0.9rem;
+}
+.idleTotals > div {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.idleTotals .icon {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+}
+.idleTotals strong {
+  color: #ffe08a;
+  font-size: var(--type-section);
+  font-variant-numeric: tabular-nums;
+}
+.idleClosed .idleTotals strong {
+  color: #fff;
+}
+.idleParts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.idleParts li {
+  margin: 0;
+}
+.idleParts li > * {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  justify-items: center;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 0.65rem 0.4rem;
+  background: #1d1512;
+  border: 2px solid #3a2516;
+  color: #fff;
+  line-height: 1.25;
+  text-align: center;
+}
+.idleParts a strong {
+  color: var(--accent);
+}
+.idleParts a:hover {
+  background: #3b241c;
+  text-decoration: none;
+}
+.idleParts .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0 0.2rem;
+  object-fit: contain;
+}
+.idleParts small {
+  color: #cdb9a4;
+}
+.idleParts [data-off] > * {
+  color: #9a8a7c;
+}
+.idleParts [data-off] .icon {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.idleSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--section-gap);
+  margin-bottom: var(--section-gap);
+}
+.idleSteps section {
+  margin: 0;
+}
+.idleSteps h3 {
+  margin: 0 0 var(--row-gap);
+}
+.idleSteps p {
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .idleControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .idleSides,
+  .idleSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .idleSides {
+    gap: 0;
+  }
+  .idleMap {
+    height: 4rem;
+  }
+  .idleParts {
+    grid-auto-rows: auto;
+  }
+}

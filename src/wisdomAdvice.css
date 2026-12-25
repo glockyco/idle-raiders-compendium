@@ -1,9 +1,154 @@
-.adviceUpgrade {
-  min-width: 9.5rem;
+.planTiers {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 4px;
 }
-.adviceUpgrade + .adviceUpgrade {
-  margin-top: var(--row-gap);
+.wideWindow .planTiers button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 0 4px;
+  background: #1d1512;
+  border: 2px solid #3a2516;
+  border-radius: 0;
+  color: #cdb9a4;
+  font-size: var(--type-label);
+  font-weight: var(--weight-heading);
 }
-.adviceUpgrade small {
+.wideWindow .planTiers button:hover {
+  background: #3b241c;
+}
+.wideWindow .planTiers button[aria-pressed="true"] {
+  background: #583020;
+  border-color: #e8c878;
+  color: #fff;
+}
+.planTiers .icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  object-fit: contain;
+}
+.planGoal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 2.5rem;
+  align-items: start;
+  margin-block: 1.25rem;
+}
+.planGoal small {
   display: block;
+  color: #d0a858;
+}
+.planGoal :is(strong, div > a) {
+  display: block;
+  color: #fff;
+  font-size: var(--type-section);
+  font-weight: var(--weight-heading);
+  font-variant-numeric: tabular-nums;
+}
+.planGoal div:not(:first-child) {
+  text-align: right;
+}
+.planGoal p {
+  margin: 0.15rem 0 0;
+  color: #d9cbb9;
+}
+.planUpgrades {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.planUpgrades li {
+  margin: 0;
+}
+.planUpgrades a {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 0.75rem 0.4rem 0.6rem;
+  background: #1d1512;
+  border: 2px solid #3a2516;
+  color: #fff;
+  font-size: var(--type-label);
+  line-height: 1.25;
+  text-align: center;
+}
+.planUpgrades a:hover {
+  background: #3b241c;
+  text-decoration: none;
+}
+.planUpgrades .icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0;
+}
+.planUpgrades strong {
+  color: #cdb9a4;
+  font-size: var(--type-body);
+}
+.planUpgrades [data-state="buy"] a {
+  background: #4a2c1f;
+  border-color: #e8c878;
+}
+.planUpgrades [data-state="buy"] strong {
+  color: #ffe08a;
+}
+.planUpgrades [data-state="later"] a {
+  color: #9a8a7c;
+}
+.planUpgrades [data-state="later"] .icon {
+  opacity: 0.5;
+}
+.planUpgrades [data-state="later"] strong {
+  color: inherit;
+}
+@media (max-width: 760px) {
+  .planTiers {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .wideWindow .planTiers button {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding-block: 3px;
+  }
+  .planTiers .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .planGoal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .planGoal > :first-child {
+    grid-column: 1/-1;
+  }
+  .planGoal div:not(:first-child) {
+    text-align: left;
+  }
+  .planUpgrades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .planUpgrades a {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    justify-items: start;
+    align-items: center;
+    gap: 0 0.6rem;
+    text-align: left;
+  }
+  .planUpgrades .icon {
+    grid-row: span 2;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
 }

@@ -200,14 +200,14 @@ export function WisdomDirectory() {
   });
   return (
     <>
+      <WisdomAdvice />
+      <h2>All upgrades</h2>
       <p>
         Spend Wisdom after a{" "}
         <Link page={get("Mechanics", "Reset")} label="soft reset" />. Select an
         upgrade to see its discovery source and calculate the cost of several
         ranks. Costs are in Wisdom.
       </p>
-      <WisdomAdvice />
-      <h2>All upgrades</h2>
       {stock && (
         <p>
           {fmt(stock.wisdom)} Wisdom available

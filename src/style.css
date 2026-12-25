@@ -38,6 +38,10 @@ p {
 body {
   min-width: 320px;
 }
+/* Don't leave a word or two alone on the last line. */
+:where(p, li, dd, figcaption) {
+  text-wrap: pretty;
+}
 header {
   background: #151528;
   border-bottom: 1px solid var(--edge);
