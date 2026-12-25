@@ -21,10 +21,9 @@ The developer plans a large change to combat for 2.3 and starts its polls and te
 
 ## Later
 
-6. **Test more on GitHub.** It runs the type check, but only five test files, because the others need the game's data. Test save import, search and the library against a small fictional catalog.
-7. **Check the planner against the game in every extraction.** This includes WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
-8. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
-9. **Show more parties that won.** Five raid pages have one, from three screenshots on Discord. Add another only if the player says which fight it won. The items go into `src/playerParties.ts`.
+6. **Check the planner against the game in every extraction.** This includes WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
+7. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
+8. **Show more parties that won.** Five raid pages have one, from three screenshots on Discord. Add another only if the player says which fight it won. The items go into `src/playerParties.ts`.
 
 ## Not planned
 

@@ -26,7 +26,7 @@ Tips and parties from players name their posts with `Cite`, and [sources.ts](../
 3. Review changes in item IDs, maps, eligibility, combat and save fields. The [save importer](../src/io.ts) keeps working while the save format number is unchanged. It leaves out records the catalog doesn't know. If the format number changes, it refuses the save until you update it. Keep the existing positions in the [shared party format](../reader/layout.mjs) stable. Test links made with the previous version before shipping.
 4. Extract into an empty checkout. When the inventory changes, installation stops. Inspect the staged compendium/manifest.json and changed records against the previous release. Verify player-facing explanations and add tests for changed rules. Update game-data.sha256 only after reviewing the differences, then reproduce from scratch.
 
-   If the build says that a `.d.json.ts` file is out of date, run `bun run types`. These files describe the fields of the generated data, so that GitHub can run the type check without the game's files. They must not contain IDs or text from the game.
+   If the build says that a `.d.json.ts` file is out of date, run `bun run types`. These files describe the fields of the generated data, so that GitHub can run the type check without the game's files. They must not contain IDs or text from the game. When a field is new, also give it a value in `tests/fictional/data.ts`, the small invented game that the tests on GitHub use.
 
    If a boss or the combat rules changed, record the numbers on the boss and raid pages again with `STEAM_ARCHIVE=<archive> node reader/engine/key-numbers.mjs`. It takes about ten minutes for all raids. If a [test](../tests/fightNumbers.test.ts) finds an ability that hits harder than the recorded hit, the boss rarely used it. Enter the ability's damage as the hardest hit.
    If a boss with a section in [BossGuide.tsx](../src/BossGuide.tsx) or a skill it recommends changed, record the fights again with `STEAM_ARCHIVE=<archive> node reader/engine/boss-fights.mjs` and correct the numbers. The same fight varies a little, so repeat a result that is close to a limit.
@@ -44,7 +44,6 @@ Run from the root after extraction.
 ```sh
 node scripts/check-source.mjs
 (cd reader && node --test read.test.mjs && ./node_modules/.bin/playwright-core install webkit)
-bun run test:source
 bun run example:build
 bun run test
 COMPENDIUM_ORIGIN=https://idle-raiders.compendiums.org bun run build
