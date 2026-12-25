@@ -664,9 +664,11 @@ const catalog = {
     x,
     y,
   })),
-  chain: effects.raids.map(({ raid, firstClearSlot, unlocks }) => ({
+  chain: effects.raids.map(({ raid, firstClearSlot, artifacts, unlocks }) => ({
     raid,
     firstClearSlot,
+    // For each fight you win for the first time after a soft reset.
+    artifacts,
     unlocks,
     quests: r.quests.links.raid[raid] ?? [],
   })),

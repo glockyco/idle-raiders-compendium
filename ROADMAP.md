@@ -21,11 +21,10 @@ The developer plans a large change to combat for 2.3 and starts its polls and te
 
 ## Later
 
-6. **Decide on a guide for resets and purchases.** The pages for the [town](src/TownGuides.tsx), WAIR and Ancient Wisdom give the costs and gains. Recommend an order only if calculations support one, and otherwise show the comparison.
-7. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
-8. **Check the planner against the game in every extraction.** This includes WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
-9. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
-10. **Show more parties that won.** Five raid pages have one, from three screenshots on Discord. Add another only if the player says which fight it won. The items go into `src/playerParties.ts`.
+6. **Make CI catch broken code.** Run the type check with committed type declarations, and test save import, search and the library against a small fictional catalog.
+7. **Check the planner against the game in every extraction.** This includes WAIR costs, duplicate items, enchantments and mercenary assignments after a save is reloaded.
+8. **Cache files with hashed names for longer.** Check first that a file missing during a rollout can't stay cached as an error.
+9. **Show more parties that won.** Five raid pages have one, from three screenshots on Discord. Add another only if the player says which fight it won. The items go into `src/playerParties.ts`.
 
 ## Not planned
 

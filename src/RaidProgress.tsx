@@ -1,6 +1,7 @@
 import { raidKeys, caneDrop } from "./raidKeys.ts";
 import { buildingRaids } from "./buildingRequirements.ts";
-import { data } from "./rules.ts";
+import { data, fmt } from "./rules.ts";
+import { raidArtifacts } from "./runArtifacts.ts";
 import { get, sources } from "./index.ts";
 import { recruitment, routeTo } from "./progression.ts";
 import { raidAccess, raidOpen } from "./save-progress.ts";
@@ -188,6 +189,19 @@ export function RaidProgress({ id }: { id: string }) {
             </span>
           </div>
         ))}
+      {row.artifacts > 0 && (
+        <div className="raidOutcome">
+          <strong>After each reset</strong>
+          <span>
+            {fmt(raidArtifacts(id).all)}{" "}
+            <Link
+              plain
+              page={get("Mechanics", "Reset")}
+              label="Ancient Artifacts"
+            />
+          </span>
+        </div>
+      )}
       {row.firstClearSlot && (
         <div className="raidOutcome">
           <strong>First clear</strong>

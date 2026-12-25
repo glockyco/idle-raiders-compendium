@@ -1,9 +1,9 @@
 import { catalogUrl } from "./catalogRoute";
 import { useReferenceView } from "./useReferenceView";
 import { useSite, Link, Num } from "./ui";
-import { Table } from "./Table";
-import { get } from "./index.ts";
-import { fmt, data } from "./rules.ts";
+import { RaidArtifactTable, RunArtifacts } from "./RunWorth";
+import { get, product } from "./index.ts";
+import { fmt } from "./rules.ts";
 import { resetCost } from "./progression.ts";
 import {
   buildingRaids,
@@ -139,35 +139,26 @@ export function ResetGuide() {
             You also get 100 Artifacts for unlocking farm level 10, 200 for
             level 20, and so on. You can earn these again after every reset.
           </p>
+          <p>
+            With <Link plain page={product("PermanentUpgradeItem11")} />, every
+            enemy you kill has a 5% chance to give 1 Artifact. Enemies on farm
+            levels 29 to 32 can drop a <Link plain page={product("Offering")} />
+            . It costs 25,000 gold to use and gives you 1,000 Wisdom right away,
+            without a reset.
+          </p>
           <a href={catalogUrl("Farms", { farmFilter: "artifacts" })}>
             Farms that award Ancient Artifacts
           </a>
         </section>
       </div>
-      <h2>Raid unlocks</h2>
+      <RunArtifacts />
+      <h2>Raids</h2>
       <p>
         You have to clear each raid again to unlock the next one. You don't need
         another key for the Crypt. To run a raid again without a soft reset, see{" "}
         <Link page={get("Mechanics", "RaidCooldown")} />.
       </p>
-      <Table cols={["Clear this raid", "Unlocks"]}>
-        {data.chain
-          .filter((c) => c.unlocks.length > 0)
-          .map((c) => (
-            <tr key={c.raid}>
-              <td>
-                <Link page={get("Raids", c.raid)} />
-              </td>
-              <td>
-                <span className="linkList">
-                  {c.unlocks.map((k) => (
-                    <Link key={k} page={get("Raids", k)} />
-                  ))}
-                </span>
-              </td>
-            </tr>
-          ))}
-      </Table>
+      <RaidArtifactTable />
     </>
   );
 }

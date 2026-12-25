@@ -38,6 +38,8 @@ export const sources = {
     "2026-12-20",
     "app/5267090/discussions/1/743820496266793014/#c743820756921692321",
   ),
+  resetGuide: steam("2026-12-13", "sharedfiles/filedetails/?id=3854286481"),
+  moreGold: discord("2026-12-14", "1580193030374293604/1581860438357057650"),
   castleGuide: steam("2026-12-07", "sharedfiles/filedetails/?id=3852433441"),
 } satisfies Record<string, Source>;
 export type SourceId = keyof typeof sources;

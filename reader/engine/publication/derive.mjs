@@ -222,6 +222,7 @@ assert.equal(build.asar, h);
       raid: id,
       map: r.map,
       firstClearSlot: adds,
+      artifacts: r.pointsPerEligibleGroup,
       unlocks: grants,
     });
   }

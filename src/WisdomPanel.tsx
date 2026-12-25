@@ -1,3 +1,4 @@
+import { Cite } from "./Cite";
 import { numericColumn, Table } from "./Table";
 import { useReferenceView } from "./useReferenceView";
 import { ResultStatus } from "./ResultStatus";
@@ -205,6 +206,18 @@ export function WisdomDirectory() {
         upgrade to see its discovery source and calculate the cost of several
         ranks. Costs are in Wisdom.
       </p>
+      <h2>What do players buy first?</h2>
+      <ul>
+        <li>
+          More XP and More Gold, so that every run after a reset goes faster.{" "}
+          <Cite from={["resetGuide"]} />
+        </li>
+        <li>
+          Once you buy WAIRs, spend about as much on More Gold as on WAIRs.{" "}
+          <Cite from={["moreGold"]} />
+        </li>
+      </ul>
+      <h2>All upgrades</h2>
       {stock && (
         <p>
           {fmt(stock.wisdom)} Wisdom available
