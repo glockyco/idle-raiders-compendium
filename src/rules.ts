@@ -432,6 +432,7 @@ export function stats(p: Party, a: Actor, town = false) {
     }
   for (const [key, { percent, product, flat }] of factors)
     out[key] = out[key] * (1 + percent) * product + flat;
+  out.DAMAGE = Math.max(1, out.DAMAGE);
   out.ALL_DEFENSE_MODIFIER = Math.max(
     damageTakenFloor,
     out.ALL_DEFENSE_MODIFIER,

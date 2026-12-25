@@ -186,6 +186,7 @@ const catalog: Data<typeof import("../../src/catalog.json")> = {
     ReedBow: gear("Reed Bow", ["Archer"]),
     LanternStaff: gear("Lantern Staff", ["Mage", "Priest"], 2),
     MillersCharm: gear("Miller's Charm", everyone),
+    LeadApron: { ...gear("Lead Apron", everyone), mods: [mod("DAMAGE", -500)] },
     SkillbookThornGuard: skill("Thorn Guard", ["Warrior"]),
     SkillbookSootheRain: skill("Soothe Rain", ["Priest"]),
     ...each(linked.skills, (_, n) => skill("Spark " + n, ["Mage"])),
@@ -243,10 +244,9 @@ catalog.cards = Object.fromEntries(
 const routing: Data<typeof import("../../src/routing.json")> = {
   build,
   items: Object.fromEntries(
-    ["MossBlade", "ReedBow", "LanternStaff", "MillersCharm"].map((id) => [
-      id,
-      { tier: 1, rarity: 0, level: 1 },
-    ]),
+    ["MossBlade", "ReedBow", "LanternStaff", "MillersCharm", "LeadApron"].map(
+      (id) => [id, { tier: 1, rarity: 0, level: 1 }],
+    ),
   ),
 };
 const tower: Data<typeof import("../../src/tower.json")> = {

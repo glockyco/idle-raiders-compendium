@@ -9,7 +9,7 @@ import {
   parseSave,
   restore,
 } from "../../src/io.ts";
-import { data } from "../../src/rules.ts";
+import { data, stats } from "../../src/rules.ts";
 import { exported, save } from "./save.ts";
 
 test("An exported save keeps the party, its gear and the inventory", () => {
@@ -112,4 +112,10 @@ test("A shared link and a backup return the same party", () => {
   assert.equal(encode(copy), encode(plan));
   assert.deepEqual(copy.stock!.counts, stock.counts);
   assert.equal(copy.stock!.gold, 1234);
+});
+test("Gear can't push damage below 1", () => {
+  const s = save();
+  s.s_subsystems.equipment[0][0] = "LeadApron";
+  const { party } = fromSave(s);
+  assert.equal(stats(party, party.roster[0]).DAMAGE, 1);
 });
