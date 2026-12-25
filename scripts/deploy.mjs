@@ -8,6 +8,7 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -72,6 +73,18 @@ async function serves(dir, list) {
 }
 const scripts = (dir) =>
   readdirSync(join(dir, "_astro")).map((name) => "_astro/" + name);
+// Browsers can keep hashed files, because a change gives them a new name. Every
+// file has its own rule: a rule for the folder would also keep the error for a
+// missing file. Cloudflare allows 100 rules.
+const forever = "public, max-age=31536000, immutable";
+function keepScripts(dir) {
+  const list = scripts(dir);
+  assert(list.length <= 100, "Too many files for _headers");
+  writeFileSync(
+    join(dir, "_headers"),
+    list.map((f) => "/" + f + "\n  Cache-Control: " + forever + "\n").join(""),
+  );
+}
 
 assert(existsSync(live), "Rebuild the published commit into " + live);
 assert.deepEqual(
@@ -105,6 +118,8 @@ try {
     cpSync(join("dist", dir), join(first, dir), beside);
   cpSync("dist", second, { recursive: true });
   cpSync(join(live, "_astro"), join(second, "_astro"), beside);
+  keepScripts(first);
+  keepScripts(second);
 
   upload("new files", first, "Files for " + commit);
   if (!dry) await serves(first, scripts(first));
@@ -138,8 +153,13 @@ try {
       assert.equal(found, Number(status), from);
       assert.equal(new URL(headers.get("location"), origin).pathname, to);
     }
-    const missing = await fetch(origin + "/no-such-page/");
-    assert.equal(missing.status, 404);
+    const cached = async (path) => {
+      const { status, headers } = await fetch(origin + path);
+      return [status, headers.get("cache-control") === forever];
+    };
+    assert.deepEqual(await cached("/" + scripts("dist")[0]), [200, true]);
+    for (const path of ["/no-such-page/", "/_astro/no-such-file.js"])
+      assert.deepEqual(await cached(path), [404, false], path);
     // The browser journeys test this release even if one of them fails, so
     // the next deployment must build on it.
     rmSync(live, { recursive: true });
