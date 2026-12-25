@@ -57,10 +57,8 @@ b {
   font-weight: var(--weight-heading);
 }
 
-/* Keep short headings together and let prose reflow with the reading width. */
-main :is(h1, h2, h3, h4) {
+/* Even lines, so that no few words stand alone on the last one. Lists wrap
+   normally, because a full stop after a link can end up on its own line. */
+main :is(h1, h2, h3, h4, p) {
   text-wrap: balance;
-}
-main p {
-  text-wrap: pretty;
 }

@@ -176,10 +176,9 @@ export function IdleGuide({ current }: { current: number }) {
         <Num name="Raider level (closed)" n={level} min={1} set={setLevel} />
       </div>
       <p>
-        The{" "}
-        <Link plain page={get("Mechanics", "Meters")} label="Income Meter" /> in
-        the game shows how many enemies you really kill. Bonuses and taxes
-        aren't included here.
+        Check your kills in the{" "}
+        <Link plain page={get("Mechanics", "Meters")} label="Income Meter" />.
+        Bonuses and taxes aren't included.
       </p>
       <div className="idleSides">
         <Side
