@@ -178,7 +178,8 @@ export function IdleGuide({ current }: { current: number }) {
       <p>
         The{" "}
         <Link plain page={get("Mechanics", "Meters")} label="Income Meter" /> in
-        the game shows how many enemies you really kill.
+        the game shows how many enemies you really kill. Bonuses and taxes
+        aren't included here.
       </p>
       <div className="idleSides">
         <Side
