@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Cite } from "./Cite";
 import { get } from "./index.ts";
 import { resetCost } from "./progression.ts";
 import { cost } from "./researchCost.ts";
@@ -19,7 +18,7 @@ export function RunArtifacts() {
   const [farm, setFarm] = useState(10);
   const total = routeArtifacts(raid) + farmArtifacts(farm);
   return (
-    <section style={{ marginTop: "var(--section-gap)" }}>
+    <section>
       <h2 id="run" tabIndex={-1}>
         What is a run worth?
       </h2>
@@ -60,13 +59,10 @@ export function RunArtifacts() {
               " runs like this."
           : "this run doesn't get you there."}
       </p>
-      <h2>When do players reset?</h2>
-      <p>
-        Reset when you can't beat the next raid, or when enemies on the farm
-        take several hits and you slow down. Early on, unlock farm level 10
-        first, but don't fight your way to level 20.{" "}
-        <Cite from={["resetGuide"]} />
-      </p>
+      <Link
+        page={get("Mechanics", "Wisdom")}
+        label="Compare Ancient Wisdom upgrades"
+      />
     </section>
   );
 }

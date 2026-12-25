@@ -1,4 +1,5 @@
 import { catalogUrl } from "./catalogRoute";
+import { Cite } from "./Cite";
 import { useReferenceView } from "./useReferenceView";
 import { useSite, Link, Num } from "./ui";
 import { RaidArtifactTable, RunArtifacts } from "./RunWorth";
@@ -108,10 +109,6 @@ export function ResetGuide() {
               )}
             </p>
           )}
-          <Link
-            page={get("Mechanics", "Wisdom")}
-            label="Compare Ancient Wisdom upgrades"
-          />
         </section>
         <section>
           <h2>What changes?</h2>
@@ -124,6 +121,15 @@ export function ResetGuide() {
             completed quests, Raider Upgrade slots and{" "}
             <a href="/mercenaries/">mercenary Expertise</a>.
           </p>
+          <h2>When do players reset?</h2>
+          <p>
+            Reset when you can't beat the next raid, or when enemies on the farm
+            take several hits and you slow down. Early on, unlock farm level 10
+            first, but don't fight your way to level 20.{" "}
+            <Cite from={["resetGuide"]} />
+          </p>
+        </section>
+        <section>
           <h2>Where to earn Artifacts</h2>
           <p>
             You get Artifacts the first time you kill each boss after a reset.
@@ -140,18 +146,23 @@ export function ResetGuide() {
             level 20, and so on. You can earn these again after every reset.
           </p>
           <p>
-            With <Link plain page={product("PermanentUpgradeItem11")} />, every
-            enemy you kill has a 5% chance to give 1 Artifact. Enemies on farm
-            levels 29 to 32 can drop a <Link plain page={product("Offering")} />
-            . It costs 25,000 gold to use and gives you 1,000 Wisdom right away,
-            without a reset.
+            With{" "}
+            <Link
+              plain
+              page={product("PermanentUpgradeItem11")}
+              label="Forbidden Knowledge"
+            />
+            , every enemy you kill has a 5% chance to give 1 Artifact. Enemies
+            on farm levels 29 to 32 can drop a{" "}
+            <Link plain page={product("Offering")} />. It costs 25,000 gold to
+            use and gives you 1,000 Wisdom right away, without a reset.
           </p>
           <a href={catalogUrl("Farms", { farmFilter: "artifacts" })}>
             Farms that award Ancient Artifacts
           </a>
         </section>
+        <RunArtifacts />
       </div>
-      <RunArtifacts />
       <h2>Raids</h2>
       <p>
         You have to clear each raid again to unlock the next one. You don't need

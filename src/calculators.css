@@ -188,7 +188,8 @@
   }
 }
 
-.guideColumns {
+.split.guideColumns {
+  align-items: stretch;
   gap: var(--section-gap);
 }
 .guideColumns > section > h2:first-child {
