@@ -103,7 +103,7 @@
 .topicIndex {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: var(--section-gap) 0;
+  padding: var(--block-gap) 0 var(--section-gap);
   column-gap: var(--block-gap);
   border-bottom: 1px solid var(--edge);
 }
@@ -171,7 +171,8 @@
   align-items: center;
   color: var(--ink);
   border-radius: 4px;
-  padding: var(--field-gap) var(--icon-gap);
+  /* The same inset as the title, so that both start on one line. */
+  padding: var(--field-gap) var(--row-gap);
   line-height: 1.3;
 }
 .topicIndex .topicDetail {
@@ -199,11 +200,11 @@
 @media (max-width: 550px), (900px < width <= 1080px) {
   .topicIndex h2 {
     font-size: var(--type-body);
-    padding: 60px var(--icon-gap) var(--icon-gap);
+    padding: 60px var(--row-gap) var(--icon-gap);
     min-height: 88px;
   }
   .topicArt {
-    padding-right: var(--icon-gap);
+    padding-right: var(--row-gap);
     align-items: start;
     padding-top: var(--field-gap);
   }
@@ -231,7 +232,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(295px, 28%);
   gap: 3.5%;
-  margin-top: 24px;
+  margin-top: var(--section-gap);
 }
 .tierExplorer:only-child {
   grid-column: 1 / -1;
@@ -351,7 +352,7 @@
 
   .topicIndex a {
     font-size: var(--type-compact);
-    gap: 7px;
+    gap: var(--icon-gap);
   }
   .homeBody {
     grid-template-columns: minmax(0, 1fr) 255px;
@@ -401,12 +402,8 @@
     font-size: var(--type-body);
     text-wrap: balance;
   }
-  .topicIndex {
-    padding: 18px 0;
-  }
   .topicIndex a,
   .topicIndex .topicDetail {
-    padding: 6px 0;
     min-height: 38px;
     font-size: var(--type-label);
   }
@@ -468,7 +465,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--icon-gap);
-    margin-top: var(--row-gap);
+    margin-top: var(--block-gap);
   }
   .homeShortcuts a {
     text-align: center;
@@ -514,8 +511,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 0.5rem;
-  margin: var(--row-gap) 0 0;
+  gap: 0 var(--icon-gap);
+  margin: var(--block-gap) 0 0;
 }
 .homeStart .icon {
   width: 1.75rem;
