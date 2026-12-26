@@ -2133,7 +2133,7 @@ table:has(.gearName) .linkList a {
 }
 /* With enlarged text the icon and action share a row above the title. */
 @container reference-heading (max-width: 17em) {
-  .referenceLayout:has(.goalControl) .referenceTitle {
+  .referenceLayout:has(.goalControl) > div:has(.referenceTitle) {
     grid-area: 2 / 1 / 3 / -1;
   }
   .referenceLayout > .goalControl {

@@ -1,4 +1,3 @@
-import { ClearShare } from "./ClearShare";
 import { GoalRoute, GoalDrops } from "./GoalContext";
 import { type Spawn, type Raid, data, fmt } from "./rules.ts";
 import { encounterLayout } from "./enemyGuide.ts";
@@ -133,7 +132,6 @@ export function MapView({ r }: { r: Raid }) {
   return (
     <>
       <RaidEntry id={r.id} />
-      <ClearShare raid={r.id} />
       <GoalRoute place={get("Raids", r.id)} />
       <MapEffect raid={r.id} />
       <div

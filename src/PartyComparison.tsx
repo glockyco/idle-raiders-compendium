@@ -51,8 +51,7 @@ export function PartyComparison({ known }: { known: PlayerParty }) {
     <div className="partyComparison">
       <h3>Next to your party</h3>
       <p>
-        Both at level {fmt(p.level)} and WAIR {p.wair}, so only the gear
-        differs.
+        Both at level {fmt(p.level)} and WAIR {p.wair}.
       </p>
       <Table cols={["", numericColumn("Yours"), numericColumn("Theirs")]}>
         {rows.map(([name, a, b]) => (

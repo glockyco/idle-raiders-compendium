@@ -1,3 +1,4 @@
+import { ClearShare } from "./ClearShare";
 import { LoadoutGuide } from "./LoadoutGuide";
 import { ScoutTower } from "./ScoutTower";
 import { Mastery } from "./Mastery";
@@ -671,19 +672,25 @@ export function Reference({ page }: { page: Page }) {
       <div className="referenceHeading">
         <div className="referenceLayout">
           <Icon eager id={page.icon} />
-          <h1 className="referenceTitle">
-            <span>
-              {page.name}
-              {page.section === "Farms" && (
-                <small>
-                  Level {data.farms.findIndex((f) => f.mapKey === page.id) + 1}
-                </small>
-              )}
-              {page.section === "Raids" && (
-                <small>Tier {raids.find((r) => r.id === page.id)?.tier}</small>
-              )}
-            </span>
-          </h1>
+          <div>
+            <h1 className="referenceTitle">
+              <span>
+                {page.name}
+                {page.section === "Farms" && (
+                  <small>
+                    Level{" "}
+                    {data.farms.findIndex((f) => f.mapKey === page.id) + 1}
+                  </small>
+                )}
+                {page.section === "Raids" && (
+                  <small>
+                    Tier {raids.find((r) => r.id === page.id)?.tier}
+                  </small>
+                )}
+              </span>
+            </h1>
+            {page.section === "Raids" && <ClearShare raid={page.id} />}
+          </div>
           {page.path !== brianPath &&
             page.section !== "Recipes" &&
             goalLabel(page) && <TrackGoal page={page} />}
