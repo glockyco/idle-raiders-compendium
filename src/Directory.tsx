@@ -55,6 +55,7 @@ import {
 } from "./DirectoryCards";
 import { numericColumn, Table } from "./Table";
 import { CatalogRows } from "./CatalogRows";
+import { SetCards } from "./SetCards";
 
 export function Directory({
   section,
@@ -701,6 +702,8 @@ export function Directory({
         <RaidRows
           list={raids.filter((r) => list.includes(get("Raids", r.id)))}
         />
+      ) : section === "Sets" ? (
+        <SetCards list={visible} />
       ) : section === "Farms" ? (
         <FarmIndex list={visible} />
       ) : section === "Classes" || section === "Mercenaries" ? (

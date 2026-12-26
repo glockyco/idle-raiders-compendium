@@ -1,0 +1,111 @@
+.setCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0.75rem;
+}
+.setCard {
+  padding: 0.9rem 1rem;
+  background: #151513;
+  border: 2px solid #6b4430;
+}
+.setCard header {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.setCard h2 {
+  margin: 0;
+  font-size: var(--type-subhead);
+}
+.setCard header small {
+  color: #d0a858;
+  white-space: nowrap;
+}
+.setPieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0.6rem 0 0.75rem;
+}
+.setPieces a {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid transparent;
+}
+.setPieces a[data-worn] {
+  border-color: #e8e088;
+}
+.setPieces .icon {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 9%;
+  border-radius: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.setPieces a[data-missing] .icon {
+  filter: grayscale(1) brightness(0.6);
+}
+.setCard dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+.setCard dl > div {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.setCard dt {
+  height: 1.6rem;
+  background: #2b1c14;
+  color: #cbb9a4;
+  font-weight: var(--weight-heading);
+  line-height: 1.6rem;
+  text-align: center;
+}
+.setCard dd {
+  margin: 0;
+  color: #cbb9a4;
+}
+.setCard dd span {
+  display: block;
+}
+.setCard [data-on] dt {
+  background: #d0a858;
+  color: #151513;
+}
+.setCard [data-on] dd {
+  color: #7dff7d;
+}
+.summonFacts {
+  display: grid;
+  max-width: 34rem;
+  margin: 0;
+  background: #0d0a07;
+  border: 2px solid #3a2516;
+}
+.summonFacts > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.4rem 0.75rem;
+}
+.summonFacts > div + div {
+  border-top: 1px solid #3a2516;
+}
+.summonFacts dt {
+  color: #d0a858;
+}
+.summonFacts dd {
+  margin: 0;
+}
+@media (max-width: 500px) {
+  .summonFacts > div {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+}

@@ -6,17 +6,7 @@ import { upgradeEffects } from "./raiderUpgrades.ts";
 import { QuestRewards } from "./QuestRewards";
 import { questObjective, type Page, get, enemy, product } from "./index.ts";
 import { useSite, Link, effect, ItemLink } from "./ui";
-import {
-  items,
-  skillType,
-  raids,
-  fmt,
-  data,
-  mercs,
-  sets,
-  setProgress,
-  pretty,
-} from "./rules.ts";
+import { items, skillType, raids, fmt, data, mercs, pretty } from "./rules.ts";
 import { triggerDescription } from "./triggers.ts";
 import { ArtLink } from "./DirectoryCards";
 import { itemSummary, bookStats, bookDescription } from "./ItemSummary";
@@ -50,7 +40,6 @@ function columnsFor(section: string, wair: number): Column[] {
       numericColumn("Items"),
     ],
     Traders: ["Trader", "Possible offers", numericColumn("Items")],
-    Sets: ["Set", "Pieces", "Progress"],
     Items: ["Item", { label: "Description", kind: "descriptionCell" }],
     Recipes: ["Crafted item", "Ingredients", numericColumn("Cost")],
     Quests: [
@@ -129,7 +118,7 @@ export function CatalogRows({
   pins: string[];
   toggle: (id: string) => void;
 }) {
-  const { p, stock } = useSite();
+  const { stock } = useSite();
   const showStock =
     !!stock && ["Equipment", "Items", "Mercenary books"].includes(section);
   const cols = columnsFor(section, rank);
@@ -236,32 +225,6 @@ export function CatalogRows({
             ))}
           </span>,
           t.ids.length,
-        ];
-      }
-      case "Sets": {
-        const set = sets[id],
-          progress = setProgress(p, set, stock);
-        return [
-          <span className="linkList">
-            {sets[id].ids.map((k) => (
-              <ItemLink key={k} id={k} />
-            ))}
-          </span>,
-          <>
-            <strong>
-              {progress.equipped} / {set.ids.length} equipped
-            </strong>
-            {stock && (
-              <small>
-                {progress.owned} / {set.ids.length} owned
-              </small>
-            )}
-            <small className={progress.needed <= 1 ? "statGain" : ""}>
-              {progress.needed
-                ? progress.needed + " more for next bonus"
-                : "All bonuses active"}
-            </small>
-          </>,
         ];
       }
       case "Items":

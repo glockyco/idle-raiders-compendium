@@ -57,6 +57,10 @@ export function MeterGuide() {
         In the list above the bars, choose the current fight, one of your last
         10 fights or everything since you last reset the meter.
       </p>
+      <p>
+        Golems, zombies and penguins from <a href="/sets/">sets</a> count for
+        one of your raiders. The Blizzard and the Mighty Log aren't counted.
+      </p>
       <h2>Income Meter</h2>
       <p>
         Click the button with three lines to see the amounts per second, minute

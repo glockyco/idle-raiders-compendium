@@ -17,6 +17,7 @@ import { clearRewards } from "./farms.ts";
 import { FirstClear } from "./FarmRewards";
 import { ResourceName } from "./ResourceCost";
 import { SetEffects } from "./SetEffects";
+import { SummonFacts } from "./SetCards";
 import { GoalStep, TrackGoal } from "./GoalControls";
 import { brianPath, goalLabel } from "./goals.ts";
 import { upgradeBudget, upgradeDescriptions } from "./raiderUpgrades.ts";
@@ -325,6 +326,7 @@ function Detail({ page }: { page: Page }) {
             </div>
           );
         })}
+        <SummonFacts id={id} />
       </>
     );
   }
