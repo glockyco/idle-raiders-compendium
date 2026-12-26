@@ -1,6 +1,7 @@
 import { IdleGuide } from "./IdleGuide";
 import { ResetGuide } from "./ResetGuide";
 import { ExpertiseLevels, RaiderLevels } from "./LevelGuide";
+import { EnrageGuide } from "./EnrageGuide";
 import { HealingGuide } from "./HealingGuide";
 import { ModeGuide } from "./ModeGuide";
 import { SpareGear } from "./SpareGear";
@@ -21,7 +22,6 @@ import { Leather } from "./BuildingAccess";
 import { Table } from "./Table";
 import { data, fmt, items, classes } from "./rules.ts";
 import { researchBudget } from "./research.ts";
-import { statUrl } from "./statGuide.ts";
 import { WairImpact } from "./PartyImpact";
 
 export function Mechanic({ id }: { id: string }) {
@@ -168,39 +168,6 @@ export function Mechanic({ id }: { id: string }) {
             This only affects that raid.
           </p>
         </details>
-      </>
-    );
-  if (id === "BossEnrage")
-    return (
-      <>
-        <p>
-          The longer you fight a <a href="/raids/">raid boss</a>, the stronger
-          it gets. The timer starts when you first damage it.
-        </p>
-        <Table cols={["Fight time", "Boss Enrage"]}>
-          <tr>
-            <td>3:00, 3:30 and 4:00</td>
-            <td>
-              +50% damage and +20%{" "}
-              <a href={statUrl("ATTACK_SPEED")}>combat speed</a> for 10 seconds
-            </td>
-          </tr>
-          <tr>
-            <td>From 5:00</td>
-            <td>+50% damage and +20% combat speed until the fight ends</td>
-          </tr>
-          <tr>
-            <td>Every 30 seconds after that</td>
-            <td>
-              Another +50% damage and +20% combat speed. The speed bonus stops
-              at +100%.
-            </td>
-          </tr>
-        </Table>
-        <p>
-          At 7:00 the boss has +250% damage and +100% combat speed. Defeat it
-          before 5:00 if you can.
-        </p>
       </>
     );
   if (id === "Workers")
@@ -392,6 +359,7 @@ export function Mechanic({ id }: { id: string }) {
   if (id === "Cosmetics") return <Cosmetics />;
   if (id === "MovingSaves") return <MovingSaves />;
   if (id === "Healing") return <HealingGuide />;
+  if (id === "BossEnrage") return <EnrageGuide />;
   if (id === "Modes") return <ModeGuide />;
   if (id === "SpareGear") return <SpareGear />;
   return (

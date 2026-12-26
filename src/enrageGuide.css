@@ -1,0 +1,111 @@
+.enrageNow {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+.enrageBoss {
+  display: grid;
+  gap: 0.6rem;
+}
+.enrageBoss > div {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 7rem;
+  align-items: end;
+}
+.enrageBoss .icon {
+  width: 7rem;
+  height: 7rem;
+  min-width: 0;
+  flex: 0 1 auto;
+  margin: 0;
+  object-fit: contain;
+  object-position: bottom;
+}
+.enrageBoss[data-angry] .icon {
+  filter: drop-shadow(0 0 10px #ff4a2f) saturate(1.5);
+}
+.enrageBoss select {
+  width: 100%;
+}
+.enrageNow dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+.enrageNow dl > div {
+  padding: 0.9rem 0.75rem;
+  background: #1d1512;
+  border: 2px solid #3a2516;
+  text-align: center;
+}
+.enrageNow dt {
+  color: #cdb9a4;
+}
+.enrageNow dd {
+  margin: 0;
+  color: #ffe08a;
+  font-size: var(--type-title);
+  font-weight: var(--weight-heading);
+  font-variant-numeric: tabular-nums;
+}
+.enrageBars {
+  display: flex;
+  align-items: end;
+  gap: 1px;
+  height: 7rem;
+  margin: 1.25rem 0 0;
+  padding-inline: 8px;
+  border-bottom: 2px solid #3a2516;
+}
+.enrageBars i {
+  flex: 1;
+  background: #4a3329;
+}
+.enrageBars [data-past] {
+  background: #d0472f;
+}
+.enrageTime {
+  display: grid;
+}
+.enrageTime input {
+  width: 100%;
+  min-height: 0;
+  height: max(40px, 2.5rem);
+  margin: 0;
+  padding: 0;
+  accent-color: #e2b04e;
+}
+.enrageTime span {
+  text-align: center;
+}
+.enrageTime strong {
+  font-size: var(--type-section);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .enrageNow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .enrageBoss > div,
+  .enrageBoss .icon {
+    height: 5rem;
+    min-height: 0;
+  }
+  .enrageNow dl > div {
+    padding: 0.6rem 0.25rem;
+  }
+  .enrageNow dt {
+    font-size: var(--type-label);
+  }
+  .enrageNow dd {
+    font-size: var(--type-section);
+  }
+  .enrageBars {
+    height: 5rem;
+  }
+}
