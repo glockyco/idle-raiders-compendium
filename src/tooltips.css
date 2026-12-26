@@ -368,3 +368,26 @@
 .tip-bonus.active {
   color: #8fee87;
 }
+
+.tip-bar .tip-set {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.tip-pieces a img {
+  cursor: pointer;
+}
+.tip-pieces a:hover img {
+  outline: 2px solid #e8e088;
+}
+.tip-pieces [aria-current] {
+  outline: 2px solid #d0a858;
+}
+.productPage .tip-pieces img {
+  width: 34px;
+  height: 34px;
+  opacity: 0.8;
+}
+.productPage .tip-pieces :is(.worn, [aria-current]) {
+  opacity: 1;
+}

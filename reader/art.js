@@ -2,6 +2,7 @@ import sharp from "sharp";
 import assert from "node:assert/strict";
 
 const icons = {
+  blizzard: "new_ui/event_blizzardActive.png",
   sword: "items/default_1h_warrior.png",
   raid: "new_ui/raidButton.png",
   farm: "greenSlime_idle",

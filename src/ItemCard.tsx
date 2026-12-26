@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { itemEffect, itemSummary } from "./ItemSummary.ts";
 import { equipmentRows } from "./equipmentLayout.ts";
-import { product } from "./index.ts";
+import { get, product } from "./index.ts";
 import {
   data,
   items,
@@ -155,7 +155,13 @@ export function ItemFrame({
       {set && setRow && (
         <div className="tip-sheet">
           <div className="tip-bar">
-            {setRow.text.replace(/ \(0\/\d+\)$/, "")}
+            {rank === undefined ? (
+              <a className="tip-set" href={get("Sets", item!.set!).path}>
+                Set: {set.name}
+              </a>
+            ) : (
+              setRow.text.replace(/ \(0\/\d+\)$/, "")
+            )}
             <div className="tip-meter">
               {set.ids.map((key, i) => (
                 <div key={key} className={i < count ? "tip-on" : "tip-off"} />
@@ -170,7 +176,9 @@ export function ItemFrame({
                 <img
                   src={"/art/" + piece.icon + ".png"}
                   alt={piece.name}
+                  title={piece.name}
                   className={equipped.has(key) ? "worn" : undefined}
+                  aria-current={key === id || undefined}
                 />
               );
               return rank === undefined && key !== id ? (

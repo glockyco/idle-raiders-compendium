@@ -4,11 +4,13 @@
 export type Summon = {
   // For the list, where the full text would be too long.
   short: string;
+  icon: string;
   title?: string;
   facts: [string, string][];
 };
 export const summons: Record<string, Summon> = {
   startBlizzard: {
+    icon: "ui-blizzard",
     short: "Blizzard that deals 3,000 damage to each enemy",
     title: "The Blizzard",
     facts: [
@@ -20,6 +22,7 @@ export const summons: Record<string, Summon> = {
     ],
   },
   startElementalGolem: {
+    icon: "enemy-earthElemental",
     short: "A golem that hits for 500 to 700",
     title: "The golem",
     facts: [
@@ -34,6 +37,7 @@ export const summons: Record<string, Summon> = {
     ],
   },
   startUndyingZombie: {
+    icon: "enemy-zombieboss",
     short: "Zombies that make enemies deal 10% less damage",
     title: "The zombies",
     facts: [
@@ -48,6 +52,7 @@ export const summons: Record<string, Summon> = {
     ],
   },
   startPenguinEmperor: {
+    icon: "enemy-raid_penguinBaby",
     short: "Penguins that fight for you",
     title: "The penguins",
     facts: [
@@ -60,6 +65,7 @@ export const summons: Record<string, Summon> = {
     ],
   },
   startMightyLog: {
+    icon: "enemy-raid_woodLog",
     short: "Mighty Log that hits each enemy on your farm for 20% of its HP",
     title: "The Mighty Log",
     facts: [
@@ -70,13 +76,19 @@ export const summons: Record<string, Summon> = {
     ],
   },
   startBotanist: {
+    icon: "ui-sword",
     short: "One raider at a time deals 10% more damage",
     facts: [],
   },
   changeMaxFarmEnemies: {
+    icon: "ui-farm",
     short: "One more enemy at a time on every farm",
     facts: [],
   },
-  addMercenarySlot: { short: "One more active mercenary", facts: [] },
-  changeXpBoostBonus: { short: "Twice as much XP", facts: [] },
+  addMercenarySlot: {
+    icon: "ui-merc",
+    short: "One more active mercenary",
+    facts: [],
+  },
+  changeXpBoostBonus: { icon: "ui-xp", short: "Twice as much XP", facts: [] },
 };

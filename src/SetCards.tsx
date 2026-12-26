@@ -1,8 +1,15 @@
-import { get, product, sources, type Page } from "./index.ts";
+import { get, icons, product, sources, type Page } from "./index.ts";
 import { ownedCopies } from "./inventory.ts";
-import { raids, setBonuses, setEquipment, setProgress, sets } from "./rules.ts";
+import {
+  classes,
+  raids,
+  setBonuses,
+  setEquipment,
+  setProgress,
+  sets,
+} from "./rules.ts";
 import { summons } from "./setSummons.ts";
-import { Link, PageIcon, useSite } from "./ui";
+import { Icon, Link, PageIcon, useSite } from "./ui";
 import "./setCards.css";
 
 const tierOf = new Map(raids.map((r) => [r.id, r.tier]));
@@ -28,6 +35,32 @@ function origin(id: string) {
     : "Tiers " + tier.first + " and " + tier.last;
 }
 
+type Bonus = ReturnType<typeof setBonuses>[number];
+// The class or the event as a picture, then what you get.
+function BonusLine({ bonus }: { bonus: Bonus }) {
+  const event = bonus.action ? summons[bonus.action] : undefined;
+  const role = classes.find((c) => c === bonus.who);
+  const icon = event?.icon ?? "ui-" + (role ? icons[role] : "party");
+  if (bonus.skillName && bonus.stat)
+    return (
+      <>
+        <Icon id={icon} />
+        <span>
+          {bonus.who}s get{" "}
+          <Link page={product(bonus.stat)} label={bonus.skillName} />
+        </span>
+      </>
+    );
+  return (
+    <>
+      <Icon id={icon} />
+      <span>
+        {event?.short ??
+          (role ? role + "s: " : "") + bonus.text.replace(/^.* · /, "")}
+      </span>
+    </>
+  );
+}
 export function SetCards({ list }: { list: Page[] }) {
   const { p, stock } = useSite();
   const worn = setEquipment(p);
@@ -50,6 +83,7 @@ export function SetCards({ list }: { list: Page[] }) {
                 <a
                   key={id}
                   href={product(id).path}
+                  title={product(id).name}
                   aria-label={
                     product(id).name + (worn.has(id) ? ", equipped" : "")
                   }
@@ -62,6 +96,11 @@ export function SetCards({ list }: { list: Page[] }) {
                   <PageIcon page={product(id)} />
                 </a>
               ))}
+              {equipped > 0 && (
+                <small>
+                  {equipped} of {set.ids.length} equipped
+                </small>
+              )}
             </div>
             <dl>
               {set.thresholds.map((need) => (
@@ -71,12 +110,9 @@ export function SetCards({ list }: { list: Page[] }) {
                     {bonuses
                       .filter((b) => b.need === need)
                       .map((b, i) => (
-                        <span key={i}>
-                          {b.skillName
-                            ? b.who + "s · " + b.skillName
-                            : ((b.action && summons[b.action]?.short) ??
-                              b.text)}
-                        </span>
+                        <div key={i}>
+                          <BonusLine bonus={b} />
+                        </div>
                       ))}
                   </dd>
                 </div>

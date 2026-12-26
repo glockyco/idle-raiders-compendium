@@ -128,7 +128,16 @@ export function Product({ id }: { id: string }) {
                 {i.allowed.map((c) => (
                   <Link key={c} page={get("Classes", c)} />
                 ))}
-                {i.set && <Link page={get("Sets", i.set)} />}
+                {i.set && (
+                  <span>
+                    Part of the set{" "}
+                    <Link
+                      plain
+                      page={get("Sets", i.set)}
+                      label={get("Sets", i.set).name}
+                    />
+                  </span>
+                )}
               </>
             )}
             {traders.some((t) => !t.shipment.length) &&
