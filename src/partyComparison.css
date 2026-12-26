@@ -13,7 +13,7 @@
   max-width: 40rem;
 }
 .partyComparison [data-better] {
-  color: #7dff7d;
+  color: var(--game-good);
   font-weight: var(--weight-heading);
 }
 .onlySkills {

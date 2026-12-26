@@ -1,6 +1,6 @@
 .goalNumber {
   margin: 0;
-  color: #ffe08a;
+  color: var(--game-bright);
 }
 .goalNumber strong {
   font-size: var(--type-section);
@@ -40,7 +40,7 @@
   left: calc(1.375rem - 2px);
   top: 50%;
   height: calc(100% + 1.75rem);
-  border-left: 4px dotted #925c3d;
+  border-left: 4px dotted var(--window-frame);
 }
 .trailStop {
   position: relative;
@@ -48,10 +48,10 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  background: #583020;
-  border: 3px solid #e2b04e;
+  background: var(--window-title);
+  border: 3px solid var(--game-gold);
   border-radius: 50%;
-  color: #fff;
+  color: var(--bright);
   font-weight: var(--weight-heading);
 }
 .trailMap {
@@ -62,7 +62,7 @@
   width: 100%;
   height: 11rem;
   object-fit: cover;
-  border: 3px solid #925c3d;
+  border: 3px solid var(--window-frame);
   image-rendering: pixelated;
 }
 .trailMap .icon {
@@ -73,7 +73,7 @@
   height: 3.5rem;
   margin: 0;
   object-fit: contain;
-  filter: drop-shadow(0 2px 2px #000);
+  filter: drop-shadow(0 2px 2px var(--shadow-hard));
 }
 .trailText {
   display: grid;

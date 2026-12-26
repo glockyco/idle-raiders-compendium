@@ -132,8 +132,8 @@ fieldset.filters {
   min-height: var(--control-small);
   font-size: var(--type-label);
   color: var(--accent);
-  background: #30284a;
-  border-color: #68528c;
+  background: var(--hover);
+  border-color: var(--edge-strong);
   text-align: start;
   overflow-wrap: anywhere;
 }

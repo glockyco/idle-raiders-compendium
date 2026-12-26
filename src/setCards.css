@@ -4,9 +4,9 @@
   gap: var(--row-gap);
 }
 .setCard {
-  padding: var(--block-gap) var(--block-gap);
-  background: #151513;
-  border: 2px solid #6b4430;
+  padding: var(--block-gap);
+  background: var(--window);
+  border: 2px solid var(--window-title);
 }
 .setCard header {
   display: flex;
@@ -19,7 +19,7 @@
   font-size: var(--type-subhead);
 }
 .setCard header small {
-  color: #d0a858;
+  color: var(--game-gold);
   white-space: nowrap;
 }
 .setPieces {
@@ -35,7 +35,7 @@
   border: 2px solid transparent;
 }
 .setPieces a[data-worn] {
-  border-color: #e8e088;
+  border-color: var(--game-bright);
 }
 .setPieces .icon {
   width: 100%;
@@ -62,15 +62,15 @@
 }
 .setCard dt {
   height: 1.6rem;
-  background: #2b1c14;
-  color: #cbb9a4;
+  background: var(--window-raised);
+  color: var(--game-mute);
   font-weight: var(--weight-heading);
   line-height: 1.6rem;
   text-align: center;
 }
 .setCard dd {
   margin: 0;
-  color: #cbb9a4;
+  color: var(--game-mute);
 }
 .setCard dd > div {
   display: grid;
@@ -99,21 +99,21 @@
 .setPieces small {
   align-self: center;
   margin-left: var(--icon-gap);
-  color: #e8e088;
+  color: var(--game-bright);
 }
 .setCard [data-on] dt {
-  background: #d0a858;
-  color: #151513;
+  background: var(--game-gold);
+  color: var(--window);
 }
 .setCard [data-on] dd {
-  color: #7dff7d;
+  color: var(--game-good);
 }
 .summonFacts {
   display: grid;
   max-width: 34rem;
   margin: 0;
-  background: #0d0a07;
-  border: 2px solid #3a2516;
+  background: var(--window);
+  border: 2px solid var(--window-edge);
 }
 .summonFacts > div {
   display: grid;
@@ -122,10 +122,10 @@
   padding: var(--icon-gap) var(--row-gap);
 }
 .summonFacts > div + div {
-  border-top: 1px solid #3a2516;
+  border-top: 1px solid var(--window-edge);
 }
 .summonFacts dt {
-  color: #d0a858;
+  color: var(--game-gold);
 }
 .summonFacts dd {
   margin: 0;

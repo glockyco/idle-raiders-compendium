@@ -1,3 +1,4 @@
+@import "./colors.css";
 @import "./panels.css";
 @import "./calculators.css";
 @import "./filters.css";
@@ -13,18 +14,11 @@
 @import "./itemSource.css";
 @import "./stats.css";
 @import "./screenshot.css";
+@import "./scenery.css";
 * {
   box-sizing: border-box;
 }
 :root {
-  color-scheme: dark;
-  --base: #101120;
-  --panel: #1a1b30;
-  --edge: #393955;
-  --ink: #f3f2ff;
-  --mute: #b5b6d0;
-  --accent: #d1b3ff;
-  --focus: #aa91fa;
   background: var(--base);
   color: var(--ink);
 }
@@ -38,8 +32,8 @@ p {
 body {
   min-width: 320px;
 }
-header {
-  background: #151528;
+header:has(> nav) {
+  background: var(--panel);
   border-bottom: 1px solid var(--edge);
 }
 :where(header) nav,
@@ -94,8 +88,8 @@ a:hover {
 }
 .on,
 button.on {
-  background: #413968;
-  color: #fff;
+  background: var(--selected);
+  color: var(--bright);
 }
 img.icon {
   width: 28px;
@@ -107,21 +101,21 @@ img.icon {
 }
 /* The game's own slot colors. */
 :is([data-rarity="normal"], [data-rarity="common"]) {
-  --plate: #3f221d;
+  --plate: var(--rarity-common);
 }
 [data-rarity="uncommon"] {
-  --plate: #19c800;
+  --plate: var(--rarity-uncommon);
 }
 [data-rarity="rare"] {
-  --plate: #8520c6;
+  --plate: var(--rarity-rare);
 }
 [data-rarity="artifact"] {
-  --plate: #ff8300;
+  --plate: var(--rarity-artifact);
 }
 img.icon[data-rarity] {
   padding: 2px;
   background: var(--plate);
-  box-shadow: inset 0 0 0 1px #0006;
+  box-shadow: inset 0 0 0 1px var(--shadow);
 }
 /* These boxes are slots themselves, so the color fills them. */
 :is(.artRow, .squadSlots, .kitStrip) img.icon[data-rarity] {
@@ -185,7 +179,7 @@ li {
   margin: var(--row-gap) 0;
 }
 b {
-  color: #8e8da9;
+  color: var(--mute);
 }
 small,
 .muted,
@@ -225,7 +219,7 @@ h1 small {
 }
 .context {
   margin-left: auto;
-  color: #bec6ff;
+  color: var(--info);
 }
 .entry,
 .between {
@@ -247,9 +241,9 @@ textarea,
   font-size: var(--type-body);
   color: inherit;
   max-width: 100%;
-  border: 1px solid #4d4d70;
+  border: 1px solid var(--edge-strong);
   border-radius: var(--control-radius);
-  background: #21223a;
+  background: var(--raised);
   padding: var(--icon-gap) var(--row-gap);
   line-height: 1.4;
   min-height: var(--control);
@@ -266,23 +260,23 @@ button:disabled {
 }
 button:hover:enabled,
 select:hover {
-  background: #353653;
-  border-color: #9388c0;
+  background: var(--hover);
+  border-color: var(--focus);
 }
 input,
 textarea {
-  background: #111224;
+  background: var(--field);
 }
 input::placeholder,
 textarea::placeholder {
-  color: #aaaac5;
+  color: var(--mute);
 }
 input[type="number"] {
   width: 100px;
 }
 input[type="checkbox"] {
   min-height: 0;
-  accent-color: #927bff;
+  accent-color: var(--primary);
   width: 18px;
   height: 18px;
   vertical-align: middle;
@@ -305,15 +299,15 @@ textarea {
   min-height: 100px;
 }
 .primary {
-  background: #625de5;
-  border-color: #8985fc;
-  color: white;
+  background: var(--primary);
+  border-color: var(--primary-hover);
+  color: var(--bright);
   display: inline-block;
   text-align: center;
 }
 .primary:hover:enabled,
 a.primary:hover {
-  background: #736bf8;
+  background: var(--primary-hover);
 }
 dialog > button + button {
   margin-left: var(--icon-gap);
@@ -345,7 +339,7 @@ dialog > button + button {
   border-color: var(--focus);
 }
 .tabs button[aria-pressed="true"]:enabled:hover {
-  background: #31294e;
+  background: var(--hover);
 }
 @media (max-width: 980px) {
   .tabs button {
@@ -379,7 +373,7 @@ dialog > button + button {
   width: 100%;
 }
 :focus-visible {
-  outline: 3px solid #fbd383;
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 .split,
@@ -407,7 +401,7 @@ dialog > button + button {
   padding: var(--map-inset);
   border: 1px solid var(--edge);
   border-radius: var(--panel-radius);
-  background: #090a17;
+  background: var(--well);
   overflow: hidden;
 }
 .pan {
@@ -479,14 +473,14 @@ dialog > button + button {
 }
 .roster button {
   text-align: left;
-  padding: var(--row-gap) var(--row-gap);
+  padding: var(--row-gap);
 }
 .roster img.icon {
   width: 36px;
   height: 36px;
 }
 .slot {
-  background: #121427;
+  background: var(--field);
   border: 1px solid var(--edge);
   margin: var(--icon-gap) 0;
   border-radius: var(--control-radius);
@@ -495,9 +489,9 @@ dialog > button + button {
 }
 .picked,
 .roster .picked {
-  border-color: #bf97ff;
-  box-shadow: inset 3px 0 #b991ff;
-  background: #2e2849;
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+  background: var(--hover);
 }
 .slot button {
   border: none;
@@ -608,10 +602,10 @@ summary {
 dialog {
   width: min(500px, 92vw);
   padding: var(--section-gap);
-  box-shadow: 0 18px 70px #0009;
+  box-shadow: 0 18px 70px var(--shadow);
 }
 dialog::backdrop {
-  background: #070713b8;
+  background: color-mix(in srgb, var(--well) 75%, transparent);
 }
 dialog > input,
 dialog > label > input:not([type="checkbox"]) {
@@ -636,7 +630,7 @@ dialog > label > input:not([type="checkbox"]) {
   min-height: var(--control-small);
 }
 .notice {
-  background: #302750;
+  background: var(--hover);
   padding: var(--icon-gap) var(--block-gap);
   border-radius: var(--control-radius);
   display: flex;
@@ -815,7 +809,7 @@ dialog > label > input:not([type="checkbox"]) {
   white-space: nowrap;
 }
 .skillList td:nth-child(3) {
-  color: #d8d9ed;
+  color: var(--ink);
   line-height: 1.55;
 }
 .skillList td:nth-child(4),
@@ -838,8 +832,8 @@ td > a + a {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  stroke: #e5ccff;
-  fill: white;
+  stroke: var(--accent);
+  fill: var(--bright);
 }
 .map .pin {
   position: absolute;
@@ -857,17 +851,17 @@ td > a + a {
   font-size: var(--type-caption);
   font-weight: var(--weight-action);
   background: radial-gradient(
-    #27283f 44%,
-    #aeadd2 46%,
-    #27283f 50%,
+    var(--raised) 44%,
+    var(--mute) 46%,
+    var(--raised) 50%,
     transparent 53%
   );
 }
 .map .pin.boss {
   background: radial-gradient(
-    #39284c 44%,
-    #e0adff 46%,
-    #39284c 50%,
+    var(--selected) 44%,
+    var(--accent) 46%,
+    var(--selected) 50%,
     transparent 53%
   );
 }
@@ -881,7 +875,7 @@ td > a + a {
   width: 28px;
   height: 28px;
   object-fit: contain;
-  filter: drop-shadow(0 1px 2px #090915);
+  filter: drop-shadow(0 1px 2px var(--shadow-hard));
 }
 .map .pin {
   display: flex;
@@ -898,7 +892,7 @@ td > a + a {
   height: 100%;
   max-width: none;
   object-fit: fill;
-  filter: drop-shadow(0 1px 1px #000b);
+  filter: drop-shadow(0 1px 1px var(--shadow-hard));
 }
 .map .pin:is(.selected, :hover, :focus-visible) {
   z-index: 1;
@@ -913,16 +907,16 @@ td > a + a {
   width: max(25px, calc(100% + 9px));
   height: max(25px, calc(100% + 9px));
   border-radius: 50%;
-  border: 2px solid #d6adff;
-  box-shadow: 0 0 0 1px #20182d;
-  background: #452b6966;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--base);
+  background: color-mix(in srgb, var(--selected) 40%, transparent);
   pointer-events: none;
 }
 .map .pin:is(:hover, :focus-visible) .mapSprite::before {
-  border-color: #ffe19b;
+  border-color: var(--gold);
 }
 .encounters {
-  padding: var(--block-gap) var(--block-gap);
+  padding: var(--block-gap);
   min-width: 0;
 }
 .enc {
@@ -944,14 +938,14 @@ td > a + a {
   border: 1px solid transparent;
 }
 .enc > div:is(:hover, :focus-within) {
-  background: #27243f;
-  border-color: #564d74;
+  background: var(--raised);
+  border-color: var(--edge-strong);
 }
 .enc button:enabled:hover {
   background: transparent;
 }
 .enc > div:hover strong {
-  color: #e2d4ff;
+  color: var(--accent);
 }
 .enc > div.activeenc strong {
   color: var(--accent);
@@ -961,8 +955,8 @@ td > a + a {
 }
 
 .enc > div.activeenc {
-  background: #31294e;
-  border-color: #665288;
+  background: var(--hover);
+  border-color: var(--edge-strong);
 }
 .enc button {
   display: flex;
@@ -973,7 +967,7 @@ td > a + a {
   text-align: left;
   background: none;
   border: 0;
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   overflow-wrap: anywhere;
 }
 .enc .face {
@@ -982,7 +976,7 @@ td > a + a {
   flex: none;
   width: 38px;
   height: 38px;
-  background: #101122;
+  background: var(--well);
   border-radius: var(--control-radius);
 }
 
@@ -1060,7 +1054,7 @@ img.icon[src$=".webp"] {
   gap: var(--field-gap);
 }
 .artRow a {
-  background: #121322;
+  background: var(--field);
   border: 1px solid var(--edge);
   border-radius: var(--control-radius);
   display: inline-grid;
@@ -1070,7 +1064,7 @@ img.icon[src$=".webp"] {
   font-size: var(--type-caption);
 }
 .artRow a:hover {
-  background: #343150;
+  background: var(--hover);
   border-color: var(--accent);
 }
 .artRow img.icon {
@@ -1091,7 +1085,7 @@ img.icon[src$=".webp"] {
   display: block;
   border-radius: var(--control-radius);
   overflow: hidden;
-  background: #0a0a16;
+  background: var(--well);
 }
 .scene img,
 .farmIndex article > a > img {
@@ -1123,7 +1117,7 @@ img.icon[src$=".webp"] {
 .raidTitle > :is(a, span) {
   font-size: var(--type-label);
   font-weight: var(--weight-action);
-  color: #f1ce86;
+  color: var(--gold);
 }
 .bossList {
   margin-top: var(--row-gap);
@@ -1152,15 +1146,15 @@ img.icon[src$=".webp"] {
 .filterApplied > button:last-child,
 .pageTools[aria-label="Results"] .pageActions button {
   min-height: var(--control-small);
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   background: transparent;
   border-color: transparent;
   color: var(--accent);
 }
 :is(.raidDrops, .filterApplied, .pageTools[aria-label="Results"] .pageActions)
   button:is(:hover:enabled, :focus-visible) {
-  background: #353653;
-  color: #fff;
+  background: var(--hover);
+  color: var(--bright);
 }
 .raidDropList {
   grid-column: 1/-1;
@@ -1516,7 +1510,7 @@ dialog button {
   }
   .scroll.directoryTable td[data-label]:not(:empty):before {
     content: attr(data-label) "  ";
-    color: #acaac7;
+    color: var(--mute);
     margin-right: var(--field-gap);
     font-size: var(--type-caption);
   }
@@ -1557,7 +1551,7 @@ dialog button {
 }
 .people article {
   border-top: 1px solid var(--edge);
-  padding: var(--block-gap) var(--block-gap);
+  padding: var(--block-gap);
 }
 .people p {
   margin: var(--row-gap) 0;
@@ -1657,7 +1651,7 @@ dialog button {
   .controls {
     display: grid;
     grid-template-columns: 1fr 1fr 1.7fr;
-    gap: var(--icon-gap) var(--icon-gap);
+    gap: var(--icon-gap);
   }
   .controls .inventoryMode {
     grid-column: 1 / -1;
@@ -1696,7 +1690,7 @@ dialog button {
   display: block;
 }
 .swapStats b {
-  color: #ddd2ff;
+  color: var(--ink);
 }
 .facts dd {
   white-space: normal;
@@ -1772,7 +1766,7 @@ dialog button {
   flex: 1 1 245px;
 }
 .nearbyFarms a:hover {
-  background: #27243f;
+  background: var(--raised);
   text-decoration: none;
 }
 .nearbyFarms small {
@@ -1790,8 +1784,8 @@ dialog button {
   font-size: var(--type-section);
 }
 .currentRow {
-  background: #30284c;
-  color: #e5ceff;
+  background: var(--hover);
+  color: var(--accent);
 }
 .countLabel {
   font-size: var(--type-body);
@@ -1822,27 +1816,27 @@ dialog button {
 }
 
 .slot:is(:hover, :focus-within):not(.picked) {
-  background: #27243f;
-  border-color: #564d74;
+  background: var(--raised);
+  border-color: var(--edge-strong);
 }
 .slot button:first-child:hover:enabled {
   background: none;
 }
 .slot button[aria-label^="Remove"]:enabled:hover {
-  color: #ffb5a3;
-  background: #492837;
+  color: var(--bad);
+  background: var(--bad-back);
 }
 .roster button.picked:hover:enabled {
-  background: #31294e;
-  border-color: #bb95ff;
+  background: var(--hover);
+  border-color: var(--accent);
 }
 .statGain,
 .swapStats b.statGain {
-  color: #7fe4bf;
+  color: var(--good);
 }
 .statLoss,
 .swapStats b.statLoss {
-  color: #ffaf95;
+  color: var(--bad);
 }
 .setRule {
   display: grid;
@@ -1863,7 +1857,7 @@ dialog button {
     margin-left: var(--row-gap);
   }
   .recruits button {
-    padding: var(--icon-gap) var(--icon-gap);
+    padding: var(--icon-gap);
     gap: var(--field-gap);
     font-size: var(--type-label);
     flex-wrap: wrap;
@@ -1944,8 +1938,8 @@ dialog button {
 }
 .pairing {
   padding: var(--icon-gap) var(--row-gap);
-  border-left: 3px solid #cfaaff;
-  background: #302943;
+  border-left: 3px solid var(--accent);
+  background: var(--hover);
 }
 @media (max-width: 800px) {
   .productPage {
@@ -1999,14 +1993,14 @@ p a.entityLink img.icon {
   font-size: var(--type-label);
 }
 .matched {
-  color: #e1c4ff;
+  color: var(--accent);
   font-weight: var(--weight-action);
 }
 .gearName input {
   margin: 0 var(--icon-gap) 0 0;
   width: 17px;
   height: 17px;
-  accent-color: #9465e5;
+  accent-color: var(--primary);
   flex: none;
 }
 .productPage section .entry {
@@ -2038,10 +2032,10 @@ table:has(.gearName) .linkList a {
   display: inline-block;
   aspect-ratio: 1;
   width: 13px;
-  border: 2px solid white;
+  border: 2px solid var(--bright);
   box-shadow:
-    0 0 0 1.5px #11101c,
-    0 1px 5px #000b;
+    0 0 0 1.5px var(--base),
+    0 1px 5px var(--shadow-hard);
 }
 .farmCanvas .farmPoint {
   position: absolute;
@@ -2051,14 +2045,14 @@ table:has(.gearName) .linkList a {
   cursor: help;
 }
 .farmPoint.spawn {
-  background: #ff9933;
+  background: var(--map-spawn);
   border-radius: 50%;
 }
 .farmPoint.entrance {
-  background: #33bbe9;
+  background: var(--map-entrance);
 }
 .farmPoint.worker {
-  background: #c786ff;
+  background: var(--map-worker);
   rotate: 45deg;
   transform-origin: 0 0;
 }
@@ -2258,7 +2252,7 @@ table:has(.gearName) .linkList a {
   }
 }
 .choiceRow.chosen {
-  background: #302948;
+  background: var(--hover);
 }
 .choices .choiceRow label > img.icon {
   width: 36px;
@@ -2309,7 +2303,7 @@ table:has(.gearName) .linkList a {
   color: var(--ink);
 }
 .farmPoint.smith {
-  background: #ffde60;
+  background: var(--map-smith);
   border-radius: var(--control-radius);
 }
 .rankGroups {
@@ -2368,7 +2362,7 @@ table:has(.gearName) .linkList a {
   margin-left: var(--field-gap);
 }
 .rankEffect .boost {
-  color: #81e8c1;
+  color: var(--good);
 }
 .rankEffect small,
 .rankEffect strong {
@@ -2377,7 +2371,7 @@ table:has(.gearName) .linkList a {
   margin-left: var(--icon-gap);
 }
 .rankEffect strong {
-  color: #ffda8d;
+  color: var(--gold);
 }
 @media (max-width: 900px) {
   .rankGroups,
@@ -2594,7 +2588,7 @@ table:has(.gearName) .linkList a {
 }
 .saveStatus {
   display: block;
-  color: #b6c8ff;
+  color: var(--info);
   font-size: var(--type-label);
   margin-block: var(--field-gap);
 }
@@ -2747,7 +2741,7 @@ table:has(.gearName) .linkList a {
 }
 
 .guildPrices tr[aria-current="step"] {
-  background: #302948;
+  background: var(--hover);
 }
 @media (max-width: 520px) {
   dialog {
@@ -2798,10 +2792,10 @@ table:has(.gearName) .linkList a {
   gap: var(--icon-gap);
 }
 .researchBudget .shortfall {
-  color: #ffd48b;
+  color: var(--gold);
 }
 .researchBudget .covered {
-  color: #85e7be;
+  color: var(--good);
 }
 @container (max-width:46rem) {
   .researchBudget .scroll {
@@ -2846,7 +2840,7 @@ table:has(.gearName) .linkList a {
 }
 .gearBonuses .gearTrigger {
   flex-basis: 100%;
-  color: #ffe0a2;
+  color: var(--gold);
 }
 .bookNav {
   display: flex;
@@ -2878,7 +2872,7 @@ table:has(.gearName) .linkList a {
   }
 }
 .enc > div + h2 {
-  border-top: 1px solid #393957;
+  border-top: 1px solid var(--edge);
   padding-top: var(--row-gap);
   margin-top: var(--icon-gap);
 }
@@ -3001,7 +2995,7 @@ table:has(.gearName) .linkList a {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
 }
 .classUpgrades small:last-child {
-  color: #ffd681;
+  color: var(--gold);
 }
 .slotRaids {
   display: grid;
@@ -3019,7 +3013,7 @@ table:has(.gearName) .linkList a {
 }
 .actionGrid > :is(button, a) {
   min-height: var(--control);
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -3036,7 +3030,7 @@ table:has(.gearName) .linkList a {
 .gearTier h2 {
   margin: 0;
   font-size: var(--type-body);
-  color: #ffe09a;
+  color: var(--gold);
 }
 @media (max-width: 700px) {
   .scroll.directoryTable .gearTier td {

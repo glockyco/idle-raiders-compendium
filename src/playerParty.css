@@ -26,7 +26,7 @@
 }
 .playerKit > strong {
   width: calc(4 * 2.75rem + 12px);
-  color: #d0a858;
+  color: var(--game-gold);
 }
 .playerSlots {
   display: grid;
@@ -45,7 +45,7 @@
   object-fit: contain;
 }
 .playerSlots a:hover {
-  outline: 2px solid #e8e088;
+  outline: 2px solid var(--game-bright);
 }
 @media (max-width: 760px) {
   .playerKit {

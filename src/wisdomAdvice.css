@@ -9,20 +9,20 @@
   gap: 2px;
   min-width: 0;
   padding: var(--icon-gap) 0 var(--field-gap);
-  background: #1d1512;
-  border: 2px solid #3a2516;
+  background: var(--window-raised);
+  border: 2px solid var(--window-edge);
   border-radius: 0;
-  color: #cdb9a4;
+  color: var(--game-mute);
   font-size: var(--type-label);
   font-weight: var(--weight-heading);
 }
 .wideWindow .planTiers button:hover {
-  background: #3b241c;
+  background: var(--window-hover);
 }
 .wideWindow .planTiers button[aria-pressed="true"] {
-  background: #583020;
-  border-color: #e8c878;
-  color: #fff;
+  background: var(--window-title);
+  border-color: var(--game-gold);
+  color: var(--bright);
 }
 .planTiers .icon {
   width: 2.25rem;
@@ -39,11 +39,11 @@
 }
 .planGoal small {
   display: block;
-  color: #d0a858;
+  color: var(--game-gold);
 }
 .planGoal :is(strong, div > a) {
   display: block;
-  color: #fff;
+  color: var(--bright);
   font-size: var(--type-section);
   font-weight: var(--weight-heading);
   font-variant-numeric: tabular-nums;
@@ -53,7 +53,7 @@
 }
 .planGoal p {
   margin: 2px 0 0;
-  color: #d9cbb9;
+  color: var(--game-mute);
 }
 .planUpgrades {
   display: grid;
@@ -74,15 +74,15 @@
   gap: var(--icon-gap);
   height: 100%;
   padding: var(--row-gap) var(--icon-gap) var(--icon-gap);
-  background: #1d1512;
-  border: 2px solid #3a2516;
-  color: #fff;
+  background: var(--window-raised);
+  border: 2px solid var(--window-edge);
+  color: var(--bright);
   font-size: var(--type-label);
   line-height: 1.25;
   text-align: center;
 }
 .planUpgrades a:hover {
-  background: #3b241c;
+  background: var(--window-hover);
   text-decoration: none;
 }
 .planUpgrades .icon {
@@ -91,18 +91,18 @@
   margin: 0;
 }
 .planUpgrades strong {
-  color: #cdb9a4;
+  color: var(--game-mute);
   font-size: var(--type-body);
 }
 .planUpgrades [data-state="buy"] a {
-  background: #4a2c1f;
-  border-color: #e8c878;
+  background: var(--slot);
+  border-color: var(--game-gold);
 }
 .planUpgrades [data-state="buy"] strong {
-  color: #ffe08a;
+  color: var(--game-bright);
 }
 .planUpgrades [data-state="later"] a {
-  color: #9a8a7c;
+  color: var(--game-off);
 }
 .planUpgrades [data-state="later"] .icon {
   opacity: 0.5;

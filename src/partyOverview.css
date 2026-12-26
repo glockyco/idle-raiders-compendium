@@ -156,7 +156,7 @@
   background: var(--panel);
 }
 .squadSlots button[data-product] {
-  background: #0b0c19;
+  background: var(--well);
 }
 .squadSlots button:not([data-product]) {
   border-style: dashed;
@@ -188,7 +188,7 @@
   gap: var(--icon-gap);
 }
 .mercBookField small {
-  color: #ffda89;
+  color: var(--gold);
 }
 .rosterEdit > .row:first-child {
   align-items: end;
@@ -210,7 +210,7 @@
   gap: var(--icon-gap);
   align-items: center;
   text-align: left;
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   font-size: var(--type-compact);
 }
 .recruits > div {
@@ -253,23 +253,21 @@
 }
 .kitWindow .squadHead {
   background: none;
-  border-color: #3a2a22;
-  color: #d0a858;
+  border-color: var(--window-edge);
+  color: var(--game-gold);
   text-transform: uppercase;
 }
 .kitWindow .squadRow {
-  border-color: #3a2a22;
+  border-color: var(--window-edge);
 }
 .kitWindow .squadRow:hover {
-  background: #ffffff0d;
+  background: var(--sheen);
 }
 .kitWindow .squadSlots button {
-  background: #492c27;
+  background: var(--slot);
   border: 0;
   border-radius: 0;
-  box-shadow:
-    inset 2px 2px #0005,
-    inset -1px -1px #fff1;
+  box-shadow: var(--slot-bevel);
 }
 /* The picture brings its rarity color, so it fills the slot. */
 .kitWindow .squadSlots img.icon {
@@ -281,24 +279,24 @@
   object-fit: contain;
 }
 .kitWindow .squadSlots button:not([data-product]) {
-  color: #a98a7e;
+  color: var(--game-off);
 }
 .kitWindow .squadSlots button:hover {
-  box-shadow: inset 0 0 0 2px #e8e088;
+  box-shadow: inset 0 0 0 2px var(--game-bright);
 }
 .partySets {
   margin: var(--block-gap) 0 0;
   padding: 0;
-  background: #0d0a07;
-  border: 2px solid #3a2516;
+  background: var(--window);
+  border: 2px solid var(--window-edge);
   border-radius: 0;
 }
 .partySets h3 {
   margin: 0;
   padding: var(--field-gap) var(--icon-gap);
-  background: #583020;
-  border-bottom: 1px solid #d0a858;
-  color: #e8e088;
+  background: var(--window-title);
+  border-bottom: 1px solid var(--game-gold);
+  color: var(--game-bright);
   font-size: var(--type-label);
   text-transform: uppercase;
 }
@@ -320,7 +318,7 @@
   margin: 0;
 }
 .partySets li a {
-  color: #1fe01f;
+  color: var(--game-good);
 }
 .setBar {
   display: flex;
@@ -329,10 +327,10 @@
 .setBar i {
   width: 0.6rem;
   height: 0.6rem;
-  background: #241a14;
+  background: var(--window-raised);
 }
 .setBar i[data-on] {
-  background: #d0a858;
+  background: var(--game-gold);
 }
 .kitWindow .squadSlots button {
   position: relative;
@@ -373,13 +371,13 @@
   white-space: nowrap;
 }
 .fightCheck td b {
-  color: #fff;
+  color: var(--bright);
 }
 .fightCheck td .fallen {
-  color: #ff8a70;
+  color: var(--game-bad);
 }
 .kitWindow .squadSlots button[data-idle] {
-  outline: 2px solid #e2624a;
+  outline: 2px solid var(--game-danger);
 }
 .kitWindow .squadSlots button[data-idle] img.icon {
   filter: grayscale(1) brightness(0.65);
@@ -390,8 +388,8 @@
 .idleSkills {
   max-width: 40rem;
   padding: var(--icon-gap) var(--row-gap);
-  background: #2a1510;
-  border-left: 4px solid #e2624a;
+  background: var(--window-raised);
+  border-left: 4px solid var(--game-danger);
 }
 .partySets .idleSkills ul {
   display: grid;

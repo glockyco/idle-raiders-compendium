@@ -8,10 +8,10 @@
 .towerTier select {
   width: min(16rem, 60%);
   margin: 0;
-  background-color: #0d0a07;
-  border: 1px solid #3a2516;
+  background-color: var(--window);
+  border: 1px solid var(--window-edge);
   border-radius: 0;
-  color: #e8e088;
+  color: var(--game-bright);
   text-align: center;
   text-align-last: center;
 }
@@ -29,14 +29,14 @@
   content: "";
   width: 0.8rem;
   height: 1.3rem;
-  background: #b06a45;
+  background: var(--window-frame);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .towerTier button:first-child::before {
   rotate: 180deg;
 }
 .towerTier button:not(:disabled):hover::before {
-  background: #e79a6a;
+  background: var(--game-gold);
 }
 .towerTier button:disabled {
   opacity: 0.35;
@@ -49,8 +49,8 @@
 .towerPanels section {
   margin: 0;
   padding: 0;
-  background: #0d0a07;
-  border: 2px solid #3a2516;
+  background: var(--window);
+  border: 2px solid var(--window-edge);
   border-radius: 0;
 }
 .towerPanels h3 {
@@ -58,13 +58,13 @@
   justify-content: space-between;
   margin: 0;
   padding: var(--field-gap) var(--icon-gap);
-  background: #583020;
-  border-bottom: 1px solid #d0a858;
-  color: #e8e088;
+  background: var(--window-title);
+  border-bottom: 1px solid var(--game-gold);
+  color: var(--game-bright);
   font-size: var(--type-label);
 }
 .towerPanels h3 span {
-  color: #fff;
+  color: var(--bright);
   font-weight: var(--weight-regular);
 }
 .towerPanels ol {
@@ -77,10 +77,8 @@
 .towerPanels li {
   aspect-ratio: 1;
   margin: 0;
-  background: #492c27;
-  box-shadow:
-    inset 2px 2px #0005,
-    inset -1px -1px #fff1;
+  background: var(--slot);
+  box-shadow: var(--slot-bevel);
 }
 .towerPanels li:not([aria-hidden]) {
   background: var(--plate);
@@ -92,7 +90,7 @@
   height: 100%;
 }
 .towerPanels li a:hover {
-  background: #fff3;
+  background: var(--sheen);
 }
 .towerPanels li a:focus-visible {
   outline-offset: -3px;

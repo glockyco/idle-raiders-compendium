@@ -1,0 +1,66 @@
+/* Every colour of the site has one name and one job. A test rejects others.
+   Only the painted scenery in scenery.css mixes its own. */
+:root {
+  color-scheme: dark;
+
+  /* The site, from the back to the front. */
+  --well: #0a0a16; /* behind maps and pictures */
+  --base: #101120;
+  --field: #111224; /* inputs and slots */
+  --panel: #1a1b30;
+  --raised: #24243e; /* buttons, and things on a panel */
+  --hover: #31294e;
+  --selected: #413968;
+  --edge: #393955;
+  --edge-strong: #564d74;
+
+  --bright: #fff; /* text on a strong colour, and in game windows */
+  --ink: #f3f2ff;
+  --mute: #b5b6d0;
+  --accent: #d1b3ff; /* links */
+  --focus: #aa91fa;
+  --primary: #625de5;
+  --primary-hover: #736bf8;
+  --cream: #fff0cd; /* titles on a painted picture */
+  --gold: #ffda8d; /* numbers and labels to notice */
+
+  --good: #81e8c1;
+  --bad: #ffb5a3;
+  --bad-back: #492837;
+  --info: #bec6ff;
+
+  --shadow: #0009;
+  --shadow-hard: #000b; /* outlines small art and text */
+  --sheen: #ffffff14;
+
+  /* Windows from the game. */
+  --window: #0d0a07;
+  --window-raised: #1d1512;
+  --window-hover: #3b241c;
+  --window-edge: #3a2516;
+  --window-frame: #925c3d;
+  --window-title: #583020;
+  --slot: #492c27;
+  --slot-bevel: inset 2px 2px #0005, inset -1px -1px #fff1;
+  --game-gold: #d0a858;
+  --game-bright: #e8e088;
+  --game-mute: #cdb9a4;
+  --game-off: #9a8a7c;
+  --game-good: #7dff7d;
+  --game-bad: #ff8a70;
+  --game-danger: #e2624a;
+
+  /* The game's own slot colours, and the names of rare things. */
+  --rarity-common: #3f221d;
+  --rarity-uncommon: #19c800;
+  --rarity-rare: #8520c6;
+  --rarity-artifact: #ff8300;
+  --name-rare: #8acbff;
+  --name-artifact: #ffa74d;
+
+  /* Points on a map. */
+  --map-spawn: #ff9933;
+  --map-entrance: #33bbe9;
+  --map-worker: #c786ff;
+  --map-smith: #ffde60;
+}

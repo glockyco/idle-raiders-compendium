@@ -44,18 +44,18 @@
 }
 .milestone > strong {
   font-size: var(--type-label);
-  color: #ceb6fb;
+  color: var(--accent);
 }
 .milestone.here {
-  background: #24223c;
-  border-left: 3px solid #ba94ff;
+  background: var(--raised);
+  border-left: 3px solid var(--accent);
 }
 .milestoneEffects > div {
   grid-template-columns: minmax(155px, 26%) 1fr;
   padding-block: var(--field-gap);
 }
 .milestoneEffects span {
-  color: #cccce1;
+  color: var(--mute);
 }
 .families {
   display: grid;
@@ -77,7 +77,7 @@
   padding: var(--icon-gap) var(--row-gap);
 }
 .familyHeader {
-  background: #24243e;
+  background: var(--raised);
   flex-wrap: wrap;
   padding-block: var(--icon-gap);
   margin-bottom: var(--field-gap);
@@ -92,7 +92,7 @@
   font-weight: var(--weight-regular);
 }
 .families article > a:hover {
-  background: #32314a;
+  background: var(--hover);
 }
 .families a span:first-child {
   width: 30px;

@@ -282,7 +282,7 @@ table[data-stacked] td::before {
   background: var(--panel);
   border: 1px solid var(--edge);
   border-radius: var(--panel-radius);
-  box-shadow: 0 6px 20px #0009;
+  box-shadow: 0 6px 20px var(--shadow);
 }
 
 .compareBar button {

@@ -48,7 +48,7 @@
   gap: var(--field-gap);
 }
 .encounterGuide :is(dd, strong) {
-  color: #ffdc94;
+  color: var(--gold);
   font-size: var(--type-compact);
   font-weight: var(--weight-action);
 }
@@ -175,7 +175,7 @@
 }
 .enemyFacts b,
 .encounterGuide .summoned b {
-  color: #f2f1ff;
+  color: var(--ink);
 }
 .encounterGuide .summonList {
   list-style: none;
@@ -265,7 +265,7 @@
   height: 1.35rem;
 }
 .fightLink strong {
-  color: #ffdc94;
+  color: var(--gold);
   font-size: var(--type-label);
 }
 .fightLink p {

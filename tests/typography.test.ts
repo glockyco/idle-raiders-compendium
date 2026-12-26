@@ -75,3 +75,21 @@ test("Spacing, corners and control heights use the shared steps", () => {
       assert.fail(`${file} uses min-height: ${size}px`);
   }
 });
+
+test("Component colours come from the named list", () => {
+  for (const file of readdirSync("src").filter(
+    (file) =>
+      file.endsWith(".css") && !["colors.css", "scenery.css"].includes(file),
+  )) {
+    const css = readFileSync(join("src", file), "utf8").replace(
+      /\/\*.*?\*\//gs,
+      "",
+    );
+    for (const [, key, value] of css.matchAll(/([\w-]+)\s*:\s*([^;{}]+);/g))
+      assert.doesNotMatch(
+        value,
+        /#[\da-f]{3,8}\b|\b(?:rgb|hsl)a?\(|(?<![\w-])(?:white|black)(?![\w-])/i,
+        `${file} uses ${key}: ${value}`,
+      );
+  }
+});

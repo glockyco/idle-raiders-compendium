@@ -17,16 +17,16 @@
   gap: var(--field-gap);
   margin: 0;
   padding: var(--field-gap);
-  background: #0d0a07;
-  border: 3px solid #925c3d;
-  color: #fff;
+  background: var(--window);
+  border: 3px solid var(--window-frame);
+  color: var(--bright);
 }
 .keyNumbers dl > div {
   padding: var(--icon-gap) var(--row-gap);
-  border: 1px solid #925c3d;
+  border: 1px solid var(--window-frame);
 }
 .keyNumbers dt {
-  color: #e2b04e;
+  color: var(--game-gold);
   font-size: var(--type-compact);
   font-weight: var(--weight-action);
 }
@@ -38,7 +38,7 @@
 }
 .keyNumbers dd p {
   margin: 0;
-  color: #d8d3cc;
+  color: var(--game-mute);
   font-size: var(--type-label);
 }
 @media (max-width: 640px) {
@@ -52,10 +52,10 @@
   gap: var(--field-gap) var(--section-gap);
   align-items: center;
   padding: var(--row-gap) var(--block-gap);
-  background: #1d1512;
-  border: 3px solid #925c3d;
+  background: var(--window-raised);
+  border: 3px solid var(--window-frame);
   border-top: 0;
-  color: #fff;
+  color: var(--bright);
 }
 .hitAfter label {
   display: grid;
@@ -72,10 +72,10 @@
   height: max(36px, 2.25rem);
   margin: 0;
   padding: 0;
-  accent-color: #e2b04e;
+  accent-color: var(--game-gold);
 }
 .hitAfter small {
-  color: #cdb9a4;
+  color: var(--game-mute);
 }
 .hitAfter p {
   display: grid;
@@ -84,12 +84,12 @@
   margin: 0;
 }
 .hitAfter p span {
-  color: #d8d3cc;
+  color: var(--game-mute);
   font-size: var(--type-label);
 }
 .hitAfter p strong {
   display: block;
-  color: #ffe08a;
+  color: var(--game-bright);
   font-size: var(--type-section);
   font-variant-numeric: tabular-nums;
 }

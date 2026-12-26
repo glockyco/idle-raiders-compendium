@@ -25,7 +25,7 @@
   object-position: bottom;
 }
 .enrageBoss[data-angry] .icon {
-  filter: drop-shadow(0 0 10px #ff4a2f) saturate(1.5);
+  filter: drop-shadow(0 0 10px var(--game-danger)) saturate(1.5);
 }
 .enrageBoss select {
   width: 100%;
@@ -38,16 +38,16 @@
 }
 .enrageNow dl > div {
   padding: var(--block-gap) var(--row-gap);
-  background: #1d1512;
-  border: 2px solid #3a2516;
+  background: var(--window-raised);
+  border: 2px solid var(--window-edge);
   text-align: center;
 }
 .enrageNow dt {
-  color: #cdb9a4;
+  color: var(--game-mute);
 }
 .enrageNow dd {
   margin: 0;
-  color: #ffe08a;
+  color: var(--game-bright);
   font-size: var(--type-title);
   font-weight: var(--weight-heading);
   font-variant-numeric: tabular-nums;
@@ -59,14 +59,14 @@
   height: 7rem;
   margin: var(--section-gap) 0 0;
   padding-inline: var(--icon-gap);
-  border-bottom: 2px solid #3a2516;
+  border-bottom: 2px solid var(--window-edge);
 }
 .enrageBars i {
   flex: 1;
-  background: #4a3329;
+  background: var(--slot);
 }
 .enrageBars [data-past] {
-  background: #d0472f;
+  background: var(--game-danger);
 }
 .enrageTime {
   display: grid;
@@ -77,7 +77,7 @@
   height: max(40px, 2.5rem);
   margin: 0;
   padding: 0;
-  accent-color: #e2b04e;
+  accent-color: var(--game-gold);
 }
 .enrageTime span {
   text-align: center;

@@ -6,15 +6,8 @@
   isolation: isolate;
   /* Keyboard focus must never pan the town. */
   overflow: clip;
-  background: linear-gradient(
-    180deg,
-    #14172b 0%,
-    #282948 60%,
-    #513959 90%,
-    #25203c
-  );
   border-radius: var(--panel-radius);
-  border-bottom: 2px solid #625174;
+  border-bottom: 2px solid var(--edge-strong);
 }
 .townBanner::before,
 .townBanner::after {
@@ -24,19 +17,12 @@
   z-index: -1;
 }
 .townBanner::before {
-  background:
-    radial-gradient(1.5px 1.5px at 12px 25px, #ded4fd, transparent),
-    radial-gradient(1px 1px at 100px 59px, #ffc999, transparent),
-    radial-gradient(1px 1px at 41px 81px, #fff, transparent);
   background-size:
     169px 93px,
     231px 137px,
     137px 129px;
 }
 .townBanner::after {
-  background:
-    linear-gradient(0deg, #101120 0%, transparent 42%),
-    radial-gradient(ellipse at 50% 100%, #161326 0%, transparent 60%);
   pointer-events: none;
   z-index: 1;
 }
@@ -47,7 +33,7 @@
 }
 .townTitle a {
   font-size: var(--type-caption);
-  color: #ffe1a6;
+  color: var(--gold);
 }
 .townBanner h1 {
   pointer-events: none;
@@ -55,7 +41,7 @@
   font-size: var(--type-subhead);
   margin: var(--icon-gap) 0 0;
   letter-spacing: -0.02em;
-  text-shadow: 0 2px 3px #090914;
+  text-shadow: 0 2px 3px var(--well);
 }
 .townBanner h1 img {
   display: block;
@@ -94,7 +80,7 @@
   width: 30%;
 }
 .village a:is(:hover, :focus-visible) {
-  filter: brightness(1.45) drop-shadow(0 0 5px #ffe4a3aa);
+  filter: brightness(1.45) drop-shadow(0 0 5px var(--gold));
   text-decoration: none;
 }
 .wikiHome h2 {
@@ -126,9 +112,9 @@
   margin-bottom: var(--icon-gap);
   font-size: var(--type-section);
   line-height: 1.15;
-  color: #fff0cd;
+  color: var(--cream);
   border-radius: var(--panel-radius);
-  background: #22213b;
+  background: var(--raised);
 }
 .topicArt {
   position: absolute;
@@ -138,16 +124,9 @@
   justify-content: end;
   align-items: start;
   padding: var(--icon-gap) var(--row-gap) 0;
-  background: linear-gradient(110deg, #332236, #85462e);
 }
 .topicArt[data-theme="cave"] {
   background: center / cover url("/art/BurningCave.webp");
-}
-.topicArt[data-theme="party"] {
-  background: linear-gradient(110deg, #202842, #345577);
-}
-.topicArt[data-theme="town"] {
-  background: linear-gradient(110deg, #192738, #286257);
 }
 .topicArt img {
   width: 72px;
@@ -161,8 +140,16 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, #101120fa, transparent 70%),
-    linear-gradient(90deg, #10112099, transparent);
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--base) 98%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--base) 60%, transparent),
+      transparent
+    );
 }
 .topicIndex a {
   display: flex;
@@ -215,7 +202,7 @@
 }
 .topicIndex a:hover,
 .homeRoster a:hover {
-  background: #24243e;
+  background: var(--raised);
   color: var(--accent);
 }
 .topicIndex img.icon,
@@ -225,7 +212,7 @@
 .topicIndex small {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
-  color: #abaecb;
+  color: var(--mute);
   font-size: var(--type-caption);
 }
 .homeBody {
@@ -252,9 +239,9 @@
   font-variant-numeric: tabular-nums;
 }
 .tierSwitch button[aria-pressed="true"] {
-  background: #6744ae;
-  border-color: #c5a6fa;
-  color: white;
+  background: var(--primary);
+  border-color: var(--focus);
+  color: var(--bright);
 }
 .raidGallery {
   display: grid;
@@ -277,7 +264,7 @@
   overflow: hidden;
   border-radius: var(--control-radius);
   isolation: isolate;
-  background: #090914;
+  background: var(--well);
 }
 .raidPicture img {
   display: block;
@@ -293,8 +280,11 @@
   position: absolute;
   inset: auto 0 0;
   padding: var(--topic-gap) var(--row-gap) var(--icon-gap);
-  background: linear-gradient(transparent, #090918ea 85%);
-  color: white;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--well) 92%, transparent) 85%
+  );
+  color: var(--bright);
   font-size: var(--type-subhead);
   line-height: 1.22;
 }
@@ -326,7 +316,7 @@
 .homeRoster a {
   padding: var(--field-gap);
   line-height: 1;
-  background: #1f2037;
+  background: var(--raised);
   border: 1px solid var(--edge);
   border-radius: var(--control-radius);
 }
@@ -470,7 +460,7 @@
   .homeShortcuts a {
     text-align: center;
     text-wrap: balance;
-    padding: var(--icon-gap) var(--icon-gap);
+    padding: var(--icon-gap);
     overflow-wrap: break-word;
     display: grid;
     place-items: center;

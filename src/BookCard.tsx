@@ -1,3 +1,4 @@
+import { tone } from "./cardTone.ts";
 import { bookStatLabel, displayedBookValue } from "./skillComparison.ts";
 import { data } from "./rules.ts";
 import { bookEffect } from "./ItemSummary";
@@ -11,8 +12,6 @@ export function BookCard({ id, note }: { id: string; note?: string }) {
   const level = rows.find(
     (r) => r.part === "head" && /^Level [0-9]+$/.test(r.text),
   );
-  const tone = (color?: string) =>
-    color === "#7d7dff" ? "#a8a8ff" : color === "#05c807" ? "#67df6b" : color;
   return (
     <div className="gameCard bookTip">
       <div className="tip-frame" data-rarity={title.plate}>

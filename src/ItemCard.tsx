@@ -1,3 +1,4 @@
+import { tone } from "./cardTone.ts";
 import { useEffect, useState } from "react";
 import { itemEffect, itemSummary } from "./ItemSummary.ts";
 import { equipmentRows } from "./equipmentLayout.ts";
@@ -44,14 +45,6 @@ export function InlineItemCard({ id }: { id: string }) {
       <ItemFrame id={id} rows={rows} />
     </div>
   );
-}
-
-function tone(color?: string) {
-  return color === "#7d7dff"
-    ? "#a8a8ff"
-    : color === "#05c807"
-      ? "#67df6b"
-      : color;
 }
 
 export function ItemFrame({

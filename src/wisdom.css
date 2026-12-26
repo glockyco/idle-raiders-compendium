@@ -17,7 +17,7 @@
   padding-top: var(--row-gap);
 }
 .wisdomEffects p strong {
-  color: #ffd681;
+  color: var(--gold);
 }
 .relatedBooks {
   display: flex;
@@ -30,7 +30,7 @@
 }
 .wisdomTotal {
   gap: var(--icon-gap);
-  color: #ffd681;
+  color: var(--gold);
 }
 
 .relatedBooks > span {

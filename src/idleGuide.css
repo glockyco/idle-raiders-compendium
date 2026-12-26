@@ -37,7 +37,7 @@
   width: 100%;
   height: 8.5rem;
   object-fit: cover;
-  border: 2px solid #3a2516;
+  border: 2px solid var(--window-edge);
 }
 .idleClosed .idleMap {
   filter: grayscale(1) brightness(0.35);
@@ -59,12 +59,12 @@
   margin: 0;
 }
 .idleTotals strong {
-  color: #ffe08a;
+  color: var(--game-bright);
   font-size: var(--type-section);
   font-variant-numeric: tabular-nums;
 }
 .idleClosed .idleTotals strong {
-  color: #fff;
+  color: var(--bright);
 }
 .idleParts {
   display: grid;
@@ -85,9 +85,9 @@
   gap: var(--field-gap);
   height: 100%;
   padding: var(--row-gap) var(--icon-gap);
-  background: #1d1512;
-  border: 2px solid #3a2516;
-  color: #fff;
+  background: var(--window-raised);
+  border: 2px solid var(--window-edge);
+  color: var(--bright);
   line-height: 1.25;
   text-align: center;
 }
@@ -95,7 +95,7 @@
   color: var(--accent);
 }
 .idleParts a:hover {
-  background: #3b241c;
+  background: var(--window-hover);
   text-decoration: none;
 }
 .idleParts .icon {
@@ -105,10 +105,10 @@
   object-fit: contain;
 }
 .idleParts small {
-  color: #cdb9a4;
+  color: var(--game-mute);
 }
 .idleParts [data-off] > * {
-  color: #9a8a7c;
+  color: var(--game-off);
 }
 .idleParts [data-off] .icon {
   filter: grayscale(1);

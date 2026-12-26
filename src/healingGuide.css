@@ -30,8 +30,8 @@
   gap: var(--row-gap);
   margin: 0;
   padding: var(--row-gap) var(--block-gap);
-  background: #1d1512;
-  border: 2px solid #3a2516;
+  background: var(--window-raised);
+  border: 2px solid var(--window-edge);
 }
 .healSkills a {
   display: flex;
@@ -46,7 +46,7 @@
 }
 .healSkills small {
   display: block;
-  color: #cdb9a4;
+  color: var(--game-mute);
   font-weight: var(--weight-regular);
 }
 .healSkills dl {
@@ -58,14 +58,14 @@
   margin: 0;
 }
 .healSkills dt {
-  color: #cdb9a4;
+  color: var(--game-mute);
   font-size: var(--type-label);
 }
 .healSkills dd {
   margin: 0;
 }
 .healSkills strong {
-  color: #9be28b;
+  color: var(--game-good);
   font-size: var(--type-section);
   font-variant-numeric: tabular-nums;
 }

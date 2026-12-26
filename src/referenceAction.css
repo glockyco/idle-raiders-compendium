@@ -53,7 +53,7 @@
 .goalRow button {
   min-height: var(--control-small);
   font-size: var(--type-label);
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   margin: 0;
 }
 .goalsAccess strong {
@@ -195,7 +195,7 @@
 .removedGoal button {
   margin: 0;
   min-height: var(--control);
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   font-size: var(--type-label);
 }
 .quickGoals .goalRow > div {
@@ -236,7 +236,7 @@ dialog.goalsDialog {
   border: 1px solid var(--edge);
 }
 .goalControl > button[aria-pressed="true"] {
-  color: #ffda8d;
+  color: var(--gold);
 }
 .brian .goalControl {
   max-width: 100%;
@@ -257,7 +257,7 @@ dialog.goalsDialog {
   background: var(--panel);
   border: 1px solid var(--edge);
   border-radius: var(--panel-radius);
-  box-shadow: 0 6px 24px #0006;
+  box-shadow: 0 6px 24px var(--shadow);
   padding: var(--icon-gap) var(--row-gap);
 }
 .goalFeedback button {
@@ -309,7 +309,7 @@ dialog.goalsDialog {
   gap: var(--icon-gap);
 }
 .quickGoals .goalName[aria-current="page"] {
-  color: #ffda8d;
+  color: var(--gold);
 }
 .goalsDialog .pinGoals {
   margin: 0;

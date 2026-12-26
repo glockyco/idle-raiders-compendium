@@ -101,7 +101,7 @@
   text-align: end;
 }
 .resourceCost small b {
-  color: #ffd681;
+  color: var(--gold);
 }
 .volleyInputs {
   display: grid;
@@ -123,13 +123,13 @@
   justify-content: space-between;
   gap: var(--field-gap) var(--row-gap);
   align-items: baseline;
-  background: #302943;
-  border-left: 3px solid #cfaaff;
+  background: var(--hover);
+  border-left: 3px solid var(--accent);
   padding: var(--icon-gap) var(--row-gap);
   margin: var(--block-gap) 0 var(--row-gap);
 }
 .volleyResult strong {
-  color: #e0c6ff;
+  color: var(--accent);
   font-size: var(--type-subhead);
 }
 .volley p {
@@ -207,7 +207,7 @@
 :is(.guideColumns, .boxStack) > section > :last-child {
   margin-bottom: 0;
 }
-:is(.guideColumns, .boxStack) > section > .referenceAction {
+:is(.guideColumns, .boxStack, .productPage > div) > section > .referenceAction {
   padding: 0;
 }
 

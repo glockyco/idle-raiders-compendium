@@ -19,7 +19,7 @@ header nav .brand {
 }
 .brand small {
   display: block;
-  color: #ffda8d;
+  color: var(--gold);
   letter-spacing: 0.16em;
   font-size: var(--type-wordmark);
   text-transform: uppercase;
@@ -35,8 +35,8 @@ header
   nav
   > .browseMenu
   > button[aria-expanded="true"]:not(:hover, :focus-visible) {
-  background: #373451;
-  color: #ffde9a;
+  background: var(--hover);
+  color: var(--gold);
 }
 #sections:not([hidden]) {
   display: grid;
@@ -46,17 +46,17 @@ header
   inset: auto 0 auto;
   top: 100%;
   z-index: 110;
-  background: #1a1b30;
-  border: 1px solid #494762;
+  background: var(--panel);
+  border: 1px solid var(--edge);
   padding: var(--block-gap) var(--section-gap) var(--icon-gap);
   border-radius: 0 0 var(--panel-radius) var(--panel-radius);
-  box-shadow: 0 18px 35px #060616aa;
+  box-shadow: 0 18px 35px var(--shadow);
   max-height: 75dvh;
   overflow: auto;
 }
 #sections > div > strong {
   display: block;
-  color: #ffde9a;
+  color: var(--gold);
   padding: 0 var(--icon-gap) var(--icon-gap);
   border-bottom: 1px solid var(--edge);
   margin-bottom: var(--icon-gap);
@@ -65,14 +65,14 @@ header
   display: flex;
   align-items: center;
   gap: var(--icon-gap);
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   border-radius: var(--control-radius);
   color: var(--ink);
 }
 #sections :is(a, button):is(:hover, :focus-visible, .current),
 #recent-pages a:is(:hover, :focus-visible) {
-  background: #363454;
-  color: #e3c9ff;
+  background: var(--hover);
+  color: var(--accent);
   text-decoration: none;
 }
 #sections .menuBase {
@@ -94,8 +94,8 @@ header
   display: grid;
   width: 100%;
   padding: var(--block-gap) max(3%, (100% - 1240px) / 2) var(--section-gap);
-  background: #090a15;
-  border-top: 1px solid #292a40;
+  background: var(--well);
+  border-top: 1px solid var(--edge);
   gap: var(--icon-gap);
   font-size: var(--type-label);
 }
@@ -116,7 +116,7 @@ header
   gap: var(--icon-gap);
   min-height: var(--control-small);
   font-weight: var(--weight-medium);
-  color: #cbcbe1;
+  color: var(--mute);
 }
 .siteFoot a:hover,
 .siteFoot a:focus-visible {
@@ -130,10 +130,10 @@ header
   text-wrap: balance;
   max-width: none;
   margin: var(--icon-gap) 0 0;
-  border-top: 1px solid #292a40;
+  border-top: 1px solid var(--edge);
   padding-top: var(--row-gap);
   font-size: var(--type-caption);
-  color: #a1a2bc;
+  color: var(--mute);
 }
 .siteFoot p > span {
   display: block;
@@ -216,11 +216,6 @@ header
   display: flex;
   align-items: end;
   justify-content: center;
-  background:
-    linear-gradient(var(--sky-direction, 90deg), var(--panel), transparent 30%),
-    radial-gradient(1px 1px at 12px 19px, white, transparent),
-    radial-gradient(1.5px 1.5px at 53px 53px, #ffe1a6, transparent),
-    radial-gradient(ellipse at 55% 110%, #d08377, #644570 42%, #292440 78%);
   background-size:
     auto,
     73px 63px,
@@ -308,7 +303,7 @@ header
     gap: var(--field-gap);
   }
   :where(header) nav > a {
-    padding: var(--icon-gap) var(--icon-gap);
+    padding: var(--icon-gap);
   }
   .search {
     order: 5;
@@ -337,7 +332,7 @@ header
   header nav > a,
   .browseMenu button {
     font-size: var(--type-label);
-    padding: var(--icon-gap) var(--icon-gap);
+    padding: var(--icon-gap);
   }
   #sections:not([hidden]) {
     gap: var(--row-gap) var(--icon-gap);
@@ -425,7 +420,7 @@ header
   header nav .search:focus-within {
     clip-path: none;
     pointer-events: auto;
-    box-shadow: 0 6px 12px #080810a0;
+    box-shadow: 0 6px 12px var(--shadow);
   }
   header .results {
     position: static;
@@ -445,7 +440,7 @@ header
     grid-column: 1/-1;
   }
   #sections :where(.mobileLinks) :is(a, button) {
-    background: #353052;
+    background: var(--hover);
     justify-content: center;
     min-height: var(--control);
   }
@@ -466,7 +461,7 @@ header
 }
 .mug {
   flex: none;
-  color: #fff;
+  color: var(--bright);
 }
 header nav .brand:hover {
   background: transparent;
@@ -485,8 +480,8 @@ header nav > .browseMenu > button:is(:hover, :focus-visible),
 header
   .personalTools
   :is(a, button):is(:hover, :focus-visible, [aria-current="page"]) {
-  background: #413968;
-  color: #fff;
+  background: var(--selected);
+  color: var(--bright);
   text-decoration: none;
 }
 
@@ -537,9 +532,9 @@ main:focus {
   right: 0;
   top: calc(100% + var(--icon-gap));
   width: min(480px, 94vw);
-  border: 1px solid #626286;
+  border: 1px solid var(--edge-strong);
   background: var(--panel);
-  box-shadow: 0 12px 42px #050512;
+  box-shadow: 0 12px 42px var(--shadow);
   border-radius: var(--panel-radius);
   max-height: min(65dvh, 36rem, 100dvh - 9rem);
   overflow: auto;
@@ -583,8 +578,8 @@ main:focus {
   color: var(--mute);
 }
 .results [aria-selected="true"] {
-  background: #413968;
-  box-shadow: inset 3px 0 #ffda8d;
+  background: var(--selected);
+  box-shadow: inset 3px 0 var(--gold);
   border-radius: var(--control-radius);
 }
 .results .suggestionName {
@@ -692,7 +687,7 @@ header .personalTools :is(button, a) {
   width: 100%;
   display: flex;
   min-height: var(--control);
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   border-bottom: 1px solid var(--edge);
 }
 

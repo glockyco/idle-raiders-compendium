@@ -34,7 +34,7 @@ td {
 }
 thead th {
   font-size: var(--type-label);
-  color: #c4c5df;
+  color: var(--mute);
   font-weight: var(--weight-action);
   background: var(--panel);
 }
@@ -52,11 +52,11 @@ td:first-child:has(img) {
   min-width: 205px;
 }
 tbody tr:hover {
-  background: #1b1c32;
+  background: var(--raised);
 }
 section td,
 section th {
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   min-width: auto;
 }
 section thead th {
@@ -65,7 +65,7 @@ section thead th {
 @media (max-width: 700px) {
   th,
   td {
-    padding: var(--icon-gap) var(--icon-gap);
+    padding: var(--icon-gap);
     font-size: var(--type-label);
   }
   td:first-child:has(img) {
@@ -157,7 +157,7 @@ td:first-child:has(+ .rewardOdds) {
   border-color: transparent;
 }
 .pageTools :is(button, select) {
-  padding: var(--icon-gap) var(--icon-gap);
+  padding: var(--icon-gap);
   font-size: var(--type-body);
 }
 .expandRows {
