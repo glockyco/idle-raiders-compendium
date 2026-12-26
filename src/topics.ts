@@ -6,8 +6,7 @@ export const topics = [
     id: "Roster",
     title: "Recruiting raiders",
     icon: "ui-party",
-    summary:
-      "Check when each class unlocks and how many raiders you can recruit.",
+    summary: "When each class unlocks and how many raiders you can have.",
     aliases: ["recruit raiders", "hire raiders", "party size"],
   },
   {
@@ -15,7 +14,7 @@ export const topics = [
     id: "Stats",
     title: "Stats and effects",
     icon: "ui-sword",
-    summary: "Find gear, skills and upgrades that change a raider’s stats.",
+    summary: "Gear, skills and upgrades for every stat.",
     aliases: ["party stats", "stat bonuses"],
     keywords:
       "health damage critical hit energy healing cooldown speed defense",
@@ -25,7 +24,7 @@ export const topics = [
     id: "Healing",
     title: "Healing",
     icon: "ui-priest",
-    summary: "See how much a Priest heals and why damage matters.",
+    summary: "How much each healing skill heals.",
     aliases: [
       "healing amount",
       "heal amount",
@@ -40,8 +39,7 @@ export const topics = [
     id: "Adventures",
     title: "Mercenary adventures",
     icon: "ui-party",
-    summary:
-      "Find books, building plans and pelts. Compare Leatherworker yields.",
+    summary: "Costs and rewards, such as books, building plans and pelts.",
     aliases: [
       "adventures",
       "adventure rewards",
@@ -56,7 +54,7 @@ export const topics = [
     id: "Expertise",
     title: "Expertise levels",
     icon: "ui-xp",
-    summary: "Check how much XP a mercenary needs and how they earn it.",
+    summary: "How mercenaries earn XP and how much they need.",
     aliases: [
       "expertise",
       "gain expertise",
@@ -72,7 +70,7 @@ export const topics = [
     id: "SpareGear",
     title: "Old and spare gear",
     icon: "town-CraftersShop",
-    summary: "Turn gear you no longer need into materials.",
+    summary: "What the Runesmith gives you for gear you don't need.",
     aliases: [
       "old gear",
       "spare gear",
@@ -90,7 +88,7 @@ export const topics = [
     id: "Workers",
     title: "Mine workers",
     icon: "ui-mine",
-    summary: "Check what mine workers cost and where to find more of them.",
+    summary: "What they cost and where to unlock more.",
     aliases: [
       "mine worker locations",
       "find workers",
@@ -105,7 +103,7 @@ export const topics = [
     id: "Wisdom",
     title: "Ancient Wisdom upgrades",
     icon: "ui-research",
-    summary: "Compare rank costs and check how to discover each upgrade.",
+    summary: "What to buy next and what each rank costs.",
     aliases: [
       "aw",
       "aw costs",
@@ -119,7 +117,7 @@ export const topics = [
     id: "WAIR",
     title: "Weapon and Armor Improvement Research",
     icon: "ui-wair",
-    summary: "Calculate the gold, Wisdom and materials for equipment upgrades.",
+    summary: "What each rank costs in gold, Wisdom and materials.",
     aliases: [
       "wair",
       "wair cost",
@@ -132,10 +130,34 @@ export const topics = [
   },
   {
     group: "Progression",
+    id: "Start",
+    title: "New here?",
+    icon: "ui-maps",
+    summary: "What to do until your first reset.",
+    aliases: [
+      "getting started",
+      "get started",
+      "beginner",
+      "beginner guide",
+      "beginners guide",
+      "new player",
+      "new player guide",
+      "first steps",
+      "tutorial",
+      "walkthrough",
+      "where to start",
+      "how to start",
+      "what should i do first",
+      "what to do first",
+    ],
+    keywords: "early game start",
+  },
+  {
+    group: "Progression",
     id: "BossEnrage",
     title: "Boss Enrage",
     icon: enrageIcon,
-    summary: "See when raid bosses enrage and how much stronger they get.",
+    summary: "How much stronger bosses get in long fights.",
     aliases: ["enrage", "enrage timer", "boss timer", "raid boss enrage"],
   },
   {
@@ -143,8 +165,7 @@ export const topics = [
     id: "RaidCooldown",
     title: "Raid cooldowns",
     icon: "ui-raid",
-    summary:
-      "When cleared raids reopen and what happens to a raid in progress.",
+    summary: "When you can run a raid again.",
     aliases: [
       "raid timer",
       "raid reset",
@@ -168,7 +189,7 @@ export const topics = [
     id: "Reset",
     title: "Soft reset and Ancient Artifacts",
     icon: "ui-raid",
-    summary: "Check the reset fee, what you keep and how to reopen raids.",
+    summary: "What it costs, what you keep and when to do it.",
     aliases: [
       "reset",
       "first reset",
@@ -210,7 +231,7 @@ export const topics = [
     id: "RaiderLevels",
     title: "Raider levels",
     icon: "ui-xp",
-    summary: "Check how much XP your raiders need for each level.",
+    summary: "XP for each level.",
     aliases: [
       "xp per level",
       "experience per level",
@@ -226,7 +247,8 @@ export const topics = [
     id: "Offline",
     title: "Idling and offline rewards",
     icon: "ui-coin",
-    summary: "What to farm overnight and what you earn while away.",
+    summary:
+      "Where to farm overnight and what you earn while the game is closed.",
     aliases: [
       "afk",
       "offline",
@@ -247,7 +269,7 @@ export const topics = [
     id: "Meters",
     title: "Combat and Income Meter",
     icon: "ui-sword",
-    summary: "See who deals the most damage and what your farm earns.",
+    summary: "Your damage, healing and income.",
     aliases: [
       "dps meter",
       "damage meter",
@@ -262,7 +284,7 @@ export const topics = [
     id: "Hotkeys",
     title: "Hotkeys",
     icon: "ui-gear",
-    summary: "Look up every key and what it does.",
+    summary: "Every key and what it does.",
     aliases: ["hotkeys", "keyboard shortcuts", "keybinds", "controls"],
     keywords: "keys shortcut",
   },
@@ -271,7 +293,7 @@ export const topics = [
     id: "Cosmetics",
     title: "Cosmetic slots",
     icon: "ui-shield",
-    summary: "Change how a raider looks and keep the stats.",
+    summary: "Change how a raider looks without changing the stats.",
     aliases: [
       "cosmetic slots",
       "cosmetics",
@@ -286,7 +308,7 @@ export const topics = [
     id: "MovingSaves",
     title: "Moving saves",
     icon: "ui-book",
-    summary: "Take your game from the web to Steam or back.",
+    summary: "From the web version to Steam and back.",
     aliases: [
       "move save",
       "transfer save",
@@ -303,7 +325,7 @@ export const topics = [
     id: "Modes",
     title: "Legacy and New Adventures",
     icon: "ui-maps",
-    summary: "Compare the two modes and see whether you can switch.",
+    summary: "How the two modes differ.",
     aliases: [
       "legacy",
       "game modes",

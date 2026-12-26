@@ -64,8 +64,6 @@ export const directoryAliases: Record<string, string[]> = {
     "guides",
     "quick reference",
     "progression guides",
-    "getting started",
-    "beginner guides",
   ],
   Loot: ["loot tables", "drops by tier"],
   Sets: ["gear sets", "equipment sets", "set bonuses"],

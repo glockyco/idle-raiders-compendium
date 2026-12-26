@@ -2,6 +2,7 @@ import { IdleGuide } from "./IdleGuide";
 import { ResetGuide } from "./ResetGuide";
 import { ExpertiseLevels, RaiderLevels } from "./LevelGuide";
 import { EnrageGuide } from "./EnrageGuide";
+import { BeginnerGuide } from "./BeginnerGuide";
 import { HealingGuide } from "./HealingGuide";
 import { ModeGuide } from "./ModeGuide";
 import { SpareGear } from "./SpareGear";
@@ -360,6 +361,7 @@ export function Mechanic({ id }: { id: string }) {
   if (id === "Meters") return <MeterGuide />;
   if (id === "Cosmetics") return <Cosmetics />;
   if (id === "MovingSaves") return <MovingSaves />;
+  if (id === "Start") return <BeginnerGuide />;
   if (id === "Healing") return <HealingGuide />;
   if (id === "BossEnrage") return <EnrageGuide />;
   if (id === "Modes") return <ModeGuide />;

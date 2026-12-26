@@ -174,6 +174,11 @@ export function Home({ hasDraft }: { hasDraft: boolean }) {
       <div className="homeLookup">
         <GlobalSearch go={go} placeholder="Search items, bosses, skills…" />
       </div>
+      <p className="homeStart">
+        <Icon id="ui-party" />
+        New to the game?{" "}
+        <a href={get("Mechanics", "Start").path}>Beginner's guide</a>
+      </p>
       <nav className="homeShortcuts" aria-label="Quick links">
         <a href="/party/">{hasDraft ? "Edit party" : "Party planner"}</a>
         {groups?.size ? (
