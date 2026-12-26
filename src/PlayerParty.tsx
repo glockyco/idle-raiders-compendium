@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { get, icons, product } from "./index.ts";
 import { Cite } from "./Cite";
+import { PartyComparison } from "./PartyComparison";
 import { GameWindow } from "./GameWindow";
 import { playerParties, type PlayerParty as Known } from "./playerParties.ts";
 import { fresh } from "./rules.ts";
@@ -120,41 +121,44 @@ export function PlayerParty({ raid }: { raid: string }) {
       <p>
         {stories[raid]} <Cite from={[known.from]} />
       </p>
-      <GameWindow title="Equipment and Skills">
-        <div className="playerKits">
-          <div className="playerKit" aria-hidden="true">
-            <span />
-            <strong>Gear</strong>
-            <strong>Skills</strong>
-          </div>
-          {known.roster.map(([role, gear, skills], i) => (
-            <div className="playerKit" key={i} role="group" aria-label={role}>
-              <Icon id={"ui-" + icons[role]} />
-              {[gear, skills].map((ids, k) => (
-                <div className="playerSlots" key={k}>
-                  {ids.map((id, slot) => {
-                    const name = k ? skillName(id) : product(id).name;
-                    return (
-                      <a
-                        key={slot}
-                        className="gameSlot"
-                        href={product(id).path}
-                        title={name}
-                        aria-label={name}
-                      >
-                        <PageIcon page={product(id)} />
-                      </a>
-                    );
-                  })}
-                  {Array.from({ length: 4 - ids.length }, (_, slot) => (
-                    <span key={"empty" + slot} className="gameSlot" />
-                  ))}
-                </div>
-              ))}
+      <div className="partySide">
+        <GameWindow title="Equipment and Skills">
+          <div className="playerKits">
+            <div className="playerKit" aria-hidden="true">
+              <span />
+              <strong>Gear</strong>
+              <strong>Skills</strong>
             </div>
-          ))}
-        </div>
-      </GameWindow>
+            {known.roster.map(([role, gear, skills], i) => (
+              <div className="playerKit" key={i} role="group" aria-label={role}>
+                <Icon id={"ui-" + icons[role]} />
+                {[gear, skills].map((ids, k) => (
+                  <div className="playerSlots" key={k}>
+                    {ids.map((id, slot) => {
+                      const name = k ? skillName(id) : product(id).name;
+                      return (
+                        <a
+                          key={slot}
+                          className="gameSlot"
+                          href={product(id).path}
+                          title={name}
+                          aria-label={name}
+                        >
+                          <PageIcon page={product(id)} />
+                        </a>
+                      );
+                    })}
+                    {Array.from({ length: 4 - ids.length }, (_, slot) => (
+                      <span key={"empty" + slot} className="gameSlot" />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </GameWindow>
+        <PartyComparison known={known} />
+      </div>
       <button onClick={() => openInPlanner(known)}>Open in the planner</button>
       <small>
         This comes from the player's screenshot, which doesn't show skill levels

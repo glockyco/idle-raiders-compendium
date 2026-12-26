@@ -1,0 +1,46 @@
+.partySide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.partySide h3 {
+  margin-top: 0;
+}
+.partyComparison {
+  flex: 1 1 20rem;
+  max-width: 40rem;
+}
+.partyComparison [data-better] {
+  color: #7dff7d;
+  font-weight: var(--weight-heading);
+}
+.onlySkills {
+  margin-top: 0.75rem;
+}
+.onlySkills > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 0.35rem;
+}
+.onlySkills .gameSlot {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.onlySkills .icon {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 9%;
+}
+@media (max-width: 760px) {
+  .partySide > .gameWindow,
+  .partyComparison {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
