@@ -1,0 +1,85 @@
+.healInputs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 12rem) minmax(0, 12rem);
+  gap: 1.25rem;
+  align-items: end;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+.healInputs > .icon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0;
+  object-fit: contain;
+}
+.healInputs input {
+  width: 100%;
+}
+.healSkills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.healSkills li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: #1d1512;
+  border: 2px solid #3a2516;
+}
+.healSkills a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: var(--weight-heading);
+}
+.healSkills a .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+}
+.healSkills small {
+  display: block;
+  color: #cdb9a4;
+  font-weight: var(--weight-regular);
+}
+.healSkills dl {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.75rem;
+  align-items: end;
+  margin: 0;
+}
+.healSkills dt {
+  color: #cdb9a4;
+  font-size: var(--type-label);
+}
+.healSkills dd {
+  margin: 0;
+}
+.healSkills strong {
+  color: #9be28b;
+  font-size: var(--type-section);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .healInputs {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .healInputs > .icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .healSkills {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+}
