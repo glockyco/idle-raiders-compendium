@@ -58,6 +58,7 @@ const source = String.raw`({
   enemyGuide:id=>ppn({monster:k=>Jt[k],baseType:Ga,skillIcon:()=>null,skillBook:k=>Jn().find(i=>i.abilitySkill?.skill===k&&i.textureName)?.textureName},id),
   cooldown:LUe,
   startCooldown:vb,
+  achievements:hN,
 })`;
 
 function references() {

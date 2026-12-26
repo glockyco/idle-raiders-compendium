@@ -119,3 +119,32 @@ test("Gear can't push damage below 1", () => {
   const { party } = fromSave(s);
   assert.equal(stats(party, party.roster[0]).DAMAGE, 1);
 });
+test("Achievements and their counters survive a private backup", () => {
+  const s: any = save();
+  s.s_subsystems.meta.achievements = {
+    unlocked: ["ACH_GOLD_OWNED_100000", "ACH_gone wrong"],
+    taxGold: 5.5,
+  };
+  s.s_subsystems.maxFarmUnlocked ??= 1;
+  s.s_subsystems.meta.statSystem = JSON.stringify({ maxGold: 250000 });
+  const plan = parseSave(exported(s));
+  const saved = plan.stock.progress!.achievements!;
+  assert.deepEqual(saved.unlocked, ["GOLD_OWNED_100000"]);
+  assert.equal(saved.values.GOLD_OWNED, 250000);
+  const text = backup({
+    ...plan,
+    id: "1",
+    name: "Save 1",
+    snapshot: true,
+    version: data.version,
+    savedAt: 1,
+  });
+  assert.deepEqual(
+    (restore(text) as any).stock.progress.achievements.unlocked,
+    saved.unlocked,
+  );
+  assert.equal(
+    (restore(text) as any).stock.progress.achievements.values.GOLD_OWNED,
+    250000,
+  );
+});

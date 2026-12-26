@@ -154,6 +154,21 @@ export const topics = [
   },
   {
     group: "Progression",
+    id: "Achievements",
+    title: "Achievements",
+    icon: "ach-gold-2",
+    summary: "How to get them and how many players have each one.",
+    aliases: [
+      "achievement",
+      "achievement guide",
+      "steam achievements",
+      "hidden achievements",
+      "secret achievements",
+      "rarest achievement",
+    ],
+  },
+  {
+    group: "Progression",
     id: "BossEnrage",
     title: "Boss Enrage",
     icon: enrageIcon,

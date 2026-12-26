@@ -2,6 +2,8 @@
 // they would type. Each lists the pages that answer it. An empty list marks a
 // question the site doesn't answer yet.
 export const playerQuestions: Record<string, string[]> = {
+  "hidden achievements": ["/mechanics/Achievements/"],
+  "How do I get Heavy Purse?": ["/mechanics/Achievements/"],
   "Why does my gear give no stats?": ["/mechanics/Cosmetics/"],
   "Is my mercenary stuck at Expertise 6?": ["/mechanics/Expertise/"],
   "How does Legacy differ from New Adventures?": ["/mechanics/Modes/"],

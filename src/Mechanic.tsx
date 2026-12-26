@@ -1,3 +1,4 @@
+import { AchievementGuide } from "./AchievementGuide";
 import { IdleGuide } from "./IdleGuide";
 import { ResetGuide } from "./ResetGuide";
 import { ExpertiseLevels, RaiderLevels } from "./LevelGuide";
@@ -361,6 +362,7 @@ export function Mechanic({ id }: { id: string }) {
   if (id === "Meters") return <MeterGuide />;
   if (id === "Cosmetics") return <Cosmetics />;
   if (id === "MovingSaves") return <MovingSaves />;
+  if (id === "Achievements") return <AchievementGuide />;
   if (id === "Start") return <BeginnerGuide />;
   if (id === "Healing") return <HealingGuide />;
   if (id === "BossEnrage") return <EnrageGuide />;

@@ -4,7 +4,7 @@ import verified from "./verified.json" with { type: "json" };
 import { data, raids } from "./rules.ts";
 if (verified.build !== data.build) throw Error("Progression version mismatch");
 export const { extra, summon, config, cooldown } = verified;
-export const { pelts, adventurePlans } = verified;
+export const { pelts, adventurePlans, achievements } = verified;
 export const adventureSources = new Set([
   ...adventurePlans.map((b) => b.id),
   ...pelts.filter((b) => b.events.length).map((b) => b.item),

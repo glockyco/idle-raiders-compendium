@@ -1,0 +1,178 @@
+.achWindow {
+  width: auto;
+}
+.achWindow h2 {
+  margin: 1.1rem 0 0.4rem;
+  color: #d0a858;
+  font-size: var(--type-body);
+}
+.achWindow h2 small {
+  display: inline;
+  margin-left: 0.6rem;
+  color: #cbb9a4;
+  font-weight: var(--weight-regular);
+}
+.achWindow .icon {
+  margin: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.achCount {
+  margin: 0;
+  color: #e8e088;
+}
+.achCount strong {
+  font-size: var(--type-title);
+}
+.achNext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.achNext li,
+.achPick {
+  display: grid;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0;
+  background: #1d1512;
+}
+.achNext li {
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding: 0.6rem 0.75rem;
+  border: 2px solid #3a2516;
+}
+.achNext .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.achNext strong,
+.achNext div > span,
+.achPick strong,
+.achPick div > span {
+  display: block;
+}
+.achNext div > span,
+.achPick div > span,
+.achNext small,
+.achShare small {
+  color: #cbb9a4;
+}
+.achNext small {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+.achNext div > .achBar {
+  position: relative;
+  height: 1.25rem;
+  margin-top: 0.35rem;
+  background: #0d0a07;
+  border: 1px solid #5a3a28;
+}
+.achBar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #7a4f1a;
+}
+.achBar b {
+  position: relative;
+  display: block;
+  color: #fff;
+  font-size: var(--type-caption);
+  line-height: 1.15rem;
+  text-align: center;
+}
+/* Stays in view, because the icons go on for a while on a phone. */
+.achPick {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 2;
+  grid-template-columns: 3.5rem 1fr auto;
+  min-height: 6rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #d0a858;
+}
+.achPick .icon {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.achPick button {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-weight: var(--weight-action);
+}
+.achShare {
+  text-align: right;
+}
+.achShare > * {
+  display: block;
+}
+.achShare b {
+  color: #e8e088;
+  font-size: var(--type-section);
+}
+.achGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.1rem, 1fr));
+  gap: 4px;
+}
+.achGrid button {
+  display: grid;
+  place-items: center;
+  height: 3.25rem;
+  min-height: 0;
+  padding: 0;
+  background: #583020;
+  border: 2px solid #3a2516;
+  border-radius: 0;
+}
+.achGrid .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.achGrid button[data-missing] {
+  background: #1d1512;
+}
+.achGrid button[data-missing] .icon {
+  filter: grayscale(1) brightness(0.6);
+}
+.achGrid button[aria-pressed="true"] {
+  border-color: #e8e088;
+}
+@media (max-width: 760px) {
+  .achNext {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .achPick {
+    grid-template-columns: 3rem 1fr;
+  }
+  .achPick .icon {
+    width: 3rem;
+    height: 3rem;
+  }
+  .achShare {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    align-items: baseline;
+    grid-column: 2;
+    text-align: left;
+  }
+  .achGrid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .achGrid button {
+    height: 2.75rem;
+  }
+  .achGrid .icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}

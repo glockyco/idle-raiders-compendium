@@ -68,7 +68,11 @@ const sections = [
       "Guild",
       mechanic("Wisdom", "Ancient Wisdom"),
     ],
-    details: [mechanic("Reset", "Soft reset"), "Mechanics"],
+    details: [
+      mechanic("Achievements", "Achievements"),
+      mechanic("Reset", "Soft reset"),
+      "Mechanics",
+    ],
   },
 ];
 const navigation = sections.map(({ label, theme, art, primary, details }) => ({

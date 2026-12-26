@@ -140,6 +140,7 @@ for (const job of [
   "copy-limits",
   "bag-facts",
   "extraction",
+  "achievements",
 ]) {
   if (job === "bag-facts" && !failures.length) writeLayout(site);
   run(

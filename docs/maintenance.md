@@ -34,6 +34,8 @@ Tips and parties from players name their posts with `Cite`, and [sources.ts](../
 
    Run `node scripts/compare-release.mjs previous-checkout candidate-checkout` locally. The candidate may also be the staged compendium directory. The report lists additions (+), removals (-) and changed fields (~). Check changed drops, enemy abilities and names against the affected pages and search terms. For format and save changes replay the synthetic imports and shared builds. If the report says source is missing, compare the reader bindings and save parser in Git. Review game code separately even when the data matches. The report cannot detect a change in behavior from identical tables.
 
+   Run `node scripts/achievement-share.mjs` to update how many Steam players have each achievement.
+
    Then read the posts in [sources.ts](../src/sources.ts) again. Change or remove advice for fights and skills that work differently now, and set `sourcesReadFor` to the new version. A [test](../tests/sources.test.ts) fails until you do.
 
 5. Keep game archives, generated catalogs, artwork, debug logs and player saves out of Git. Run the source check against the staged files before committing.
@@ -65,6 +67,7 @@ The command keeps the published release in `.local/live`, because the next deplo
 ## What the checks cover
 
 - [The planner check](../reader/engine/planner.mjs) loads parties of different strength in the game, swaps their gear at random and compares every stat, the mercenaries and the refused items with the planner. It also runs against a test build.
+- [The achievement check](../reader/engine/checks/achievements.mjs) counts up in the game and compares every counter with the importer. Run it with `STEAM_ARCHIVE=<archive>` when the achievements or the save fields change.
 - [Game checks](../reader/engine/checks/interactions.js) cover Fireball critical hits, rehire costs, reserve limits and WAIR prices. [Reference checks](../reader/engine/checks/reference.js) cover raid timers, adventure talents, mastery bonuses, Artifact rolls and gear split between a raider and God's Finger. Keep them in sync with the browser journeys.
 - [Browser journeys](../reader/journeys.mjs) cover building upgrades, farm levels, mercenaries and skills. [Synthetic saves](../reader/saved-journey.mjs) exercise imports, keeping a draft, replacing inventory, goals and a soft reset. Repeat them when search, saved progress or item data changes.
 - Run the [accessibility scan](../reader/accessibility.mjs) and the [loading and recovery checks](../reader/readiness.mjs) when changing navigation, controls or release packaging.

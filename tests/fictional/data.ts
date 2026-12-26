@@ -276,6 +276,30 @@ const verified: Data<typeof import("../../src/verified.json")> = {
   },
   cooldown: 60,
   milestones: { Tinker: [], Necromancer: [], Bandit: [] },
+  achievements: [
+    {
+      id: "GOLD_OWNED_100000",
+      title: "Jar of Buttons",
+      text: "Own 100,000 buttons.",
+      icon: "ach-jar",
+      stat: "GOLD_OWNED",
+      max: 100000,
+    },
+    {
+      id: "GOLD_OWNED_1000000",
+      title: "Cellar of Buttons",
+      text: "Own 1,000,000 buttons.",
+      icon: "ach-jar",
+      stat: "GOLD_OWNED",
+      max: 1000000,
+    },
+    {
+      id: "TOWN_NAMED",
+      title: "Signpost",
+      text: "Name the village.",
+      icon: "ach-sign",
+    },
+  ],
 };
 const index: Data<typeof import("../../src/build-index.json")> = {
   versions: ["9.9.8-steam", version],

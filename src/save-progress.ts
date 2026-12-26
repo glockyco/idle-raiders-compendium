@@ -1,3 +1,8 @@
+import {
+  readAchievements,
+  restoreAchievements,
+  type Saved as Achievements,
+} from "./achievementSave.ts";
 import { mineLevels, workerLimit, type Mine } from "./mine.ts";
 import { guildRanks, type GuildRanks } from "./guild.ts";
 import { readHiring, restoreHiring, type Hiring } from "./hiring.ts";
@@ -15,6 +20,7 @@ type QuestState = (typeof questStates)[number];
 type QuestLog = Partial<Record<string, QuestState>>;
 export type Progress = {
   raiderLevel?: number;
+  achievements?: Achievements;
   guild?: GuildRanks;
   mine?: Mine;
   hiring?: Hiring;
@@ -237,6 +243,7 @@ export function readProgress(d: any, level?: number): Progress | undefined {
   if (!recipes.includes("EnchantmentLuck")) recipes.push("EnchantmentLuck");
   return {
     raiderLevel: savedLevel(level),
+    achievements: readAchievements(d, level, stats),
     guild: d.meta.mercAdventures
       ? guildRanks(savedRanks(d.meta.mercAdventures.upgrades?.levels ?? {}))
       : undefined,
@@ -274,6 +281,7 @@ export function restoreProgress(p: Progress): Progress {
   check(!!p, "Invalid progress");
   return {
     raiderLevel: savedLevel(p.raiderLevel),
+    achievements: restoreAchievements(p.achievements),
     guild: p.guild === undefined ? undefined : guildRanks(p.guild),
     mine: p.mine === undefined ? undefined : savedMine(p.mine, p.mine.workers),
     hiring: restoreHiring(p.hiring),

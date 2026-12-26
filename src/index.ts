@@ -1,3 +1,4 @@
+import verified from "./verified.json" with { type: "json" };
 import { topics } from "./topics.ts";
 import { upgradeEffects } from "./raiderUpgrades.ts";
 import { createSearch } from "./search.ts";
@@ -258,7 +259,16 @@ for (const t of topics)
     t.id,
     t.title,
     t.icon,
-    [t.summary, t.group, t.keywords ?? "", ...t.aliases].join(" "),
+    [
+      t.summary,
+      t.group,
+      t.keywords ?? "",
+      ...t.aliases,
+      // Hidden ones stay a surprise.
+      ...(t.id === "Achievements"
+        ? verified.achievements.filter((a) => !a.hidden).map((a) => a.title)
+        : []),
+    ].join(" "),
   );
 export function title(path: string) {
   if (path === "/goals/") return "My goals";

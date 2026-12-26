@@ -33,5 +33,16 @@ declare const data: {
     string,
     { level: number; title: string; text: string; kind: string }[]
   >;
+  achievements: {
+    id: string;
+    title: string;
+    text: string;
+    icon: string;
+    raid?: string;
+    stat?: string;
+    max?: number;
+    hidden?: boolean;
+    merc?: string;
+  }[];
 };
 export default data;
