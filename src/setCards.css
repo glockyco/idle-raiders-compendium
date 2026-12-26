@@ -1,16 +1,16 @@
 .setCards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-  gap: 0.75rem;
+  gap: var(--row-gap);
 }
 .setCard {
-  padding: 0.9rem 1rem;
+  padding: var(--block-gap) var(--block-gap);
   background: #151513;
   border: 2px solid #6b4430;
 }
 .setCard header {
   display: flex;
-  gap: 1rem;
+  gap: var(--block-gap);
   align-items: baseline;
   justify-content: space-between;
 }
@@ -25,8 +25,8 @@
 .setPieces {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin: 0.6rem 0 0.75rem;
+  gap: var(--field-gap);
+  margin: var(--icon-gap) 0 var(--row-gap);
 }
 .setPieces a {
   display: block;
@@ -52,13 +52,13 @@
 }
 .setCard dl {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--field-gap);
   margin: 0;
 }
 .setCard dl > div {
   display: grid;
   grid-template-columns: 1.6rem minmax(0, 1fr);
-  gap: 0.6rem;
+  gap: var(--icon-gap);
 }
 .setCard dt {
   height: 1.6rem;
@@ -75,7 +75,7 @@
 .setCard dd > div {
   display: grid;
   grid-template-columns: 1.5rem minmax(0, 1fr);
-  gap: 0.5rem;
+  gap: var(--icon-gap);
   align-items: center;
   min-height: 1.75rem;
 }
@@ -87,7 +87,7 @@
 }
 .setCard dd .entityLink {
   display: inline-flex;
-  gap: 0.35rem;
+  gap: var(--field-gap);
   align-items: center;
   vertical-align: middle;
 }
@@ -98,7 +98,7 @@
 }
 .setPieces small {
   align-self: center;
-  margin-left: 0.5rem;
+  margin-left: var(--icon-gap);
   color: #e8e088;
 }
 .setCard [data-on] dt {
@@ -118,8 +118,8 @@
 .summonFacts > div {
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 0.4rem 0.75rem;
+  gap: var(--block-gap);
+  padding: var(--icon-gap) var(--row-gap);
 }
 .summonFacts > div + div {
   border-top: 1px solid #3a2516;

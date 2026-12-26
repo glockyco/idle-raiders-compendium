@@ -18,10 +18,10 @@
 .statGuide .entry:has(small) {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 4px;
+  gap: var(--field-gap);
 }
 .statGuide .entry small {
-  margin-left: 38px;
+  margin-left: var(--icon-indent);
 }
 .statGuide section > a {
   display: inline-block;
@@ -37,11 +37,11 @@
 }
 .critGroup small {
   display: block;
-  margin: 4px 0 12px;
+  margin: var(--field-gap) 0 var(--row-gap);
 }
 .critGroup div {
   display: flex;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: var(--field-gap) var(--row-gap);
   flex-wrap: wrap;
 }

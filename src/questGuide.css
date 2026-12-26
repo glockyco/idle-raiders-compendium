@@ -39,7 +39,7 @@
 }
 .questGuide aside small {
   display: block;
-  margin: 4px 0 0 calc(28px + var(--icon-gap));
+  margin: var(--field-gap) 0 0 var(--icon-indent);
   color: var(--mute);
 }
 .questGuide ol {

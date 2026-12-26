@@ -10,8 +10,8 @@
   background: #22223b;
   color: #deddf4;
   box-shadow: 0 6px 22px #0007;
-  border-radius: 7px;
-  padding: 12px 15px;
+  border-radius: var(--control-radius);
+  padding: var(--row-gap) var(--block-gap);
   font-size: var(--type-label);
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -20,14 +20,14 @@
   display: block;
   color: white;
   font-size: var(--type-compact);
-  margin-bottom: 4px;
+  margin-bottom: var(--field-gap);
 }
 
 .tip-head,
 .tip-pieces {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--icon-gap);
 }
 .tip-head img,
 .tip-pieces img {
@@ -63,23 +63,23 @@
 }
 #previewTip.gearTip {
   width: 354px;
-  padding-top: 13px;
+  padding-top: var(--row-gap);
 }
 .tip-frame {
   border-image: url(/art/brownLine.png) 5 7 7 5 fill / 5px 7px 7px 5px stretch;
   image-rendering: pixelated;
-  padding: 10px 12px;
+  padding: var(--icon-gap) var(--row-gap);
   position: relative;
 }
 :is(.gearTip, .bookTip) .tip-frame {
-  padding: 26px 14px 14px;
+  padding: var(--section-gap) var(--block-gap) var(--block-gap);
 }
 :is(.gearTip, .bookTip) .tip-title {
-  margin: -38px auto 6px;
+  margin: calc(-1 * (var(--section-gap) + var(--row-gap))) auto var(--icon-gap);
   text-align: center;
   max-width: 100%;
   width: fit-content;
-  padding: 7px 18px 5px;
+  padding: var(--icon-gap) var(--block-gap) var(--field-gap);
   border-image: url(/art/brownRect.png) 15 15 16 16 fill / 6px stretch;
   font-size: var(--type-body);
   line-height: 1.25;
@@ -87,8 +87,8 @@
 }
 
 .gearTip .tip-head {
-  gap: 9px;
-  margin-bottom: 5px;
+  gap: var(--icon-gap);
+  margin-bottom: var(--field-gap);
 }
 .gameCard .tip-head img {
   background: var(--plate, transparent);
@@ -102,23 +102,23 @@
     0 0 6px var(--plate);
 }
 .tip-sheet {
-  margin-top: 7px;
+  margin-top: var(--icon-gap);
   background: #0a0705;
   border: 1px solid #3a2516;
 }
 .tip-bar {
   background: #583020;
-  padding: 1px 6px;
+  padding: 1px var(--icon-gap);
   display: flex;
   justify-content: space-between;
 }
 .tip-stat {
   display: flex;
-  gap: 12px;
+  gap: var(--row-gap);
   justify-content: space-between;
 }
 .gearTip .tip-stat {
-  padding: 4px 5px;
+  padding: var(--field-gap) var(--field-gap);
 }
 .gearTip .tip-value {
   color: #0f0;
@@ -146,8 +146,8 @@
   background: #19c800;
 }
 .tip-pieces {
-  gap: 4px;
-  padding: 4px;
+  gap: var(--field-gap);
+  padding: var(--field-gap);
   color: #beb9b6;
 }
 .tip-pieces img {
@@ -163,29 +163,29 @@
 .tip-bonus {
   font-size: var(--type-label);
   line-height: 1.35;
-  margin: 3px 6px;
+  margin: var(--field-gap) var(--icon-gap);
 }
 .tip-bonus:not(.active) {
   color: #aaa !important;
 }
 .bookTip .tip-head {
   align-items: center;
-  gap: 12px;
+  gap: var(--row-gap);
 }
 .bookTip .tip-title,
 .plainTip .tip-title {
   font-size: var(--type-body);
   font-weight: var(--weight-action);
   line-height: 1.3;
-  margin-bottom: 4px;
+  margin-bottom: var(--field-gap);
 }
 .bookTip .tip-info,
 .plainTip .tip-line {
   margin-bottom: 2px;
 }
 .tip-desc {
-  margin: 8px 0;
-  padding: 6px 0;
+  margin: var(--icon-gap) 0;
+  padding: var(--icon-gap) 0;
   border-block: 2px solid;
   border-image: linear-gradient(
       90deg,
@@ -197,24 +197,24 @@
     1;
 }
 .tip-foot {
-  margin-top: 6px;
+  margin-top: var(--icon-gap);
 }
 .plainTip .tip-frame {
-  padding: 6px;
+  padding: var(--icon-gap);
 }
 .tip-divider {
   border-top: 2px solid;
-  padding-top: 5px;
-  margin-top: 5px;
+  padding-top: var(--field-gap);
+  margin-top: var(--field-gap);
 }
 .tip-box {
   display: flex;
-  gap: 5px;
+  gap: var(--field-gap);
   align-items: center;
   background: #73deff26;
   border: 1px solid;
-  padding: 3px 6px;
-  margin-top: 4px;
+  padding: var(--field-gap) var(--icon-gap);
+  margin-top: var(--field-gap);
 }
 .tip-box img {
   width: 20px;
@@ -226,34 +226,34 @@
 .tip-context {
   font-weight: var(--weight-medium);
   border-top: 1px solid #684020;
-  padding-top: 4px;
-  margin-top: 6px;
+  padding-top: var(--field-gap);
+  margin-top: var(--icon-gap);
   color: #a8dcff;
 }
 
 .gameCard .tip-frame {
-  padding-inline: 16px;
-  padding-bottom: 15px;
+  padding-inline: var(--block-gap);
+  padding-bottom: var(--block-gap);
 }
 .tip-frame .tip-title {
   font-weight: var(--weight-action);
 }
 .gearTip .tip-head {
-  margin-bottom: 8px;
-  gap: 12px;
+  margin-bottom: var(--icon-gap);
+  gap: var(--row-gap);
 }
 :is(.gearTip, .bookTip) .tip-title {
   font-size: var(--type-body);
-  margin-bottom: 11px;
+  margin-bottom: var(--row-gap);
 }
 .tip-sheet .tip-bar {
-  padding: 4px 8px;
+  padding: var(--field-gap) var(--icon-gap);
   font-size: var(--type-caption);
   font-weight: var(--weight-action);
 }
 .tip-bonus {
   line-height: 1.45;
-  margin: 6px 8px;
+  margin: var(--icon-gap) var(--icon-gap);
 }
 .tip-stat {
   padding-block: 2px;
@@ -262,12 +262,12 @@
   font-weight: var(--weight-action);
 }
 .tip-meter {
-  margin-left: 8px;
+  margin-left: var(--icon-gap);
   white-space: nowrap;
 }
 .tip-pieces {
   flex-wrap: wrap;
-  padding: 6px 8px;
+  padding: var(--icon-gap) var(--icon-gap);
   font-size: var(--type-caption);
   line-height: 1.4;
 }
@@ -278,14 +278,14 @@
   font-size: var(--type-caption);
 }
 .plainTip .tip-frame {
-  padding: 14px 16px;
+  padding: var(--block-gap) var(--block-gap);
 }
 .tip-tray {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: var(--icon-gap);
   align-items: center;
-  margin-top: 8px;
+  margin-top: var(--icon-gap);
 }
 .tip-tray img {
   width: 26px;
@@ -294,8 +294,8 @@
   image-rendering: pixelated;
 }
 .tip-ability {
-  padding-top: 6px;
-  margin-top: 8px;
+  padding-top: var(--icon-gap);
+  margin-top: var(--icon-gap);
   border-top: 1px solid #494767;
 }
 
@@ -308,23 +308,23 @@
   display: none;
 }
 .compactGear .tip-frame {
-  padding-inline: 12px;
-  padding-bottom: 10px;
+  padding-inline: var(--row-gap);
+  padding-bottom: var(--icon-gap);
 }
 .compactGear .tip-title {
-  padding-inline: 10px;
-  margin-bottom: 6px;
+  padding-inline: var(--row-gap);
+  margin-bottom: var(--icon-gap);
 }
 .compactGear .tip-stat {
   padding-block: 2px;
-  gap: 5px;
+  gap: var(--field-gap);
 }
 .compactGear .tip-bar {
   flex-wrap: wrap;
 }
 
 .bookTip {
-  padding-top: 13px;
+  padding-top: var(--row-gap);
 }
 .bookTip .tip-title {
   color: #ffd26e;
@@ -344,10 +344,10 @@
   color: #ddd5cb;
 }
 .bookTip .tip-head {
-  margin-bottom: 10px;
+  margin-bottom: var(--row-gap);
 }
 .bookTip .tip-stat {
-  padding-block: 3px;
+  padding-block: var(--field-gap);
 }
 /* A book may have several paragraphs in a single description. */
 .bookTip .tip-desc:has(+ .tip-desc) {
@@ -360,7 +360,7 @@
   padding-top: 0;
 }
 .productPage > .gearTip {
-  padding-top: 13px;
+  padding-top: var(--row-gap);
 }
 .tip-pieces > :is(a, span) {
   display: flex;

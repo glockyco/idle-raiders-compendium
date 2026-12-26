@@ -1,9 +1,9 @@
 .partyOverview {
-  margin-top: 1rem;
+  margin-top: var(--block-gap);
   container-type: inline-size;
 }
 .partyOverview .between {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--icon-gap);
 }
 .partyOverview h2 {
   margin: 0;
@@ -15,9 +15,9 @@
       6rem,
       0.8fr
     );
-  gap: 0.5rem;
+  gap: var(--icon-gap);
   align-items: center;
-  padding: 0.45rem 0.7rem;
+  padding: var(--icon-gap) var(--row-gap);
   border-bottom: 1px solid var(--edge);
 }
 .squadHead {
@@ -41,8 +41,8 @@
   border-color: transparent;
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.2rem;
+  gap: var(--icon-gap);
+  padding: var(--field-gap);
   justify-content: start;
   width: fit-content;
   white-space: nowrap;
@@ -53,7 +53,7 @@
 }
 .squadSlots {
   display: flex;
-  gap: 0.32rem;
+  gap: var(--field-gap);
 }
 .squadSlots button {
   width: 2.5rem;
@@ -64,7 +64,7 @@
   place-items: center;
   background: var(--panel);
   border: 1px solid var(--edge);
-  border-radius: 5px;
+  border-radius: var(--control-radius);
 }
 .squadSlots img.icon {
   width: 1.75rem;
@@ -83,7 +83,7 @@
 }
 .partyOverview .muted {
   font-size: var(--type-label);
-  margin-top: 0.75rem;
+  margin-top: var(--row-gap);
 }
 @container (max-width: 49rem) {
   .squadHead {
@@ -91,8 +91,8 @@
   }
   .squadRow {
     grid-template-columns: 1fr auto auto;
-    gap: 0.4rem 0.8rem;
-    padding: 0.65rem 0;
+    gap: var(--icon-gap) var(--row-gap);
+    padding: var(--row-gap) 0;
   }
   .squadStat small {
     display: inline;
@@ -109,7 +109,7 @@
     font-size: var(--type-caption);
     color: var(--mute);
     align-self: center;
-    margin-right: 0.3rem;
+    margin-right: var(--field-gap);
   }
   .squadSlots:nth-child(3):before {
     content: "Skills";
@@ -118,7 +118,7 @@
 @container (max-width: 31rem) {
   .squadRow {
     grid-template-columns: 1fr 1fr;
-    gap: 0.35rem;
+    gap: var(--field-gap);
   }
   .squadRow .squadActor {
     grid-column: 1/3;
@@ -127,7 +127,7 @@
   .squadSlots {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.2rem;
+    gap: var(--field-gap);
   }
   .squadSlots:nth-child(3) {
     grid-column: 2;
@@ -166,8 +166,8 @@
 }
 
 .missingSkills {
-  margin-bottom: 16px;
-  padding: 10px 12px;
+  margin-bottom: var(--block-gap);
+  padding: var(--icon-gap) var(--row-gap);
   background: var(--panel);
   border-left: 3px solid var(--focus);
 }
@@ -177,7 +177,7 @@
 }
 .missingSkills .entry {
   flex-wrap: wrap;
-  margin-top: 8px;
+  margin-top: var(--icon-gap);
 }
 .missingSkills .entry > div {
   flex: 1 1 16rem;
@@ -185,14 +185,14 @@
 .mercBookField {
   display: grid;
   min-width: 0;
-  gap: 6px;
+  gap: var(--icon-gap);
 }
 .mercBookField small {
   color: #ffda89;
 }
 .rosterEdit > .row:first-child {
   align-items: end;
-  margin-bottom: 8px;
+  margin-bottom: var(--icon-gap);
 }
 .rosterEdit > small {
   display: block;
@@ -210,7 +210,7 @@
   gap: var(--icon-gap);
   align-items: center;
   text-align: left;
-  padding: var(--field-gap) var(--icon-gap);
+  padding: var(--icon-gap) var(--icon-gap);
   font-size: var(--type-compact);
 }
 .recruits > div {
@@ -229,7 +229,7 @@
 }
 .loadoutRules,
 .setGranted {
-  margin-bottom: 12px;
+  margin-bottom: var(--row-gap);
   font-size: var(--type-label);
 }
 .loadoutRules p {
@@ -237,14 +237,14 @@
 }
 .setGranted {
   display: grid;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--icon-gap);
+  padding: var(--row-gap);
   background: var(--base);
-  border-radius: 6px;
+  border-radius: var(--control-radius);
 }
 .setGranted small {
   display: block;
-  margin-left: 38px;
+  margin-left: var(--icon-indent);
 }
 
 /* The Overview looks like the game's Equipment and Skills window. */
@@ -287,7 +287,7 @@
   box-shadow: inset 0 0 0 2px #e8e088;
 }
 .partySets {
-  margin: 1rem 0 0;
+  margin: var(--block-gap) 0 0;
   padding: 0;
   background: #0d0a07;
   border: 2px solid #3a2516;
@@ -295,7 +295,7 @@
 }
 .partySets h3 {
   margin: 0;
-  padding: 0.3rem 0.6rem;
+  padding: var(--field-gap) var(--icon-gap);
   background: #583020;
   border-bottom: 1px solid #d0a858;
   color: #e8e088;
@@ -305,18 +305,18 @@
 .partySets p,
 .partySets ul {
   margin: 0;
-  padding: 0.6rem;
+  padding: var(--icon-gap);
 }
 .partySets ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
+  gap: var(--icon-gap) var(--section-gap);
   list-style: none;
 }
 .partySets li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--icon-gap);
   margin: 0;
 }
 .partySets li a {
@@ -345,7 +345,7 @@
 @container (min-width: 49.01rem) {
   .kitWindow :is(.squadHead, .squadRow) {
     grid-template-columns: 1fr auto auto minmax(5rem, 0.6fr) minmax(5rem, 0.6fr);
-    column-gap: 1.5rem;
+    column-gap: var(--section-gap);
   }
   .kitWindow .squadHead span:nth-child(2),
   .kitWindow .squadHead span:nth-child(3) {
@@ -354,12 +354,12 @@
 }
 .fightCheck {
   display: grid;
-  gap: 0.75rem;
-  padding: 0.6rem;
+  gap: var(--row-gap);
+  padding: var(--icon-gap);
 }
 .fightCheck label {
   display: grid;
-  gap: 0.3rem;
+  gap: var(--field-gap);
   max-width: 26rem;
 }
 .fightCheck > * {
@@ -389,14 +389,14 @@
 }
 .idleSkills {
   max-width: 40rem;
-  padding: 0.6rem 0.75rem;
+  padding: var(--icon-gap) var(--row-gap);
   background: #2a1510;
   border-left: 4px solid #e2624a;
 }
 .partySets .idleSkills ul {
   display: grid;
-  gap: 0.75rem;
-  margin: 0.5rem 0 0;
+  gap: var(--row-gap);
+  margin: var(--icon-gap) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -409,5 +409,5 @@
 }
 .partySets .idleSkills li > :not(.entityLink) {
   display: block;
-  margin-top: 0.15rem;
+  margin-top: 2px;
 }

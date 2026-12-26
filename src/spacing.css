@@ -1,18 +1,26 @@
-/* Each space belongs to one container. A field owns the label-to-control
-   gap, a row owns sibling gaps and a panel owns its perimeter. */
+/* Every space on the site is one of these steps, and each has one job. A test
+   rejects other values. Each space belongs to one container: a row owns the
+   gaps between its parts, and a box owns its padding. */
 :root {
-  --field-gap: 6px;
-  --icon-gap: 8px;
-  --row-gap: 12px;
-  --block-gap: 16px;
-  --section-gap: 24px;
+  --field-gap: 4px; /* a label and its field, or two lines about one thing */
+  --icon-gap: 8px; /* an icon and its text */
+  --row-gap: 12px; /* rows */
+  --block-gap: 16px; /* boxes, and the padding of a box */
+  --section-gap: 24px; /* sections of a page */
+  --topic-gap: 40px; /* a new topic */
+  /* Lines up with the text after an icon. */
+  --icon-indent: calc(28px + var(--icon-gap));
+  --panel-inset: var(--block-gap);
+  --map-inset: var(--row-gap);
   --panel-radius: 8px;
-  --panel-inset: 20px;
-  --map-inset: 12px;
+  --control-radius: 6px;
+  --control: max(40px, 2.5rem);
+  --control-small: 36px;
 }
 @media (max-width: 700px) {
   :root {
-    --panel-inset: 14px;
-    --map-inset: 8px;
+    --panel-inset: var(--row-gap);
+    --map-inset: var(--icon-gap);
+    --control: 44px;
   }
 }

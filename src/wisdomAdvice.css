@@ -1,14 +1,14 @@
 .planTiers {
   display: grid;
   grid-template-columns: repeat(15, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--field-gap);
 }
 .wideWindow .planTiers button {
   display: grid;
   justify-items: center;
   gap: 2px;
   min-width: 0;
-  padding: 6px 0 4px;
+  padding: var(--icon-gap) 0 var(--field-gap);
   background: #1d1512;
   border: 2px solid #3a2516;
   border-radius: 0;
@@ -33,9 +33,9 @@
 .planGoal {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 2.5rem;
+  gap: var(--topic-gap);
   align-items: start;
-  margin-block: 1.25rem;
+  margin-block: var(--section-gap);
 }
 .planGoal small {
   display: block;
@@ -52,14 +52,14 @@
   text-align: right;
 }
 .planGoal p {
-  margin: 0.15rem 0 0;
+  margin: 2px 0 0;
   color: #d9cbb9;
 }
 .planUpgrades {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   grid-auto-rows: 1fr;
-  gap: 6px;
+  gap: var(--icon-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -71,9 +71,9 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   justify-items: center;
-  gap: 0.4rem;
+  gap: var(--icon-gap);
   height: 100%;
-  padding: 0.75rem 0.4rem 0.6rem;
+  padding: var(--row-gap) var(--icon-gap) var(--icon-gap);
   background: #1d1512;
   border: 2px solid #3a2516;
   color: #fff;
@@ -118,8 +118,8 @@
     grid-template-columns: auto auto;
     justify-content: center;
     align-items: center;
-    gap: 6px;
-    padding-block: 3px;
+    gap: var(--icon-gap);
+    padding-block: var(--field-gap);
   }
   .planTiers .icon {
     width: 1.75rem;
@@ -127,7 +127,7 @@
   }
   .planGoal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: var(--row-gap);
   }
   .planGoal > :first-child {
     grid-column: 1/-1;
@@ -143,7 +143,7 @@
     grid-template-rows: 1fr auto;
     justify-items: start;
     align-items: center;
-    gap: 0 0.6rem;
+    gap: 0 var(--icon-gap);
     text-align: left;
   }
   .planUpgrades .icon {

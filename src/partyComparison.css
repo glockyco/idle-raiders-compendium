@@ -1,9 +1,9 @@
 .partySide {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
+  gap: var(--block-gap) var(--section-gap);
   align-items: flex-start;
-  margin-bottom: 1rem;
+  margin-bottom: var(--block-gap);
 }
 .partySide h3 {
   margin-top: 0;
@@ -17,13 +17,13 @@
   font-weight: var(--weight-heading);
 }
 .onlySkills {
-  margin-top: 0.75rem;
+  margin-top: var(--row-gap);
 }
 .onlySkills > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 0.35rem;
+  gap: var(--field-gap);
+  margin-top: var(--field-gap);
 }
 .onlySkills .gameSlot {
   display: grid;

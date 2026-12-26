@@ -59,22 +59,22 @@ footer,
 .toggle {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--row-gap);
 }
 :where(header) nav {
   min-height: 64px;
-  gap: 10px;
+  gap: var(--icon-gap);
 }
 :where(header) nav > a {
-  padding: 7px 15px;
-  border-radius: 6px;
+  padding: var(--icon-gap) var(--block-gap);
+  border-radius: var(--control-radius);
   color: var(--ink);
   font-weight: var(--weight-action);
   white-space: nowrap;
 }
 :where(header) nav .brand {
   padding-left: 0;
-  margin-right: 10px;
+  margin-right: var(--row-gap);
   font-size: var(--type-subhead);
   font-weight: var(--weight-heading);
   letter-spacing: -0.4px;
@@ -103,7 +103,7 @@ img.icon {
   object-fit: contain;
   image-rendering: pixelated;
   vertical-align: middle;
-  margin-right: 10px;
+  margin-right: var(--icon-gap);
 }
 /* The game's own slot colors. */
 :is([data-rarity="normal"], [data-rarity="common"]) {
@@ -130,12 +130,12 @@ img.icon[data-rarity] {
   margin: 0;
   max-height: none;
   padding: 12%;
-  border-radius: 4px;
+  border-radius: var(--control-radius);
 }
 .artRow img.icon[data-rarity] {
   width: 34px;
   height: 34px;
-  padding: 4px;
+  padding: var(--field-gap);
 }
 /* Bright squares would make sentences harder to read. */
 p img.icon[data-rarity] {
@@ -154,11 +154,11 @@ img.icon:is(
 }
 main {
   min-height: 80vh;
-  padding: 24px 0 52px;
+  padding: var(--section-gap) 0 var(--topic-gap);
 }
 footer {
   border-top: 1px solid var(--edge);
-  padding: 22px 0 36px;
+  padding: var(--section-gap) 0 var(--topic-gap);
   color: var(--mute);
   font-size: var(--type-label);
   flex-wrap: wrap;
@@ -169,7 +169,7 @@ h1 {
 h1 img.icon {
   width: 44px;
   height: 44px;
-  margin-right: 16px;
+  margin-right: var(--block-gap);
 }
 h2 {
   margin: var(--section-gap) 0 var(--row-gap);
@@ -182,7 +182,7 @@ p {
   max-width: 76ch;
 }
 li {
-  margin: 12px 0;
+  margin: var(--row-gap) 0;
 }
 b {
   color: #8e8da9;
@@ -201,7 +201,7 @@ small {
 }
 h1 small {
   display: inline;
-  margin-left: 12px;
+  margin-left: var(--row-gap);
 }
 .directoryHeading {
   display: flex;
@@ -214,7 +214,7 @@ h1 small {
   white-space: nowrap;
 }
 .crumb {
-  gap: 12px;
+  gap: var(--row-gap);
   flex-wrap: wrap;
 }
 .crumb nav {
@@ -232,7 +232,7 @@ h1 small {
   justify-content: space-between;
 }
 .entry {
-  padding: 11px 0;
+  padding: var(--row-gap) 0;
   border-bottom: 1px solid var(--edge);
 }
 .entry:last-child {
@@ -248,11 +248,11 @@ textarea,
   color: inherit;
   max-width: 100%;
   border: 1px solid #4d4d70;
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   background: #21223a;
-  padding: 8px 13px;
+  padding: var(--icon-gap) var(--row-gap);
   line-height: 1.4;
-  min-height: 40px;
+  min-height: var(--control);
 }
 button,
 .primary {
@@ -286,7 +286,7 @@ input[type="checkbox"] {
   width: 18px;
   height: 18px;
   vertical-align: middle;
-  margin-right: 8px;
+  margin-right: var(--icon-gap);
 }
 label input:not([type="checkbox"]),
 label select {
@@ -301,7 +301,7 @@ label > select {
 textarea {
   width: 100%;
   display: block;
-  margin: 14px 0;
+  margin: var(--block-gap) 0;
   min-height: 100px;
 }
 .primary {
@@ -316,7 +316,7 @@ a.primary:hover {
   background: #736bf8;
 }
 dialog > button + button {
-  margin-left: 6px;
+  margin-left: var(--icon-gap);
 }
 .row button,
 .tabs button,
@@ -327,12 +327,12 @@ dialog > button + button {
 }
 .tabs {
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--field-gap);
   border-bottom: 1px solid var(--edge);
-  margin-block: 4px var(--block-gap);
+  margin-block: var(--row-gap) var(--block-gap);
 }
 .tabs button {
-  min-height: 44px;
+  min-height: var(--control);
   border-radius: 0;
   border: none;
   background: none;
@@ -373,7 +373,7 @@ dialog > button + button {
 }
 .full {
   width: 100%;
-  margin-top: 16px;
+  margin-top: var(--block-gap);
 }
 .wide {
   width: 100%;
@@ -387,7 +387,7 @@ dialog > button + button {
 .editor {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: var(--block-gap);
   align-items: start;
 }
 .split > *,
@@ -428,7 +428,7 @@ dialog > button + button {
 .mapTools {
   width: 100%;
   display: flex;
-  gap: 6px;
+  gap: var(--icon-gap);
   align-items: center;
   color: var(--accent);
   margin-bottom: var(--map-inset);
@@ -443,43 +443,43 @@ dialog > button + button {
 .mapTools button {
   margin-left: auto;
   flex: none;
-  min-height: 34px;
-  padding: 4px 9px;
+  min-height: var(--control-small);
+  padding: var(--field-gap) var(--icon-gap);
   font-size: var(--type-label);
 }
 .zoom {
   grid-template-columns: 100%;
 }
 .brian {
-  margin-top: 24px;
+  margin-top: var(--section-gap);
 }
 .brian ol {
-  padding-left: 22px;
+  padding-left: var(--section-gap);
 }
 .controls {
   align-items: end;
-  gap: 20px;
+  gap: var(--block-gap);
 }
 .toggle {
   gap: 0;
 }
 .toggle button:first-child {
-  border-radius: 6px 0 0 6px;
+  border-radius: var(--control-radius) 0 0 var(--control-radius);
 }
 .toggle button:last-child {
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 var(--control-radius) var(--control-radius) 0;
 }
 .editor {
   grid-template-columns: 195px minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--block-gap);
 }
 .roster {
   display: grid;
-  gap: 9px;
+  gap: var(--icon-gap);
 }
 .roster button {
   text-align: left;
-  padding: 13px 12px;
+  padding: var(--row-gap) var(--row-gap);
 }
 .roster img.icon {
   width: 36px;
@@ -488,10 +488,10 @@ dialog > button + button {
 .slot {
   background: #121427;
   border: 1px solid var(--edge);
-  margin: 8px 0;
-  border-radius: 6px;
-  gap: 5px;
-  padding: 4px;
+  margin: var(--icon-gap) 0;
+  border-radius: var(--control-radius);
+  gap: var(--field-gap);
+  padding: var(--field-gap);
 }
 .picked,
 .roster .picked {
@@ -508,14 +508,14 @@ dialog > button + button {
   flex: 1;
 }
 .slot img {
-  margin: 0 8px;
+  margin: 0 var(--icon-gap);
 }
 .currentSkill,
 .pickerControls {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  margin-top: 20px;
+  gap: var(--row-gap);
+  margin-top: var(--section-gap);
 }
 .currentSkill > :is(h3, .pairing),
 .pickerControls > :is(.between, .swapNote) {
@@ -532,19 +532,19 @@ dialog > button + button {
   width: 100%;
 }
 .currentSkill > .entry {
-  padding: 0 0 8px;
+  padding: 0 0 var(--icon-gap);
 }
 .currentSkill > .entry:last-child {
   padding-bottom: 0;
 }
 .pickerControls {
-  gap: 8px;
-  padding-top: 16px;
+  gap: var(--icon-gap);
+  padding-top: var(--block-gap);
   border-top: 1px solid var(--edge);
 }
 .pickerControls .between {
-  gap: 4px 12px;
-  padding-bottom: 4px;
+  gap: var(--field-gap) var(--row-gap);
+  padding-bottom: var(--field-gap);
 }
 .pickerControls .statFilters select {
   flex: 1;
@@ -554,17 +554,17 @@ dialog > button + button {
   container-type: inline-size;
   max-height: 360px;
   overflow: auto;
-  margin-top: 4px;
+  margin-top: var(--field-gap);
 }
 .picker .entry {
-  gap: 12px;
-  padding: 12px 0;
+  gap: var(--row-gap);
+  padding: var(--row-gap) 0;
 }
 .picker .entry > div {
   flex: 1;
 }
 .picker .entry > div > small {
-  margin-top: 4px;
+  margin-top: var(--field-gap);
 }
 .picker .currentChoice {
   color: var(--accent);
@@ -578,36 +578,36 @@ dialog > button + button {
   .picker .entry {
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: var(--icon-gap);
   }
   .picker .entry > button {
     width: 100%;
   }
   .picker .entry > .currentChoice {
     text-align: left;
-    padding-left: 38px;
+    padding-left: var(--icon-indent);
     font-size: var(--type-label);
   }
 }
 .picker small {
-  padding-left: 38px;
+  padding-left: var(--icon-indent);
   line-height: 1.45;
 }
 .entry strong {
   overflow-wrap: anywhere;
 }
 details {
-  margin-top: 14px;
+  margin-top: var(--block-gap);
 }
 summary {
   min-height: 2rem;
-  padding-block: 0.25rem;
+  padding-block: var(--field-gap);
   color: var(--accent);
   cursor: pointer;
 }
 dialog {
   width: min(500px, 92vw);
-  padding: 26px;
+  padding: var(--section-gap);
   box-shadow: 0 18px 70px #0009;
 }
 dialog::backdrop {
@@ -616,7 +616,7 @@ dialog::backdrop {
 dialog > input,
 dialog > label > input:not([type="checkbox"]) {
   width: 100%;
-  margin-bottom: 18px;
+  margin-bottom: var(--block-gap);
 }
 .dialogHeading {
   display: flex;
@@ -631,19 +631,19 @@ dialog > label > input:not([type="checkbox"]) {
 }
 .dialogHeading .close {
   flex: none;
-  padding: 0 10px;
+  padding: 0 var(--row-gap);
   font-size: var(--type-section);
-  min-height: 32px;
+  min-height: var(--control-small);
 }
 .notice {
   background: #302750;
-  padding: 10px 15px;
-  border-radius: 6px;
+  padding: var(--icon-gap) var(--block-gap);
+  border-radius: var(--control-radius);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
-  gap: 15px;
+  margin-bottom: var(--row-gap);
+  gap: var(--block-gap);
   position: sticky;
   top: 5px;
   z-index: 5;
@@ -670,21 +670,21 @@ dialog > label > input:not([type="checkbox"]) {
   }
 
   main {
-    padding-top: 14px;
+    padding-top: var(--block-gap);
   }
   .entry {
     flex-wrap: wrap;
-    gap: 9px;
+    gap: var(--icon-gap);
   }
   .picker .entry {
     flex-wrap: nowrap;
   }
   .controls,
   .row {
-    gap: 10px;
+    gap: var(--icon-gap);
   }
   .roster button {
-    padding: 7px;
+    padding: var(--icon-gap);
   }
   .roster img.icon {
     width: 28px;
@@ -694,7 +694,7 @@ dialog > label > input:not([type="checkbox"]) {
     font-size: var(--type-caption);
   }
   .slot button {
-    padding: 6px;
+    padding: var(--icon-gap);
   }
   input,
   select {
@@ -710,19 +710,19 @@ dialog > label > input:not([type="checkbox"]) {
     margin-inline: 0;
   }
   .crumb {
-    gap: 6px;
+    gap: var(--icon-gap);
   }
   .brian ol {
     margin-bottom: 0;
   }
 }
 .roster button {
-  min-height: 44px;
+  min-height: var(--control);
 }
 
 @media (max-width: 620px) {
   .battle {
-    gap: 10px;
+    gap: var(--icon-gap);
   }
   .drops .scroll {
     border: 0;
@@ -740,13 +740,13 @@ dialog > label > input:not([type="checkbox"]) {
     clip-path: inset(50%);
   }
   .drops tr {
-    --drop-indent: 38px;
+    --drop-indent: var(--icon-indent);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    padding: 11px 0;
+    padding: var(--row-gap) 0;
     border-top: 1px solid var(--edge);
-    gap: 4px 8px;
+    gap: var(--field-gap) var(--icon-gap);
   }
   .drops td {
     padding: 0;
@@ -785,7 +785,7 @@ dialog > label > input:not([type="checkbox"]) {
     content: "Owned · ";
   }
   .drops h2 {
-    margin-top: 20px;
+    margin-top: var(--section-gap);
   }
 }
 
@@ -809,7 +809,7 @@ dialog > label > input:not([type="checkbox"]) {
 }
 .skillList td:first-child small {
   display: block;
-  margin: 4px 0 0 38px;
+  margin: var(--field-gap) 0 0 var(--icon-indent);
 }
 .skillList td:nth-child(2) .entityLink {
   white-space: nowrap;
@@ -825,7 +825,7 @@ dialog > label > input:not([type="checkbox"]) {
 }
 td > a + a {
   display: inline-block;
-  margin: 2px 0 2px 12px;
+  margin: 2px 0 2px var(--row-gap);
 }
 
 .map > img {
@@ -922,7 +922,7 @@ td > a + a {
   border-color: #ffe19b;
 }
 .encounters {
-  padding: 14px 16px;
+  padding: var(--block-gap) var(--block-gap);
   min-width: 0;
 }
 .enc {
@@ -933,13 +933,13 @@ td > a + a {
   container-type: inline-size;
 }
 .enc h2 {
-  margin: 2px 6px 9px;
+  margin: 2px var(--icon-gap) var(--icon-gap);
   grid-column: 1/-1;
 }
 .enc > div {
   display: flex;
   align-items: center;
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   min-width: 0;
   border: 1px solid transparent;
 }
@@ -969,11 +969,11 @@ td > a + a {
   align-items: center;
   flex: 1;
   min-width: 0;
-  gap: 12px;
+  gap: var(--row-gap);
   text-align: left;
   background: none;
   border: 0;
-  padding: 10px 6px;
+  padding: var(--icon-gap) var(--icon-gap);
   overflow-wrap: anywhere;
 }
 .enc .face {
@@ -983,12 +983,12 @@ td > a + a {
   width: 38px;
   height: 38px;
   background: #101122;
-  border-radius: 5px;
+  border-radius: var(--control-radius);
 }
 
 .enc small {
   display: block;
-  margin-top: 3px;
+  margin-top: var(--field-gap);
   font-size: var(--type-caption);
   line-height: 1.4;
 }
@@ -1006,7 +1006,7 @@ td > a + a {
 }
 @media (max-width: 620px) {
   .encounters {
-    padding: 10px;
+    padding: var(--icon-gap);
   }
   .enc {
     grid-template-columns: 1fr;
@@ -1025,7 +1025,7 @@ a.entityLink {
   text-wrap: balance;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--icon-gap);
   vertical-align: middle;
   line-height: 1.35;
   max-width: 100%;
@@ -1037,7 +1037,7 @@ a.entityLink {
 }
 img.icon[src$=".webp"] {
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--control-radius);
   image-rendering: auto;
 }
 :is(h1, .referenceLayout) > img.icon[src$=".webp"] {
@@ -1050,23 +1050,23 @@ img.icon[src$=".webp"] {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: var(--icon-gap) var(--block-gap);
 }
 .linkList img.icon {
   height: 25px;
   width: 25px;
 }
 .artRow {
-  gap: 5px;
+  gap: var(--field-gap);
 }
 .artRow a {
   background: #121322;
   border: 1px solid var(--edge);
-  border-radius: 5px;
+  border-radius: var(--control-radius);
   display: inline-grid;
   place-items: center;
   min-width: 36px;
-  min-height: 36px;
+  min-height: var(--control-small);
   font-size: var(--type-caption);
 }
 .artRow a:hover {
@@ -1081,15 +1081,15 @@ img.icon[src$=".webp"] {
 .raidRow {
   display: grid;
   grid-template-columns: clamp(165px, 19vw, 234px) minmax(0, 1fr) 16.5rem;
-  gap: 22px;
+  gap: var(--section-gap);
   align-items: center;
-  padding: 18px 0;
+  padding: var(--block-gap) 0;
   border-top: 1px solid var(--edge);
 }
 .scene,
 .farmIndex article > a > img {
   display: block;
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   overflow: hidden;
   background: #0a0a16;
 }
@@ -1108,7 +1108,7 @@ img.icon[src$=".webp"] {
   border-color: var(--accent);
 }
 .raidTitle {
-  gap: 12px;
+  gap: var(--row-gap);
 }
 .raidTitle h2 {
   margin: 0;
@@ -1126,12 +1126,12 @@ img.icon[src$=".webp"] {
   color: #f1ce86;
 }
 .bossList {
-  margin-top: 10px;
-  gap: 8px 20px;
+  margin-top: var(--row-gap);
+  gap: var(--icon-gap) var(--block-gap);
 }
 .bossList a {
   font-size: var(--type-compact);
-  gap: 7px;
+  gap: var(--icon-gap);
 }
 .bossList img.icon {
   width: 32px;
@@ -1151,8 +1151,8 @@ img.icon[src$=".webp"] {
 .raidDrops button,
 .filterApplied > button:last-child,
 .pageTools[aria-label="Results"] .pageActions button {
-  min-height: 36px;
-  padding: var(--field-gap) var(--icon-gap);
+  min-height: var(--control-small);
+  padding: var(--icon-gap) var(--icon-gap);
   background: transparent;
   border-color: transparent;
   color: var(--accent);
@@ -1169,17 +1169,17 @@ img.icon[src$=".webp"] {
   justify-items: start;
   font-size: var(--type-compact);
   gap: var(--icon-gap);
-  padding-block: var(--field-gap);
+  padding-block: var(--icon-gap);
 }
 .farmIndex {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
-  gap: 20px;
+  gap: var(--block-gap);
 }
 .farmIndex article {
   background: var(--panel);
-  padding: 12px;
-  border-radius: 7px;
+  padding: var(--row-gap);
+  border-radius: var(--control-radius);
   border: 1px solid var(--edge);
 }
 .farmIndex article > a > img {
@@ -1188,14 +1188,14 @@ img.icon[src$=".webp"] {
 .farmIndex article > a > span {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--icon-gap);
+  margin-top: var(--row-gap);
   font-size: var(--type-body);
 }
 .farmIndex p {
   font-size: var(--type-label);
   color: var(--mute);
-  margin: 7px 0;
+  margin: var(--icon-gap) 0;
 }
 .directoryTable :is(.descriptionCell, .bonusCell, .rewardCell, .dropCell),
 .directoryTable td:has(.linkList, .artRow) {
@@ -1220,8 +1220,8 @@ select {
   max-width: 100%;
 }
 .stats .entry {
-  padding-block: 8px;
-  gap: 8px;
+  padding-block: var(--icon-gap);
+  gap: var(--icon-gap);
 }
 .stats .entry strong {
   white-space: nowrap;
@@ -1231,31 +1231,31 @@ select {
   overflow-wrap: anywhere;
 }
 .plannerHead small {
-  margin-top: 6px;
+  margin-top: var(--icon-gap);
 }
 .plannerHead .row {
   margin: 0;
 }
 .controls {
-  padding: 14px 0;
+  padding: var(--block-gap) 0;
   border-top: 1px solid var(--edge);
-  margin: 16px 0 0;
+  margin: var(--block-gap) 0 0;
 }
 .controls > .inventoryMode {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: var(--icon-gap) var(--row-gap);
   margin-left: auto;
 }
 .inventoryMode > a {
-  padding-block: 8px;
+  padding-block: var(--icon-gap);
 }
 .roster button {
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: 10px;
+  gap: var(--icon-gap);
 }
 .roster img.icon {
   margin: 0;
@@ -1263,7 +1263,7 @@ select {
 }
 .editor section > .between:first-child {
   margin-top: 0;
-  min-height: 40px;
+  min-height: var(--control);
 }
 .between h3 {
   margin: 0;
@@ -1271,7 +1271,7 @@ select {
 .slot button:first-child {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--icon-gap);
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -1289,9 +1289,9 @@ select {
 .slot button:not(:first-child) {
   width: 34px;
   font-size: var(--type-subhead);
-  padding: 4px;
+  padding: var(--field-gap);
   text-align: center;
-  min-height: 36px;
+  min-height: var(--control-small);
 }
 .slot > a {
   font-size: var(--type-label);
@@ -1307,7 +1307,7 @@ select {
 .choices label > small {
   grid-column: 2;
   max-width: 68ch;
-  margin-top: 4px;
+  margin-top: var(--field-gap);
 }
 .choices .entry > a {
   white-space: nowrap;
@@ -1322,7 +1322,7 @@ select {
 }
 dialog > label {
   display: block;
-  margin: 14px 0;
+  margin: var(--block-gap) 0;
 }
 dialog > label:has(> input[type="checkbox"]) {
   display: flex;
@@ -1334,17 +1334,17 @@ dialog > label > input[type="checkbox"] {
   flex: none;
 }
 dialog button {
-  margin-block: 5px;
+  margin-block: var(--field-gap);
 }
 .dialogActions {
   display: flex;
-  gap: 10px;
+  gap: var(--icon-gap);
   flex-wrap: wrap;
 }
 @media (max-width: 980px) {
   .raidRow {
     grid-template-columns: 170px minmax(0, 1fr);
-    gap: 10px 18px;
+    gap: var(--icon-gap) var(--block-gap);
   }
   .raidRow .scene {
     grid-row: span 2;
@@ -1360,13 +1360,13 @@ dialog button {
     display: flex;
     overflow: visible;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--icon-gap);
   }
   .roster button {
-    padding: 7px 10px;
+    padding: var(--icon-gap) var(--row-gap);
   }
   .controls {
-    gap: 10px;
+    gap: var(--icon-gap);
   }
   .controls > .inventoryMode {
     margin: 0;
@@ -1377,7 +1377,7 @@ dialog button {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: var(--row-gap);
   }
   .raidRow .scene {
     height: 110px;
@@ -1385,7 +1385,7 @@ dialog button {
   }
 
   .bossList {
-    gap: 10px 14px;
+    gap: var(--icon-gap) var(--row-gap);
   }
   .bossList img.icon {
     width: 27px;
@@ -1396,13 +1396,13 @@ dialog button {
   }
   .plannerHead {
     align-items: start;
-    gap: 12px;
+    gap: var(--row-gap);
   }
   .plannerHead .row {
-    gap: 6px;
+    gap: var(--icon-gap);
   }
   .plannerHead button {
-    padding: 8px 10px;
+    padding: var(--icon-gap) var(--row-gap);
   }
   .roster {
     display: grid;
@@ -1410,8 +1410,8 @@ dialog button {
   }
   .roster button {
     font-size: var(--type-label);
-    gap: 6px;
-    padding: 6px;
+    gap: var(--icon-gap);
+    padding: var(--icon-gap);
   }
   .roster img.icon {
     width: 26px;
@@ -1437,7 +1437,7 @@ dialog button {
   }
 
   .entry > button {
-    padding-inline: 9px;
+    padding-inline: var(--icon-gap);
   }
   td,
   td:first-child:has(img) {
@@ -1446,7 +1446,7 @@ dialog button {
   }
   .bonuses td,
   .bonuses th {
-    padding: 9px 5px;
+    padding: var(--icon-gap) var(--field-gap);
     text-align: right;
   }
   .bonuses td:first-child,
@@ -1474,9 +1474,9 @@ dialog button {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 6px 14px;
+    gap: var(--icon-gap) var(--row-gap);
     border-top: 1px solid var(--edge);
-    padding: 14px 0;
+    padding: var(--block-gap) 0;
   }
   .scroll.directoryTable td {
     border: none;
@@ -1512,12 +1512,12 @@ dialog button {
     min-width: 0;
   }
   .scroll.directoryTable tr:has(.gearName) .gearBonuses {
-    margin-top: 3px;
+    margin-top: var(--field-gap);
   }
   .scroll.directoryTable td[data-label]:not(:empty):before {
     content: attr(data-label) "  ";
     color: #acaac7;
-    margin-right: 5px;
+    margin-right: var(--field-gap);
     font-size: var(--type-caption);
   }
   .scroll.directoryTable td.descriptionCell[data-label]:not(:empty)::before {
@@ -1534,7 +1534,7 @@ dialog button {
   }
   .scroll.directoryTable .skillList td:first-child small {
     display: inline;
-    margin-left: 10px;
+    margin-left: var(--row-gap);
     font-size: var(--type-caption);
   }
   .skillList td:nth-child(3) {
@@ -1552,26 +1552,26 @@ dialog button {
 .classKit,
 .facts {
   display: grid;
-  gap: 14px;
+  gap: var(--row-gap);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr));
 }
 .people article {
   border-top: 1px solid var(--edge);
-  padding: 18px 14px;
+  padding: var(--block-gap) var(--block-gap);
 }
 .people p {
-  margin: 12px 0;
+  margin: var(--row-gap) 0;
   color: var(--mute);
 }
 .people .artRow {
-  margin-top: 8px;
-  gap: 6px;
+  margin-top: var(--icon-gap);
+  gap: var(--icon-gap);
 }
 .personName {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--row-gap);
 }
 .personName a {
   font-size: var(--type-subhead);
@@ -1585,25 +1585,25 @@ dialog button {
   height: 48px;
 }
 .classKit {
-  gap: 0 24px;
+  gap: 0 var(--section-gap);
 }
 .classKit > div {
   border-top: 1px solid var(--edge);
-  padding: 12px 0;
+  padding: var(--row-gap) 0;
 }
 .classKit small {
-  margin: 2px 0 0 38px;
+  margin: 2px 0 0 var(--icon-indent);
 }
 .facts {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
-  gap: 0 22px;
+  gap: 0 var(--section-gap);
 }
 .facts > div {
   border-block-start: 1px solid var(--edge);
-  padding-block: 10px;
+  padding-block: var(--icon-gap);
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--icon-gap);
 }
 .facts dt {
   color: var(--mute);
@@ -1648,7 +1648,7 @@ dialog button {
   border-color: var(--accent);
 }
 .controls input[type="number"] {
-  padding-inline: 8px;
+  padding-inline: var(--icon-gap);
 }
 .controls .numberField {
   min-width: 80px;
@@ -1657,13 +1657,13 @@ dialog button {
   .controls {
     display: grid;
     grid-template-columns: 1fr 1fr 1.7fr;
-    gap: 10px 8px;
+    gap: var(--icon-gap) var(--icon-gap);
   }
   .controls .inventoryMode {
     grid-column: 1 / -1;
   }
   .controls .toggle button {
-    padding-inline: 9px;
+    padding-inline: var(--icon-gap);
     font-size: var(--type-label);
   }
   .inventoryMode > a {
@@ -1684,7 +1684,7 @@ dialog button {
   }
   .scroll.directoryTable .skillList td:first-child small {
     display: block;
-    margin-left: 38px;
+    margin-left: var(--topic-gap);
   }
 }
 @media (min-width: 800px) {
@@ -1729,45 +1729,45 @@ dialog button {
     width: 218px;
   }
   td.dropCell .artRow {
-    gap: 6px;
+    gap: var(--icon-gap);
   }
 }
 .swapNote {
   display: block;
   color: var(--mute);
-  margin: 10px 0 0;
+  margin: var(--row-gap) 0 0;
 }
 .rewardChoices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 16px;
+  gap: var(--block-gap);
 }
 .rewardChoices section {
   margin: 0;
 }
 .rewardChoices p {
-  margin: 6px 0;
+  margin: var(--icon-gap) 0;
 }
 .rewardChoices small {
   display: block;
   font-size: var(--type-compact);
-  margin-bottom: 12px;
+  margin-bottom: var(--row-gap);
 }
 .nearbyFarms,
 .offlineTotals {
   display: flex;
-  gap: 14px;
+  gap: var(--row-gap);
   flex-wrap: wrap;
-  margin: 20px 0;
+  margin: var(--section-gap) 0;
 }
 .nearbyFarms a,
 .offlineTotals > div {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--row-gap);
   border: 1px solid var(--edge);
   background: var(--panel);
-  padding: 12px;
+  padding: var(--row-gap);
   border-radius: var(--panel-radius);
   flex: 1 1 245px;
 }
@@ -1796,13 +1796,13 @@ dialog button {
 .countLabel {
   font-size: var(--type-body);
   color: var(--mute);
-  margin-left: 6px;
+  margin-left: var(--icon-gap);
   font-weight: var(--weight-medium);
   letter-spacing: normal;
 }
 @media (max-width: 700px) {
   .guildPrices :is(th, td) {
-    padding: 9px 3px;
+    padding: var(--icon-gap) var(--field-gap);
     font-size: var(--type-caption);
   }
   .guildPrices :is(th, td):first-child {
@@ -1847,9 +1847,9 @@ dialog button {
 .setRule {
   display: grid;
   grid-template-columns: 140px minmax(0, 720px);
-  padding: 16px 0;
+  padding: var(--block-gap) 0;
   border-top: 1px solid var(--edge);
-  gap: 8px;
+  gap: var(--icon-gap);
 }
 .setRule small {
   display: block;
@@ -1860,11 +1860,11 @@ dialog button {
   }
   .setRule small {
     display: inline;
-    margin-left: 12px;
+    margin-left: var(--row-gap);
   }
   .recruits button {
-    padding: 8px 6px;
-    gap: 5px;
+    padding: var(--icon-gap) var(--icon-gap);
+    gap: var(--field-gap);
     font-size: var(--type-label);
     flex-wrap: wrap;
   }
@@ -1882,7 +1882,7 @@ dialog button {
   grid-template-rows: auto 1fr;
   grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.35fr);
   align-items: start;
-  gap: 20px 36px;
+  gap: var(--block-gap) var(--topic-gap);
 }
 .productPage > :nth-child(2) {
   grid-column: 2;
@@ -1897,10 +1897,10 @@ dialog button {
   display: none;
 }
 .productPage > :nth-child(2) > h2:first-of-type {
-  margin-top: 20px;
+  margin-top: var(--section-gap);
 }
 .productPage .entry {
-  gap: 8px 16px;
+  gap: var(--icon-gap) var(--block-gap);
   flex-wrap: wrap;
 }
 .productPage .entry > :first-child {
@@ -1943,7 +1943,7 @@ dialog button {
   overflow-wrap: anywhere;
 }
 .pairing {
-  padding: 8px 12px;
+  padding: var(--icon-gap) var(--row-gap);
   border-left: 3px solid #cfaaff;
   background: #302943;
 }
@@ -1951,7 +1951,7 @@ dialog button {
   .productPage {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: var(--block-gap);
   }
   .productPage > * {
     width: 100%;
@@ -1970,14 +1970,14 @@ p a.entityLink img.icon {
   width: 1.35em;
   height: 1.35em;
   vertical-align: -0.32em;
-  margin-right: 0.35em;
+  margin-right: var(--field-gap);
 }
 .statFilters,
 .gearName,
 .gearBonuses {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--icon-gap);
 }
 .statFilters,
 .gearBonuses {
@@ -1993,7 +1993,7 @@ p a.entityLink img.icon {
   color: var(--accent);
 }
 .gearBonuses {
-  gap: 4px 14px;
+  gap: var(--field-gap) var(--row-gap);
 }
 .gearBonuses span {
   font-size: var(--type-label);
@@ -2003,7 +2003,7 @@ p a.entityLink img.icon {
   font-weight: var(--weight-action);
 }
 .gearName input {
-  margin: 0 6px 0 0;
+  margin: 0 var(--icon-gap) 0 0;
   width: 17px;
   height: 17px;
   accent-color: #9465e5;
@@ -2064,16 +2064,16 @@ table:has(.gearName) .linkList a {
 }
 .farmLegend {
   display: flex;
-  gap: 6px;
+  gap: var(--icon-gap);
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: var(--row-gap);
 }
 .farmLegend button {
   font-size: var(--type-label);
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
+  gap: var(--icon-gap);
+  padding: var(--icon-gap) var(--row-gap);
 }
 .farmLegend button:last-child {
   margin-left: auto;
@@ -2084,7 +2084,7 @@ table:has(.gearName) .linkList a {
 }
 .farmLarge {
   width: min(96vw, 1150px);
-  padding: 12px;
+  padding: var(--row-gap);
 }
 .farmPan {
   max-height: 70dvh;
@@ -2143,23 +2143,23 @@ table:has(.gearName) .linkList a {
 }
 .farmTypes {
   display: flex;
-  gap: 6px 12px;
+  gap: var(--icon-gap) var(--row-gap);
   flex-wrap: wrap;
 }
 .farmTypes img.icon {
   width: 24px;
   height: 24px;
-  margin-right: 5px;
+  margin-right: var(--field-gap);
 }
 .farmIndex .artRow:not(:empty) {
-  margin-top: 10px;
+  margin-top: var(--row-gap);
 }
 .farmLarge .farmLegend button {
   margin: 0;
 }
 
 .farmFacts {
-  margin-top: 16px;
+  margin-top: var(--block-gap);
 }
 @media (max-width: 800px) {
   .mapbox.farmView {
@@ -2172,21 +2172,21 @@ table:has(.gearName) .linkList a {
 }
 
 .partyStrip {
-  margin: 18px 0 10px;
+  margin: var(--block-gap) 0 var(--row-gap);
 }
 .partyStrip .between {
-  margin-bottom: 8px;
+  margin-bottom: var(--icon-gap);
 }
 .editRoster {
   background: none;
   color: var(--accent);
   border: 0;
-  padding: 5px;
+  padding: var(--field-gap);
 }
 .partyStrip .roster {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--icon-gap);
   overflow: visible;
 }
 .partyStrip .roster button {
@@ -2195,8 +2195,8 @@ table:has(.gearName) .linkList a {
   justify-content: center;
   align-items: center;
   font-size: var(--type-label);
-  gap: 4px;
-  padding: 8px 0;
+  gap: var(--field-gap);
+  padding: var(--icon-gap) 0;
 }
 .partyStrip .roster button img.icon {
   width: 36px;
@@ -2211,13 +2211,13 @@ table:has(.gearName) .linkList a {
 .capacity label {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--row-gap);
   flex-wrap: wrap;
 }
 .capacity {
-  padding-block: 14px;
+  padding-block: var(--block-gap);
   border-block: 1px solid var(--edge);
-  margin: 14px 0;
+  margin: var(--block-gap) 0;
 }
 .choices .capacity select {
   width: 72px;
@@ -2229,11 +2229,11 @@ table:has(.gearName) .linkList a {
 .chosenSlots button {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--icon-gap);
 }
 .choices .choiceRow {
-  padding: 14px 10px;
-  gap: 8px;
+  padding: var(--block-gap) var(--row-gap);
+  gap: var(--icon-gap);
   border-block-end: 1px solid var(--edge);
 }
 .choiceRow label:has(input:enabled) {
@@ -2247,7 +2247,7 @@ table:has(.gearName) .linkList a {
     display: grid;
     place-items: center;
     width: 40px;
-    min-height: 40px;
+    min-height: var(--control);
     font-size: var(--type-section);
   }
   .choices .choiceRow > a span {
@@ -2282,8 +2282,8 @@ table:has(.gearName) .linkList a {
   }
   .partyStrip .roster button {
     font-size: var(--type-label);
-    gap: 3px;
-    padding: 5px 0;
+    gap: var(--field-gap);
+    padding: var(--field-gap) 0;
     white-space: normal;
     text-align: center;
   }
@@ -2292,7 +2292,7 @@ table:has(.gearName) .linkList a {
     height: 28px;
   }
   .partyStrip .roster {
-    gap: 3px;
+    gap: var(--field-gap);
   }
 }
 
@@ -2310,19 +2310,19 @@ table:has(.gearName) .linkList a {
 }
 .farmPoint.smith {
   background: #ffde60;
-  border-radius: 4px;
+  border-radius: var(--control-radius);
 }
 .rankGroups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--block-gap);
 }
 .rankGroups section {
   margin: 0;
-  padding: 16px 20px 6px;
+  padding: var(--block-gap) var(--block-gap) var(--icon-gap);
 }
 .rankGroups h2 {
-  margin: 0 0 10px;
+  margin: 0 0 var(--row-gap);
 }
 .rankGroups section:last-child {
   grid-column: 1/-1;
@@ -2330,20 +2330,20 @@ table:has(.gearName) .linkList a {
 .rankGroups section:last-child > div {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 56px;
+  gap: var(--topic-gap);
 }
 .rankRow {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 3px 8px;
-  padding: 12px 0;
+  gap: var(--field-gap) var(--icon-gap);
+  padding: var(--row-gap) 0;
   border-top: 1px solid var(--edge);
 }
 .rankRow .entityLink,
 .rankName {
   display: flex;
-  gap: 12px;
+  gap: var(--row-gap);
   align-items: center;
   width: fit-content;
   font-weight: var(--weight-action);
@@ -2361,11 +2361,11 @@ table:has(.gearName) .linkList a {
 .rankEffect {
   color: var(--mute);
   font-size: var(--type-label);
-  margin-left: 42px;
+  margin-left: var(--icon-indent);
 }
 .rankEffect b {
   color: var(--ink);
-  margin-left: 3px;
+  margin-left: var(--field-gap);
 }
 .rankEffect .boost {
   color: #81e8c1;
@@ -2374,7 +2374,7 @@ table:has(.gearName) .linkList a {
 .rankEffect strong {
   display: inline-block;
   font-size: var(--type-caption);
-  margin-left: 6px;
+  margin-left: var(--icon-gap);
 }
 .rankEffect strong {
   color: #ffda8d;
@@ -2383,7 +2383,7 @@ table:has(.gearName) .linkList a {
   .rankGroups,
   .rankGroups section:last-child > div {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: var(--row-gap);
   }
   .rankGroups section:last-child > div {
     gap: 0;
@@ -2391,10 +2391,10 @@ table:has(.gearName) .linkList a {
 }
 @media (max-width: 520px) {
   .rankGroups section {
-    padding: 12px;
+    padding: var(--row-gap);
   }
   .rankEffect {
-    margin: 3px 0 0;
+    margin: var(--field-gap) 0 0;
     grid-column: 1/-1;
   }
   .rankSelect {
@@ -2402,12 +2402,12 @@ table:has(.gearName) .linkList a {
   }
   .rankRow .entityLink,
   .rankName {
-    gap: 7px;
+    gap: var(--icon-gap);
     font-size: var(--type-compact);
   }
   .rankSelect select {
     width: 76px;
-    padding-inline: 4px;
+    padding-inline: var(--field-gap);
   }
 }
 /* Pair the two five-row groups when longer bonus descriptions wrap. */
@@ -2427,19 +2427,19 @@ table:has(.gearName) .linkList a {
 }
 
 .inventoryReview {
-  margin-block: 0.7rem;
-  padding: 0.7rem 0.9rem;
+  margin-block: var(--row-gap);
+  padding: var(--row-gap) var(--block-gap);
 }
 .inventoryReview h3 {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--field-gap);
 }
 .inventoryReview p,
 .inventoryReview ul {
-  margin-block: 0.35rem;
+  margin-block: var(--field-gap);
 }
 .inventoryReview ul,
 .assignmentIssues ul {
-  padding-inline-start: 1.2em;
+  padding-inline-start: var(--section-gap);
 }
 .inventoryReview li + li,
 .assignmentIssues li + li {
@@ -2461,26 +2461,26 @@ table:has(.gearName) .linkList a {
 .inventoryReview summary:has(small) {
   display: list-item;
   list-style-position: outside;
-  margin-inline-start: 1em;
+  margin-inline-start: var(--block-gap);
 }
 .inventoryReview summary {
   cursor: pointer;
-  padding: 0.5rem 0;
+  padding: var(--icon-gap) 0;
   color: var(--accent);
 }
 
 .assignment {
   border-top: 1px solid var(--edge);
-  padding-block: 1rem;
+  padding-block: var(--block-gap);
 }
 .assignment .row > span {
   margin-right: auto;
 }
 .assignmentDiff {
   display: flex;
-  gap: 0.5rem 1rem;
+  gap: var(--icon-gap) var(--block-gap);
   flex-wrap: wrap;
-  margin-top: 0.7rem;
+  margin-top: var(--row-gap);
   align-items: baseline;
 }
 .assignmentTarget {
@@ -2523,12 +2523,12 @@ table:has(.gearName) .linkList a {
 .kitStrip {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--icon-gap);
   flex-wrap: wrap;
-  margin: 12px 0;
+  margin: var(--row-gap) 0;
 }
 .kitStrip strong {
-  margin-right: 6px;
+  margin-right: var(--icon-gap);
   font-size: var(--type-compact);
 }
 .kitStrip button {
@@ -2540,7 +2540,7 @@ table:has(.gearName) .linkList a {
 }
 .transfer {
   border-block: 1px solid var(--edge);
-  padding: 10px 0;
+  padding: var(--icon-gap) 0;
 }
 .transfer summary {
   font-weight: var(--weight-action);
@@ -2548,26 +2548,26 @@ table:has(.gearName) .linkList a {
   cursor: pointer;
 }
 .transfer .row {
-  margin-top: 12px;
+  margin-top: var(--row-gap);
 }
 .transfer select {
   max-width: 100%;
 }
 .transfer .primary {
-  margin-top: 14px;
+  margin-top: var(--block-gap);
 }
 .transfer .tableWrap {
-  margin-top: 10px;
+  margin-top: var(--row-gap);
 }
 .entry.setPiece {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--row-gap);
 }
 @media (max-width: 680px) {
   .entry.setPiece {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: var(--icon-gap);
   }
 }
 
@@ -2596,15 +2596,15 @@ table:has(.gearName) .linkList a {
   display: block;
   color: #b6c8ff;
   font-size: var(--type-label);
-  margin-block: 0.3rem;
+  margin-block: var(--field-gap);
 }
 .referenceHeading + .saveStatus {
-  margin-bottom: 1rem;
+  margin-bottom: var(--block-gap);
 }
 
 .setWarning,
 .setDelta {
-  margin-block: 0.5rem;
+  margin-block: var(--icon-gap);
   font-size: var(--type-label);
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -2628,7 +2628,7 @@ table:has(.gearName) .linkList a {
 }
 
 .wairImpact {
-  margin-block: 12px;
+  margin-block: var(--row-gap);
   max-width: 42rem;
 }
 .wairImpact summary {
@@ -2638,11 +2638,11 @@ table:has(.gearName) .linkList a {
 }
 .wairRow {
   border-top: 1px solid var(--edge);
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: var(--row-gap);
+  padding-top: var(--icon-gap);
   display: grid;
   grid-template-columns: minmax(7rem, 1fr) 3fr;
-  gap: 8px;
+  gap: var(--icon-gap);
   font-size: var(--type-compact);
   font-variant-numeric: tabular-nums;
 }
@@ -2650,7 +2650,7 @@ table:has(.gearName) .linkList a {
 .wairRow > div > div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--icon-gap);
 }
 .wairRow > div > div {
   justify-content: space-between;
@@ -2675,7 +2675,7 @@ table:has(.gearName) .linkList a {
 }
 
 .farmCompare {
-  margin-bottom: 18px;
+  margin-bottom: var(--block-gap);
   max-width: 880px;
   container-type: inline-size;
 }
@@ -2683,7 +2683,7 @@ table:has(.gearName) .linkList a {
   font-weight: var(--weight-action);
   color: var(--accent);
   cursor: pointer;
-  padding-block: 6px;
+  padding-block: var(--icon-gap);
 }
 .farmCompare p {
   color: var(--mute);
@@ -2692,9 +2692,9 @@ table:has(.gearName) .linkList a {
 .farmMetric {
   display: grid;
   grid-template-columns: minmax(9rem, 0.6fr) repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--row-gap);
   align-items: center;
-  padding: 9px 0;
+  padding: var(--icon-gap) 0;
   border-bottom: 1px solid var(--edge);
   font-variant-numeric: tabular-nums;
 }
@@ -2713,20 +2713,20 @@ table:has(.gearName) .linkList a {
 }
 .farmMetric a[data-no-preview] {
   display: block;
-  margin-top: 8px;
+  margin-top: var(--icon-gap);
 }
 .farmMetric a[data-no-preview] img {
   display: block;
   width: 100%;
   height: 90px;
   object-fit: cover;
-  border-radius: 4px;
-  margin-bottom: 4px;
+  border-radius: var(--control-radius);
+  margin-bottom: var(--field-gap);
 }
 @container (max-width:36rem) {
   .farmMetric {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px 10px;
+    gap: var(--field-gap) var(--icon-gap);
     font-size: var(--type-compact);
   }
   .farmMetric > span {
@@ -2751,7 +2751,7 @@ table:has(.gearName) .linkList a {
 }
 @media (max-width: 520px) {
   dialog {
-    padding: 16px;
+    padding: var(--block-gap);
   }
   dialog:not(.compareDialog) > button {
     width: 100%;
@@ -2765,7 +2765,7 @@ table:has(.gearName) .linkList a {
   display: grid;
   place-items: center;
   min-width: 32px;
-  min-height: 32px;
+  min-height: var(--control-small);
   cursor: pointer;
 }
 .gearName .comparePick input {
@@ -2774,12 +2774,12 @@ table:has(.gearName) .linkList a {
 @media (max-width: 700px) {
   .compareHelp {
     display: block;
-    margin: 10px 0;
+    margin: var(--row-gap) 0;
     color: var(--mute);
   }
   .gearName .comparePick {
     min-width: 40px;
-    min-height: 40px;
+    min-height: var(--control);
   }
 }
 
@@ -2795,7 +2795,7 @@ table:has(.gearName) .linkList a {
 .researchBudget td:first-child > span {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--icon-gap);
 }
 .researchBudget .shortfall {
   color: #ffd48b;
@@ -2822,13 +2822,13 @@ table:has(.gearName) .linkList a {
   .researchBudget tr {
     display: block;
     border-bottom: 1px solid var(--edge);
-    padding: 0.5rem 0;
+    padding: var(--icon-gap) 0;
   }
   .researchBudget td {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.4rem;
+    gap: var(--icon-gap);
     border: 0;
     padding: 2px 0;
   }
@@ -2850,15 +2850,15 @@ table:has(.gearName) .linkList a {
 }
 .bookNav {
   display: flex;
-  gap: 0 24px;
+  gap: 0 var(--section-gap);
   flex-wrap: wrap;
-  margin: 0 0 16px;
+  margin: 0 0 var(--block-gap);
 }
 .bookNav a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
+  gap: var(--icon-gap);
+  min-height: var(--control);
 }
 .bookNav img.icon {
   height: 24px;
@@ -2879,8 +2879,8 @@ table:has(.gearName) .linkList a {
 }
 .enc > div + h2 {
   border-top: 1px solid #393957;
-  padding-top: 12px;
-  margin-top: 8px;
+  padding-top: var(--row-gap);
+  margin-top: var(--icon-gap);
 }
 /* A wide map and an enlarged map both use a full-width encounter panel. */
 @media (min-width: 981px) {
@@ -2909,7 +2909,7 @@ table:has(.gearName) .linkList a {
     border-top: 0;
     border-inline-start: 1px solid var(--edge);
     margin: 0;
-    padding: var(--field-gap) 0 var(--field-gap) var(--block-gap);
+    padding: var(--icon-gap) 0 var(--icon-gap) var(--block-gap);
   }
   /* A lone boss needs no roster grid, even on smaller desktops. */
   .battle:not(.zoom, .panoramic):has(.enc > div:only-of-type) {
@@ -2925,9 +2925,9 @@ table:has(.gearName) .linkList a {
   }
 }
 .extractPanel {
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   background: var(--panel);
-  padding: 12px 14px;
+  padding: var(--row-gap) var(--block-gap);
 }
 .extractPanel .keepOptions {
   margin-block-start: var(--block-gap);
@@ -2936,14 +2936,14 @@ table:has(.gearName) .linkList a {
   font-weight: var(--weight-heading);
 }
 .extractPanel p {
-  margin: 10px 0;
+  margin: var(--row-gap) 0;
 }
 .extractPanel label {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-block: 12px;
+  gap: var(--icon-gap) var(--row-gap);
+  margin-block: var(--row-gap);
 }
 .extractPanel .extractionTarget {
   margin-block: var(--block-gap);
@@ -2984,15 +2984,15 @@ table:has(.gearName) .linkList a {
   width: 100%;
 }
 .extractPanel > button {
-  margin-top: 12px;
+  margin-top: var(--row-gap);
 }
 .classHeading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  margin: 24px 0 12px;
-  gap: 8px;
+  margin: var(--section-gap) 0 var(--row-gap);
+  gap: var(--icon-gap);
 }
 .classHeading h2 {
   margin: 0;
@@ -3018,8 +3018,8 @@ table:has(.gearName) .linkList a {
   width: 100%;
 }
 .actionGrid > :is(button, a) {
-  min-height: 44px;
-  padding: var(--field-gap) var(--icon-gap);
+  min-height: var(--control);
+  padding: var(--icon-gap) var(--icon-gap);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }

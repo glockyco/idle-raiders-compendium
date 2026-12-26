@@ -3,17 +3,17 @@ header:has(> nav) {
 }
 header nav {
   position: relative;
-  gap: 4px;
+  gap: var(--field-gap);
 }
 header nav > a,
 .browseMenu button {
-  padding: 9px 10px;
+  padding: var(--icon-gap) var(--row-gap);
   font-size: var(--type-compact);
 }
 header nav .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--icon-gap);
   line-height: 1.12;
   width: auto;
 }
@@ -23,7 +23,7 @@ header nav .brand {
   letter-spacing: 0.16em;
   font-size: var(--type-wordmark);
   text-transform: uppercase;
-  margin-top: 4px;
+  margin-top: var(--field-gap);
 }
 .browseMenu button {
   background: transparent;
@@ -41,15 +41,15 @@ header
 #sections:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px 26px;
+  gap: var(--icon-gap) var(--section-gap);
   position: absolute;
   inset: auto 0 auto;
   top: 100%;
   z-index: 110;
   background: #1a1b30;
   border: 1px solid #494762;
-  padding: 18px 22px 6px;
-  border-radius: 0 0 10px 10px;
+  padding: var(--block-gap) var(--section-gap) var(--icon-gap);
+  border-radius: 0 0 var(--panel-radius) var(--panel-radius);
   box-shadow: 0 18px 35px #060616aa;
   max-height: 75dvh;
   overflow: auto;
@@ -57,16 +57,16 @@ header
 #sections > div > strong {
   display: block;
   color: #ffde9a;
-  padding: 0 6px 8px;
+  padding: 0 var(--icon-gap) var(--icon-gap);
   border-bottom: 1px solid var(--edge);
-  margin-bottom: 6px;
+  margin-bottom: var(--icon-gap);
 }
 #sections a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 6px;
-  border-radius: 5px;
+  gap: var(--icon-gap);
+  padding: var(--icon-gap) var(--icon-gap);
+  border-radius: var(--control-radius);
   color: var(--ink);
 }
 #sections :is(a, button):is(:hover, :focus-visible, .current),
@@ -78,9 +78,9 @@ header
 #sections .menuBase {
   grid-column: 1/-1;
   border-top: 1px solid var(--edge);
-  padding-top: 6px;
+  padding-top: var(--icon-gap);
   display: flex;
-  gap: 10px;
+  gap: var(--icon-gap);
   flex-wrap: wrap;
 }
 #sections .menuBase a {
@@ -93,17 +93,17 @@ header
 .siteFoot {
   display: grid;
   width: 100%;
-  padding: 20px max(3%, (100% - 1240px) / 2) 24px;
+  padding: var(--block-gap) max(3%, (100% - 1240px) / 2) var(--section-gap);
   background: #090a15;
   border-top: 1px solid #292a40;
-  gap: 6px;
+  gap: var(--icon-gap);
   font-size: var(--type-label);
 }
 .siteFoot > div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 20px;
+  gap: 2px var(--block-gap);
 }
 .siteFoot strong {
   width: 164px;
@@ -113,8 +113,8 @@ header
 .siteFoot a {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 34px;
+  gap: var(--icon-gap);
+  min-height: var(--control-small);
   font-weight: var(--weight-medium);
   color: #cbcbe1;
 }
@@ -129,9 +129,9 @@ header
 .siteFoot p {
   text-wrap: balance;
   max-width: none;
-  margin: 8px 0 0;
+  margin: var(--icon-gap) 0 0;
   border-top: 1px solid #292a40;
-  padding-top: 12px;
+  padding-top: var(--row-gap);
   font-size: var(--type-caption);
   color: #a1a2bc;
 }
@@ -146,13 +146,13 @@ header
     width: 100%;
   }
   .siteFoot {
-    gap: 12px;
+    gap: var(--row-gap);
   }
   .siteFoot > div {
-    gap: 0 16px;
+    gap: 0 var(--block-gap);
   }
   .siteFoot a {
-    min-height: 38px;
+    min-height: var(--control);
   }
 }
 @media (max-width: 510px) {
@@ -304,11 +304,11 @@ header
 @container masthead (max-width: max(980px, 61.25rem)) {
   :where(header) nav {
     flex-wrap: wrap;
-    padding: 9px 0;
-    gap: 5px;
+    padding: var(--icon-gap) 0;
+    gap: var(--field-gap);
   }
   :where(header) nav > a {
-    padding: 7px 9px;
+    padding: var(--icon-gap) var(--icon-gap);
   }
   .search {
     order: 5;
@@ -337,18 +337,18 @@ header
   header nav > a,
   .browseMenu button {
     font-size: var(--type-label);
-    padding: 8px 6px;
+    padding: var(--icon-gap) var(--icon-gap);
   }
   #sections:not([hidden]) {
-    gap: 14px 6px;
-    padding: 12px;
+    gap: var(--row-gap) var(--icon-gap);
+    padding: var(--row-gap);
     font-size: var(--type-label);
   }
   #sections .menuBase .support {
     margin-left: 0;
   }
   #sections a {
-    gap: 5px;
+    gap: var(--field-gap);
     padding-inline: 2px;
   }
 }
@@ -365,17 +365,17 @@ header
 .browseMenu button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--icon-gap);
 }
 @container masthead (max-width: max(780px, 48.75rem)) {
   header nav {
     min-height: 60px;
-    padding: 6px 0;
+    padding: var(--icon-gap) 0;
     flex-wrap: nowrap;
   }
   header nav .brand {
     margin-right: auto;
-    gap: 7px;
+    gap: var(--icon-gap);
     flex-shrink: 0;
     font-size: var(--type-body);
   }
@@ -404,8 +404,8 @@ header
     order: 6;
   }
   header .browseMenu button {
-    min-height: 42px;
-    padding: 8px;
+    min-height: var(--control);
+    padding: var(--icon-gap);
     font-size: var(--type-compact);
   }
   header nav .search {
@@ -436,18 +436,18 @@ header
   }
   #sections:not([hidden]) {
     max-height: calc(100dvh - 100% - var(--icon-gap));
-    padding: 14px;
+    padding: var(--block-gap);
   }
   .mobileLinks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--icon-gap);
     grid-column: 1/-1;
   }
   #sections :where(.mobileLinks) :is(a, button) {
     background: #353052;
     justify-content: center;
-    min-height: 44px;
+    min-height: var(--control);
   }
 }
 @container masthead (max-width: max(369px, 23.0625rem)) {
@@ -462,7 +462,7 @@ header
 .support {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--icon-gap);
 }
 .mug {
   flex: none;
@@ -496,7 +496,7 @@ header
   left: 8px;
   z-index: 200;
   background: var(--panel);
-  padding: 10px 14px;
+  padding: var(--icon-gap) var(--block-gap);
 }
 .skip:not(:focus) {
   clip-path: inset(50%);
@@ -518,7 +518,7 @@ main:focus {
 }
 .search input {
   margin: 0;
-  padding-left: 38px;
+  padding-left: var(--icon-indent);
   width: 100%;
 }
 .search > :is(svg, kbd) {
@@ -543,7 +543,7 @@ main:focus {
   border-radius: var(--panel-radius);
   max-height: min(65dvh, 36rem, 100dvh - 9rem);
   overflow: auto;
-  padding: var(--field-gap);
+  padding: var(--icon-gap);
   overscroll-behavior: contain;
   container-type: inline-size;
 }
@@ -571,7 +571,7 @@ main:focus {
 }
 .results > a,
 .results > div {
-  padding: 9px 10px;
+  padding: var(--icon-gap) var(--row-gap);
   cursor: pointer;
 }
 .results .closeMatches {
@@ -585,7 +585,7 @@ main:focus {
 .results [aria-selected="true"] {
   background: #413968;
   box-shadow: inset 3px 0 #ffda8d;
-  border-radius: 4px;
+  border-radius: var(--control-radius);
 }
 .results .suggestionName {
   overflow-wrap: anywhere;
@@ -636,7 +636,7 @@ main:focus {
 .personalTools {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--field-gap);
   margin-inline-start: auto;
 }
 header .personalTools :is(button, a) {
@@ -648,7 +648,7 @@ header .personalTools :is(button, a) {
   padding: 0;
   background: transparent;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   color: var(--ink);
 }
 .personalTools .goalsAccess strong {
@@ -658,8 +658,8 @@ header .personalTools :is(button, a) {
   font-size: var(--type-caption);
   line-height: 1;
   background: var(--panel);
-  border-radius: 1em;
-  padding: 2px 4px;
+  border-radius: var(--panel-radius);
+  padding: 2px var(--field-gap);
   margin: 0;
 }
 .personalTools :is(button, a):is(:hover, :focus-visible)::after {
@@ -670,9 +670,9 @@ header .personalTools :is(button, a) {
   z-index: 115;
   white-space: nowrap;
   border: 1px solid var(--edge);
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   background: var(--panel);
-  padding: 6px 10px;
+  padding: var(--icon-gap) var(--row-gap);
   color: var(--ink);
   font-size: var(--type-label);
   pointer-events: none;
@@ -691,8 +691,8 @@ header .personalTools :is(button, a) {
 #recent-pages a {
   width: 100%;
   display: flex;
-  min-height: 44px;
-  padding: 8px 6px;
+  min-height: var(--control);
+  padding: var(--icon-gap) var(--icon-gap);
   border-bottom: 1px solid var(--edge);
 }
 
@@ -700,7 +700,7 @@ header .personalTools :is(button, a) {
   margin-top: var(--row-gap);
 }
 #recent-pages p {
-  margin: var(--row-gap) 6px;
+  margin: var(--row-gap) var(--icon-gap);
   color: var(--mute);
   text-wrap: pretty;
 }

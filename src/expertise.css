@@ -40,7 +40,7 @@
 .milestone {
   grid-template-columns: 58px 1fr;
   border-top: 1px solid var(--edge);
-  padding: 10px;
+  padding: var(--icon-gap);
 }
 .milestone > strong {
   font-size: var(--type-label);
@@ -52,7 +52,7 @@
 }
 .milestoneEffects > div {
   grid-template-columns: minmax(155px, 26%) 1fr;
-  padding-block: 4px;
+  padding-block: var(--field-gap);
 }
 .milestoneEffects span {
   color: #cccce1;
@@ -67,20 +67,20 @@
   border: 1px solid var(--edge);
   border-radius: var(--panel-radius);
   overflow: hidden;
-  padding-bottom: 7px;
+  padding-bottom: var(--icon-gap);
 }
 .familyHeader,
 .families article > a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
+  gap: var(--icon-gap);
+  padding: var(--icon-gap) var(--row-gap);
 }
 .familyHeader {
   background: #24243e;
   flex-wrap: wrap;
-  padding-block: 10px;
-  margin-bottom: 5px;
+  padding-block: var(--icon-gap);
+  margin-bottom: var(--field-gap);
 }
 .familyHeader small,
 .families small {
@@ -108,8 +108,8 @@
   }
   .milestone {
     grid-template-columns: 45px 1fr;
-    padding: 8px 4px;
-    gap: 6px;
+    padding: var(--icon-gap) var(--field-gap);
+    gap: var(--icon-gap);
   }
 }
 .bookOdds {
@@ -145,7 +145,7 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 4px var(--icon-gap);
+  gap: var(--field-gap) var(--icon-gap);
 }
 .smitePreview small {
   flex-basis: 100%;

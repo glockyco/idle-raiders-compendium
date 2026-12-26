@@ -23,7 +23,7 @@
 }
 .libraryPanel input[type="file"] {
   width: 100%;
-  padding: var(--field-gap);
+  padding: var(--icon-gap);
   font-size: var(--type-label);
 }
 .libraryPanel input::file-selector-button {
@@ -32,8 +32,8 @@
   color: var(--accent);
   background: var(--panel);
   border: 1px solid var(--edge);
-  border-radius: 6px;
-  padding: var(--field-gap) var(--row-gap);
+  border-radius: var(--control-radius);
+  padding: var(--icon-gap) var(--row-gap);
   margin-right: var(--icon-gap);
   cursor: pointer;
 }
@@ -68,7 +68,7 @@
 .lineup {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--field-gap);
   max-width: 316px;
   margin-block: var(--field-gap);
 }

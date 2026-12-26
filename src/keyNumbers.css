@@ -14,15 +14,15 @@
 .keyNumbers dl {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.35rem;
+  gap: var(--field-gap);
   margin: 0;
-  padding: 0.35rem;
+  padding: var(--field-gap);
   background: #0d0a07;
   border: 3px solid #925c3d;
   color: #fff;
 }
 .keyNumbers dl > div {
-  padding: 0.6rem 0.75rem;
+  padding: var(--icon-gap) var(--row-gap);
   border: 1px solid #925c3d;
 }
 .keyNumbers dt {
@@ -49,9 +49,9 @@
 .hitAfter {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 0.35rem 1.5rem;
+  gap: var(--field-gap) var(--section-gap);
   align-items: center;
-  padding: 0.75rem 1.1rem;
+  padding: var(--row-gap) var(--block-gap);
   background: #1d1512;
   border: 3px solid #925c3d;
   border-top: 0;
@@ -64,7 +64,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--block-gap);
 }
 .hitAfter input {
   width: 100%;
@@ -80,7 +80,7 @@
 .hitAfter p {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--block-gap);
   margin: 0;
 }
 .hitAfter p span {

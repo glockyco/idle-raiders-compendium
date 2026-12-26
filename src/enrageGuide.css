@@ -1,17 +1,17 @@
 .enrageNow {
   display: grid;
   grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
-  gap: 2rem;
+  gap: var(--section-gap);
   align-items: center;
 }
 .enrageBoss {
   display: grid;
-  gap: 0.6rem;
+  gap: var(--icon-gap);
 }
 .enrageBoss > div {
   display: flex;
   justify-content: center;
-  gap: 0.25rem;
+  gap: var(--field-gap);
   min-height: 7rem;
   align-items: end;
 }
@@ -33,11 +33,11 @@
 .enrageNow dl {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--icon-gap);
   margin: 0;
 }
 .enrageNow dl > div {
-  padding: 0.9rem 0.75rem;
+  padding: var(--block-gap) var(--row-gap);
   background: #1d1512;
   border: 2px solid #3a2516;
   text-align: center;
@@ -57,8 +57,8 @@
   align-items: end;
   gap: 1px;
   height: 7rem;
-  margin: 1.25rem 0 0;
-  padding-inline: 8px;
+  margin: var(--section-gap) 0 0;
+  padding-inline: var(--icon-gap);
   border-bottom: 2px solid #3a2516;
 }
 .enrageBars i {
@@ -89,7 +89,7 @@
 @media (max-width: 640px) {
   .enrageNow {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: var(--block-gap);
   }
   .enrageBoss > div,
   .enrageBoss .icon {
@@ -97,7 +97,7 @@
     min-height: 0;
   }
   .enrageNow dl > div {
-    padding: 0.6rem 0.25rem;
+    padding: var(--icon-gap) var(--field-gap);
   }
   .enrageNow dt {
     font-size: var(--type-label);

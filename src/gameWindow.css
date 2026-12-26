@@ -2,8 +2,8 @@
 .gameWindow {
   width: fit-content;
   max-width: 100%;
-  margin: calc(var(--section-gap) + 1rem) 0 var(--section-gap);
-  padding: 0 1.25rem 1.25rem;
+  margin: var(--topic-gap) 0 var(--section-gap);
+  padding: 0 var(--block-gap) var(--block-gap);
   border-image: url(/art/brownRect.png) 15 15 16 16 fill / 12px stretch;
   image-rendering: pixelated;
   color: #fff;
@@ -11,7 +11,7 @@
 .gameTitle {
   width: fit-content;
   margin: 0 auto;
-  padding: 0.45rem 1.75rem;
+  padding: var(--icon-gap) var(--section-gap);
   translate: 0 -50%;
   border-image: url(/art/brownRect.png) 15 15 16 16 fill / 8px stretch;
   font-weight: var(--weight-heading);
@@ -25,7 +25,7 @@
 @media (max-width: 760px) {
   .gameWindow {
     width: auto;
-    padding-inline: 0.75rem;
+    padding-inline: var(--row-gap);
   }
 }
 .wideWindow {
@@ -34,8 +34,8 @@
 .gameTitle:has(button) {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding-inline: 0.75rem;
+  gap: var(--block-gap);
+  padding-inline: var(--row-gap);
 }
 .gameTitle h2 {
   margin: 0;
@@ -74,28 +74,28 @@
   background: #0d0a07;
   border: 2px solid #3a2516;
   border-radius: 0;
-  padding: 0 0 0.75rem;
+  padding: 0 0 var(--row-gap);
 }
 .wideWindow .stats > .between:first-child {
   min-height: 0;
-  padding: 0.3rem 0.6rem;
+  padding: var(--field-gap) var(--icon-gap);
   background: #583020;
   border-bottom: 1px solid #d0a858;
   color: #e8e088;
 }
 .wideWindow .stats > :not(.between:first-child) {
-  margin-inline: 0.75rem;
+  margin-inline: var(--row-gap);
 }
 .wideWindow :is(.stats h4, .editor h3, .choices h2, .rankGroups h2) {
   color: #d0a858;
 }
 .wideWindow .stats h4 {
-  margin-block: 0.75rem 0;
+  margin-block: var(--row-gap) 0;
   font-size: var(--type-label);
   text-transform: uppercase;
 }
 .wideWindow .stats .entry {
-  padding-block: 4px;
+  padding-block: var(--field-gap);
   border: 0;
 }
 .wideWindow .slot {
@@ -125,7 +125,7 @@
   border: 0;
 }
 .raiderClass {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--icon-gap);
 }
 .wideWindow :is(select, input:not([type="checkbox"])) {
   background-color: #1d1512;

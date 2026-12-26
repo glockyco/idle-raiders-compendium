@@ -52,3 +52,26 @@ test("Panel corners use the shared radius across component styles", () => {
     }
   }
 });
+
+test("Spacing, corners and control heights use the shared steps", () => {
+  for (const file of readdirSync("src").filter(
+    (file) => file.endsWith(".css") && file !== "spacing.css",
+  )) {
+    const css = readFileSync(join("src", file), "utf8");
+    for (const [, key, value] of css.matchAll(
+      /(?<![\w-])((?:margin|padding)(?:-[a-z]+)*|(?:row-|column-)?gap|border-(?:[a-z]+-)*radius)\s*:\s*([^;{}]+);/g,
+    )) {
+      // Hairlines are fine, and so are sums that start from a shared step.
+      if (/^(calc|max|min)\(.*var\(--/s.test(value)) continue;
+      for (const [size, number, unit] of value
+        .replace(/max\(.*\)/gs, "")
+        .matchAll(/([\d.]+)(px|rem|em)\b/g))
+        assert.ok(
+          unit === "px" && Number(number) <= 2,
+          `${file} uses ${key}: ${size}`,
+        );
+    }
+    for (const [, size] of css.matchAll(/min-height:\s*(3[2-9]|4[0-8])px;/g))
+      assert.fail(`${file} uses min-height: ${size}px`);
+  }
+});

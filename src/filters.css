@@ -34,7 +34,7 @@ fieldset.filters {
 .filters label:has(input[type="checkbox"]) {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--control);
   cursor: pointer;
 }
 .classSearch {
@@ -86,7 +86,7 @@ fieldset.filters {
   min-width: 0;
   width: 100%;
   text-overflow: ellipsis;
-  min-height: 42px;
+  min-height: var(--control);
 }
 .filterToggle {
   display: flex;
@@ -94,7 +94,7 @@ fieldset.filters {
   justify-content: center;
   gap: var(--icon-gap);
   color: var(--accent);
-  min-height: 42px;
+  min-height: var(--control);
   white-space: nowrap;
 }
 .filterToggle[aria-expanded="true"] {
@@ -129,7 +129,7 @@ fieldset.filters {
   flex-wrap: wrap;
 }
 .filterApplied button {
-  min-height: 36px;
+  min-height: var(--control-small);
   font-size: var(--type-label);
   color: var(--accent);
   background: #30284a;

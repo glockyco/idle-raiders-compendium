@@ -12,7 +12,7 @@
 .calculatorRow .numberField input {
   width: 100%;
   min-width: 0;
-  min-height: max(40px, 2.5rem);
+  min-height: var(--control);
 }
 .calculatorRow > :is(strong, output) {
   grid-column: 1/-1;
@@ -60,7 +60,7 @@
 .savedField strong {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--control);
   margin-top: var(--field-gap);
   color: var(--ink);
   font-size: var(--type-body);
@@ -121,11 +121,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 4px 14px;
+  gap: var(--field-gap) var(--row-gap);
   align-items: baseline;
   background: #302943;
   border-left: 3px solid #cfaaff;
-  padding: 10px 12px;
+  padding: var(--icon-gap) var(--row-gap);
   margin: var(--block-gap) 0 var(--row-gap);
 }
 .volleyResult strong {
@@ -215,12 +215,12 @@
 .rankChoice {
   width: 86px;
   height: max(40px, 2.5rem);
-  padding-inline: 8px;
+  padding-inline: var(--icon-gap);
   font-variant-numeric: tabular-nums;
 }
 .calculatorRow .rankChoice {
   width: 100%;
-  padding-inline: 14px;
+  padding-inline: var(--block-gap);
 }
 /* Stack each upgrade like the upgrade rows in the party planner. */
 @media (max-width: 700px) {
@@ -238,7 +238,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 3px var(--row-gap);
+    gap: var(--field-gap) var(--row-gap);
     padding: var(--row-gap);
   }
   .mineUpgrades tr + tr {
@@ -257,7 +257,7 @@
 .extractYield {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--icon-gap);
 }
 .extractYield > span:last-child {
   white-space: nowrap;

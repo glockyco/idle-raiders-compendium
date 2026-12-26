@@ -7,7 +7,7 @@
 .wisdomEffects p {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
+  gap: var(--field-gap) var(--block-gap);
   margin: 0;
 }
 .wisdomEffects p + p,
@@ -22,11 +22,11 @@
 .relatedBooks {
   display: flex;
   align-items: center;
-  gap: 8px 14px;
+  gap: var(--icon-gap) var(--row-gap);
   flex-wrap: wrap;
 }
 .relatedBooks a {
-  padding-block: 4px;
+  padding-block: var(--field-gap);
 }
 .wisdomTotal {
   gap: var(--icon-gap);
@@ -35,7 +35,7 @@
 
 .relatedBooks > span {
   display: flex;
-  gap: 14px;
+  gap: var(--row-gap);
   flex-wrap: wrap;
 }
 

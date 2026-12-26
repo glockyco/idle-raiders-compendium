@@ -30,7 +30,7 @@ table {
 th,
 td {
   border-bottom: 1px solid var(--edge);
-  padding: 12px 16px;
+  padding: var(--row-gap) var(--block-gap);
 }
 thead th {
   font-size: var(--type-label);
@@ -43,7 +43,7 @@ td:first-child {
   font-weight: var(--weight-medium);
 }
 td > a + a {
-  margin-left: 14px;
+  margin-left: var(--block-gap);
 }
 td {
   min-width: 105px;
@@ -56,7 +56,7 @@ tbody tr:hover {
 }
 section td,
 section th {
-  padding: 10px 6px;
+  padding: var(--icon-gap) var(--icon-gap);
   min-width: auto;
 }
 section thead th {
@@ -65,7 +65,7 @@ section thead th {
 @media (max-width: 700px) {
   th,
   td {
-    padding: 10px 9px;
+    padding: var(--icon-gap) var(--icon-gap);
     font-size: var(--type-label);
   }
   td:first-child:has(img) {
@@ -157,7 +157,7 @@ td:first-child:has(+ .rewardOdds) {
   border-color: transparent;
 }
 .pageTools :is(button, select) {
-  padding: var(--field-gap) var(--icon-gap);
+  padding: var(--icon-gap) var(--icon-gap);
   font-size: var(--type-body);
 }
 .expandRows {
@@ -170,7 +170,7 @@ td:first-child:has(+ .rewardOdds) {
     width: 100%;
   }
   .pageActions > :is(button, select) {
-    padding-inline: var(--field-gap);
+    padding-inline: var(--icon-gap);
   }
   .pageActions:has(select) > button:last-child {
     grid-column: 1 / -1;

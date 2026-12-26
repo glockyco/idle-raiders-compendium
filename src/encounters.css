@@ -55,7 +55,7 @@
 .encounterGuide :is(.avoidanceNote, .summoned) {
   background: var(--panel);
   padding: var(--row-gap);
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   margin-top: var(--field-gap);
   font-size: var(--type-compact);
 }
@@ -95,7 +95,7 @@
 }
 @media (min-width: 701px) {
   .encounterGuide .abilityBody {
-    margin-inline-start: calc(28px + var(--icon-gap));
+    margin-inline-start: var(--icon-indent);
   }
 }
 @media (max-width: 480px) {
@@ -120,7 +120,7 @@
   grid-column: 1/-1;
   min-width: 0;
   margin: var(--row-gap) 0 0;
-  padding: var(--block-gap) var(--field-gap) var(--field-gap);
+  padding: var(--block-gap) var(--icon-gap) var(--icon-gap);
   border-top: 1px solid var(--edge);
 }
 .encounterActions {
@@ -201,7 +201,7 @@
   background: var(--panel);
   padding: var(--row-gap) var(--block-gap);
   margin-block: var(--block-gap);
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   font-size: var(--type-compact);
 }
 .responseNote p {

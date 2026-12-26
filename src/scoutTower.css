@@ -2,8 +2,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: var(--icon-gap);
+  margin-bottom: var(--block-gap);
 }
 .towerTier select {
   width: min(16rem, 60%);
@@ -44,7 +44,7 @@
 .towerPanels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, auto));
-  gap: 1rem;
+  gap: var(--block-gap);
 }
 .towerPanels section {
   margin: 0;
@@ -57,7 +57,7 @@
   display: flex;
   justify-content: space-between;
   margin: 0;
-  padding: 0.3rem 0.6rem;
+  padding: var(--field-gap) var(--icon-gap);
   background: #583020;
   border-bottom: 1px solid #d0a858;
   color: #e8e088;
@@ -71,7 +71,7 @@
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 2.75rem));
   margin: 0;
-  padding: 1rem;
+  padding: var(--block-gap);
   list-style: none;
 }
 .towerPanels li {
@@ -111,6 +111,6 @@
   /* The game also shows seven slots in a row on phones. */
   .towerPanels ol {
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    padding: 0.5rem;
+    padding: var(--icon-gap);
   }
 }

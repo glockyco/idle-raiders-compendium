@@ -51,9 +51,9 @@
 }
 .goalsAccess button,
 .goalRow button {
-  min-height: 34px;
+  min-height: var(--control-small);
   font-size: var(--type-label);
-  padding: var(--field-gap) var(--icon-gap);
+  padding: var(--icon-gap) var(--icon-gap);
   margin: 0;
 }
 .goalsAccess strong {
@@ -194,8 +194,8 @@
 .quickGoals .goalRow .removeGoal,
 .removedGoal button {
   margin: 0;
-  min-height: 40px;
-  padding: var(--field-gap) var(--icon-gap);
+  min-height: var(--control);
+  padding: var(--icon-gap) var(--icon-gap);
   font-size: var(--type-label);
 }
 .quickGoals .goalRow > div {
@@ -229,7 +229,7 @@ dialog.goalsDialog {
   max-width: 35%;
 }
 .goalControl > button {
-  min-height: 44px;
+  min-height: var(--control);
   padding: var(--icon-gap);
   color: var(--accent);
   background: transparent;
@@ -258,7 +258,7 @@ dialog.goalsDialog {
   border: 1px solid var(--edge);
   border-radius: var(--panel-radius);
   box-shadow: 0 6px 24px #0006;
-  padding: var(--field-gap) var(--row-gap);
+  padding: var(--icon-gap) var(--row-gap);
 }
 .goalFeedback button {
   color: var(--accent);
@@ -324,7 +324,7 @@ dialog.goalsDialog {
   gap: var(--icon-gap);
 }
 .goalPage .goalRow button {
-  min-height: 40px;
+  min-height: var(--control);
 }
 .goalPage .goalList {
   border: 1px solid var(--edge);
@@ -367,13 +367,13 @@ dialog.goalsDialog {
 .recipeSplit {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--control);
   cursor: pointer;
 }
 .resourceCost > .recipeUses {
   grid-column: 1 / -1;
   font-size: var(--type-label);
-  padding: var(--field-gap);
+  padding: var(--icon-gap);
   background: var(--base);
   border-radius: var(--panel-radius);
 }
