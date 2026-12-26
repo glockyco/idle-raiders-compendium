@@ -311,7 +311,9 @@ export function Mechanic({ id }: { id: string }) {
                     <td data-label="You have">{fmt(balances[k])}</td>
                   )}
                   {after && <td data-label="After reset">{fmt(after[k])}</td>}
-                  <td data-label="WAIR cost">{fmt(total[k])}</td>
+                  <td data-label={balances ? "WAIR cost" : undefined}>
+                    {fmt(total[k])}
+                  </td>
                   {available && (
                     <td data-label={cols.at(-1)}>
                       <strong className={missing ? "shortfall" : "covered"}>

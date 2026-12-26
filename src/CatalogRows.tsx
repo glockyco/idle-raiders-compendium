@@ -328,7 +328,10 @@ export function CatalogRows({
               .find((b) => b.name === name)
               ?.unlocks.map((u) => pretty(u.feature))
               .join(" · ") ||
-            "—",
+            // The game has no description for this one.
+            (id === "PriestTent"
+              ? "Increases mana regeneration of all Priests by 0.075."
+              : "—"),
         ];
       case "Guild": {
         const g = data.guild.find((g) => g.key === id)!;

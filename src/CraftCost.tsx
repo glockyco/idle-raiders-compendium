@@ -52,15 +52,13 @@ export function CraftCost({ recipe }: { recipe: Recipe }) {
           </p>
         </div>
       )}
-      <h2>Crafting cost</h2>
+      <div className="between">
+        <h2>Crafting cost</h2>
+        {recipe.once && <TrackGoal page={page} />}
+      </div>
       <section className="costPanel craftBudget">
         {recipe.once ? (
-          <>
-            {recipe.id !== sacredRite && (
-              <p>The runesmith forgets this recipe after one craft.</p>
-            )}
-            <TrackGoal page={page} />
-          </>
+          recipe.id !== sacredRite && <p>Crafting uses up the recipe.</p>
         ) : (
           <div className="craftAmount">
             <label>

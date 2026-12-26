@@ -2832,6 +2832,11 @@ table:has(.gearName) .linkList a {
     border: 0;
     padding: 2px 0;
   }
+  /* Without a save, the cost is the only number and stands beside its name. */
+  .researchBudget tr:not(:has([data-label])) {
+    display: flex;
+    justify-content: space-between;
+  }
   .researchBudget td[data-label]::before {
     content: attr(data-label);
     font-size: var(--type-label);

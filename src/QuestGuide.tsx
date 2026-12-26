@@ -429,7 +429,7 @@ function BuildTheBeastSlayer() {
       >
         <p>
           Craft the <Link page={get("Recipes", "Beastslayer")} /> at the
-          Runesmith. He forgets the recipe afterwards.
+          Runesmith. This uses up the recipe.
         </p>
       </Step>
     </Guide>

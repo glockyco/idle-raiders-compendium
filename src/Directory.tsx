@@ -230,6 +230,9 @@ export function Directory({
         ? gearOrder(a.id, b.id, keys[0], rank)
         : tierOrder(a.id, b.id),
     );
+  // Items nobody can get yet go last.
+  if (section === "Items")
+    list.sort((a, b) => Number(!!finding(a.id)) - Number(!!finding(b.id)));
   if (books) list.sort((a, b) => a.name.localeCompare(b.name));
   const filterValues = [
     q,
