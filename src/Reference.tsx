@@ -411,7 +411,7 @@ function Detail({ page }: { page: Page }) {
               ghost you kill drops a <ItemLink id="HalloweenSoulOfGirl" />.
             </p>
           ) : (
-            <p>{structure.description}</p>
+            structure.description && <p>{structure.description}</p>
           )}
           <BuildingAccess id={structure.id} />
           {id === templeId && (

@@ -19,7 +19,7 @@ export function FirstClear({ level }: { level: number }) {
       ) : (
         fmt(gold) + " gold"
       )}
-      {collected && <small> · Already cleared in this save</small>}
+      {collected && <small> Already cleared in this save</small>}
     </>
   );
 }
