@@ -37,8 +37,7 @@ export function EnrageGuide() {
     <>
       <p>
         The longer you fight a raid boss, the stronger it gets. The timer starts
-        when you first damage it. Try to win before 5:00, because from then on
-        the boss only gets stronger.
+        when you first damage it. Try to win before 5:00.
       </p>
       <GameWindow title="Boss Enrage" className="wideWindow enrage">
         <div className="enrageNow">

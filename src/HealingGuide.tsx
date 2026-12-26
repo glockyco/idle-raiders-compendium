@@ -85,8 +85,7 @@ export function HealingGuide() {
         <a href={statUrl("HEALING_MODIFIER")}>Healing done</a> comes from the
         Priest's gear.{" "}
         <a href={statUrl("RECEIVE_HEALING_MODIFIER")}>Healing received</a> comes
-        from the gear of the raider he heals, and it raises every number here
-        too.
+        from the gear of the raider he heals. It raises these numbers too.
       </p>
     </>
   );
