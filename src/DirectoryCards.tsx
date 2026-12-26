@@ -1,3 +1,4 @@
+import { ClearShare } from "./ClearShare";
 import { clearRewards } from "./farms.ts";
 import { RaidDropPreview } from "./RaidDropPreview";
 import { catalogUrl } from "./catalogRoute";
@@ -55,6 +56,7 @@ export function RaidRows({ list }: { list: Raid[] }) {
                 )}
               </div>
               <SaveStatus page={get("Raids", r.id)} />
+              <ClearShare raid={r.id} />
               <div className="bossList">
                 {bosses.map((t) => (
                   <Link key={t} page={enemy(r.id, t)} />

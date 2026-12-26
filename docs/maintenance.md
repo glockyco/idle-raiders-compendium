@@ -34,7 +34,7 @@ Tips and parties from players name their posts with `Cite`, and [sources.ts](../
 
    Run `node scripts/compare-release.mjs previous-checkout candidate-checkout` locally. The candidate may also be the staged compendium directory. The report lists additions (+), removals (-) and changed fields (~). Check changed drops, enemy abilities and names against the affected pages and search terms. For format and save changes replay the synthetic imports and shared builds. If the report says source is missing, compare the reader bindings and save parser in Git. Review game code separately even when the data matches. The report cannot detect a change in behavior from identical tables.
 
-   Run `node scripts/achievement-share.mjs` to update how many Steam players have each achievement.
+   Run `node scripts/achievement-share.mjs` to update how many Steam players have each achievement and have cleared each raid. The deployment refuses numbers that are older than 30 days.
 
    Then read the posts in [sources.ts](../src/sources.ts) again. Change or remove advice for fights and skills that work differently now, and set `sourcesReadFor` to the new version. A [test](../tests/sources.test.ts) fails until you do.
 

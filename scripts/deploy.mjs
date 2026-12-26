@@ -38,6 +38,14 @@ const files = (dir) =>
     .map((f) => join(f.parentPath, f.name).slice(dir.length + 1));
 
 assert.equal(git("status", "--porcelain"), "", "Commit your changes first");
+// Steam's percentages change slowly, but shouldn't get old.
+const { readOn } = await import("../src/achievementShare.ts");
+assert(
+  Date.now() - Date.parse(readOn) < 30 * 24 * 60 * 60 * 1000,
+  "The Steam percentages are from " +
+    readOn +
+    ". Run node scripts/achievement-share.mjs and commit the result.",
+);
 const commit = git("rev-parse", "--short", "HEAD");
 if (!dry) {
   git("fetch", "origin", "main");
