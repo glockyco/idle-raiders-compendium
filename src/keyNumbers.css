@@ -46,6 +46,61 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.hitAfter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 0.35rem 1.5rem;
+  align-items: center;
+  padding: 0.75rem 1.1rem;
+  background: #1d1512;
+  border: 3px solid #925c3d;
+  border-top: 0;
+  color: #fff;
+}
+.hitAfter label {
+  display: grid;
+}
+.hitAfter label > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hitAfter input {
+  width: 100%;
+  min-height: 0;
+  height: max(36px, 2.25rem);
+  margin: 0;
+  padding: 0;
+  accent-color: #e2b04e;
+}
+.hitAfter small {
+  color: #cdb9a4;
+}
+.hitAfter p {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+.hitAfter p span {
+  color: #d8d3cc;
+  font-size: var(--type-label);
+}
+.hitAfter p strong {
+  display: block;
+  color: #ffe08a;
+  font-size: var(--type-section);
+  font-variant-numeric: tabular-nums;
+}
+.raidFights td > small {
+  display: block;
+}
+@media (max-width: 640px) {
+  .hitAfter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /* On a phone, the names get a line of their own above the numbers. */
 @media (max-width: 640px) {
   .raidFights tr {

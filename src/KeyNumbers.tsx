@@ -3,7 +3,8 @@ import { abilityDetails } from "./abilityPresentation.ts";
 import { encounterLayout } from "./enemyGuide.ts";
 import { fightGroups } from "./fightOrder.ts";
 import { enemy, get } from "./index.ts";
-import { fmt, type Raid } from "./rules.ts";
+import { damageTakenFloor, fmt, type Raid } from "./rules.ts";
+import { usePreview } from "./usePreview";
 import { Link } from "./ui";
 import { Table } from "./Table";
 import "./keyNumbers.css";
@@ -57,13 +58,13 @@ const compact = new Intl.NumberFormat("en-US", {
   notation: "compact",
   maximumSignificantDigits: 3,
 });
-const show = (n: number) =>
+export const showHit = (n: number) =>
   n >= 1e6 ? compact.format(n) : fmt(Number(n.toPrecision(4)));
-const about = (n: number) => show(Number(n.toPrecision(2)));
+const about = (n: number) => showHit(Number(n.toPrecision(2)));
 // Rounded up, because a little less damage isn't enough.
 export function needed(n: number) {
   const step = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
-  return show(Math.ceil(n / step) * step);
+  return showHit(Math.ceil(n / step) * step);
 }
 const percent = (share: number) => Math.round(share * 100) + "%";
 const enrage = <Link plain page={get("Mechanics", "BossEnrage")} />;
@@ -71,6 +72,46 @@ const reduction = (
   <Link plain page={get("Mechanics", "Stats")} label="damage reduction" />
 );
 const summoned = " Summoned enemies come on top.";
+
+const most = 1 - damageTakenFloor;
+function HitAfterReduction({
+  hit,
+  enrages,
+}: {
+  hit: number;
+  enrages: boolean;
+}) {
+  const [reduced, set] = usePreview(Math.round(most * 100));
+  const after = (factor: number) =>
+    showHit(Math.round(hit * factor * (100 - reduced)) / 100);
+  return (
+    <div className="hitAfter">
+      <label>
+        <span>
+          Your tank's damage reduction <strong>{reduced}%</strong>
+        </span>
+        <input
+          type="range"
+          min={0}
+          max={Math.round(most * 100)}
+          value={reduced}
+          onChange={(e) => set(e.target.valueAsNumber)}
+        />
+        <small>{percent(most)} is the most you can get.</small>
+      </label>
+      <p role="status">
+        <span>
+          <strong>{after(1)}</strong> HP lost to the hardest hit
+        </span>
+        {enrages && (
+          <span>
+            <strong>{after(1.5)}</strong> HP with Boss Enrage
+          </span>
+        )}
+      </p>
+    </div>
+  );
+}
 
 export function KeyNumbers({ raid, type }: { raid: Raid; type: string }) {
   const fight = raidFights(raid).find((f) => f.types.includes(type));
@@ -115,11 +156,11 @@ export function KeyNumbers({ raid, type }: { raid: Raid; type: string }) {
         <div>
           <dt>Hardest hit</dt>
           <dd>
-            <strong>{show(hit)}</strong>
+            <strong>{showHit(hit)}</strong>
             <p>
               {enrages && (
                 <>
-                  {show(hit * 1.5)} with {enrage}.
+                  {showHit(hit * 1.5)} with {enrage}.
                 </>
               )}
               {share && ` One attack takes ${percent(share)} of a raider's HP.`}
@@ -136,11 +177,12 @@ export function KeyNumbers({ raid, type }: { raid: Raid; type: string }) {
           </dd>
         </div>
       </dl>
+      <HitAfterReduction key={hit} hit={hit} enrages={enrages} />
       <small>
         {secondForm && "These are the numbers for the second phase. "}
-        Hits and damage taken are before {reduction}.{summons && summoned} To
-        see your own damage, press C in the game and add up the numbers in
-        brackets in the{" "}
+        The three numbers at the top are before {reduction}.
+        {summons && summoned} To see your own damage, press C in the game and
+        add up the numbers in brackets in the{" "}
         <Link plain page={get("Mechanics", "Meters")} label="Combat Meter" />.
       </small>
     </section>
@@ -174,8 +216,11 @@ export function RaidFights({ raid }: { raid: Raid }) {
             </td>
             <td>{needed(need)}</td>
             <td>
-              {show(hit)}
+              {showHit(hit)}
               {share && ` or ${percent(share)} of HP`}
+              <small>
+                {showHit(hit * damageTakenFloor)} with {percent(most)} reduction
+              </small>
             </td>
             <td>{about(taken)}</td>
           </tr>
@@ -183,7 +228,8 @@ export function RaidFights({ raid }: { raid: Raid }) {
       </Table>
       <small>
         The damage you need kills the bosses before {enrage} stays on at 5:00.
-        Hits and damage taken are before {reduction}.
+        Hits and damage taken are before {reduction}, and {percent(most)} is the
+        most you can get.
         {fights.some((f) => f.summons) && summoned}
       </small>
     </section>
