@@ -26,6 +26,56 @@ const stories: Record<string, ReactNode> = {
       and Blade Breaker I.
     </>
   ),
+  icy_caverns_r1: (
+    <>
+      A player finally killed the Blue Witch, the last boss of this raid, with
+      this party in December 2026. They didn't say which level and WAIR they
+      had. Two raiders still had an empty skill slot.
+    </>
+  ),
+  MountainRefuge: (
+    <>
+      A player killed the Metal Golem with this party in December 2026, at level
+      59 and WAIR 1. The fight took a little over three minutes. They think the
+      next big hit would have killed everyone.
+    </>
+  ),
+  ArcaneManufactory: (
+    <>
+      A player killed the last boss of this raid with this party in October
+      2026, at WAIR 0. They were level 298 when they posted it.
+    </>
+  ),
+  BanishedWarriors: (
+    <>
+      A player killed the twin orcs, the first fight of this raid, with this
+      party in December 2026, at level 52 and WAIR 11. The fight took 2:53. They
+      swapped a few items before the screenshot. We show what they said they
+      wore in the fight.
+    </>
+  ),
+  CovensSeat: (
+    <>
+      A player always clears this raid with this party. They posted it in
+      December 2026 at level 1,248 and didn't say which WAIR they had. It also
+      beats the first boss of tier 12 every time.
+    </>
+  ),
+  BanditCastle3: (
+    <>
+      A player clears this raid most of the time with this party. They usually
+      lose a raider or two to the mages. They posted it in October 2026 and
+      didn't say which level and WAIR they had.
+    </>
+  ),
+  Penguin2: (
+    <>
+      A player cleared both tier 14 raids and posted this party in December
+      2026, at WAIR 107. They say{" "}
+      <Link plain page={product("SkillbookHailOfArrows")} /> without a Focus
+      cost helped a lot against the penguins.
+    </>
+  ),
   Penguin1: (
     <>
       A player killed the six penguins, the first fight of this raid, with this
@@ -96,6 +146,9 @@ export function PlayerParty({ raid }: { raid: string }) {
                       </a>
                     );
                   })}
+                  {Array.from({ length: 4 - ids.length }, (_, slot) => (
+                    <span key={"empty" + slot} className="gameSlot" />
+                  ))}
                 </div>
               ))}
             </div>
@@ -107,7 +160,8 @@ export function PlayerParty({ raid }: { raid: string }) {
         This comes from the player's screenshot, which doesn't show skill levels
         or enchantments. A few items look exactly alike. For those, we show the
         one from the higher tier.
-        {!known.level && " In the planner, set your own level first."}
+        {(!known.level || known.wair === undefined) &&
+          ` In the planner, set your own ${known.level ? "WAIR" : known.wair === undefined ? "level and WAIR" : "level"} first.`}
       </small>
     </section>
   );

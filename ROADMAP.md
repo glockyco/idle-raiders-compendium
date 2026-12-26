@@ -21,7 +21,7 @@ The developer plans a large change to combat for 2.3 and starts its polls and te
 
 ## Later
 
-6. **Show more parties that won.** Five raid pages have one, from three screenshots on Discord. Add another only if the player says which fight it won. The items go into `src/playerParties.ts`.
+6. **Show more parties that won.** Twelve raid pages have one, from ten screenshots on Discord. Players post them in every channel, so search the whole server for pictures. Add another only if the player says which fight it won. The items go into `src/playerParties.ts`.
 
 ## Not planned
 
