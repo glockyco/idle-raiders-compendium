@@ -126,7 +126,14 @@ export function createSearch(
     "clicker sets",
   );
   for (const id of ["Warrior", "Priest", "Archer", "Mage"])
-    add(get("Classes", id), id + " build", id + " builds");
+    add(
+      get("Classes", id),
+      id + " build",
+      id + " builds",
+      id + " skills",
+      "skills for " + id,
+      "best skills for " + id,
+    );
   add(get("Items", "MysteryStone"), "mystery stone", "mystery stones");
   add(
     get("Mechanics", "Reset"),
@@ -428,6 +435,19 @@ export function createSearch(
     "market to return found items",
   );
   for (const t of topics) add(get("Mechanics", t.id), ...t.aliases);
+  const farms = navigation.find((p) => p.name === "Farms")!;
+  for (const page of [get("Mechanics", "Offline"), farms])
+    add(
+      page,
+      ...["", " for xp", " for gold"].map((goal) => "best farm" + goal),
+      "best farm level",
+      "best gold farm",
+      "best xp farm",
+      "where to farm",
+      "where should i farm",
+      "farm for xp",
+      "farm for gold",
+    );
   add(
     get("Raider Upgrades", "AvoidAOEUpgrade"),
     "which attacks can i dodge",
@@ -457,6 +477,16 @@ export function createSearch(
       // Keep mechanic questions out of the equipment filter's stat synonyms.
       ...(stat === "ATTACK_SPEED"
         ? ["cast speed", "casting speed", "spell casting speed"]
+        : []),
+      ...(stat === "ALL_DEFENSE_MODIFIER"
+        ? [
+            "damage reduction cap",
+            "damage reduction limit",
+            "max damage reduction",
+            "maximum damage reduction",
+            "defense cap",
+            "armor cap",
+          ]
         : []),
       ...(stat === "CRITICAL_HIT_CHANCE"
         ? [
@@ -683,6 +713,8 @@ export function createSearch(
         tier + " bosses",
         tier + " map",
         tier + " help",
+        tier + " party",
+        "party for " + tier,
       );
     }
   }

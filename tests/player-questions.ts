@@ -108,6 +108,12 @@ export const playerQuestions: Record<string, string[]> = {
   "mercanary guild": ["/buildings/MercenaryGuild/"],
   "how to beat the oxen": ["/enemies/FrozenCoast-ox"],
   "what should i buy first": ["/mechanics/Wisdom/"],
+  "best farm for xp": ["/mechanics/Offline/"],
+  "best farm for gold": ["/mechanics/Offline/"],
+  "damage reduction cap": ["/mechanics/Stats/"],
+  "what is the max damage reduction": ["/mechanics/Stats/"],
+  "best skills for priest": ["/classes/Priest/"],
+  "best party for tier 5": ["/raids/MountainRefuge/"],
   "how to salvage items": [
     "/mechanics/SpareGear/",
     "/quests/",
