@@ -1,4 +1,4 @@
-import { FightCheck } from "./FightCheck";
+import { FightCheck, useFight } from "./FightCheck";
 import { GameWindow } from "./GameWindow";
 import { PartyImpact } from "./PartyImpact";
 import { moveFocus } from "./keyboard";
@@ -292,6 +292,10 @@ export function PartyOverview() {
     }),
   );
   const active = Object.entries(sets).filter(([, set]) => pieces(p, set) > 0);
+  const next = useFight();
+  const idle = new Set(
+    next.idle.flatMap((s) => s.slots.map((a) => a.index + "-" + a.slot)),
+  );
   return (
     <div className="partyOverview">
       <div className="between">
@@ -376,9 +380,11 @@ export function PartyOverview() {
                     const id = ids[k];
                     // Skills form a dense priority queue. Every free cell adds to its end.
                     const target = skill ? Math.min(k, ids.length) : k;
+                    const useless = skill && idle.has(i + "-" + k);
                     return (
                       <button
                         key={k}
+                        data-idle={useless || undefined}
                         aria-label={
                           name +
                           " " +
@@ -386,7 +392,9 @@ export function PartyOverview() {
                           " slot " +
                           (k + 1) +
                           (id
-                            ? ", " + product(id).name
+                            ? ", " +
+                              product(id).name +
+                              (useless ? ", does nothing" : "")
                             : target < k
                               ? ", add at priority " + (target + 1)
                               : ", empty")
@@ -451,7 +459,7 @@ export function PartyOverview() {
             <p>No set pieces equipped.</p>
           )}
         </section>
-        <FightCheck />
+        <FightCheck {...next} />
       </GameWindow>
       <p className="muted">
         {town ? "Town" : "Raid"} stats after reload. Conditional effects and

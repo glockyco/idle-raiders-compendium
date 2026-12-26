@@ -378,3 +378,36 @@
 .fightCheck td .fallen {
   color: #ff8a70;
 }
+.kitWindow .squadSlots button[data-idle] {
+  outline: 2px solid #e2624a;
+}
+.kitWindow .squadSlots button[data-idle] img.icon {
+  filter: grayscale(1) brightness(0.65);
+}
+.idleSkills:empty {
+  display: none;
+}
+.idleSkills {
+  max-width: 40rem;
+  padding: 0.6rem 0.75rem;
+  background: #2a1510;
+  border-left: 4px solid #e2624a;
+}
+.partySets .idleSkills ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.partySets .idleSkills li {
+  display: block;
+  margin: 0;
+}
+.partySets .idleSkills li a {
+  color: var(--accent);
+}
+.partySets .idleSkills li > :not(.entityLink) {
+  display: block;
+  margin-top: 0.15rem;
+}

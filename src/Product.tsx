@@ -83,6 +83,15 @@ import { TowerBooks } from "./Expertise";
 import { TryItem } from "./PartyPreview";
 import { Brian } from "./RecruitBrian";
 
+// Recorded in the game against one boss and against three.
+const targetNotes: Record<string, string> = {
+  AOEDamagePassive:
+    "Cleave also hits the enemy you're attacking, so it works against a single boss too.",
+  MultipleProjectilesPassive:
+    "The extra arrows never hit the Archer's own target, so they do nothing against a single boss.",
+  RainOfArrows:
+    "At least two Archers need this book. With only one, nobody uses it.",
+};
 export function Product({ id }: { id: string }) {
   const { p, stock } = useSite(),
     [rank, set] = useItemRank(p.wair),
@@ -159,6 +168,7 @@ export function Product({ id }: { id: string }) {
               still shortens the next cast.
             </p>
           )}
+          {i?.skill && targetNotes[i.skill] && <p>{targetNotes[i.skill]}</p>}
           {i?.skill && <SkillLinks id={id} />}
           {wisdom[id] && (
             <WisdomPanel key={id + stock?.discoveries?.[id]?.rank} id={id} />
