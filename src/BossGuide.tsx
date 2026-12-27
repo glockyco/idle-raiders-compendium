@@ -1,19 +1,15 @@
 import type { ReactNode } from "react";
 import { get, product } from "./index.ts";
 import { Icon, Link, PageIcon } from "./ui";
-import { Cite } from "./Cite";
 import { Screenshot } from "./Screenshot";
-import type { SourceId } from "./sources.ts";
 import "./bossGuide.css";
 
 type Tip = { icon: ReactNode; title: string; text: ReactNode };
-type Advice = { text: ReactNode; from: SourceId[] };
 type Guide = {
   title: string;
   lead: ReactNode;
   picture: [name: string, alt: string, caption: string];
   tips: Tip[];
-  players: Advice[];
 };
 
 const Skill = ({ id, label }: { id: string; label: string }) => (
@@ -34,35 +30,24 @@ const wearBulwark: Tip = {
   title: "Protect your tank with Bulwark",
   text: (
     <>
-      {bulwark} lowers the damage your tank takes by 75% for 10 seconds.{" "}
+      {bulwark} lowers the damage your tank takes by 75% for 10 seconds, but at
+      least 10% of every hit gets through.{" "}
       <Link
         plain
         page={get("Recipes", "EnchantmentBlessing")}
         label="Blessing"
       />{" "}
-      makes that 15 seconds.
-    </>
-  ),
-};
-// What players recommend comes from guides, Steam and Discord. It isn't
-// checked in the game, so the page shows it under its own heading.
-const oneTank: Advice = {
-  text: (
-    <>
-      Use one tank and let the other two Warriors deal damage or buff the party.
-      Give the tank two or three Bulwarks and some combat speed, so that one of
-      them is always active. Then turn off the{" "}
+      makes that 15 seconds. With three of those and about 35% more combat
+      speed, one is always active as long as he has the Rage. Turn off the{" "}
       <Link
         plain
         page={get("Raider Upgrades", "BulwarkUpgrade")}
         label="Bulwark upgrade"
-      />
-      , because it makes him wait.
+      />{" "}
+      for that, because it makes him wait until he's about to die.
     </>
   ),
-  from: ["oneTank", "bulwarkUpgradeOff", "castleGuide"],
 };
-
 // The numbers for Anubis with mercenaries come from
 // reader/engine/boss-fights.mjs, which records those fights in the running
 // game. Hits are before damage reduction.
@@ -78,7 +63,7 @@ const anubis: Guide = {
     {
       icon: <Icon id="merc-Necromancer" />,
       title: "Leave weak helpers at home",
-      text: "Each mercenary or summon adds about 2,000 to the damage you need. With Vikar and his three skeletons, you need 28,000 per second. Only bring those who deal more than they add.",
+      text: "Each mercenary or summon adds about 1,700 to the damage you need. With Vikar and his three skeletons, you need 28,000 per second. Only bring those who deal more than they add.",
     },
     {
       icon: <Icon id="ui-sword" />,
@@ -88,23 +73,7 @@ const anubis: Guide = {
     {
       icon: <Icon id="ability-e3b4094817e1b4b3" />,
       title: "Watch out for both abilities together",
-      text: "Weighing of the Heart can take 90% of a raider's HP. The next Life Steal AOE deals 1,500 damage to everyone and can kill that raider.",
-    },
-  ],
-  players: [
-    {
-      text: <>Get more levels and WAIRs first.</>,
-      from: ["anubisLevels"],
-    },
-    {
-      text: (
-        <>
-          Bring fewer raiders. One player won at WAIR 6 with a single strong
-          Warrior who had two Mighty Blows, Primal Rage and Blood Lust, while
-          everyone else was dead.
-        </>
-      ),
-      from: ["anubisAlone"],
+      text: "Weighing of the Heart takes 90% of the HP a raider has left, before damage reduction. The next Life Steal AOE deals 1,500 damage to everyone and can kill that raider.",
     },
   ],
 };
@@ -124,8 +93,10 @@ const zombie: Guide = {
         <>
           {taunt} only pulls one enemy at a time.{" "}
           <Skill id="ChallengingCry" label="Challenging Cry" /> makes all
-          enemies near your Warrior attack him. If you have to kill every
-          zombie, you need 2,600 damage per second.
+          enemies near your Warrior attack him. Activate its{" "}
+          <Upgrade id="ChallengingCryUpgrade" /> upgrade, so he saves it for the
+          zombies. All five together deal up to 1,250 damage per second to him.
+          If you have to kill every zombie, you need 2,600 damage per second.
         </>
       ),
     },
@@ -139,19 +110,6 @@ const zombie: Guide = {
           later, so your Priests have time to heal.
         </>
       ),
-    },
-  ],
-  players: [
-    oneTank,
-    {
-      text: (
-        <>
-          Kill the zombies quickly with{" "}
-          <Skill id="HailOfArrows" label="Hail of Arrows" /> or{" "}
-          <Skill id="ExplosionArrow" label="Explosion Arrow" />.
-        </>
-      ),
-      from: ["castleGuide"],
     },
   ],
 };
@@ -169,8 +127,10 @@ const vampire: Guide = {
       title: "Stop the healing",
       text: (
         <>
-          Give both Archers <Skill id="CalmingShot" label="Calming Shot" />.
-          Each shot stops the healing of one Suck Blood.
+          Give both Archers two copies of{" "}
+          <Skill id="CalmingShot" label="Calming Shot" />. Each shot stops the
+          healing of one Suck Blood. He uses it four times in the 30 seconds a
+          shot needs to recharge.
         </>
       ),
     },
@@ -183,12 +143,6 @@ const vampire: Guide = {
           Suck Blood.
         </>
       ),
-    },
-  ],
-  players: [
-    {
-      text: <>Give your Archers four Calming Shots in total.</>,
-      from: ["castleGuide"],
     },
   ],
 };
@@ -214,7 +168,6 @@ const werewolf: Guide = {
     },
     wearBulwark,
   ],
-  players: [oneTank],
 };
 const lizards: Guide = {
   title: "the three lizards",
@@ -232,7 +185,6 @@ const lizards: Guide = {
     },
     wearBulwark,
   ],
-  players: [oneTank],
 };
 const wolfmen: Guide = {
   title: "the three wolfmen",
@@ -250,7 +202,6 @@ const wolfmen: Guide = {
     },
     wearBulwark,
   ],
-  players: [oneTank],
 };
 const oxen: Guide = {
   title: "the three oxen",
@@ -268,7 +219,6 @@ const oxen: Guide = {
     },
     wearBulwark,
   ],
-  players: [oneTank],
 };
 const guides: Record<string, Guide> = {
   lizard1: lizards,
@@ -317,23 +267,6 @@ export function BossGuide({ type }: { type: string }) {
           ))}
         </ul>
       </div>
-      <section className="bossPlayers">
-        <h3>What players recommend</h3>
-        <ul>
-          {guide.players.map(({ text, from }, i) => (
-            <li key={i}>
-              {text} <Cite from={from} />
-            </li>
-          ))}
-        </ul>
-        <p>
-          Something wrong or missing?{" "}
-          <a href="https://github.com/glockyco/idle-raiders-compendium/issues">
-            Tell us on GitHub
-          </a>
-          .
-        </p>
-      </section>
     </div>
   );
 }

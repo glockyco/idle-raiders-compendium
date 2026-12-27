@@ -138,7 +138,8 @@ test("Summons describe limits per type and the nest’s pre-wave check", () => {
   for (const [type, pattern] of Object.entries({
     botanist: /only replaces plants/,
     druid: /two of each at once/,
-    raid_penguinNest: /Five penguins.*fewer than ten.*first six count/,
+    raid_penguinNest:
+      /Up to five penguins.*until ten are alive.*first six count/,
   })) {
     const actor = raids.flatMap((r) => r.spawns).find((s) => s.type === type)!;
     const wave = abilityDetails(actor).find((a) => a.summons.length)!;

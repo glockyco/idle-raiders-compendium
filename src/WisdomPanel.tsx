@@ -1,5 +1,5 @@
 import { matcher } from "./matchText.ts";
-import { WisdomAdvice } from "./WisdomAdvice";
+
 import { numericColumn, Table } from "./Table";
 import { useReferenceView } from "./useReferenceView";
 import { ResultStatus } from "./ResultStatus";
@@ -65,9 +65,10 @@ export function WisdomPanel({ id }: { id: string }) {
             <h3>What else brings more drops?</h3>
             <ul>
               <li>
-                For each boss you've maxed out in the{" "}
-                <Link plain page={get("Buildings", "EternalArchive")} />,
-                enemies that aren't bosses drop items 1% more often.
+                Boss kills in the{" "}
+                <Link plain page={get("Buildings", "EternalArchive")} />. Each
+                boss makes enemies that aren't bosses drop items more often, up
+                to 1% after 1,000 kills.
               </li>
               <li>
                 The Eternal Archive also improves the extra tier reward from
@@ -199,8 +200,6 @@ export function WisdomDirectory() {
   });
   return (
     <>
-      <WisdomAdvice />
-      <h2>All upgrades</h2>
       <p>
         Spend Wisdom after a{" "}
         <Link page={get("Mechanics", "Reset")} label="soft reset" />. Select an

@@ -146,8 +146,8 @@ export function FightCheck({
               })}
             </Table>
             <small>
-              At full HP, with damage reduction but without shields and buffs
-              such as{" "}
+              At full HP, with damage reduction but without debuffs from the
+              boss, shields and buffs such as{" "}
               <Link
                 plain
                 page={get("Skills", "SkillbookBulwark")}

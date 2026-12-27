@@ -1,5 +1,4 @@
 import { catalogUrl } from "./catalogRoute";
-import { Cite } from "./Cite";
 import { useReferenceView } from "./useReferenceView";
 import { useSite, Link, Num } from "./ui";
 import { RaidArtifactTable, RunArtifacts } from "./RunWorth";
@@ -156,19 +155,19 @@ export function ResetGuide() {
             <h2>What changes?</h2>
             <p>
               Raiders and farms <strong>return to level 1</strong>. You also
-              lose your XP and farm kills, and bosses give Artifacts again.
+              lose your XP and farm kills. Enemies drop tier 1 gear again until
+              you beat higher raids, and bosses give Artifacts again.
             </p>
             <p>
               <strong>You keep</strong> your gear, inventory, buildings, gold,
               completed quests, Raider Upgrade slots and{" "}
               <a href="/mercenaries/">mercenary Expertise</a>.
             </p>
-            <h2>When do players reset?</h2>
+            <h2>When should you reset?</h2>
             <p>
-              Reset when you can't beat the next raid, or when enemies on the
-              farm take several hits and you slow down. Early on, unlock farm
-              level 10 first, but don't fight your way to level 20.{" "}
-              <Cite from={["resetGuide"]} />
+              Each boss and every tenth farm level only gives Artifacts once per
+              reset. When you can't beat the next boss or reach the next ten
+              levels, a reset lets you collect them all again.
             </p>
             <p>
               Resets need you at the game, so let your party farm or climb while

@@ -30,7 +30,7 @@ export const statNotes: Record<string, string> = {
   RECEIVE_HEALING_MODIFIER:
     "How much this raider gets from every heal. It starts at 100%.",
   SELF_HEAL:
-    "Only counts when raiders heal themselves. The Brutal Axe adds 10% at WAIR 0, so a 100 HP self-heal restores 110 HP.",
+    "Counts for effects that heal the wearer and for the Scroll of Healing, but not for a Priest's heal spells. The Brutal Axe adds 10% at WAIR 0, so a 100 HP self-heal restores 110 HP.",
   MIN_ENERGY:
     "Raiders can still spend all their Rage, Focus or Mana, but they regenerate from this minimum. With a minimum of 4 and regeneration of 1, a raider goes straight from 0 to 5. WAIR doesn't raise the minimum.",
   COOLDOWN_MODIFIER:

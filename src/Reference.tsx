@@ -397,9 +397,9 @@ function Detail({ page }: { page: Page }) {
         <>
           {id === "MercenaryGuild" ? (
             <p>
-              Hire <a href="/mercenaries/">mercenaries</a> by the hour. Select{" "}
-              <strong>Extend</strong> to pay for another hour when the current
-              one ends.
+              Hire <a href="/mercenaries/">mercenaries</a> by the hour.{" "}
+              <strong>Extend</strong> is on when you hire one, so you pay again
+              every hour until you turn it off.
             </p>
           ) : id === "GodsFingerTower" ? (
             <p>Equip gear on God’s Finger to increase your click damage.</p>

@@ -23,10 +23,10 @@ export const summons: Record<string, Summon> = {
   },
   startElementalGolem: {
     icon: "enemy-earthElemental",
-    short: "A golem that hits for 500 to 700",
+    short: "A golem whose hits deal 500 to 1,500",
     title: "The golem",
     facts: [
-      ["Damage", "500, or 700 for the lava golem"],
+      ["Damage", "500, or 700 for the lava golem. Area attacks up to 1,500."],
       ["HP", "3,000"],
       [
         "In a test fight",
@@ -58,7 +58,10 @@ export const summons: Record<string, Summon> = {
     facts: [
       ["Damage", "Half of the chosen raider's damage"],
       ["HP", "Half of the chosen raider's HP"],
-      ["How often", "Three penguins every 15 seconds, for 10 seconds"],
+      [
+        "How often",
+        "Three penguins every 15 seconds, for 10 seconds. More often with combat speed or shorter cooldowns.",
+      ],
       ["In a test fight", "A third of the raider's damage per second"],
       ["Grows with your party", "Yes"],
       ["In the Combat Meter", "Yes, added to the raider"],

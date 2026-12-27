@@ -1,6 +1,6 @@
 import { goals } from "./firstGoals";
 import { get } from "./index.ts";
-import { buildingLevels } from "./buildingRequirements.ts";
+
 import { Icon, Link } from "./ui";
 import "./beginnerGuide.css";
 
@@ -42,13 +42,7 @@ export function BeginnerGuide() {
         Clear the tier 1 raids again, then try{" "}
         <Link plain page={get("Raids", "BurningCave")} />. The{" "}
         <Link plain page={get("Mechanics", "Wisdom")} label="Ancient Wisdom" />{" "}
-        page shows which upgrades to buy before each tier.
-      </p>
-      <p>
-        You can build the <Link plain page={get("Buildings", "Market")} /> at
-        raider level {buildingLevels.Market} and the{" "}
-        <Link plain page={get("Buildings", "ScholarsTower")} /> at level{" "}
-        {buildingLevels.ScholarsTower}. The Tower sells skillbooks.
+        page shows what each upgrade does and costs.
       </p>
     </>
   );

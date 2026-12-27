@@ -16,7 +16,7 @@ export const testedEffects: Readonly<Record<string, Effect>> = {
     seconds: 10,
     cap: 5,
     description:
-      "Each hit from either Puppy makes the raider take 5% more damage, up to 25% after five hits. It wears off 10 seconds after the last hit.",
+      "Each hit from either Puppy takes 5 percentage points off the raider's damage reduction, up to 25 after five hits. It wears off 10 seconds after the last hit.",
   },
   "blue_witch_copy1/Cold Focus": {
     seconds: 5,

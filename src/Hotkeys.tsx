@@ -6,7 +6,7 @@ import { Link } from "./ui";
 export function Hotkeys() {
   return (
     <>
-      <p>To change a key, open Options → Interface → Hotkeys.</p>
+      <p>To change a key, open Options → Controls and click Hotkeys.</p>
       {hotkeys.map(([title, keys]) => (
         <section key={title}>
           <h2>{title}</h2>

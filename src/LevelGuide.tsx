@@ -148,7 +148,7 @@ export function ExpertiseLevels() {
         <strong>
           {fmt(killExpertise(1000, tiers, training))} Expertise XP
         </strong>
-        .
+        , without bonuses from Field Training and the Eternal Archive.
       </p>
       <h2>XP per level</h2>
       <LevelTable

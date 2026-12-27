@@ -46,6 +46,8 @@ export function bookEffect(id: string, text?: string) {
       "."
     );
   }
+  if (id === "SkillbookBasicHeal")
+    return "Heals an ally for 50 plus 5 times the raider's damage.";
   // Use the same verified targeting and stacking rules as the planner.
   if (
     [

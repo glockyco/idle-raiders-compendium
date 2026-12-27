@@ -99,7 +99,7 @@ export function abilityDetails(spawn: Spawn) {
     }
     if (spawn.type === "raid_penguinNest" && count) {
       description =
-        "Five penguins hatch at once, but only while fewer than ten are alive. The first six count too.";
+        "Up to five penguins hatch at once, until ten are alive. The first six count too.";
     }
     if (thorns && a.amount !== null) {
       const hits = Number(thorns.value);
@@ -187,7 +187,7 @@ export function abilityDetails(spawn: Spawn) {
           " They always deal normal damage, even if the main shot deals triple damage.";
     }
     if (a.title === "Focused Shot")
-      description = "A shot that takes 3 seconds to cast.";
+      description = `A shot that takes ${spawn.type === "raid_viking_archer" ? 2 : 3} seconds to cast.`;
     if (a.title === "Mighty Blow")
       description =
         "A melee hit that deals " +

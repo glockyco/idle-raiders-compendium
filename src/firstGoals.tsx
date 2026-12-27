@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { Cite } from "./Cite";
 import { farmLevels } from "./farms.ts";
 import { get, product, recruitmentKills, type Page } from "./index.ts";
 import { resetCost } from "./progression.ts";
+import { buildingLevels } from "./buildingRequirements.ts";
 import { data, fmt, raids } from "./rules.ts";
 import { raidArtifacts } from "./runArtifacts.ts";
 import { Link } from "./ui";
@@ -56,6 +56,21 @@ export const goals: Goal[] = [
     ],
   },
   {
+    id: "key",
+    title: "Find the key to the Crypt",
+    picture: "farm-graveyard1.webp",
+    face: "KeyToCrypt",
+    number: Math.round(farmLevels[2].chance! * 100) + "%",
+    unit: "chance per kill on farm level 3",
+    text: (
+      <>
+        Kill the skeletons at <Link plain page={farm(3)} /> until one drops the
+        key. Then use it from your inventory to open your first raid.
+      </>
+    ),
+    gain: [{ page: get("Raids", "Crypt") }],
+  },
+  {
     id: "gear",
     title: "Equip gear and a skillbook",
     picture: "farm-desertOasis1.webp",
@@ -79,21 +94,6 @@ export const goals: Goal[] = [
     ],
   },
   {
-    id: "key",
-    title: "Find the key to the Crypt",
-    picture: "farm-graveyard1.webp",
-    face: "KeyToCrypt",
-    number: Math.round(farmLevels[2].chance! * 100) + "%",
-    unit: "chance per kill on farm level 3",
-    text: (
-      <>
-        Kill the skeletons at <Link plain page={farm(3)} /> until one drops the
-        key. Then use it from your inventory to open your first raid.
-      </>
-    ),
-    gain: [{ page: get("Raids", "Crypt") }],
-  },
-  {
     id: "crypt",
     title: "Beat Skeletor",
     picture: "Crypt.png",
@@ -102,9 +102,13 @@ export const goals: Goal[] = [
     unit: "HP, and he hits for 100",
     text: (
       <>
-        If your raiders die, climb a few more farm levels and try again.
-        Skeletor can also drop the map to the{" "}
-        <Link plain page={get("Raids", "DawnFortress")} />, another tier 1 raid.
+        If your raiders die, climb a few more farm levels and try again. You can
+        build the <Link plain page={get("Buildings", "Market")} /> at raider
+        level {buildingLevels.Market} and the{" "}
+        <Link plain page={get("Buildings", "ScholarsTower")} />, which sells
+        skillbooks, at level {buildingLevels.ScholarsTower}. Skeletor can also
+        drop the map to the <Link plain page={get("Raids", "DawnFortress")} />,
+        another tier 1 raid.
       </>
     ),
     gain: [
@@ -137,16 +141,16 @@ export const goals: Goal[] = [
     picture: "farm-dawnfortressbasement1.webp",
     face: "town-TempleoftheAncients",
     number: fmt(firstWisdom),
-    unit: "Wisdom for upgrades",
+    unit: "Wisdom with all four tier 1 raids",
     text: (
       <>
         A <Link plain page={get("Mechanics", "Reset")} label="soft reset" />{" "}
         puts your raiders back to level 1, but you keep your gear, gold and
-        buildings. Unlock farm level 10 first. If you've also beaten all four
-        tier 1 raids, you get {fmt(firstWisdom)} Wisdom for{" "}
-        {fmt(resetCost(firstWisdom))} gold. Spend{" "}
-        {fmt(costBetween(wisdom[xp], 0, 1)!)} on More XP first.{" "}
-        <Cite from={["resetGuide", "raidGuide"]} />
+        buildings. Unlock farm level 10 and beat all four tier 1 raids first.
+        That's {fmt(firstWisdom)} Wisdom for {fmt(resetCost(firstWisdom))} gold,
+        plus 500 gold for the Temple. More XP costs{" "}
+        {fmt(costBetween(wisdom[xp], 0, 1)!)}, and without the Dawn Fortress you
+        only have {fmt(firstWisdom - raidArtifacts("DawnFortress").all)}.
       </>
     ),
     gain: [{ page: product(xp), label: "More XP" }],

@@ -37,7 +37,9 @@ const how: Record<string, ReactNode> = {
   ),
   SEAL_REIGNITED: (
     <>
-      Finish the quest <Link plain page={get("Quests", "ReigniteTheSeal")} />.
+      Turn the Burned Out Seal into the Burning Seal.{" "}
+      <Link plain page={get("Quests", "ReigniteTheSeal")} /> shows you how, but
+      you don't need the quest.
     </>
   ),
   FULL_BAG_SORTED: "Fill every slot of a bag, then sort it.",
@@ -81,7 +83,7 @@ function help(a: Achievement): Help | undefined {
     case "RESETS_1":
       return mechanic("Start", "Beginner's guide");
     case "WISDOM_BOUGHT_1":
-      return mechanic("Wisdom", "What to buy first");
+      return mechanic("Wisdom", "All upgrades");
     case "RUNESMITH_RECRUITED":
       return { page: get("Quests", "FindCrafterDwarf"), label: "Where he is" };
     case "ITEMS_CRAFTED_1":

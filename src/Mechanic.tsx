@@ -47,7 +47,8 @@ export function Mechanic({ id }: { id: string }) {
               Expertise survives a{" "}
               <Link page={get("Mechanics", "Reset")} label="soft reset" />.
               Complete 10 adventures to unlock{" "}
-              <Link page={get("Mercenaries", "ExperiencedBandit")} />.
+              <Link page={get("Mercenaries", "ExperiencedBandit")} />. Trips you
+              call off or that end with the mercenary badly hurt don't count.
             </p>
             <h2>Paying for a trip</h2>
             <p>
@@ -156,8 +157,8 @@ export function Mechanic({ id }: { id: string }) {
         <h2>What resets?</h2>
         <p>
           All raids reopen and all their enemies come back. If you're in the
-          middle of a raid, you have to start it again. With automatic raids and
-          farming, your party goes back to town to rest.
+          middle of a raid, it starts over and your party walks back in. With
+          automatic raids and farming, they rest in town first.
         </p>
         <p>
           Bosses don't give Ancient Artifacts again until you do a{" "}
@@ -182,8 +183,9 @@ export function Mechanic({ id }: { id: string }) {
           strike.
         </p>
         <p>
-          Click the worker on each <a href="/farms/">farm</a> below to unlock
-          one extra slot per farm.
+          Four more wait on the <a href="/farms/">farms</a> below, but only once
+          you've built the Mining Cave. Go back to each farm and click the
+          worker to unlock a slot.
         </p>
         <Table cols={["First level", "Farm", "Tile from top left"]}>
           {data.workers.map((w) => (

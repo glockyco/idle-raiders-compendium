@@ -95,8 +95,9 @@ export function OffertoryIncome() {
       <p>
         At level 5, half of all heals bring in 2.5 gold, so 100 heals bring in
         125 gold. All five levels pay for themselves after about{" "}
-        {fmt(Math.ceil(cost / 1.25 / 1000) * 1000)} heals. Tier 3 itself costs
-        another 50,000 gold and 1,000 metals.
+        {fmt(Math.ceil(cost / 1.25 / 1000) * 1000)} heals. The Cathedral is full
+        after about 120 of these heals, so this takes at least 27 hours. Tier 3
+        itself costs another 50,000 gold and 1,000 metals.
       </p>
     </>
   );

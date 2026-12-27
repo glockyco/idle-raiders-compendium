@@ -159,9 +159,9 @@ export function RaidProgress({ id }: { id: string }) {
       )}
       {id === "CastleOfTheUndying" && (
         <p>
-          With <Link page={get("Quests", "FindStrangeDeviceSchematics")} />{" "}
-          active, clear this raid in under 60 seconds to receive{" "}
-          <ItemLink id="RecipeStrangeDevice" />.
+          Clear this raid in under 60 seconds to get the{" "}
+          <ItemLink id="RecipeStrangeDevice" /> for{" "}
+          <Link plain page={get("Quests", "FindStrangeDeviceSchematics")} />.
         </p>
       )}
       {id === "ChamberOfTheSeal" && (

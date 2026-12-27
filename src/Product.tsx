@@ -83,6 +83,12 @@ import { TowerBooks } from "./Expertise";
 import { TryItem } from "./PartyPreview";
 import { Brian } from "./RecruitBrian";
 
+// Extra finds from every big Hunting event, on top of the hide of the animal.
+const bigHunt: Record<string, number> = {
+  OxHide: 8.3,
+  LizardSinew: 4,
+  WolfBones: 4,
+};
 // Recorded in the game against one boss and against three.
 const targetNotes: Record<string, string> = {
   AOEDamagePassive:
@@ -90,7 +96,7 @@ const targetNotes: Record<string, string> = {
   MultipleProjectilesPassive:
     "The extra arrows never hit the Archer's own target, so they do nothing against a single boss.",
   RainOfArrows:
-    "At least two Archers need this book. With only one, nobody uses it.",
+    "At least two Archers need this book, and they only use it against three or more enemies.",
 };
 export function Product({ id }: { id: string }) {
   const { p, stock } = useSite(),
@@ -589,10 +595,11 @@ export function Product({ id }: { id: string }) {
           {structure && <BuildingAccess id={id} />}
           {id === "RecipeStrangeDevice" && (
             <p>
-              Activate{" "}
-              <Link page={get("Quests", "FindStrangeDeviceSchematics")} /> and
-              clear <Link page={get("Raids", "CastleOfTheUndying")} /> in under
-              60 seconds. The timer starts when the raid begins.
+              Clear <Link page={get("Raids", "CastleOfTheUndying")} /> in under
+              60 seconds. The timer starts when the raid begins. You don't need
+              the scroll for{" "}
+              <Link plain page={get("Quests", "FindStrangeDeviceSchematics")} />
+              .
             </p>
           )}
           {id === "HalloweenSoulOfGirl" && (
@@ -636,6 +643,14 @@ export function Product({ id }: { id: string }) {
               </p>
             ))}
           {pelt && <PeltSource events={pelt.events} />}
+          {bigHunt[id] && (
+            <ItemSource
+              page={get("Mechanics", "Adventures")}
+              note={
+                bigHunt[id] + "% base chance when you win a big Hunting event"
+              }
+            />
+          )}
           {id === "Leather" && <Leather />}
           {id === "EquipmentStatUpgrade" && (
             <p>
@@ -752,11 +767,14 @@ export function Product({ id }: { id: string }) {
           )}
 
           {(id === "PermanentUpgradeItem5" ||
-            id === "PermanentUpgradeItem8") && (
+            id === "PermanentUpgradeItem8" ||
+            id === "PermanentUpgradeItem13") && (
             <p>
               Clear <Link page={get("Raids", "GardensOfEternity")} /> to unlock
-              soft resets. The scroll stops dropping once you've discovered the
-              upgrade.
+              soft resets.
+              {id === "PermanentUpgradeItem13" &&
+                " You also have to reach farm level 100 first."}{" "}
+              The scroll stops dropping once you've discovered the upgrade.
             </p>
           )}
           {farms.map(({ farm: f, rolls, first, eligible, access, level }) => {

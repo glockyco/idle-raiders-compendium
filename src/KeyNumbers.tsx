@@ -22,11 +22,17 @@ type Fight = Numbers & {
 // reader/engine/key-numbers.mjs records these in the running game.
 export function raidFights(raid: Raid): Fight[] {
   const fights = new Map<string, Fight>();
-  for (const group of fightGroups(raid)) {
+  const groups = fightGroups(raid);
+  for (const group of groups) {
     const types = [...new Set(group)];
     const key = raid.name + "/" + [...types].sort().join("+");
     const numbers = (fightNumbers as Record<string, Numbers>)[key];
     if (!numbers) throw Error("No key numbers for " + key);
+    // Worlds End has several fights against a boss of the same type. Each is a
+    // fight of its own with its own enrage timer.
+    const same = groups.filter(
+      (g) => [...new Set(g)].sort().join() === [...types].sort().join(),
+    ).length;
     const { markers, replacement } = encounterLayout(raid.spawns);
     // A few fights consist of guards only. They never get Boss Enrage.
     const all = markers.filter((s) => types.includes(s.type)),
@@ -36,15 +42,16 @@ export function raidFights(raid: Raid): Fight[] {
       replacement && types.includes(replacement.type) ? replacement : undefined;
     const hp = second
       ? second.maxHp
-      : foes.reduce((sum, s) => sum + s.maxHp, 0);
+      : foes.reduce((sum, s) => sum + s.maxHp, 0) / same;
     fights.set(key, {
       ...numbers,
+      need: numbers.need / same,
       types,
-      count: foes.length,
+      count: foes.length / same,
       enrages: bosses.length > 0,
       secondForm: !!second,
       // Without healing, it is the HP of all enemies in 300 seconds.
-      heals: numbers.need > (hp / 300) * 1.01 + 1,
+      heals: numbers.need / same > (hp / 300) * 1.01 + 1,
       summons: raid.spawns.some(
         (s) =>
           types.includes(s.type) &&
@@ -148,7 +155,7 @@ export function KeyNumbers({ raid, type }: { raid: Raid; type: string }) {
               )}
               {heals &&
                 (count > 1
-                  ? " This includes the HP they heal back."
+                  ? " This includes the HP they heal back while all of them live."
                   : " This includes the HP it heals back.")}
             </p>
           </dd>

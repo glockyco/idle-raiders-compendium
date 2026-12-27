@@ -12,7 +12,7 @@ Run `bun run extract` to verify an existing installation. Supplying an archive c
 
 ## What comes from players
 
-Tips and parties from players name their posts with `Cite`, and [sources.ts](../src/sources.ts) holds the links. Leave out advice without a source. Discord links only open for members of the game's server, so keep a copy of the text and pictures outside Git. Don't name the players.
+Check every tip in the game before you add it, by reading its code or running the fight. A post or guide is not enough. Only the parties on raid pages come from players. They name their posts with `Cite`, and [sources.ts](../src/sources.ts) holds the links. Discord links only open for members of the game's server, so keep a copy of the text and pictures outside Git. Don't name the players.
 
 ## Reviewing a Steam patch
 
@@ -36,7 +36,7 @@ Tips and parties from players name their posts with `Cite`, and [sources.ts](../
 
    Run `node scripts/achievement-share.mjs` to update how many Steam players have each achievement and have cleared each raid. The deployment refuses numbers that are older than 30 days.
 
-   Then read the posts in [sources.ts](../src/sources.ts) again. Change or remove advice for fights and skills that work differently now, and set `sourcesReadFor` to the new version. A [test](../tests/sources.test.ts) fails until you do.
+   Then read the posts in [sources.ts](../src/sources.ts) again. Remove parties for fights that work differently now, check the tips in [BossGuide.tsx](../src/BossGuide.tsx) against the new code, and set `sourcesReadFor` to the new version. A [test](../tests/sources.test.ts) fails until you do.
 
 5. Keep game archives, generated catalogs, artwork, debug logs and player saves out of Git. Run the source check against the staged files before committing.
 

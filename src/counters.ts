@@ -40,7 +40,7 @@ export const phaseResponses: (Response & { effect: string })[] = [
     result: "removed",
     showNote: true,
     effect: "Suck Blood healing",
-    note: "Stops the healing, but your party still takes damage. Activate Remove Buffs so that Archers save the shot for Suck Blood. The shot has a 30-second cooldown, so two Archers can't stop every heal.",
+    note: "Stops the healing, but your party still takes damage. Activate Remove Buffs so that Archers save the shot for Suck Blood. With one shot each, two Archers can't stop every heal. Give each of them two.",
   },
   {
     type: "vampireboss",
@@ -167,7 +167,7 @@ record(
   "oldPriest",
   "Protective Shield",
   shot,
-  "Don't remove this shield. The enemy takes more damage while it has it.",
+  "Your party loses damage if an Archer removes this shield, because the enemy takes more damage while it has it.",
   { showNote: true },
 );
 record(
@@ -184,7 +184,7 @@ record(
   "sawMonster",
   "Recharge",
   shot,
-  "Wait until Saw Monster is Charged, then use the shot to remove its damage bonus. If you use it during Recharge, you only lose the extra damage.",
+  "The shot removes the damage bonus if Saw Monster is Charged. During Recharge, it only costs you the extra damage. Archers don't wait for the right moment.",
   { showNote: true },
 );
 export const conditions = [

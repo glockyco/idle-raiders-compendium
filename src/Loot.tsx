@@ -86,7 +86,7 @@ export function Loot({ level }: { level: number }) {
       )}
       <p aria-live="polite">
         {!level ? (
-          "If an enemy has its own drops, it can only drop something from the ordinary lists when it drops nothing else."
+          "If an enemy has its own drops, it can only drop something from the ordinary lists when it drops nothing else. If you can't get any of its own drops right now, such as the Crypt key once the Crypt is open, it never drops anything from the ordinary lists."
         ) : earlier && access?.extra ? (
           "These are the chances for each boss you kill in the raids above."
         ) : !earlier && access?.ordinary ? (
@@ -109,11 +109,11 @@ export function Loot({ level }: { level: number }) {
         <summary>What changes my odds?</summary>
         {earlier ? (
           <p>
-            Turn on the boss’s drop bonus in the{" "}
-            <Link page={get("Buildings", "EternalArchive")} />. The chance
-            improves by 5% for every 50 kills, or every 100 if the raid has two
-            of the boss. At most, it doubles. The Ancient Wisdom upgrade for
-            drops doesn't work on bosses.
+            Build the <Link page={get("Buildings", "EternalArchive")} /> and
+            leave the boss’s drop bonus on. The chance improves by 5% for every
+            50 kills, or every 100 if the raid has two of the boss. At most, it
+            doubles. The Ancient Wisdom upgrade for drops doesn't work on
+            bosses.
           </p>
         ) : (
           <p>
@@ -123,7 +123,7 @@ export function Loot({ level }: { level: number }) {
             <Link page={get("Buildings", "EternalArchive")} /> add to that.{" "}
             {level
               ? "Neither helps with bosses at your current tier."
-              : "The chances for Old Cane and Prophecy scrolls never change."}
+              : "The chance for Prophecy scrolls never changes."}
           </p>
         )}
         {rows.some((r) => dropRequirement(r.id)) && (

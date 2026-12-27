@@ -31,7 +31,7 @@ export const hotkeys: [string, [string, string][]][] = [
     [
       ["1 to 9, 0", "Use an item from the hotkey bar"],
       ["Delete", "Remove the selected stack from your inventory"],
-      ["Ctrl + right-click", "Close all notifications"],
+      ["Ctrl + right-click a notification", "Close all notifications"],
       ["Ctrl + M", "Mute music and sound"],
       ["Shift + U", "Hide or show the interface"],
       ["Alt + Enter", "Full screen"],

@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from "react";
-import { Cite } from "./Cite";
 import { farmLevels } from "./farms.ts";
 import { GameWindow } from "./GameWindow";
 import { get, product } from "./index.ts";
@@ -145,7 +144,8 @@ export function IdleGuide({ current }: { current: number }) {
     [farmLevel, setFarm] = useState(7),
     [rate, setRate] = useState(60);
   const farm = farmLevels[farmLevel - 1] ?? farmLevels[0];
-  const most = Math.floor((farm.cap * 60) / farm.respawn),
+  // Increased monster count adds up to five enemies to every farm.
+  const most = Math.floor(((farm.cap + 5) * 60) / farm.respawn),
     kills = Math.min(rate, most) * 60 * hours;
   const closed = offline(hours * 3600, level);
   return (
@@ -203,21 +203,20 @@ export function IdleGuide({ current }: { current: number }) {
         <section>
           <h3>Stay on an easy farm</h3>
           <p>
-            Choose a level where you kill every enemy in one hit. Many players
-            use{" "}
-            <Link plain page={get("Farms", "desert1")} label="farm level 7" />,
-            because up to ten enemies are there at once.
+            Choose a level where nobody dies and your party kills enemies as
+            fast as they come back. Farm levels 7, 10, 29, 36 and 43 have up to
+            ten enemies at once, more than any other. Higher levels give more
+            XP, but the gold per kill is the same.
           </p>
-          <Cite from={["dropGuide", "raidGuide"]} />
         </section>
         <section>
           <h3>Or climb with a limit</h3>
           <p>
-            Turn on Auto raid. When no raid is left, enter the highest farm
-            level you want in the box next to Go. The further you climb, the
-            more gold your next reset costs.
+            Build the <Link plain page={get("Buildings", "WarTent")} /> and open
+            Tactics. Set "When no raid is left" to "Farm a set map level", enter
+            the highest level you want and turn on Auto raid. The further you
+            climb, the more gold your next reset costs.
           </p>
-          <Cite from={["climbLimit"]} />
         </section>
       </div>
       <details>

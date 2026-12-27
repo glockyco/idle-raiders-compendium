@@ -92,12 +92,14 @@ const cooldown = (
     label="after the cooldown"
   />
 );
-function ReadScroll({ id }: { id: string }) {
+function ReadScroll({ id, optional }: { id: string; optional?: boolean }) {
   return (
     <Step title="Read the scroll">
       <p>
         <ItemLink id={"ProphecyScroll" + id} /> is a rare drop from any enemy
         that isn't a boss. Double-click it to start the quest.
+        {optional &&
+          " You don't need it, so do the next steps without it if you haven't found one."}
       </p>
     </Step>
   );
@@ -208,17 +210,14 @@ function FindDawnFortress() {
   return (
     <Guide
       intro="Skeletor in the Crypt has a map to another raid, the Dawn Fortress Throne Room."
-      need={[
-        <ItemLink id="ProphecyScrollFindDawnFortress" />,
-        <Raid id="Crypt" />,
-      ]}
+      need={[<Raid id="Crypt" />]}
       reward={
         <p>
           You can play <Raid id="DawnFortress" />.
         </p>
       }
     >
-      <ReadScroll id="FindDawnFortress" />
+      <ReadScroll id="FindDawnFortress" optional />
       <Step
         title="Kill Skeletor"
         pictures={[
@@ -251,10 +250,7 @@ function ClaimTheBurnedOutSeal() {
   return (
     <Guide
       intro="The Burned Out Seal is a sword you can turn into the Burning Seal, an Artifact. This quest is the first half."
-      need={[
-        <ItemLink id="ProphecyScrollClaimTheBurnedOutSeal" />,
-        <Raid id="ChamberOfTheSeal" />,
-      ]}
+      need={[<Raid id="ChamberOfTheSeal" />]}
       reward={
         <p>
           The <ItemLink id="BurnedOutSeal" /> itself and the next quest,{" "}
@@ -262,7 +258,7 @@ function ClaimTheBurnedOutSeal() {
         </p>
       }
     >
-      <ReadScroll id="ClaimTheBurnedOutSeal" />
+      <ReadScroll id="ClaimTheBurnedOutSeal" optional />
       <Step
         title="Kill Magadom"
         pictures={[
@@ -358,7 +354,6 @@ function BuildTheBeastSlayer() {
     <Guide
       intro="Collect the schematics and three materials in Frozen Coast, then let the Runesmith craft the Beast Slayer."
       need={[
-        <ItemLink id="ProphecyScrollBuildTheBeastSlayer" />,
         <Link page={get("Buildings", "CraftersShop")} />,
         <Raid id="FrozenCoast" />,
         ...recipe.items.map(({ item, count }) => (
@@ -374,7 +369,7 @@ function BuildTheBeastSlayer() {
       ]}
       reward={<ItemLink id="Beastslayer" />}
     >
-      <ReadScroll id="BuildTheBeastSlayer" />
+      <ReadScroll id="BuildTheBeastSlayer" optional />
       <Step title="Learn the recipe">
         <p>
           <Enemy raid="FrozenCoast" type="ox2" /> drops the{" "}
@@ -412,8 +407,8 @@ function BuildTheBeastSlayer() {
             page={get("Mechanics", "Adventures")}
             label="Mercenaries"
           />{" "}
-          can also bring back a Warox Hide. The Leatherworker keeps one for you
-          by default.
+          can also bring back all three from Hunting events. The Leatherworker
+          keeps one Warox Hide for you by default.
         </p>
       </Step>
       <Step
@@ -440,19 +435,10 @@ function FindStrangeDeviceSchematics() {
   return (
     <Guide
       intro="Clear Castle of the Undying in under 60 seconds to get the schematics for the Strange Device."
-      need={[
-        <ItemLink id="ProphecyScrollFindStrangeDeviceSchematics" />,
-        <Raid id="CastleOfTheUndying" />,
-      ]}
+      need={[<Raid id="CastleOfTheUndying" />]}
       reward={<ItemLink id="RecipeStrangeDevice" />}
     >
-      <Step title="Read the scroll">
-        <p>
-          <ItemLink id="ProphecyScrollFindStrangeDeviceSchematics" /> is a rare
-          drop from any enemy that isn't a boss. Double-click it before you try.
-          A fast run without the quest doesn't count.
-        </p>
-      </Step>
+      <ReadScroll id="FindStrangeDeviceSchematics" optional />
       <Step title="Get strong enough">
         <p>
           You have to kill all three bosses in one minute, so come back when
@@ -474,9 +460,10 @@ function FindStrangeDeviceSchematics() {
         ]}
       >
         <p>
-          The time starts when the raid starts. When you clear{" "}
-          <Raid id="CastleOfTheUndying" /> in under 60 seconds, the schematics
-          appear in your inventory.
+          The time starts when the raid starts and keeps running if you leave or
+          your party dies. After a failed try, wait until the raids reopen. When
+          you clear <Raid id="CastleOfTheUndying" /> in under 60 seconds, the
+          schematics appear in your inventory.
         </p>
       </Step>
       <Step title="Craft the Strange Device">

@@ -41,8 +41,9 @@ export function Mastery() {
         <section>
           <h3>Which drops improve?</h3>
           <p>
-            For each boss you've maxed out, all enemies that aren't bosses drop
-            items 1% more often. The boss's own drops don't get more likely.
+            Every boss kill makes all enemies that aren't bosses drop items a
+            little more often, in every raid and on every farm. Each boss adds
+            up to 1%. The boss's own drops don't get more likely.
           </p>
           <p>
             Bosses below your current tier have an extra chance to drop a{" "}

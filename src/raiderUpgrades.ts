@@ -20,12 +20,12 @@ export const upgradeDescriptions: Record<string, Part[]> = {
   ChallengingCryUpgrade: [
     "Warriors only use ",
     { label: "Challenging Cry", id: "SkillbookChallengingCry" },
-    " when at least two enemies are in range.",
+    " when at least two enemies are close to them.",
   ],
   RainOfArrowsUpgrade: [
     "You get two ",
     { label: "Hail of Arrows", id: "SkillbookHailOfArrows" },
-    " skillbooks. Give them to two Archers, who then attack an area together.",
+    " skillbooks. Give them to two Archers, who then attack together when there are three or more enemies.",
   ],
   AvoidEnemyContactUpgrade: [
     "Raiders stay as far away from enemies as their attack range allows.",

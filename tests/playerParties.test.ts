@@ -4,7 +4,7 @@ import { bossTypes, orderedRaids } from "../src/fightOrder.ts";
 import { playerParties, type PlayerParty } from "../src/playerParties.ts";
 import { farmsFor, productSources } from "../src/productSources.ts";
 import { raidSources } from "../src/raidSources.ts";
-import { rewardsFor } from "../src/rewardOdds.ts";
+import { rewardRaids, rewardsFor } from "../src/rewardOdds.ts";
 import { data, items } from "../src/rules.ts";
 
 const parties: PlayerParty[] = Object.values(playerParties);
@@ -24,19 +24,28 @@ test("Players' parties only use gear and skills their raiders can wear", () => {
   }
 });
 
-// Rewards of a tier only drop once one of its bosses is dead, and bosses only
-// drop their own items after you beat them. A party that needs the loot of
-// the fight it is shown for can't help anyone win it.
+// Rewards of a tier only drop once one of its bosses is dead, in this raid or in
+// another one of the same tier. Bosses only drop their own items after you beat
+// them. A party that needs the loot of its own fight can't help anyone win it.
+const tierOf = (id: string) =>
+  data.tierRoutes.find((r) => r.id === id)!.lootTier;
+const position = (id: string) => orderedRaids.findIndex((r) => r.id === id);
 function dropsBefore(id: string, { raid, beat }: PlayerParty) {
-  const tier = data.tierRoutes.find((r) => r.id === raid)!.lootTier;
-  const bosses = bossTypes(orderedRaids.find((r) => r.id === raid)!);
+  const tier = tierOf(raid);
+  const bosses = bossTypes(orderedRaids[position(raid)]);
   const earlier = bosses.slice(0, bosses.indexOf(beat));
+  const before = (other: string) =>
+    tierOf(other) < tier ||
+    (tierOf(other) === tier && position(other) < position(raid));
+  const open =
+    earlier.length > 0 ||
+    rewardRaids(tier).some((r) => r.id !== raid && before(r.id));
   return (
-    rewardsFor(id).some((r) => r.level < tier) ||
+    rewardsFor(id).some((r) => r.level < tier || (r.level === tier && open)) ||
     raidSources(id).some(({ area, drops }) =>
       area.id === raid
         ? drops.some((d) => earlier.some((b) => d.boss.id === raid + "-" + b))
-        : data.tierRoutes.find((r) => r.id === area.id)!.lootTier < tier,
+        : before(area.id),
     ) ||
     farmsFor(id).length > 0 ||
     productSources(id).quests.length > 0 ||

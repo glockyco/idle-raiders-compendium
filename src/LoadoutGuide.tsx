@@ -46,6 +46,8 @@ export function LoadoutGuide() {
         <li>
           If you no longer have an item from the loadout, the game asks whether
           you want to go anyway. Your raiders then keep what they have equipped.
+          Automatic raids don't ask. Choose in Tactics whether they go anyway or
+          skip that raid.
         </li>
         <li>
           After you change your party, save the loadout again if the game says

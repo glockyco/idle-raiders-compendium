@@ -181,6 +181,9 @@ export function Trader({ id }: { id: string }) {
                   )
                   .join(" and ")}
                 .
+                {tier >= 13 &&
+                  tier <= 15 &&
+                  " Until you've been past this tier once, they are 30% for level 1 and 70% for level 3."}
               </p>
             </>
           )}
@@ -249,7 +252,8 @@ export function Trader({ id }: { id: string }) {
             <p>
               He first visits after 15 minutes of play, once you can build and
               have killed 101 monsters on farms. He stays for about 5 minutes
-              and comes back after 10 minutes or more.
+              and comes back after 10 minutes or more. After a soft reset, you
+              need another 101 kills.
             </p>
             <p>
               He doesn't offer unique items you already have. All other items

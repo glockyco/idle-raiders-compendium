@@ -103,7 +103,7 @@ export const topics = [
     id: "Wisdom",
     title: "Ancient Wisdom upgrades",
     icon: "ui-research",
-    summary: "What to buy next and what each rank costs.",
+    summary: "What each upgrade does, where to find it and what it costs.",
     aliases: [
       "aw",
       "aw costs",
