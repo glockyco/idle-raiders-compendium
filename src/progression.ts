@@ -1,4 +1,5 @@
 import { eventGold, specialties } from "./adventureTalents.ts";
+import { normalize } from "./matchText.ts";
 import { smite } from "./smite.ts";
 import verified from "./verified.json" with { type: "json" };
 import { data, raids } from "./rules.ts";
@@ -12,6 +13,9 @@ export const adventureSources = new Set([
   "EquipmentStatUpgrade",
 ]);
 export const plans = verified.plans;
+// The address of one achievement on the achievements page.
+export const achievementAnchor = (title: string) =>
+  "achievement-" + normalize(title).replaceAll(" ", "-");
 export const milestones: Record<
   string,
   { level: number; title: string; text: string; kind: string }[]

@@ -12,11 +12,6 @@
   color: var(--game-mute);
   font-weight: var(--weight-regular);
 }
-.achWindow .icon {
-  margin: 0;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
 .achCount {
   margin: 0;
   color: var(--game-bright);
@@ -24,49 +19,84 @@
 .achCount strong {
   font-size: var(--type-title);
 }
-.achNext {
+.achFilter {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.65fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--row-gap);
+  margin-top: var(--section-gap);
+}
+.gameTitle + .achFilter {
+  margin-top: 0;
+}
+.achNote {
+  margin: var(--icon-gap) 0 0;
+  color: var(--game-mute);
+  font-size: var(--type-label);
+}
+.achFilter button {
+  justify-self: start;
+}
+.achList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
   gap: var(--field-gap);
-  margin: 0 0 var(--section-gap);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.achNext li,
-.achPick {
+.achList li {
   display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: var(--row-gap);
   align-items: center;
   margin: 0;
-  background: var(--window-raised);
-}
-.achNext li {
-  grid-template-columns: 2.5rem minmax(0, 1fr);
   padding: var(--icon-gap) var(--row-gap);
+  background: var(--window-raised);
   border: 2px solid var(--window-edge);
+  scroll-margin-top: 6rem;
 }
-.achNext .icon {
+/* The one a search or a link leads to. */
+.achList li:focus {
+  border-color: var(--game-gold);
+  outline: none;
+}
+.achList .icon {
   width: 2.5rem;
   height: 2.5rem;
+  margin: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
-.achNext strong,
-.achNext div > span,
-.achPick strong,
-.achPick div > span {
+.achList [data-missing] .icon {
+  filter: grayscale(1) brightness(0.6);
+}
+.achList strong {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--icon-gap);
+}
+.achList div > span {
   display: block;
 }
-.achNext div > span,
-.achPick div > span,
-.achNext small,
-.achShare small {
+.achList div > span,
+.achList small {
   color: var(--game-mute);
 }
-.achNext small {
-  display: flex;
-  gap: var(--row-gap);
-  margin-top: var(--field-gap);
+.achList div > a {
+  font-size: var(--type-label);
 }
-.achNext div > .achBar {
+.achList button {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-weight: var(--weight-action);
+}
+.achList div > .achBar {
   position: relative;
   height: 1.25rem;
   margin-top: var(--field-gap);
@@ -86,93 +116,16 @@
   line-height: 1.15rem;
   text-align: center;
 }
-/* Stays in view, because the icons go on for a while on a phone. */
-.achPick {
-  position: sticky;
-  top: 4.5rem;
-  z-index: 2;
-  grid-template-columns: 3.5rem 1fr auto;
-  min-height: 6rem;
-  padding: var(--row-gap) var(--block-gap);
-  border: 2px solid var(--game-gold);
-}
-.achPick .icon {
-  width: 3.5rem;
-  height: 3.5rem;
-}
-.achPick button {
-  min-height: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--accent);
-  font-weight: var(--weight-action);
-}
-.achShare {
-  text-align: right;
-}
-.achShare > * {
-  display: block;
-}
-.achShare b {
-  color: var(--game-bright);
-  font-size: var(--type-section);
-}
-.achGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.1rem, 1fr));
-  gap: var(--field-gap);
-}
-.achGrid button {
-  display: grid;
-  place-items: center;
-  height: 3.25rem;
-  min-height: 0;
-  padding: 0;
-  background: var(--window-title);
-  border: 2px solid var(--window-edge);
-  border-radius: 0;
-}
-.achGrid .icon {
-  width: 2.5rem;
-  height: 2.5rem;
-}
-.achGrid button[data-missing] {
-  background: var(--window-raised);
-}
-.achGrid button[data-missing] .icon {
-  filter: grayscale(1) brightness(0.6);
-}
-.achGrid button[aria-pressed="true"] {
-  border-color: var(--game-bright);
+/* Up to four, in even rows. */
+.achNear {
+  grid-template-columns: 1fr 1fr;
 }
 @media (max-width: 760px) {
-  .achNext {
+  .achFilter {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
   }
-  .achPick {
-    grid-template-columns: 3rem 1fr;
-  }
-  .achPick .icon {
-    width: 3rem;
-    height: 3rem;
-  }
-  .achShare {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--row-gap);
-    align-items: baseline;
-    grid-column: 2;
-    text-align: left;
-  }
-  .achGrid {
-    grid-template-columns: repeat(7, 1fr);
-  }
-  .achGrid button {
-    height: 2.75rem;
-  }
-  .achGrid .icon {
-    width: 2.1rem;
-    height: 2.1rem;
+  .achList {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

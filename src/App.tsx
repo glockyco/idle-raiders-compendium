@@ -113,7 +113,7 @@ export default function App({
     if (modal) dialog.current?.showModal();
     else dialog.current?.close();
   }, [modal]);
-  const { path, routeQuery, go } = useNavigation(route, () => {
+  const { path, routeQuery, achievement, go } = useNavigation(route, () => {
     notify("");
   });
   const page = paths.get(path),
@@ -388,7 +388,7 @@ export default function App({
             {path === "/about/" ? (
               <About />
             ) : page ? (
-              <Reference key={path + routeQuery} page={page} />
+              <Reference key={path + routeQuery + achievement} page={page} />
             ) : section ? (
               <Directory
                 key={ready ? path : "static"}

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   achievement,
   achievements,
@@ -8,10 +8,15 @@ import {
   type Near,
 } from "./achievementProgress.ts";
 import { readOn, shares } from "./achievementShare.ts";
+import { ClearFilters } from "./ClearFilters";
 import { GameWindow } from "./GameWindow";
 import { get, product, type Page } from "./index.ts";
+import { matcher, normalize } from "./matchText.ts";
+import { achievementAnchor } from "./progression.ts";
+import { ResultStatus } from "./ResultStatus";
 import { fmt } from "./rules.ts";
 import { Icon, Link, useSite } from "./ui";
+import { useReferenceView } from "./useReferenceView";
 import "./achievementGuide.css";
 
 // What the game's own text leaves out.
@@ -20,10 +25,8 @@ const how: Record<string, ReactNode> = {
   RAIDS_LOST_1: "Start a raid you can't win yet and let your whole party die.",
   ARCHIVE_RAID_SPEED_100: (
     <>
-      The <Link plain page={get("Buildings", "EternalArchive")} /> makes you 1%
-      faster in a raid for each time you've cleared it. Clear the same raid 100
-      times, then enter it again. If you pick the Crypt, you also get You
-      Again?! Again.
+      Build the <Link plain page={get("Buildings", "EternalArchive")} />, clear
+      the same raid 100 times and enter it again.
     </>
   ),
   LIFE_STEAL_MISSILES_EQUIPPED: (
@@ -47,9 +50,8 @@ const building = (id: string) => ({ page: get("Buildings", id) });
 // The page that helps with it.
 type Help = { page?: Page; href?: string; label?: string };
 function help(a: Achievement): Help | undefined {
-  if (a.raid) return { page: get("Raids", a.raid), label: "Raid page" };
-  if (a.merc)
-    return { page: get("Mercenaries", a.merc), label: "How to unlock" };
+  if (a.raid) return { page: get("Raids", a.raid) };
+  if (a.merc) return { page: get("Mercenaries", a.merc) };
   switch (a.stat) {
     case "RAIDER_LEVEL":
       return mechanic("RaiderLevels", "XP per level");
@@ -97,13 +99,42 @@ function help(a: Achievement): Help | undefined {
 }
 const HelpLink = ({ href, page, label }: Help) =>
   href ? <a href={href}>{label}</a> : <Link plain page={page} label={label} />;
-const bands: [string, number][] = [
-  ["More than half of all players", 50],
-  ["A quarter to a half", 25],
-  ["One in ten to one in four", 10],
-  ["Fewer than one in ten", 3],
-  ["Almost nobody", 0],
-];
+const kinds = [
+  "Raids",
+  "Mercenaries",
+  "Levels and farming",
+  "Resets",
+  "Town and gear",
+] as const;
+type Kind = (typeof kinds)[number] | "Hidden";
+function kind(a: Achievement): Kind {
+  if (a.hidden) return "Hidden";
+  if (a.raid) return "Raids";
+  if (a.merc) return "Mercenaries";
+  switch (a.stat) {
+    case "RAID_CLEARS_CRYPT":
+      return "Raids";
+    case "ADVENTURES_COMPLETE":
+    case "EXPERTISE_LEVEL":
+      return "Mercenaries";
+    case "RAIDER_LEVEL":
+    case "FARM_LEVEL":
+    case "MONSTERS_DEFEATED":
+      return "Levels and farming";
+    case "RESETS":
+    case "RESET_ARTIFACTS":
+      return "Resets";
+  }
+  switch (a.id) {
+    case "RAIDS_LOST_1":
+    case "ARCHIVE_RAID_SPEED_100":
+      return "Raids";
+    case "RESETS_1":
+    case "WISDOM_BOUGHT_1":
+      return "Resets";
+  }
+  return "Town and gear";
+}
 const share = (a: Achievement) => {
   const n = shares[a.id] ?? 0;
   return (n < 1 ? fmt(n) : Math.round(n)) + "%";
@@ -114,15 +145,41 @@ const month = new Date(readOn + "T12:00:00Z").toLocaleDateString("en-US", {
   timeZone: "UTC",
 });
 
-function NearRow({ id, now, note }: Near) {
+function Card({
+  id,
+  now,
+  note,
+  missing,
+  anchor,
+  reveal,
+}: Near & { missing?: boolean; anchor?: string; reveal?: () => void }) {
   const a = achievement(id),
-    page = help(a);
+    page = reveal ? undefined : help(a);
+  // The task already names the raid or the mercenary.
+  const direct = a.raid || a.merc;
   return (
-    <li>
-      <Icon id={a.icon} />
+    <li
+      id={anchor}
+      tabIndex={anchor ? -1 : undefined}
+      data-missing={missing || undefined}
+    >
+      <Icon id={reveal ? "ach-hidden" : a.icon} />
       <div>
-        <strong>{a.title}</strong>
-        <span>{note ?? how[id] ?? a.text}</span>
+        <strong>
+          {reveal ? "Hidden achievement" : a.title}
+          <small>{share(a)}</small>
+        </strong>
+        {reveal ? (
+          <button onClick={reveal}>Show how to get it</button>
+        ) : (
+          <span>
+            {page && direct ? (
+              <HelpLink {...page} label={a.text} />
+            ) : (
+              (note ?? how[id] ?? a.text)
+            )}
+          </span>
+        )}
         {now !== undefined && (
           <span className="achBar">
             <i style={{ width: (100 * now) / a.max! + "%" }} />
@@ -131,10 +188,7 @@ function NearRow({ id, now, note }: Near) {
             </b>
           </span>
         )}
-        <small>
-          {share(a)} have it
-          {page && <HelpLink {...page} />}
-        </small>
+        {page && !direct && <HelpLink {...page} />}
       </div>
     </li>
   );
@@ -145,16 +199,32 @@ export function AchievementGuide() {
   const saved = stock?.progress?.achievements;
   const got = saved ? earned(saved) : new Set<string>();
   const near = stock ? almostThere(stock) : [];
-  const [chosen, choose] = useState("");
+  const input = useRef<HTMLInputElement>(null);
   const [shown, show] = useState<string[]>([]);
-  // Start with one the player doesn't have yet.
-  const pick = chosen
-    ? achievement(chosen)
-    : (achievements.find((a) => !got.has(a.id) && !a.hidden) ??
-      achievements[0]);
+  const [{ query, group, status }, change] = useReferenceView("achievements", {
+    query: "",
+    group: "",
+    status: "",
+  });
+  // Mark the achievement a shared link leads to.
+  useEffect(() => {
+    if (location.hash.startsWith("#achievement-"))
+      document
+        .getElementById(location.hash.slice(1))
+        ?.focus({ preventScroll: true });
+  }, []);
   const secret = (a: Achievement) =>
     !!a.hidden && !got.has(a.id) && !shown.includes(a.id);
-  const page = secret(pick) ? undefined : help(pick);
+  const matches = matcher(query);
+  const list = achievements.filter(
+    (a) =>
+      (!group || kind(a) === group) &&
+      (!saved || !status || got.has(a.id) === (status === "done")) &&
+      (secret(a)
+        ? !query.trim() || normalize(query) === normalize(a.title)
+        : matches(a.title + " " + a.text)),
+  );
+  const filtered = !!(query || group || status);
   return (
     <>
       {!saved && (
@@ -170,73 +240,93 @@ export function AchievementGuide() {
             {got.size === achievements.length && " You have them all!"}
           </p>
         )}
-        {near.length > 0 && (
+        {near.length > 0 && !filtered && (
           <>
             <h2>Almost there</h2>
-            <ul className="achNext">
+            <ul className="achList achNear">
               {near.map((n) => (
-                <NearRow key={n.id} {...n} />
+                <Card key={n.id} {...n} />
               ))}
             </ul>
           </>
         )}
-        <div className="achPick" role="status">
-          <Icon id={secret(pick) ? "ach-hidden" : pick.icon} eager />
-          <div>
-            <strong>{secret(pick) ? "Hidden achievement" : pick.title}</strong>
-            {secret(pick) ? (
-              <button onClick={() => show([...shown, pick.id])}>
-                Show how to get it
-              </button>
-            ) : (
-              <span>{how[pick.id] ?? pick.text}</span>
-            )}
-          </div>
-          <div className="achShare">
-            <b>{share(pick)}</b>
-            <small>of Steam players have it</small>
-            {page && <HelpLink {...page} />}
-          </div>
+        <div className="achFilter">
+          <input
+            ref={input}
+            type="search"
+            aria-label="Search achievements"
+            placeholder="Name or task"
+            value={query}
+            onChange={(e) => change({ query: e.target.value })}
+          />
+          <select
+            aria-label="Kind"
+            value={group}
+            onChange={(e) => change({ group: e.target.value })}
+          >
+            <option value="">All achievements</option>
+            {[...kinds, "Hidden"].map((k) => (
+              <option key={k}>{k}</option>
+            ))}
+          </select>
+          {saved && (
+            <select
+              aria-label="Imported save"
+              value={status}
+              onChange={(e) => change({ status: e.target.value })}
+            >
+              <option value="">Missing and done</option>
+              <option value="missing">Missing</option>
+              <option value="done">Done</option>
+            </select>
+          )}
+          {filtered && (
+            <ClearFilters
+              input={input}
+              clear={() => change({ query: "", group: "", status: "" })}
+            />
+          )}
         </div>
-        {bands.map(([name, least], i) => {
-          const list = achievements.filter((a) => {
-            const n = shares[a.id] ?? 0;
-            return n >= least && (i === 0 || n < bands[i - 1][1]);
-          });
+        <p className="achNote">
+          The percentage shows how many Steam players have it ({month}).
+        </p>
+        <ResultStatus visible={!list.length}>
+          {list.length
+            ? list.length + (list.length === 1 ? " match" : " matches")
+            : "No matching achievements."}
+        </ResultStatus>
+        {[...kinds, "Hidden" as const].map((name) => {
+          const part = list.filter((a) => kind(a) === name);
+          if (!part.length) return null;
           return (
             <div key={name}>
               <h2>
                 {name}
-                {saved && (
-                  <small>
-                    {list.filter((a) => got.has(a.id)).length} of {list.length}
-                  </small>
-                )}
+                <small>
+                  {saved && !status
+                    ? part.filter((a) => got.has(a.id)).length +
+                      " of " +
+                      part.length
+                    : part.length}
+                </small>
               </h2>
-              <div className="achGrid">
-                {list.map((a) => {
-                  const label = secret(a) ? "Hidden achievement" : a.title;
-                  return (
-                    <button
-                      key={a.id}
-                      title={label}
-                      aria-label={
-                        label + (saved && !got.has(a.id) ? ", missing" : "")
-                      }
-                      aria-pressed={a === pick}
-                      data-missing={(saved && !got.has(a.id)) || undefined}
-                      onClick={() => choose(a.id)}
-                    >
-                      <Icon id={secret(a) ? "ach-hidden" : a.icon} />
-                    </button>
-                  );
-                })}
-              </div>
+              <ul className="achList">
+                {part.map((a) => (
+                  <Card
+                    key={a.id}
+                    id={a.id}
+                    anchor={achievementAnchor(a.title)}
+                    missing={!!saved && !got.has(a.id)}
+                    reveal={
+                      secret(a) ? () => show([...shown, a.id]) : undefined
+                    }
+                  />
+                ))}
+              </ul>
             </div>
           );
         })}
       </GameWindow>
-      <p className="muted">Percentages from Steam, {month}.</p>
     </>
   );
 }

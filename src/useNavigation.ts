@@ -56,6 +56,8 @@ function restoreLink(state: History["state"]) {
 export function focusFragment(hash: string) {
   return (
     hash.startsWith("#ability-") ||
+    hash.startsWith("#achievement-") ||
+    hash === "#milestones" ||
     hash === "#recruit-brian" ||
     hash === "#mercenaries" ||
     hash === "#raid-effects" ||
@@ -74,9 +76,10 @@ export function useNavigation(route: string, reset: () => void) {
   const [destination, setDestination] = useState<{
     path: string;
     routeQuery: string;
+    achievement?: string;
     after?: () => void;
   }>({ path: route, routeQuery: "" });
-  const { path, routeQuery } = destination;
+  const { path, routeQuery, achievement = "" } = destination;
   useLayoutEffect(() => {
     // Reference controls restore filtered rows in child layout effects.
     // Wait for that synchronous render before looking up the original link.
@@ -90,7 +93,15 @@ export function useNavigation(route: string, reset: () => void) {
     };
   }, [destination]);
   function move(url: string, after: () => void) {
-    setDestination({ path: url, routeQuery: location.search, after });
+    setDestination({
+      path: url,
+      routeQuery: location.search,
+      // A search for one achievement opens the list without its old filter.
+      achievement: location.hash.startsWith("#achievement-")
+        ? location.hash
+        : "",
+      after,
+    });
     reset();
     const meta = metadata(url);
     document.title = meta.title;
@@ -184,5 +195,5 @@ export function useNavigation(route: string, reset: () => void) {
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);
-  return { path, routeQuery, go };
+  return { path, routeQuery, achievement, go };
 }

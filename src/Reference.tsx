@@ -689,7 +689,7 @@ export function Reference({ page }: { page: Page }) {
                 )}
               </span>
             </h1>
-            {page.section === "Raids" && <ClearShare raid={page.id} />}
+            {page.section === "Raids" && <ClearShare linked raid={page.id} />}
           </div>
           {page.path !== brianPath &&
             page.section !== "Recipes" &&
