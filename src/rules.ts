@@ -273,6 +273,8 @@ const rewardLists: Record<string, string> = {
 export function rewardListName(key: string) {
   return rewardLists[key] ?? pretty(key);
 }
+export const capitalized = (s: string) =>
+  s.charAt(0).toUpperCase() + s.slice(1);
 export const pretty = (s: string) =>
   s
     .replace(/([a-z])([A-Z])/g, "$1 $2")

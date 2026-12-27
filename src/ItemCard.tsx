@@ -4,6 +4,7 @@ import { itemEffect, itemSummary } from "./ItemSummary.ts";
 import { equipmentRows } from "./equipmentLayout.ts";
 import { get, product } from "./index.ts";
 import {
+  capitalized,
   data,
   items,
   sets,
@@ -133,7 +134,7 @@ export function ItemFrame({
             const n = row.value ?? "";
             return (
               <div key={k} className="tip-stat">
-                {row.label}
+                {capitalized(row.label ?? "")}
                 <span className="tip-value">
                   {/^[+-]?\d{1,3}(?:\.\d{3})*(?:,\d+)?%?$/.test(n)
                     ? n.replace(/[.,]/g, (c) => (c === "." ? "," : "."))

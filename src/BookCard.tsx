@@ -1,6 +1,6 @@
 import { tone } from "./cardTone.ts";
 import { bookStatLabel, displayedBookValue } from "./skillComparison.ts";
-import { data } from "./rules.ts";
+import { capitalized, data } from "./rules.ts";
 import { bookEffect } from "./ItemSummary";
 import { Icon } from "./ui";
 import { product } from "./index.ts";
@@ -42,7 +42,7 @@ export function BookCard({ id, note }: { id: string; note?: string }) {
             r.label &&
             r.value ? (
             <div key={j} className="tip-stat">
-              {bookStatLabel(id, r.label)}
+              {capitalized(bookStatLabel(id, r.label))}
               <div className="tip-value">
                 {displayedBookValue(r.label, r.value)}
               </div>
