@@ -561,6 +561,9 @@ main:focus {
     grid-row: span 2;
   }
 }
+.results > .fullList {
+  grid-template-columns: 1fr;
+}
 .results > a:last-child {
   border-bottom: none;
 }

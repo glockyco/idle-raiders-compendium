@@ -1,3 +1,4 @@
+import { matcher } from "./matchText.ts";
 import { extractionBudget, type BagEstimate } from "./extractionStock.ts";
 import { ownedCopies } from "./inventory.ts";
 import { useRef } from "react";
@@ -195,7 +196,7 @@ export function ExtractionSources({ id }: { id: string }) {
       : undefined;
   const cost = costs.find((row) => row.item === id);
   const shortage = cost && (cost.missing ?? cost.total);
-  const term = query.trim().toLowerCase();
+  const matches = matcher(query);
   const results = sources
     .filter(
       (k) =>
@@ -203,7 +204,7 @@ export function ExtractionSources({ id }: { id: string }) {
         (!stock ||
           !owned ||
           (budget ? budget(k).bag : ownedCopies(stock, k)) > 0) &&
-        product(k).name.toLowerCase().includes(term),
+        matches(product(k).name),
     )
     .map((k) => ({ key: k, ...extraction(k).find((r) => r.item === id)! }))
     .sort(

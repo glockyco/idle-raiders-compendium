@@ -1,3 +1,4 @@
+import { matcher } from "./matchText.ts";
 import { TrackGoal } from "./GoalControls";
 import { ritualUnavailable } from "./crafting.ts";
 import { availabilityLabel } from "./acquisition.ts";
@@ -162,6 +163,7 @@ export function PartyEditor() {
   const [keys, filterStats] = useState<string[]>([]);
   const searchInput = useRef<HTMLInputElement>(null);
   const filtered = Boolean(term.trim() || (skill ? effectFilter : keys.length));
+  const named = matcher(term);
   const matches = (
     tab === "Equipment" || skill ? Object.keys(items) : []
   ).filter((id) => {
@@ -170,8 +172,7 @@ export function PartyEditor() {
       t.kind === tab &&
       (skill ? matchesSkillEffect(t, effectFilter) : matchesGear(t, keys)) &&
       t.allowed.includes(a.role) &&
-      (!term.trim() ||
-        productSearch(id).picker.includes(term.trim().toLowerCase()))
+      named(productSearch(id).picker)
     );
   });
   const available = matches

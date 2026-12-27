@@ -4,8 +4,9 @@ import { moveFocus } from "./keyboard";
 import { ResultStatus } from "./ResultStatus";
 import { ClearFilters } from "./ClearFilters";
 import { bookStatLabel, displayedBookValue } from "./skillComparison.ts";
-import { useRef } from "react";
-import { bookStatValue, data } from "./rules.ts";
+import { useEffect, useRef } from "react";
+import { bookStatValue, capitalized, data } from "./rules.ts";
+import { matcher } from "./matchText.ts";
 import { product, get } from "./index.ts";
 import { adventureTalent, milestones, config } from "./progression.ts";
 import { PageIcon, Link, useSite } from "./ui";
@@ -169,8 +170,6 @@ function MercenaryOffers() {
     </>
   );
 }
-const match = (s: string, q: string) =>
-  s.toLowerCase().includes(q.trim().toLowerCase());
 function bookName(id: string) {
   return data.cards[id]?.[0].text ?? product(id).name;
 }
@@ -203,6 +202,7 @@ function Books({ id, level }: { id: string; level?: number }) {
     ((requested === "ready" || requested === "later") && level === undefined)
       ? ""
       : requested;
+  const matches = matcher(q);
   const all = data.mercBooks.filter((b) => b.owner === id);
   const families = [...new Set(all.map((b) => b.family))]
     .map((f) =>
@@ -213,7 +213,7 @@ function Books({ id, level }: { id: string; level?: number }) {
     .filter((group) =>
       group.some(
         (b) =>
-          match(bookName(b.id) + " " + effects(b.id), q) &&
+          matches(bookName(b.id) + " " + effects(b.id)) &&
           (!mode ||
             (mode === "owned"
               ? stock?.counts[b.id]
@@ -325,8 +325,14 @@ function Levels({ id, level }: { id: string; level: number }) {
     kind: "",
     block: null as number | null,
   });
+  useEffect(() => {
+    const milestone = new URLSearchParams(location.search).get("milestone");
+    if (milestone && !history.state?.["levels-" + id])
+      change({ q: milestone, block: null });
+  }, [id]);
+  const matches = matcher(q);
   const list = milestones[id].filter(
-    (m) => (!kind || m.kind === kind) && match(m.title + " " + m.text, q),
+    (m) => (!kind || m.kind === kind) && matches(m.title + " " + m.text),
   );
   const current = block ?? (q || kind ? -1 : Math.floor((level - 1) / 10));
   const levels = [...new Set(list.map((m) => m.level))].filter(
@@ -355,9 +361,7 @@ function Levels({ id, level }: { id: string; level: number }) {
           <option value="">All effects</option>
           {[...new Set(milestones[id].map((m) => m.kind))].map((k) => (
             <option key={k} value={k}>
-              {k === "self"
-                ? "Personal stats"
-                : k[0].toUpperCase() + k.slice(1)}
+              {k === "self" ? "Personal stats" : capitalized(k)}
             </option>
           ))}
         </select>
@@ -422,7 +426,7 @@ export function Expertise({ id, level }: { id: string; level: number }) {
     tab: "levels",
   });
   return (
-    <section className="expertise">
+    <section className="expertise" id="milestones" tabIndex={-1}>
       <div
         className="tabs"
         role="group"

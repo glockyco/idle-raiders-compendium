@@ -226,3 +226,18 @@ fieldset.filters {
     grid-area: auto;
   }
 }
+.elsewhere ul {
+  display: grid;
+  gap: var(--row-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.elsewhere li {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+}
+.elsewhere small {
+  color: var(--mute);
+}

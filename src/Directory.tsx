@@ -34,7 +34,8 @@ import {
 import { hasTrigger, categories } from "./triggers.ts";
 import { questStates } from "./save-progress.ts";
 import { hireState } from "./hiring.ts";
-import { pages, get, directory } from "./index.ts";
+import { pages, get, directory, findPages } from "./index.ts";
+import { matcher } from "./matchText.ts";
 import { acquisition, finding, availabilityLabel } from "./acquisition.ts";
 import { recipeStatus } from "./crafting.ts";
 import { statusFor } from "./ReferenceStatus";
@@ -164,6 +165,7 @@ export function Directory({
         } as Record<string, string[]>
       )[section]
     : undefined;
+  const matches = matcher(q);
   const all = pages.filter((t) => t.section === section),
     options = ["Equipment", "Skills", "Items", "Mercenary books"].includes(
       section,
@@ -180,7 +182,7 @@ export function Directory({
         : "",
     list = all.filter(
       (t) =>
-        (!q.trim() || t.terms.includes(q.trim().toLowerCase())) &&
+        (!q.trim() || matches(t.terms)) &&
         (!accessOptions?.includes(access) ||
           (section === "Recipes"
             ? recipeStatus(t.id, stock).includes(access)
@@ -235,6 +237,8 @@ export function Directory({
   if (section === "Items")
     list.sort((a, b) => Number(!!finding(a.id)) - Number(!!finding(b.id)));
   if (books) list.sort((a, b) => a.name.localeCompare(b.name));
+  const elsewhere =
+    list.length || !q.trim() ? [] : findPages(q).results.slice(0, 5);
   const filterValues = [
     q,
     role,
@@ -692,6 +696,23 @@ export function Directory({
         </div>
       )}
       <ResultStatus visible={!list.length}>{resultStatus}</ResultStatus>
+      {!list.length && elsewhere.length > 0 && (
+        <div className="elsewhere">
+          <p>
+            {elsewhere.length === 1
+              ? "Did you mean this?"
+              : "Did you mean one of these?"}
+          </p>
+          <ul>
+            {elsewhere.map((page) => (
+              <li key={page.path}>
+                <Link page={page} />
+                <small>{page.section}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {pager()}
       {equipment && visible.length > 0 && (
         <small className="compareHelp">Select up to 3 items to compare.</small>

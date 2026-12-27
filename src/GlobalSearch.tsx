@@ -1,7 +1,7 @@
 import { availabilityLabel } from "./acquisition.ts";
 import { ResultStatus } from "./ResultStatus";
 import { useEffect, useRef, useState } from "react";
-import { warmSearch, findPages } from "./index.ts";
+import { warmSearch, findPages, fullLists } from "./index.ts";
 import { PageIcon } from "./ui";
 
 function SearchIcon() {
@@ -78,6 +78,9 @@ export function GlobalSearch({
     return () => window.removeEventListener("keydown", key);
   }, []);
   const { results, exact } = findPages(query);
+  // The search shows nine pages. The lists have the rest.
+  const lists = exact && results.length === 9 ? fullLists(query, results) : [];
+  const targets = [...results, ...lists].map((r) => r.path);
   return (
     <>
       <button
@@ -114,14 +117,14 @@ export function GlobalSearch({
           onChange={(e) => search(e.target.value)}
           onKeyDown={(e) => {
             if (e.nativeEvent.isComposing || !results.length) return;
-            if (e.key === "Enter") go(results[Math.max(cursor, 0)].path);
+            if (e.key === "Enter") go(targets[Math.max(cursor, 0)]);
             if (e.key === "ArrowDown" || e.key === "ArrowUp") {
               e.preventDefault();
               const next =
                 e.key === "ArrowDown"
-                  ? (cursor + 1) % results.length
+                  ? (cursor + 1) % targets.length
                   : cursor <= 0
-                    ? results.length - 1
+                    ? targets.length - 1
                     : cursor - 1;
               highlight(next);
               document
@@ -184,6 +187,25 @@ export function GlobalSearch({
                 No matches. Try a shorter name, an ability or a stat.
               </div>
             )}
+            {lists.map((list, i) => {
+              const n = results.length + i;
+              return (
+                <a
+                  className="fullList"
+                  href={list.path}
+                  tabIndex={-1}
+                  key={list.path}
+                  role="option"
+                  aria-selected={cursor === n}
+                  id={"match-" + n}
+                  onMouseMove={() => highlight(n)}
+                >
+                  <span className="suggestionName">
+                    All {list.count} in {list.section}&nbsp;→
+                  </span>
+                </a>
+              );
+            })}
           </div>
         )}
       </div>

@@ -275,7 +275,19 @@ const verified: Data<typeof import("../../src/verified.json")> = {
     tierPerLevelPct: 1,
   },
   cooldown: 60,
-  milestones: { Tinker: [], Necromancer: [], Bandit: [] },
+  // The code corrects milestones of these mercenaries by name.
+  milestones: {
+    Tinker: [],
+    Bandit: [],
+    BlackKnight: [],
+    Druid: [],
+    ExperiencedBandit: [],
+    HolyWarrior: [],
+    Monk: [],
+    Necromancer: [],
+    Ninja: [],
+    Ranger: [],
+  },
   achievements: [
     {
       id: "GOLD_OWNED_100000",

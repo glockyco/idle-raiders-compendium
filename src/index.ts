@@ -1,5 +1,6 @@
-import verified from "./verified.json" with { type: "json" };
 import { topics } from "./topics.ts";
+import { hotkeys } from "./hotkeyList.ts";
+import { matcher } from "./matchText.ts";
 import { upgradeEffects } from "./raiderUpgrades.ts";
 import { createSearch } from "./search.ts";
 import { productSearch } from "./productSearch.ts";
@@ -112,6 +113,8 @@ for (const [k, f] of data.farms.entries())
     f.name,
     "farm-" + f.mapKey + ".webp",
     [
+      // Some maps have names such as "ruthlessClan1".
+      pretty(f.name).replace(/([a-z])(\d)/g, "$1 $2"),
       "level " + (k + 1),
       ...f.monsterTypes.map(enemyName),
       data.workers.some((w) => w.key === f.mapKey) ? "mine worker" : "",
@@ -264,10 +267,7 @@ for (const t of topics)
       t.group,
       t.keywords ?? "",
       ...t.aliases,
-      // Hidden ones stay a surprise.
-      ...(t.id === "Achievements"
-        ? verified.achievements.filter((a) => !a.hidden).map((a) => a.title)
-        : []),
+      ...(t.id === "Hotkeys" ? hotkeys.flat(3) : []),
     ].join(" "),
   );
 export function title(path: string) {
@@ -339,6 +339,26 @@ for (const group of names.values()) {
 }
 const index = createSearch(pages, get);
 export const { searchPages, findPages } = index;
+/** Lists that hold more matches than the search shows. */
+export function fullLists(query: string, shown: Page[]) {
+  const matches = matcher(query);
+  return Object.keys(groups).flatMap((section) => {
+    const listed = shown.filter((p) => p.section === section).length;
+    if (!listed) return [];
+    const count = pages.filter(
+      (p) => p.section === section && matches(p.terms),
+    ).length;
+    return count > listed
+      ? [
+          {
+            section,
+            count,
+            path: directory(section) + "?q=" + encodeURIComponent(query.trim()),
+          },
+        ]
+      : [];
+  });
+}
 const pending = index.prepare();
 export function warmSearch() {
   const { port1, port2 } = new MessageChannel();

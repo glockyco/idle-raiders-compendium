@@ -1,3 +1,4 @@
+import { matcher } from "./matchText.ts";
 import { WisdomAdvice } from "./WisdomAdvice";
 import { numericColumn, Table } from "./Table";
 import { useReferenceView } from "./useReferenceView";
@@ -163,16 +164,14 @@ export function WisdomDirectory() {
     { query: "", mode: "" },
   );
   const mode = requested === "buy" && !stock?.discoveries ? "" : requested;
+  const matches = matcher(query);
   const rows = Object.entries(wisdom).flatMap(([id, rule]) => {
     const saved = stock?.discoveries?.[id],
       rank = saved?.rank ?? 0;
     const known = saved?.discovered ?? rule.known;
     const cost = costBetween(rule, rank, rank + 1);
     if (
-      ![rule.name, rule.description]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.toLowerCase().trim()) ||
+      !matches(rule.name + " " + rule.description) ||
       (mode === "known" && !known) ||
       (mode === "missing" && known) ||
       (mode === "buy" &&

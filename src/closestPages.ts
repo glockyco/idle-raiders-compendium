@@ -38,11 +38,9 @@ function distance(a: string, b: string, limit: number) {
 
 type Entry = { page: Page; name: string; phrases: string[]; terms: string };
 type Doc = { page: Page; fields: Set<string>[]; terms: Set<string> };
-const stems = (text: string) =>
-  text
-    .split(" ")
-    .filter((w) => w && !fillerWords.has(w))
-    .map(stem);
+const spoken = (text: string) =>
+  text.split(" ").filter((w) => w && !fillerWords.has(w));
+const stems = (text: string) => spoken(text).map(stem);
 // Guides and maps explain more than a single item does.
 const guides = new Set(["Mechanics", "Buildings", "Raids", "Classes"]);
 const details = new Set(["Mercenary books", "Farms", "Recipes", "Quests"]);
@@ -52,6 +50,9 @@ const details = new Set(["Mercenary books", "Farms", "Recipes", "Quests"]);
 export function closestPages(entries: () => Iterable<Entry>) {
   let docs: Doc[] | undefined;
   const pagesWith = new Map<string, number>();
+  // Typos are looked up in whole words. Without their endings, short words
+  // have too few letters left to compare.
+  const spelled = new Map<string, number>();
   function build() {
     docs = [];
     for (const { page, name, phrases, terms } of entries()) {
@@ -61,6 +62,9 @@ export function closestPages(entries: () => Iterable<Entry>) {
         terms: new Set(stems(terms)),
       };
       docs.push(doc);
+      for (const text of [name, ...phrases, terms])
+        for (const word of new Set(spoken(text)))
+          spelled.set(word, (spelled.get(word) ?? 0) + 1);
       for (const word of new Set([
         ...doc.terms,
         ...doc.fields.flatMap((field) => [...field]),
@@ -69,30 +73,41 @@ export function closestPages(entries: () => Iterable<Entry>) {
     }
     return docs;
   }
-  function correct(word: string, typing: boolean) {
-    if (pagesWith.has(word)) return word;
-    if (word.length < 4 || /\d/.test(word)) return;
+  function correct(word: string, typing: boolean): string[] {
+    const base = stem(word);
+    if (pagesWith.has(base)) return [base];
+    const digits = word.replace(/\D/g, "");
+    if (word.length < 4 || digits === word) return [];
     // The last word may be unfinished.
     if (typing) {
       const [longer] = [...pagesWith]
-        .filter(([known]) => known.startsWith(word))
+        .filter(([known]) => known.startsWith(base))
         .sort((a, b) => b[1] - a[1]);
-      if (longer) return longer[0];
+      if (longer) return [longer[0]];
     }
-    // One letter turns many short words into another, such as hell and heal.
-    if (word.length < 5) return;
+    // Two words without the space between them.
+    for (let i = 3; i <= word.length - 3; i++) {
+      const parts = [word.slice(0, i), word.slice(i)];
+      if (parts.every((part) => spelled.has(part))) return parts.map(stem);
+    }
     const limit = word.length < 9 ? 1 : 2;
     let best: string | undefined,
-      least = limit + 1,
+      least = Infinity,
       most = 0;
-    for (const [known, count] of pagesWith) {
-      // Players rarely miss the first letter.
-      if (known[0] !== word[0]) continue;
+    for (const [known, count] of spelled) {
+      // Players rarely miss the first letter, and map 3 is not map 4.
+      if (known[0] !== word[0] || known.replace(/\D/g, "") !== digits) continue;
+      const shorter = known.length <= word.length;
+      // One letter turns many short words into another, such as hell and heal.
+      if (word.length < 5 && shorter) continue;
       const edits = distance(word, known, limit);
-      if (edits < least || (edits === least && edits <= limit && count > most))
-        [best, least, most] = [known, edits, count];
+      if (edits > limit) continue;
+      // A letter is missing more often than there is one too many.
+      const cost = edits + (shorter ? 0.5 : 0);
+      if (cost < least || (cost === least && count > most))
+        [best, least, most] = [known, cost, count];
     }
-    return best;
+    return best ? [stem(best)] : [];
   }
   return (query: string): Page[] => {
     const all = docs ?? build();
@@ -102,19 +117,19 @@ export function closestPages(entries: () => Iterable<Entry>) {
     // Count a word the site doesn't know as a rare one, so that a question
     // about something else doesn't match on its common words.
     // A price or an amount says little about the subject.
-    const asked = stems(text.trim()).filter(
+    const asked = spoken(text.trim()).filter(
       (w) => pagesWith.has(w) || !/^\d+k?$/.test(w),
     );
     const found = asked.map((w, i) =>
       correct(w, i > 0 && i === asked.length - 1),
     );
-    const words = [...new Set(found.flatMap((w) => w ?? []))];
+    const words = [...new Set(found.flat())];
     const weight = new Map(
       words.map((w) => [w, Math.log(1 + all.length / pagesWith.get(w)!)]),
     );
     const known = [...weight.values()].reduce((a, b) => a + b, 0);
     const total =
-      known + found.filter((w) => !w).length * Math.log(1 + all.length);
+      known + found.filter((w) => !w.length).length * Math.log(1 + all.length);
     if (known < total / 2) return [];
     const scored: { page: Page; score: number }[] = [];
     for (const { page, fields, terms } of all) {
@@ -144,9 +159,9 @@ export function closestPages(entries: () => Iterable<Entry>) {
     for (const { page, score } of scored) {
       if (score < best / 2 || results.length === 5) break;
       // One link to an enemy is enough, whether to its page or an ability.
-      const path = page.path.split("#")[0];
-      if (!results.some((p) => p.path.split("#")[0] === path))
-        results.push(page);
+      const target = (p: Page) =>
+        p.section === "Ability" ? p.path.split("#")[0] : p.path;
+      if (!results.some((p) => target(p) === target(page))) results.push(page);
     }
     return results;
   };

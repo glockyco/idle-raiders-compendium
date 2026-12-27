@@ -584,3 +584,85 @@ test("Catalog entries are in the first three results for their displayed names w
     }
   }
 });
+
+test("Every achievement is found by its name and by its task", async () => {
+  const { achievements, achievementAnchor } =
+    await import("../src/progression.ts");
+  const path = (title: string) =>
+    "/mechanics/Achievements/#" + achievementAnchor(title);
+  assert.equal(
+    new Set(achievements.map((a) => path(a.title))).size,
+    achievements.length,
+  );
+  for (const a of achievements.filter((a) => !a.hidden))
+    for (const q of [a.title, a.text])
+      assert(
+        searchPages(q).some((p) => p.path === path(a.title)),
+        q,
+      );
+  assert.equal(searchPages("robbing")[0]?.path, path("Robbing the Robbers"));
+  assert(
+    searchPages("crypt achievement").some(
+      (p) => p.path === path("You Again?!"),
+    ),
+  );
+  // The raid itself comes first.
+  assert.equal(searchPages("worlds end")[0]?.path, "/raids/WorldsEnd/");
+});
+test("Hidden achievements only show up for their whole name", () => {
+  const found = (q: string) =>
+    searchPages(q).some((p) => p.section === "Achievement");
+  assert(found("Kotaro Nemesis"));
+  for (const q of ["kotaro", "sort a full inventory bag", "reignite the seal"])
+    assert(!found(q), q);
+});
+test("What a mercenary learns leads to the mercenary", () => {
+  assert.equal(
+    searchPages("pickpocket")[0]?.path,
+    "/mercenaries/Bandit/?milestone=Pickpocket#milestones",
+  );
+  // The stat matters more than a milestone with the same name.
+  assert.equal(searchPages("health")[0]?.section, "Stat");
+});
+test("One wrong letter or a missing space still finds the page", () => {
+  for (const [q, name] of Object.entries({
+    "casle of the undying": "Castle of the Undying",
+    "zomie boss": "Zombie Boss",
+    "metl elemental": "Metal Elemental",
+    redrose: "Red Rose",
+    "ruthless clan 3": "ruthlessClan3",
+    "tomb of the pharaoh": "Tomb of the Pharao",
+  }))
+    assert(
+      findPages(q)
+        .results.slice(0, 3)
+        .some((p) => p.name === name),
+      q,
+    );
+});
+test("Lists find words in any order, without accents or apostrophes", async () => {
+  const { matcher } = await import("../src/matchText.ts");
+  const found = (section: string, q: string) =>
+    pages
+      .filter((p) => p.section === section)
+      .filter((p) => matcher(q)(p.terms))
+      .map((p) => p.name);
+  assert.deepEqual(found("Mercenaries", "gotz"), ["Götz"]);
+  assert.deepEqual(found("Raids", "throne bandit"), [
+    "Bandit Castle Throne Room",
+  ]);
+  assert(found("Items", "plan inn").includes("Building Plan: Inn"));
+  assert(found("Buildings", "gods finger").includes("God's Finger Tower"));
+  assert.deepEqual(found("Loot", "tier 1"), ["Tier 1 rewards"]);
+  assert(
+    found("Mercenary books", "rapid fire 2").every((n) => n.endsWith(" II")),
+  );
+});
+test("The search says how many more a list has", async () => {
+  const { fullLists } = await import("../src/index.ts");
+  const shown = searchPages("potion");
+  assert.equal(shown.length, 9);
+  for (const list of fullLists("potion", shown))
+    assert(list.count > shown.filter((p) => p.section === list.section).length);
+  assert.deepEqual(fullLists("zzqxx", []), []);
+});

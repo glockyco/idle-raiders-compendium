@@ -1,3 +1,4 @@
+import { matcher } from "./matchText.ts";
 import { marketOffers, rewardProgress, progressionTier } from "./rewardOdds.ts";
 import { useRef, useLayoutEffect } from "react";
 import { ClearFilters } from "./ClearFilters";
@@ -77,11 +78,12 @@ export function Trader({ id }: { id: string }) {
     if (book && t.ids.includes(book))
       change({ query: skillName(product(book).name) });
   }, [books, id]);
+  const matches = matcher(query);
   const ids = books
     ? t.ids.filter(
         (key) =>
           (!tier || offers.get(key)!.tiers.includes(tier)) &&
-          product(key).name.toLowerCase().includes(query.trim().toLowerCase()),
+          matches(product(key).name),
       )
     : t.ids;
   return (

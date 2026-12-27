@@ -14,6 +14,8 @@ import { templeId } from "./buildingRequirements.ts";
 import { switchesTarget } from "./targetChanges.ts";
 import { closestPages } from "./closestPages.ts";
 import { searchSubject } from "./searchIntent.ts";
+import { normalize } from "./matchText.ts";
+import { searchDetails } from "./searchDetails.ts";
 import { catalogUrl } from "./catalogRoute.ts";
 import {
   statName,
@@ -41,16 +43,6 @@ const symptoms: Record<string, string[]> = {
   "Snow Storm": ["storm", "snowstorm", "ice storm", "blizzard"],
   "Ice Shard AOE": ["ice shard", "ice shards", "ice storm", "ice rain"],
 };
-function normalize(text: string) {
-  return text
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
 // Match words within one known phrase. Never combine unrelated aliases for
 // the same destination or let a tier number match the start of another tier.
 function matchesAlias(tokens: string[], words: string[]) {
@@ -156,6 +148,16 @@ export function createSearch(
   );
   for (const id of ["Armory", "WarTent"])
     add(get("Buildings", id), "armory and war tent", "upgrade buildings");
+  add(
+    get("Buildings", "WarTent"),
+    "auto raid",
+    "auto raids",
+    "auto retry",
+    "retry raids",
+    "next raid",
+    "skip fights",
+  );
+  add(get("Classes", "Warrior"), "tank", "tanks", "tanking");
   add(
     get("Buildings", "RedChurchCathedral"),
     "red cathedral tiers",
@@ -282,6 +284,16 @@ export function createSearch(
     "view goals",
   );
   destination(
+    "About",
+    "/about/",
+    "ui-book",
+    "about",
+    "contact",
+    "feedback",
+    "discord",
+    "report a mistake",
+  );
+  destination(
     "Skill priority",
     "/party/?tab=skills",
     "ui-skills",
@@ -301,6 +313,8 @@ export function createSearch(
     "swap raiders",
     "change raiders",
     "change party members",
+    "share build",
+    "share party",
   );
   add(
     navigation.find((p) => p.name === "Raider Upgrades")!,
@@ -720,8 +734,14 @@ export function createSearch(
   }
   const names = new Set(records.map((r) => r.name));
   const farmNumber = /^(?:farm(?: map| level)?|map) ([1-9]\d*)$/;
+  const details = searchDetails(get);
+  const detailNames = new Set(details.map((d) => d.key));
   const known = (q: string) =>
-    names.has(q) || subjects.has(q) || shortcuts.has(q) || farmNumber.test(q);
+    names.has(q) ||
+    detailNames.has(q) ||
+    subjects.has(q) ||
+    shortcuts.has(q) ||
+    farmNumber.test(q);
   const closest = closestPages(function* () {
     const phrases = new Map<Page, string[]>(pages.map((p) => [p, []]));
     const byPath = new Map(pages.map((p) => [p.path, p]));
@@ -746,6 +766,9 @@ export function createSearch(
         terms: normalize(page.terms),
       };
     }
+    for (const { page, key, words, hidden } of details)
+      if (!hidden)
+        yield { page, name: key, phrases: [], terms: words.join(" ") };
   });
   // Say whether these pages match or only come close.
   function findPages(query: string) {
@@ -886,6 +909,22 @@ export function createSearch(
                 : 5;
       if (ranks[rank].length < 9) ranks[rank].push(page);
     }
+    // A page of its own comes before a part of another page.
+    const own = ranks[0].length || shortcuts.has(phrase) || exact.length;
+    // "crypt achievement" asks for one of them.
+    const about = words.filter((w) => !/^achievements?$/.test(w));
+    const named = details.filter(
+      (d) => d.key === about.join(" ") && !(d.hidden && own),
+    );
+    const partly =
+      about.join("").length < 3
+        ? []
+        : details.filter(
+            (d) =>
+              !d.hidden &&
+              !named.includes(d) &&
+              matchesAlias(words.length > 1 ? d.words : d.tokens, about),
+          );
     const results: Page[] = [];
     function collect(groups: Page[][]) {
       for (const rank of groups)
@@ -894,7 +933,9 @@ export function createSearch(
           if (results.length === 9) return;
         }
     }
-    collect(ranks.slice(0, 3));
+    if (!own) collect([named.map((d) => d.page)]);
+    collect(ranks.slice(0, 1));
+    collect([ranks[1], named.map((d) => d.page), ranks[2]]);
     if (results.length === 9) return results;
     // Prefer a phrase typed in order to its appearance inside a longer
     // question. Keep looser word matches behind actual page names.
@@ -913,7 +954,13 @@ export function createSearch(
         if (results.length === 9) return results;
       }
     }
-    collect([ranks[3], ...partial, ranks[4], ranks[5]]);
+    collect([
+      ranks[3],
+      ...partial,
+      ranks[4],
+      ranks[5],
+      partly.map((d) => d.page),
+    ]);
     if (results.length === 9) return results;
     for (const record of records) {
       const { page, name } = record;

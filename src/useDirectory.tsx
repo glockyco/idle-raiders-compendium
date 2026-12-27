@@ -27,11 +27,6 @@ export function useDirectoryFilters(
   hasStock: boolean,
 ) {
   const equipment = section === "Equipment";
-  const linked =
-    equipment ||
-    section === "Farms" ||
-    section === "Skills" ||
-    section === "Mercenary books";
   const saved = ready ? history.state : null;
   const [state, setState] = useState(() => {
     const initial = {
@@ -52,7 +47,6 @@ export function useDirectoryFilters(
     return initial;
   });
   function href(next: typeof state, stats = keys, kind = trigger) {
-    if (!linked) return;
     // Keep typed searches local unless following an explicit search link.
     const filter = new URLSearchParams(location.search).has("q")
       ? next.filter
@@ -99,12 +93,11 @@ export function useDirectoryFilters(
     update({ ...defaults, previewRank: state.previewRank });
     setKeys([]);
     setTrigger("");
-    if (linked)
-      history.replaceState(
-        { ...history.state, stats: [] },
-        "",
-        catalogUrl(section, {}),
-      );
+    history.replaceState(
+      { ...history.state, stats: [] },
+      "",
+      catalogUrl(section, {}),
+    );
   }
   return { state, update, clear, keys, pins, trigger, filters, toggle };
 }

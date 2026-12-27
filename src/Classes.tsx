@@ -1,3 +1,4 @@
+import { matcher } from "./matchText.ts";
 import { catalogUrl } from "./catalogRoute";
 import { ResultStatus } from "./ResultStatus";
 import { useRef } from "react";
@@ -51,17 +52,14 @@ export function ClassDetail({ id }: { id: string }) {
   const [{ query }, change] = useReferenceView("classView", {
     query: "",
   });
-  const term = query.trim().toLowerCase();
+  const matches = matcher(query);
   const allowed = Object.keys(items).filter(
-    (k) =>
-      items[k].allowed.includes(id) &&
-      (!term || product(k).terms.includes(term)),
+    (k) => items[k].allowed.includes(id) && matches(product(k).terms),
   );
   const upgrades = classWisdom[id].filter((k) =>
-    [wisdom[k].name, wisdom[k].description, classUpgradeSummary[k]]
-      .join(" ")
-      .toLowerCase()
-      .includes(term),
+    matches(
+      [wisdom[k].name, wisdom[k].description, classUpgradeSummary[k]].join(" "),
+    ),
   );
   const count = allowed.length + upgrades.length;
   return (
@@ -121,7 +119,7 @@ export function ClassDetail({ id }: { id: string }) {
         const list = allowed.filter((k) => items[k].kind === kind);
         return list.length ? (
           <ClassItems
-            key={kind + term}
+            key={kind + query.trim()}
             kind={kind}
             href={catalogUrl(kind, { role: id, filter: query.trim() })}
             list={list}

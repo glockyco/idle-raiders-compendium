@@ -151,3 +151,6 @@
   flex-basis: 100%;
   color: var(--mute);
 }
+#milestones:focus {
+  outline: none;
+}

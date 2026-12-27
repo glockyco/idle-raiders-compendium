@@ -42,7 +42,13 @@ export const directoryAliases: Record<string, string[]> = {
     "xp farming",
     "farm maps",
   ],
-  Raids: ["raids by tier"],
+  Raids: [
+    "raids by tier",
+    "raid order",
+    "boss order",
+    "next boss",
+    "which raid next",
+  ],
   Equipment: [
     "gear",
     "compare gear",
@@ -53,18 +59,14 @@ export const directoryAliases: Record<string, string[]> = {
   ],
   Recipes: ["crafting", "craft", "crafting materials", "crafting ingredients"],
   Mercenaries: [
+    "mercenary",
     "mercs",
     "unlock mercenaries",
     "hire mercenaries",
     "recruit mercenaries",
     "mercenary unlocks",
   ],
-  Mechanics: [
-    "guide",
-    "guides",
-    "quick reference",
-    "progression guides",
-  ],
+  Mechanics: ["guide", "guides", "quick reference", "progression guides"],
   Loot: ["loot tables", "drops by tier"],
   Sets: ["gear sets", "equipment sets", "set bonuses"],
   Skills: [

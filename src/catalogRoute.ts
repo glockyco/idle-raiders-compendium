@@ -60,7 +60,7 @@ export function catalogFilters(section: string, search: string): Filters {
           ) ?? "")
         : "",
     role: roles.includes(role) ? role : "",
-    filter: roles.length ? (q.get("q") ?? "") : "",
+    filter: q.get("q") ?? "",
     rarity:
       section === "Equipment"
         ? (rarities
