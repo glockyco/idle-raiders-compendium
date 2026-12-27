@@ -366,6 +366,14 @@ for (const [engine, width] of [
         await page.getByText("When raids reopen").scrollIntoViewIfNeeded();
       await capture(route.replace("/", "-"));
     }
+    // A click on a guide's picture opens the file, not a page of the site.
+    await page.goto(origin + "/quests/TrickAnEfreet/");
+    await ready();
+    await page.locator('a[href="/guide/efreet-quest.webp"]').click();
+    await page.waitForURL("**/guide/efreet-quest.webp");
+    assert.equal(await page.evaluate(() => document.contentType), "image/webp");
+    await page.goBack();
+    await page.getByRole("heading", { name: "Trick an Efreet" }).waitFor();
     await savedJourney(page, origin, ready, capture);
     await draftJourney(browser, origin, {
       viewport: { width, height: 820 },

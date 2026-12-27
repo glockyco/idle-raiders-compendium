@@ -268,6 +268,8 @@ export default function App({
             !e.ctrlKey &&
             !e.shiftKey &&
             a.origin === location.origin &&
+            // Pages end with a slash. Pictures are files the browser opens.
+            a.pathname.endsWith("/") &&
             (!a.hash || focusFragment(a.hash))
           ) {
             e.preventDefault();
