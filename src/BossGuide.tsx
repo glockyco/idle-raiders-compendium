@@ -37,8 +37,15 @@ const wearBulwark: Tip = {
         page={get("Recipes", "EnchantmentBlessing")}
         label="Blessing"
       />{" "}
-      makes that 15 seconds. With three of those and about 35% more combat
-      speed, one is always active as long as he has the Rage. Turn off the{" "}
+      makes that 15 seconds. With two of those, one can always be active while
+      the other recharges. That takes rank 10 of{" "}
+      <Link
+        plain
+        page={product("PermanentUpgradeItem7")}
+        label="Longer buff duration"
+      />{" "}
+      and 35% more combat speed. With three, the combat speed is enough. Turn
+      off the{" "}
       <Link
         plain
         page={get("Raider Upgrades", "BulwarkUpgrade")}
