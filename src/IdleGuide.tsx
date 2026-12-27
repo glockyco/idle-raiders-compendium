@@ -201,12 +201,22 @@ export function IdleGuide({ current }: { current: number }) {
           </p>
         </section>
         <section>
+          {/* Measured in the game with the same party on farms 4, 7, 10, 29 and 43. */}
           <h3>Stay on an easy farm</h3>
           <p>
-            Choose a level where nobody dies and your party kills enemies as
-            fast as they come back. Farm levels 7, 10, 29, 36 and 43 have up to
-            ten enemies at once, more than any other. Higher levels give more
-            XP, but the gold per kill is the same.
+            For gold and drops, stay on{" "}
+            <Link plain page={get("Farms", "desert1")} label="farm level 7" />.
+            It has ten weak enemies on a small map, so your raiders walk little
+            and kill a lot. Extract its staves for metals and some Obsidian.
+          </p>
+          <p>
+            <Link
+              plain
+              page={get("Farms", "dawnfortressbasement1")}
+              label="Farm level 10"
+            />{" "}
+            only gets you more kills once most enemies there die in one or two
+            hits. Higher levels give more XP per kill, but not more gold.
           </p>
         </section>
         <section>
