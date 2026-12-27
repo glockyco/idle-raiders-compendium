@@ -63,15 +63,6 @@ const oneTank: Advice = {
   from: ["oneTank", "bulwarkUpgradeOff", "castleGuide"],
 };
 
-const party = (raid: string): Advice => ({
-  text: (
-    <>
-      <a href={get("Raids", raid).path + "#player-party"}>Look at a party</a>{" "}
-      that beat him.
-    </>
-  ),
-  from: ["werewolfParty"],
-});
 // The numbers for Anubis with mercenaries come from
 // reader/engine/boss-fights.mjs, which records those fights in the running
 // game. Hits are before damage reduction.
@@ -115,7 +106,6 @@ const anubis: Guide = {
       ),
       from: ["anubisAlone"],
     },
-    party("TombOfThePharao"),
   ],
 };
 const zombie: Guide = {
@@ -224,7 +214,7 @@ const werewolf: Guide = {
     },
     wearBulwark,
   ],
-  players: [oneTank, party("CastleOfTheUndying")],
+  players: [oneTank],
 };
 const lizards: Guide = {
   title: "the three lizards",

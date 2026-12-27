@@ -21,7 +21,7 @@ The developer plans a large change to combat for 2.3 and starts its polls and te
 
 ## Later
 
-6. **Show more parties that won.** Twelve raid pages have one, from ten screenshots on Discord. Players post them in every channel, so search the whole server for pictures. Add another only if the player says which fight it won. The items go into `src/playerParties.ts`.
+6. **Show more parties that won.** Five raid pages have one, from screenshots on Discord. Players post them in every channel, so search the whole server for pictures. Add another only if the player says which fight it won and every item drops before that fight. Parties for farming a raid don't count, because they wear its own rewards. The items go into `src/playerParties.ts`.
 7. **Show players their next steps.** Suggest what to do next from an imported save. A draft is on the local branch `ideas`. Wait until raids and farms can be simulated well enough to back the advice.
 
 ## Not planned

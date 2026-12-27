@@ -11,13 +11,6 @@ import "./playerParty.css";
 
 const skillName = (id: string) => product(id).name.replace("Skillbook: ", "");
 const merc = (id: string) => <Link plain page={get("Mercenaries", id)} />;
-const castle = (
-  <>
-    One player uses this party for the Werewolf Boss, Anubis and Lair of the
-    Seer. They posted it in December 2026 and didn't say which level and WAIR
-    they had. After a reset, they still can't farm Anubis with it.
-  </>
-);
 const stories: Record<string, ReactNode> = {
   LastBotanicum: (
     <>
@@ -41,40 +34,12 @@ const stories: Record<string, ReactNode> = {
       next big hit would have killed everyone.
     </>
   ),
-  ArcaneManufactory: (
-    <>
-      A player killed the last boss of this raid with this party in October
-      2026, at WAIR 0. They were level 298 when they posted it.
-    </>
-  ),
   BanishedWarriors: (
     <>
       A player killed the twin orcs, the first fight of this raid, with this
       party in December 2026, at level 52 and WAIR 11. The fight took 2:53. They
       swapped a few items before the screenshot. We show what they said they
       wore in the fight.
-    </>
-  ),
-  CovensSeat: (
-    <>
-      A player always clears this raid with this party. They posted it in
-      December 2026 at level 1,248 and didn't say which WAIR they had. It also
-      beats the first boss of tier 12 every time.
-    </>
-  ),
-  BanditCastle3: (
-    <>
-      A player clears this raid most of the time with this party. They usually
-      lose a raider or two to the mages. They posted it in October 2026 and
-      didn't say which level and WAIR they had.
-    </>
-  ),
-  Penguin2: (
-    <>
-      A player cleared both tier 14 raids and posted this party in December
-      2026, at WAIR 107. They say{" "}
-      <Link plain page={product("SkillbookHailOfArrows")} /> without a Focus
-      cost helped a lot against the penguins.
     </>
   ),
   Penguin1: (
@@ -85,9 +50,6 @@ const stories: Record<string, ReactNode> = {
       killed one of them.
     </>
   ),
-  CastleOfTheUndying: castle,
-  TombOfThePharao: castle,
-  LairOfTheSeer: castle,
 };
 
 async function openInPlanner({ level, wair, roster }: Known) {
@@ -110,7 +72,7 @@ async function openInPlanner({ level, wair, roster }: Known) {
 
 export function PlayerParty({ raid }: { raid: string }) {
   const known = Object.values(playerParties as Record<string, Known>).find(
-    (party) => party.raids.includes(raid),
+    (party) => party.raid === raid,
   );
   if (!known) return null;
   return (
