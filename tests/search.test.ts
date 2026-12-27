@@ -651,7 +651,7 @@ test("Lists find words in any order, without accents or apostrophes", async () =
   assert.deepEqual(found("Raids", "throne bandit"), [
     "Bandit Castle Throne Room",
   ]);
-  assert(found("Items", "plan inn").includes("Building Plan: Inn"));
+  assert(found("Items", "plan market").includes("Building Plan: Market"));
   assert(found("Buildings", "gods finger").includes("God's Finger Tower"));
   assert.deepEqual(found("Loot", "tier 1"), ["Tier 1 rewards"]);
   assert(
