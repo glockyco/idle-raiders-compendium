@@ -212,7 +212,7 @@ export function WisdomDirectory() {
           {!stock.discoveries && " · This backup has no rank data."}
         </p>
       )}
-      <div className="row">
+      <div className="refine">
         <input
           type="search"
           aria-label="Filter Wisdom upgrades"

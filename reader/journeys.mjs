@@ -374,6 +374,35 @@ for (const [engine, width] of [
     assert.equal(await page.evaluate(() => document.contentType), "image/webp");
     await page.goBack();
     await page.getByRole("heading", { name: "Trick an Efreet" }).waitFor();
+    // Fights with several bosses must fit their window.
+    await page.goto(origin + "/mechanics/BossEnrage/");
+    await ready();
+    await page
+      .getByLabel("Boss", { exact: true })
+      .selectOption({
+        label: "Humanoid Zombie, Humanoid Skull, Humanoid Pumpkin",
+      });
+    assert(
+      await page.evaluate(() => {
+        const box = (e) => e.getBoundingClientRect();
+        const bosses = [...document.querySelectorAll(".enrageBoss .icon")];
+        const numbers = box(document.querySelector(".enrageNow dl"));
+        return (
+          bosses.length === 3 &&
+          bosses.every(
+            (e) =>
+              box(e).bottom <= numbers.top + 1 && box(e).right <= innerWidth,
+          )
+        );
+      }),
+    );
+    await capture("BossEnrage");
+    // "None" is a valid choice for the second book.
+    await page.goto(origin + "/skills/SkillbookMagicMissilesLevel2/");
+    await ready();
+    await page.getByLabel("Arcane Bombardment").selectOption("");
+    await page.getByLabel("Starting mana").fill("50");
+    await page.getByText("mana spent").waitFor();
     await savedJourney(page, origin, ready, capture);
     await draftJourney(browser, origin, {
       viewport: { width, height: 820 },

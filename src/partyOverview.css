@@ -358,7 +358,7 @@
 .fightCheck label {
   display: grid;
   gap: var(--field-gap);
-  max-width: 26rem;
+  max-width: 34rem;
 }
 .fightCheck > * {
   min-width: 0;

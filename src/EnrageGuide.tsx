@@ -40,28 +40,27 @@ export function EnrageGuide() {
         when you first damage it. Try to win before 5:00.
       </p>
       <GameWindow title="Boss Enrage" className="wideWindow enrage">
+        <select
+          className="enrageChoice"
+          aria-label="Boss"
+          value={fight.key}
+          onChange={(e) => change({ fight: e.target.value })}
+        >
+          {raids.map(({ raid, fights }) => (
+            <optgroup key={raid.id} label={raid.name}>
+              {fights.map((f) => (
+                <option key={f.key} value={f.key}>
+                  {f.types.map(enemyName).join(", ")}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
         <div className="enrageNow">
           <div className="enrageBoss" data-angry={damage > 0 || undefined}>
-            <div>
-              {fight.types.slice(0, 3).map((type) => (
-                <Icon key={type} id={"enemy-" + type} />
-              ))}
-            </div>
-            <select
-              aria-label="Boss"
-              value={fight.key}
-              onChange={(e) => change({ fight: e.target.value })}
-            >
-              {raids.map(({ raid, fights }) => (
-                <optgroup key={raid.id} label={raid.name}>
-                  {fights.map((f) => (
-                    <option key={f.key} value={f.key}>
-                      {f.types.map(enemyName).join(", ")}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
+            {fight.types.slice(0, 3).map((type) => (
+              <Icon key={type} id={"enemy-" + type} />
+            ))}
           </div>
           <dl aria-live="polite">
             <div>

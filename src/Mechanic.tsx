@@ -303,7 +303,7 @@ export function Mechanic({ id }: { id: string }) {
                 <tr key={k}>
                   <td>
                     {k === "Gold" || k === "Wisdom" ? (
-                      <span>
+                      <span className="entityLink">
                         <Icon id={k === "Gold" ? "ui-coin" : "ui-wisdom"} />
                         {k}
                       </span>

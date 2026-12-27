@@ -1,7 +1,11 @@
 .mechanicsIndex {
-  display: grid;
-  gap: var(--block-gap) var(--section-gap);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  columns: 3;
+  column-gap: var(--section-gap);
+}
+/* Short groups share a column, so no gap opens below them. */
+.mechanicsIndex > * {
+  break-inside: avoid;
+  margin-bottom: var(--block-gap);
 }
 .mechanicsIndex h2 {
   font-size: var(--type-subhead);
@@ -31,6 +35,6 @@
 }
 @media (max-width: 56rem) {
   .mechanicsIndex {
-    grid-template-columns: 1fr;
+    columns: 1;
   }
 }

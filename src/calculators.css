@@ -262,3 +262,9 @@
 .extractYield > span:last-child {
   white-space: nowrap;
 }
+/* Raid names need the full width on a phone. */
+@media (max-width: 32rem) {
+  .calculatorRow:has(select:not(.rankChoice)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -352,7 +352,7 @@ function Detail({ page }: { page: Page }) {
         <>
           <p>{smith.description}</p>
           <p>
-            <Icon id="ui-coin" /> {fmt(smith.cost)} gold · Limit {smith.max}
+            {fmt(smith.cost)} gold · Limit {smith.max}
           </p>
           <BuildingBonus id={id} />
           <Bartering />

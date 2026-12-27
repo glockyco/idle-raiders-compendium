@@ -46,7 +46,8 @@ function Sources({ stat }: { stat: string }) {
             )}
             <small>
               {rank ? "Rank " + rank : "First rank"} ·{" "}
-              {upgradeBonus(key, rank || 1)} {name.toLowerCase()}
+              {upgradeBonus(key, rank || 1)}{" "}
+              {name.toLowerCase().replace(/\bhp\b/, "HP")}
             </small>
           </div>
         );
