@@ -64,8 +64,9 @@ export function Missiles({ id }: { id: string }) {
   const [base, setBase] = useState(bases.includes(id) ? id : bases[0]);
   const [first, setFirst] = useState(bonuses.includes(id) ? id : bonuses[0]);
   const [second, setSecond] = useState("");
+  // Only for the start. Later, no book may be chosen.
   const [mana, setMana] = useState(
-    items[base].options.cost + items[first].options.cost + 1,
+    () => items[base].options.cost + items[first].options.cost + 1,
   );
   const barrage = items[id].skill === "ArcaneBarrage";
   const extras = [first, second].filter(Boolean);
