@@ -10,8 +10,8 @@ import { data, items } from "../src/rules.ts";
 
 const parties: PlayerParty[] = [
   ...Object.values(playerParties),
-  ...Object.entries(centuryParties).flatMap(([raid, fights]) =>
-    Object.entries(fights).flatMap(([beat, choices]) =>
+  ...Object.entries(centuryParties).flatMap(([raid, { bosses }]) =>
+    Object.entries(bosses).flatMap(([beat, choices]) =>
       choices.map(({ roster }) => ({
         raid,
         beat,
@@ -70,6 +70,21 @@ test("Everything a party wears drops before the fight it won", () => {
     for (const [, gear] of party.roster)
       for (const id of gear)
         assert(dropsBefore(id, party), party.raid + " " + id);
+});
+// A party on a raid page has to win most fights at a strength the page names.
+test("Every tested party wins, and more often when it is stronger", () => {
+  for (const [raid, { bosses }] of Object.entries(centuryParties))
+    for (const [boss, choices] of Object.entries(bosses))
+      for (const { wins } of choices) {
+        assert.equal(wins.length, 3, raid + " " + boss);
+        assert(wins[2][2] >= 18, raid + " " + boss);
+        for (const i of [1, 2])
+          assert(wins[i][2] >= wins[i - 1][2], raid + " " + boss);
+        assert.deepEqual(
+          wins.map(([level, wair]) => [level, wair]),
+          choices[0].wins.map(([level, wair]) => [level, wair]),
+        );
+      }
 });
 test("Loot of the fight itself doesn't count as gear for it", () => {
   const seer = { ...parties[0], raid: "LairOfTheSeer", beat: "oneMouth" };
