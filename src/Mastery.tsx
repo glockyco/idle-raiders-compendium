@@ -20,6 +20,10 @@ export function Mastery() {
             For guards, you gain a level each time you've killed as many as
             there are in the raid. The maximum is level 1,000.
           </p>
+          <p>
+            These bonuses only count against that enemy in that raid, not in
+            other raids or on farms.
+          </p>
           <Table cols={["At maximum", "Boss", "Guard"]}>
             <tr>
               <td>Damage taken by enemy</td>
