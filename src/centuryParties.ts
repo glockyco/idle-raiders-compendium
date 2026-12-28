@@ -1,7 +1,7 @@
 import type { PlayerParty } from "./playerParties.ts";
 
-// Parties from Century's raid guide of 2017, and one of our own in uncommon
-// gear. Add one only if it wins most fights in New Adventures and every item
+// Parties from Century's raid guide of 2017, and two of our own. Some are
+// for raids his guide skips, where his party for another raid wins. Add one only if it wins most fights in New Adventures and every item
 // drops before the fight. Test it from the raid's entrance, with books that
 // were learned long before, because a new book starts on cooldown. The key is
 // the boss the party was tested against. It also beat every boss before that.
@@ -1661,6 +1661,469 @@ export const centuryParties: Record<
             SkillbookFireballActiveLevel1: "EnchantmentImpact",
             SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookAttackAOEPassive: "EnchantmentImpact",
+          },
+        },
+      ],
+    },
+  },
+  Crypt: {
+    setup: "tents",
+    bosses: {
+      skeletor: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "FarmMapGearShield FarmMapGearShield FarmMapGearShield FarmMapGearShield",
+              "TauntActive",
+            ],
+            [
+              "Warrior",
+              "FarmMapGearBattleAxe FarmMapGearBattleAxe FarmMapGearBattleAxe FarmMapGearBattleAxe",
+              "",
+            ],
+            [
+              "Warrior",
+              "FarmMapGearBattleAxe FarmMapGearBattleAxe FarmMapGearBattleAxe FarmMapGearBattleAxe",
+              "",
+            ],
+            [
+              "Archer",
+              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood",
+              "QuickShot",
+            ],
+            [
+              "Archer",
+              "FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood",
+              "",
+            ],
+            [
+              "Priest",
+              "FarmMapGearPriestStaff FarmMapGearPriestStaff FarmMapGearPriestStaff FarmMapGearPriestStaff",
+              "BasicHeal",
+            ],
+            [
+              "Priest",
+              "FarmMapGearPriestStaff FarmMapGearPriestStaff FarmMapGearPriestStaff FarmMapGearPriestStaff",
+              "BasicHeal",
+            ],
+            [
+              "Priest",
+              "FarmMapGearPriestStaff FarmMapGearPriestStaff FarmMapGearPriestStaff FarmMapGearPriestStaff",
+              "BasicHeal",
+            ],
+            [
+              "Mage",
+              "FarmMapGearMageStaff FarmMapGearMageStaff FarmMapGearMageStaff FarmMapGearMageStaff",
+              "FireballActiveLevel1",
+            ],
+            [
+              "Mage",
+              "FarmMapGearMageStaff FarmMapGearMageStaff FarmMapGearMageStaff FarmMapGearMageStaff",
+              "FireballActiveLevel1",
+            ],
+          ),
+          wins: [
+            [1, 0, 20],
+            [5, 0, 20],
+            [10, 0, 20],
+          ],
+        },
+      ],
+    },
+  },
+  DawnFortress: {
+    setup: "tents",
+    bosses: {
+      brother1: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier1RareWarriorHelmet FarmMapGearShield FarmMapGearShield FarmMapGearShield",
+              "TauntActive",
+            ],
+            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
+            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
+            [
+              "Archer",
+              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
+              "QuickShot FocusedShotLevel1",
+            ],
+            [
+              "Archer",
+              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
+              "FocusedShotLevel1 FocusedShotLevel1 MultishotPassive",
+            ],
+            [
+              "Priest",
+              "HumblePriestStaff HumblePriestStaff SanityCloak LeatherArmor",
+              "BasicHeal HealstreakPassive HealstreakPassive",
+            ],
+            [
+              "Priest",
+              "FarmMapGearPriestStaff FarmMapGearPriestStaff SanityCloak LeatherArmor",
+              "BasicHeal HealstreakPassive HealstreakPassive",
+            ],
+            [
+              "Priest",
+              "FarmMapGearPriestStaff FarmMapGearPriestStaff SanityCloak LeatherArmor",
+              "BasicHeal HealstreakPassive",
+            ],
+            [
+              "Mage",
+              "MagicTwig MagicTwig MagicTwig LeatherArmor",
+              "FireballActiveLevel1 Ignite Ignite",
+            ],
+            [
+              "Mage",
+              "MagicTwig MagicTwig MagicTwig LeatherArmor",
+              "FireballActiveLevel1 Ignite Ignite",
+            ],
+          ),
+          wins: [
+            [25, 0, 8],
+            [35, 0, 20],
+            [45, 0, 20],
+          ],
+        },
+      ],
+    },
+  },
+  BurningCave: {
+    setup: "town",
+    bosses: {
+      minor_devil: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier1RareWarriorHelmet FarmMapGearShield FarmMapGearShield FarmMapGearShield",
+              "TauntActive",
+            ],
+            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
+            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
+            [
+              "Archer",
+              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
+              "QuickShot FocusedShotLevel1",
+            ],
+            [
+              "Archer",
+              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
+              "FocusedShotLevel1 FocusedShotLevel1 MultishotPassive",
+            ],
+            [
+              "Priest",
+              "HumblePriestStaff HumblePriestStaff SanityCloak LeatherArmor",
+              "BasicHeal HealstreakPassive HealstreakPassive",
+            ],
+            [
+              "Priest",
+              "FarmMapGearPriestStaff FarmMapGearPriestStaff SanityCloak LeatherArmor",
+              "BasicHeal HealstreakPassive HealstreakPassive",
+            ],
+            [
+              "Priest",
+              "FarmMapGearPriestStaff FarmMapGearPriestStaff SanityCloak LeatherArmor",
+              "BasicHeal HealstreakPassive",
+            ],
+            [
+              "Mage",
+              "MagicTwig MagicTwig MagicTwig LeatherArmor",
+              "FireballActiveLevel1 Ignite Ignite",
+            ],
+            [
+              "Mage",
+              "MagicTwig MagicTwig MagicTwig LeatherArmor",
+              "FireballActiveLevel1 Ignite Ignite",
+            ],
+          ),
+          wins: [
+            [45, 0, 4],
+            [50, 0, 8],
+            [55, 0, 20],
+          ],
+        },
+      ],
+      puppy: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "BurningCaveWarriorShield BurningCaveWarriorShield BurningCaveWarriorShield BurningCaveWarriorArmor",
+              "TauntActive Bulwark Bulwark",
+            ],
+            [
+              "Warrior",
+              "SetOfTheSealerWarrior2hAxe LordSword AncientSword BurningCaveWarriorArmor",
+              "PrimalRage PrimalRage PrimalRage",
+            ],
+            [
+              "Warrior",
+              "LordSword AncientSword AncientSword BurningCaveWarriorArmor",
+              "PrimalRage PrimalRage PrimalRage",
+            ],
+            [
+              "Archer",
+              "BurningCaveArcherRing BurningCaveArcherRing BurningCaveArcherTorso BurningCaveArcherTorso",
+              "QuickShot FocusedShotLevel1 FocusedShotLevel1",
+            ],
+            [
+              "Archer",
+              "BurningCaveArcherRing BurningCaveArcherRing BurningCaveArcherTorso BurningCaveArcherTorso",
+              "QuickShot FocusedShotLevel1 FocusedShotLevel1",
+            ],
+            [
+              "Priest",
+              "SetOfTheSealerPriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
+              "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
+            ],
+            [
+              "Priest",
+              "BurningCavePriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
+              "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
+            ],
+            [
+              "Priest",
+              "BurningCavePriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
+              "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
+            ],
+            [
+              "Mage",
+              "SetOfTheSealerMageRing BurningCaveMageStaff BurningCaveMageCloak1 BurningCaveMageCloak1",
+              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+            ],
+            [
+              "Mage",
+              "BurningCaveMageStaff BurningCaveMageStaff BurningCaveMageCloak1 BurningCaveMageCloak1",
+              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+            ],
+          ),
+          wins: [
+            [55, 0, 11],
+            [60, 0, 20],
+            [65, 0, 20],
+          ],
+        },
+      ],
+    },
+  },
+  ForgottenSanctuary: {
+    setup: "wisdom",
+    bosses: {
+      oldWarrior: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "BurningSeal Tier6RareWarriorHelmet Tier6RareWarriorHelmet Tier6RareWarriorHelmet",
+              "Bulwark Bulwark SavingThrow TauntActive",
+            ],
+            [
+              "Warrior",
+              "Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
+              "Bulwark MightyBlowLevel1 MightyBlowLevel1 MightyBlowLevel1",
+            ],
+            [
+              "Warrior",
+              "Tier5ArtifactWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
+              "Bulwark RallyingCryLevel1 MightyBlowLevel1 MightyBlowLevel1",
+            ],
+            [
+              "Archer",
+              "Tier6ArtifactArcherBow MountainRefugeArcherShoes MountainRefugeArcherShoes Tier6RareArcherArrow",
+              "MarkEnemyLevel1 FocusedShotLevel1 FocusedShotLevel1 FocusedShotLevel1",
+            ],
+            [
+              "Archer",
+              "Tier6ArtifactArcherBow MountainRefugeArcherShoes MountainRefugeArcherShoes Tier6RareArcherArrow",
+              "MarkEnemyLevel1 FocusedShotLevel1 FocusedShotLevel1 FocusedShotLevel1",
+            ],
+            [
+              "Priest",
+              "SetOfTheFrozenPriestTalisman Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
+              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+            ],
+            [
+              "Priest",
+              "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
+              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+            ],
+            [
+              "Priest",
+              "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
+              "Prayer FlashHealLevel1 FlashHealLevel1 RejuvenationLevel1",
+            ],
+            [
+              "Mage",
+              "Tier6RareMageHelmet Tier6RareMageHelmet Tier6UncommonMagePotion Tier6UncommonMagePotion",
+              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+            ],
+            [
+              "Mage",
+              "Tier6RareMageHelmet Tier6RareMageHelmet Tier6UncommonMagePotion Tier6UncommonMagePotion",
+              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+            ],
+          ),
+          wins: [
+            [100, 11, 6],
+            [115, 13, 17],
+            [130, 15, 20],
+          ],
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookMightyBlowLevel1: "EnchantmentImpact",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookFireballActiveLevel1: "EnchantmentImpact",
+            SkillbookFlashHealLevel1: "EnchantmentQuckness",
+          },
+        },
+      ],
+    },
+  },
+  HalloweenSpecial: {
+    setup: "shield",
+    bosses: {
+      LordPumpkin: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier8RareWarriorHelmet Tier10ArtifactWarriorItem6 Tier9ArtifactWarriorItem5 Tier9WarriorSetItem1",
+              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel1",
+            ],
+            [
+              "Warrior",
+              "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier11RareWarriorItem2",
+              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Warrior",
+              "Tier11ArtifactWarriorItem3 Tier10ArtifactWarriorItem1 Tier12UncommonWarriorItem1 Tier11RareWarriorItem2",
+              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Archer",
+              "Tier11ArtifactArcherItem3 Tier12ArtifactArcherItem1 Tier11ArtifactArcherItem1 Tier8ArtifactArcherBow",
+              "HailOfArrows ExplosionArrow Adrenaline Adrenaline",
+            ],
+            [
+              "Archer",
+              "Tier11RareArcherItem3 Tier11ArtifactArcherItem1 Tier10ArtifactArcherItem1 Tier8ArtifactArcherBow",
+              "HailOfArrows ExplosionArrow Adrenaline Adrenaline",
+            ],
+            [
+              "Priest",
+              "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier10ArtifactPriestItem3",
+              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+            ],
+            [
+              "Priest",
+              "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier11UncommonPriestItem3",
+              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+            ],
+            [
+              "Priest",
+              "Tier11RarePriestItem1 Tier11RarePriestItem2 AntiSporeCollar Tier11UncommonPriestItem3",
+              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+            ],
+            [
+              "Mage",
+              "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
+              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+            ],
+            [
+              "Mage",
+              "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9MageSetItem",
+              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+            ],
+          ),
+          wins: [
+            [100, 24, 4],
+            [115, 27, 17],
+            [130, 30, 20],
+          ],
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookMightyBlowLevel1: "EnchantmentImpact",
+            SkillbookFireballActiveLevel1: "EnchantmentImpact",
+            SkillbookFlashHealLevel1: "EnchantmentQuckness",
+            SkillbookHailOfArrows: "EnchantmentImpact",
+            SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookShieldBlockLevel1: "EnchantmentQuckness",
+          },
+        },
+      ],
+    },
+  },
+  Penguin2: {
+    setup: "shield",
+    bosses: {
+      raid_krampus: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorTaintedTriskull Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4 Tier9WarriorSetItem1",
+              "ChallengingCry SavingThrow Disarm WarCryLevel1",
+            ],
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorCarrotSword Tier14ArtifactWarriorMeatShield Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorKrampusCane Tier14ArtifactWarriorMeatShield Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Archer",
+              "Tier14ArtifactArcherFishHunter Tier14ArtifactArcherSkullplate Tier14ArtifactArcherTriskull Tier8ArtifactArcherBow",
+              "HailOfArrows MultishotPassive MarkEnemyLevel1 Adrenaline",
+            ],
+            [
+              "Archer",
+              "Tier14ArtifactArcherFishHunter Tier14ArtifactArcherSkullplate Tier14ArtifactArcherTriskull Tier8ArtifactArcherBow",
+              "HailOfArrows MultishotPassive Adrenaline Adrenaline",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14RarePriestItem1 Tier14ArtifactPriestMonocle",
+              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14RarePriestItem1 Tier13UncommonWarriorHelmetEyepatchBlack",
+              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier12ItemSetPriest Tier14RarePriestItem1 Tier13UncommonWarriorHelmetEyepatchBlack",
+              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+            ],
+            [
+              "Mage",
+              "Tier13ArtifactMageItem2 Tier14ArtifactMageIceShield Tier13ArtifactMageItem1 Tier9ArtifactMageItem1",
+              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+            ],
+            [
+              "Mage",
+              "Tier9MageSetItem Tier11MageSetItem1 Tier11MageSetItem2 Tier12ItemSetMage",
+              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+            ],
+          ),
+          wins: [
+            [250, 90, 8],
+            [300, 100, 15],
+            [350, 115, 18],
+          ],
+          enchants: {
+            SkillbookFireballActiveLevel1: "EnchantmentImpact",
+            SkillbookFlashHealLevel1: "EnchantmentQuckness",
+            SkillbookHailOfArrows: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
           },
         },

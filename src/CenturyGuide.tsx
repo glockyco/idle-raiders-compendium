@@ -115,6 +115,9 @@ const item = (id: string) => (
   <Link plain page={product(id)} label={product(id).name.trim()} />
 );
 const raid = (id: string) => <Link plain page={get("Raids", id)} />;
+const source = (
+  <a href={sources.centuryGuide.url}>Century's raid guide&nbsp;↗</a>
+);
 const boss = (raidId: string, id: string, label?: string) => (
   <Link plain page={enemy(raidId, id)} label={label} />
 );
@@ -152,8 +155,10 @@ function enchantTip({ roster, enchants }: RaidParty): Tip[] {
       text:
         Object.keys(enchants).length > 1 ? (
           <>
-            Put {enchantment("Impact", "Impact")} on the damage skills,{" "}
-            {enchantment("Quckness", "Quickness")} on {quick}, and {blessing}.
+            Put {enchantment("Impact", "Impact")} on the damage skills
+            {enchants.SkillbookBulwark ? ", " : " and "}
+            {enchantment("Quckness", "Quickness")} on {quick}
+            {enchants.SkillbookBulwark && <>, and {blessing}</>}.
           </>
         ) : (
           <>Put {blessing}.</>
@@ -192,6 +197,42 @@ const groups: Record<string, string> = {
   banishedOrc1: "Banished Orcs",
   Kakto1Raid: "Cacti",
   shroom1Raid: "Mushrooms",
+  minor_devil: "Devils",
+  puppy: "Lavarock",
+};
+// Raids his guide skips. These are his parties for other raids.
+const borrowed: Record<string, ReactNode> = {
+  Crypt: (
+    <>
+      This is the party for {raid("WoodsRaid")} from {source}, without its rare
+      helmet. It wins here too.
+    </>
+  ),
+  DawnFortress: (
+    <>
+      This is the party for {raid("GardensOfEternity")} from {source}. It wins
+      here too.
+    </>
+  ),
+  BurningCave: (
+    <>
+      The first party is from {source}, where it's for{" "}
+      {raid("GardensOfEternity")}. The second one is based on his party for{" "}
+      {raid("ChamberOfTheSeal")}, with gear you can get before Lavarock.
+    </>
+  ),
+  ForgottenSanctuary: (
+    <>
+      This is the party for the {boss("CastleOfTheUndying", "werewolfboss")}{" "}
+      from {source}. It wins here too.
+    </>
+  ),
+  HalloweenSpecial: (
+    <>
+      This is the party for {raid("GreenHouseOfTheBotanist")} from {source}. It
+      wins here too.
+    </>
+  ),
 };
 const tips: Record<string, Tip[]> = {
   Kakto1Raid: [collar],
@@ -211,6 +252,18 @@ const tips: Record<string, Tip[]> = {
           Activate {upgrade("AvoidEnemyContactUpgrade")}, but not{" "}
           {upgrade("TankAheadUpgrade")} or {upgrade("AvoidAOEUpgrade")}. With
           other upgrades, the party lost 29 of 30 test runs.
+        </>
+      ),
+    },
+  ],
+  puppy: [
+    {
+      icon: <PageIcon page={product("BurningCaveWarriorShield")} />,
+      text: (
+        <>
+          Start with the party for the devils and put on the new gear as it
+          drops. That's enough for {boss("BurningCave", "lavrador")} and{" "}
+          {boss("BurningCave", "fireal")} at level&nbsp;55.
         </>
       ),
     },
@@ -330,13 +383,16 @@ const without: Record<string, string[]> = {
   machineDemon: ["SavingThrowUpgrade"],
   sawMonster: ["SavingThrowUpgrade"],
   blue_witch: ["RemoveBuffsActive", "AvoidAOEUpgrade", "TankAheadUpgrade"],
+  minor_devil: early,
+  puppy: early,
 };
 function upgradesFor(setup: Setup, type: string) {
   if (setup === "tents") return [];
-  if (setup === "town" || setup === "smiths") return early;
-  return ["RemoveBuffsActive", ...later].filter(
-    (id) => !without[type]?.includes(id),
-  );
+  const all =
+    setup === "town" || setup === "smiths"
+      ? early
+      : ["RemoveBuffsActive", ...later];
+  return all.filter((id) => !without[type]?.includes(id));
 }
 
 export function CenturyGuide({ raid: id }: { raid: string }) {
@@ -349,27 +405,25 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
   const choices = bosses[type];
   const party = choices[Math.min(choice, choices.length - 1)];
   const upgrades = upgradesFor(party.setup ?? setup, type);
-  const source = (
-    <a href={sources.centuryGuide.url}>Century's raid guide&nbsp;↗</a>
-  );
   return (
     <section className="playerParty centuryGuide" aria-labelledby="century">
       <h2 id="century" tabIndex={-1}>
         {types.length > 1 ? "Parties for each boss" : "A party for this raid"}
       </h2>
       <p>
-        {types.length === 1 ? (
-          <>
-            This party is from {source}. He wrote it for the original game, but
-            the party still works in New Adventures.
-          </>
-        ) : (
-          <>
-            {id === "TombOfThePharao" ? "Most of these" : "These"} are from{" "}
-            {source}. He wrote it for the original game, but the parties still
-            work in New Adventures.
-          </>
-        )}
+        {borrowed[id] ??
+          (types.length === 1 ? (
+            <>
+              This party is from {source}. He wrote it for the original game,
+              but the party still works in New Adventures.
+            </>
+          ) : (
+            <>
+              {id === "TombOfThePharao" ? "Most of these" : "These"} are from{" "}
+              {source}. He wrote it for the original game, but the parties still
+              work in New Adventures.
+            </>
+          ))}
       </p>
       {types.length > 1 && (
         <div className="toggle" role="group" aria-label="Boss">
