@@ -38,8 +38,8 @@ const stories: Record<string, ReactNode> = {
     <>
       A player killed the twin orcs, the first fight of this raid, with this
       party in December 2026, at level 52 and WAIR 11. The fight took 2:53. They
-      swapped a few items before the screenshot. We show what they said they
-      wore in the fight.
+      swapped a few items before the screenshot. The items here are the ones
+      they said they wore in the fight.
     </>
   ),
   Penguin1: (
@@ -147,8 +147,8 @@ export function PlayerParty({ raid }: { raid: string }) {
       <button onClick={() => openInPlanner(known)}>Open in the planner</button>
       <small>
         This comes from the player's screenshot, which doesn't show skill levels
-        or enchantments. A few items look exactly alike. For those, we show the
-        one from the higher tier.
+        or enchantments. A few items look exactly alike. For those, this shows
+        the one from the higher tier.
         {(!known.level || known.wair === undefined) &&
           ` In the planner, set your own ${known.level ? "WAIR" : known.wair === undefined ? "level and WAIR" : "level"} first.`}
       </small>

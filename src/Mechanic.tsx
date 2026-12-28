@@ -74,7 +74,7 @@ export function Mechanic({ id }: { id: string }) {
               a mercenary’s page for their current bonus and next rank.
             </p>
             <h2 id="finds" tabIndex={-1}>
-              Where do my rewards go?
+              Where do your rewards go?
             </h2>
             <ul>
               <li>
@@ -143,7 +143,7 @@ export function Mechanic({ id }: { id: string }) {
           even if other bosses in that raid are still alive. Later kills don’t
           restart it.
         </p>
-        <h2>When can I run a raid again?</h2>
+        <h2>When can you run a raid again?</h2>
         <p>
           When you clear a raid, it's locked until the timer runs out. You can
           play other raids in the meantime. They reopen at the same time, so a
@@ -165,7 +165,7 @@ export function Mechanic({ id }: { id: string }) {
           <Link page={get("Mechanics", "Reset")} label="soft reset" />.
         </p>
         <details>
-          <summary>Why did my raid restart before I killed a boss?</summary>
+          <summary>Why did your raid restart before you killed a boss?</summary>
           <p>
             If you haven't killed a boss after one hour, the raid starts over.
             This only affects that raid.

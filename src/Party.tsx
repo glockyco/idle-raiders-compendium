@@ -847,7 +847,7 @@ export function PartyEditor() {
                 <summary>Why can damage change after a reload?</summary>
                 <p>
                   Your raider’s damage can change when you reload the game after
-                  leveling up. For example, a level 50 Warrior in our test went
+                  leveling up. For example, a level 50 Warrior in a test went
                   from 14 damage to 13. The planner shows the value after
                   reloading.
                 </p>

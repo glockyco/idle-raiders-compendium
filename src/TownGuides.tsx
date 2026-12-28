@@ -12,7 +12,7 @@ const round = (n: number) => fmt(Number(n.toPrecision(2)));
 export function Taxes() {
   return (
     <>
-      <h2>How much tax do I get?</h2>
+      <h2>How much tax do you get?</h2>
       <p>
         Every 10 minutes, you get gold for each of these buildings. The{" "}
         <Link plain page={get("Buildings", "WeaponForge")} label="smiths" /> and

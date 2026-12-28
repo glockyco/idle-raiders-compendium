@@ -106,7 +106,7 @@ export function Loot({ level }: { level: number }) {
       </p>
       <p className="muted">These chances don't include bonuses.</p>
       <details>
-        <summary>What changes my odds?</summary>
+        <summary>What changes your odds?</summary>
         {earlier ? (
           <p>
             Build the <Link page={get("Buildings", "EternalArchive")} /> and

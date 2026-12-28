@@ -88,7 +88,7 @@ function ImportPanel({ ready, inspect }: Pick<Props, "ready" | "inspect">) {
         Import your save again after playing to update it.
       </p>
       <details className="importScope">
-        <summary>Which file do I need?</summary>
+        <summary>Which file do you need?</summary>
         <dl>
           <dt>Game save</dt>
           <dd>

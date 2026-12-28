@@ -197,7 +197,7 @@ export function StatGuide() {
           )}
           {stat === "COOLDOWN_MODIFIER" && (
             <>
-              <h2>How soon can I cast again?</h2>
+              <h2>How soon can you cast again?</h2>
               <p>
                 For a skill with an 8 second cooldown and a shorter cast, 90%
                 cooldown gives 7.2 seconds. At{" "}

@@ -5,7 +5,7 @@ export function LoadoutGuide() {
   return (
     <section>
       <h2 id="switching" tabIndex={-1}>
-        How do I switch loadouts automatically?
+        How do you switch loadouts automatically?
       </h2>
       <p>
         A loadout is the gear and skills your whole party has equipped. Click
@@ -36,7 +36,7 @@ export function LoadoutGuide() {
         in the middle of the raid, as soon as the fight with that boss starts.
         Bosses without a loadout use the one for <strong>Every raid</strong>.
       </p>
-      <h3>Why didn't my loadout change?</h3>
+      <h3>Why didn't your loadout change?</h3>
       <ul>
         <li>
           Check that <strong>Use raid loadouts on manual raids</strong> is
