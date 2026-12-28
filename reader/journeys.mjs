@@ -116,10 +116,22 @@ for (const [engine, width] of [
         await page.keyboard.press("/");
         await page.waitForTimeout(100);
       }
+      assert(await focused(), "The search never got the focus");
       await page.keyboard.type("T10 bosses");
     } else await input.fill("T10 bosses");
     const option = page.getByRole("option").first();
-    await option.waitFor();
+    // This step failed twice without a known cause. The state shows whether
+    // the search never got the focus or lost it while typing.
+    await option.waitFor().catch(async (error) => {
+      const state = await input.evaluate((el) => ({
+        text: el.value,
+        active: document.activeElement?.outerHTML.slice(0, 200),
+        pageFocused: document.hasFocus(),
+      }));
+      throw new Error("No search results: " + JSON.stringify(state), {
+        cause: error,
+      });
+    });
     if (width >= 600) await page.keyboard.press("Enter");
     else await option.tap();
     await marker.waitFor();
@@ -377,11 +389,9 @@ for (const [engine, width] of [
     // Fights with several bosses must fit their window.
     await page.goto(origin + "/mechanics/BossEnrage/");
     await ready();
-    await page
-      .getByLabel("Boss", { exact: true })
-      .selectOption({
-        label: "Humanoid Zombie, Humanoid Skull, Humanoid Pumpkin",
-      });
+    await page.getByLabel("Boss", { exact: true }).selectOption({
+      label: "Humanoid Zombie, Humanoid Skull, Humanoid Pumpkin",
+    });
     assert(
       await page.evaluate(() => {
         const box = (e) => e.getBoundingClientRect();
