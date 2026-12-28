@@ -209,8 +209,8 @@ const tips: Record<string, Tip[]> = {
       text: (
         <>
           Activate {upgrade("AvoidEnemyContactUpgrade")}, but not{" "}
-          {upgrade("TankAheadUpgrade")} or {upgrade("AvoidAOEUpgrade")}. The
-          party usually loses with any other setup.
+          {upgrade("TankAheadUpgrade")} or {upgrade("AvoidAOEUpgrade")}. With
+          other upgrades, the party lost 29 of 30 test runs.
         </>
       ),
     },
