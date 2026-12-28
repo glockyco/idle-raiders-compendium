@@ -19,9 +19,6 @@ const Upgrade = ({ id }: { id: string }) => (
   <Link plain page={get("Raider Upgrades", id)} />
 );
 const book = (id: string) => <PageIcon page={product("Skillbook" + id)} />;
-const reduction = (
-  <Link plain page={get("Mechanics", "Stats")} label="damage reduction" />
-);
 
 const taunt = <Skill id="TauntActive" label="Taunt" />;
 const bulwark = <Skill id="Bulwark" label="Bulwark" />;
@@ -54,9 +51,19 @@ const wearBulwark: Tip = {
     </>
   ),
 };
+// In the first raids, nobody has the upgrades that keep one always active.
+const firstBulwark: Tip = {
+  icon: book("Bulwark"),
+  text: (
+    <>
+      Give your tank {bulwark}. It lowers the damage he takes by 75% for 10
+      seconds.
+    </>
+  ),
+};
 // The numbers for Anubis with mercenaries come from
 // reader/engine/boss-fights.mjs, which records those fights in the running
-// game. Hits are before damage reduction.
+// game.
 const anubis: Guide = {
   title: "Anubis",
   lead: "About every three seconds, Anubis heals 5,000 HP for each raider, mercenary and summon in the fight. If your party deals less damage than that, he never dies.",
@@ -69,14 +76,6 @@ const anubis: Guide = {
     {
       icon: <Icon id="merc-Necromancer" />,
       text: "Don't bring mercenaries with low damage. Each mercenary or summon adds about 1,700 to the damage per second you need. With Vikar and his three skeletons, you need 28,000.",
-    },
-    {
-      icon: <Icon id="ui-sword" />,
-      text: "With ten raiders, you need about 21,000 damage per second. At 20,000 he never dies, and at 22,000 he's dead in less than three minutes.",
-    },
-    {
-      icon: <Icon id="ability-e3b4094817e1b4b3" />,
-      text: "Weighing of the Heart hits for 90% of the HP a raider has left, before damage reduction. If Life Steal AOE follows right after that, its 1,500 damage can kill them.",
     },
   ],
 };
@@ -96,22 +95,11 @@ const zombie: Guide = {
           Your tank needs <Skill id="ChallengingCry" label="Challenging Cry" />{" "}
           to pull all the zombies, because {taunt} only pulls one. Activate the{" "}
           <Upgrade id="ChallengingCryUpgrade" /> upgrade too, so he saves it for
-          them. Five zombies deal up to 1,250 damage per second to him. If you
-          kill every zombie, you need 2,600 damage per second.
+          them.
         </>
       ),
     },
     wearBulwark,
-    {
-      icon: <Icon id="ui-Warrior" />,
-      text: (
-        <>
-          He hits for 4,500 before {reduction}. Your tank has to survive one
-          hit. The next one comes three seconds later, so your Priests have time
-          to heal him.
-        </>
-      ),
-    },
   ],
 };
 const vampire: Guide = {
@@ -175,13 +163,7 @@ const lizards: Guide = {
     "Three lizards with a spear, a shield and a bow fight the party",
     "Lizard 1, 2 and 3 in Frozen Coast.",
   ],
-  tips: [
-    {
-      icon: <Icon id="enemy-lizard1" />,
-      text: "Lizard 1 and 2 only hit for 200, but Lizard 1 can also hit everyone near his target for 270. Lizard 2 shoots at several raiders at once.",
-    },
-    wearBulwark,
-  ],
+  tips: [firstBulwark],
 };
 const wolfmen: Guide = {
   title: "the three wolfmen",
@@ -191,13 +173,7 @@ const wolfmen: Guide = {
     "Three wolfmen with long spears attack the Warriors",
     "Wolfman 1, 2 and 3 in Frozen Coast.",
   ],
-  tips: [
-    {
-      icon: <Icon id="enemy-wolfman1" />,
-      text: "Wolfman 1 and 2 only hit for 400, but they can also hit everyone near their target for 540. Wolfman 3 sometimes attacks twice in a row.",
-    },
-    wearBulwark,
-  ],
+  tips: [firstBulwark],
 };
 const oxen: Guide = {
   title: "the three oxen",
@@ -207,13 +183,7 @@ const oxen: Guide = {
     "Three oxen stand side by side and fight the Warriors",
     "Ox 1, 2 and 3 in Frozen Coast.",
   ],
-  tips: [
-    {
-      icon: <Icon id="enemy-ox1" />,
-      text: "Ox 1 only hits for 400, but he can also hit everyone near his target for 540. Ox 2 hits for 700 and sometimes attacks twice in a row.",
-    },
-    wearBulwark,
-  ],
+  tips: [firstBulwark],
 };
 const guides: Record<string, Guide> = {
   lizard1: lizards,

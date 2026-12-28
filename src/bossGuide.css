@@ -40,7 +40,9 @@
   height: 2.5rem;
   margin: 0;
 }
+/* A single line sits beside the middle of its icon. Longer text starts at the top. */
 .bossTips p {
+  align-self: center;
   margin: 0;
 }
 @media (max-width: 860px) {
