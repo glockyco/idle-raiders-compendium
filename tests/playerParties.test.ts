@@ -2,12 +2,23 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { bossTypes, orderedRaids } from "../src/fightOrder.ts";
 import { playerParties, type PlayerParty } from "../src/playerParties.ts";
+import { centuryParties } from "../src/centuryParties.ts";
 import { farmsFor, productSources } from "../src/productSources.ts";
 import { raidSources } from "../src/raidSources.ts";
 import { rewardRaids, rewardsFor } from "../src/rewardOdds.ts";
 import { data, items } from "../src/rules.ts";
 
-const parties: PlayerParty[] = Object.values(playerParties);
+const parties: PlayerParty[] = [
+  ...Object.values(playerParties),
+  ...Object.entries(centuryParties).flatMap(([raid, fights]) =>
+    Object.entries(fights).map(([beat, roster]) => ({
+      raid,
+      beat,
+      from: "centuryGuide" as const,
+      roster,
+    })),
+  ),
+];
 const recipes = new Set(data.recipes.map((r) => r.id));
 
 // A game update can remove or rename an item, which would break the raid page.

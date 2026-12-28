@@ -52,7 +52,10 @@ const stories: Record<string, ReactNode> = {
   ),
 };
 
-async function openInPlanner({ level, wair, roster }: Known) {
+export async function openInPlanner(
+  { level, wair, roster }: Pick<Known, "level" | "wair" | "roster">,
+  upgrades: string[] = [],
+) {
   const { fragment } = await import("./io.ts");
   const party = fresh();
   if (level) party.level = level;
@@ -65,9 +68,53 @@ async function openInPlanner({ level, wair, roster }: Known) {
   }));
   // These books only work while their Raider Upgrade is active.
   party.ai = [
-    ...new Set(roster.flatMap(([, , skills]) => skills.map((s) => grants[s]))),
+    ...new Set([
+      ...upgrades,
+      ...roster.flatMap(([, , skills]) => skills.map((s) => grants[s])),
+    ]),
   ].filter(Boolean);
+  party.aiSlots = Math.max(party.aiSlots, party.ai.length);
   location.href = "/party/" + fragment({ party, loadouts: {} });
+}
+
+export function PartyWindow({ roster }: Pick<Known, "roster">) {
+  return (
+    <GameWindow title="Equipment and Skills">
+      <div className="playerKits">
+        <div className="playerKit" aria-hidden="true">
+          <span />
+          <strong>Gear</strong>
+          <strong>Skills</strong>
+        </div>
+        {roster.map(([role, gear, skills], i) => (
+          <div className="playerKit" key={i} role="group" aria-label={role}>
+            <Icon id={"ui-" + icons[role]} />
+            {[gear, skills].map((ids, k) => (
+              <div className="playerSlots" key={k}>
+                {ids.map((id, slot) => {
+                  const name = k ? skillName(id) : product(id).name;
+                  return (
+                    <a
+                      key={slot}
+                      className="gameSlot"
+                      href={product(id).path}
+                      title={name}
+                      aria-label={name}
+                    >
+                      <PageIcon page={product(id)} />
+                    </a>
+                  );
+                })}
+                {Array.from({ length: 4 - ids.length }, (_, slot) => (
+                  <span key={"empty" + slot} className="gameSlot" />
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </GameWindow>
+  );
 }
 
 export function PlayerParty({ raid }: { raid: string }) {
@@ -84,41 +131,7 @@ export function PlayerParty({ raid }: { raid: string }) {
         {stories[raid]} <Cite from={[known.from]} />
       </p>
       <div className="partySide">
-        <GameWindow title="Equipment and Skills">
-          <div className="playerKits">
-            <div className="playerKit" aria-hidden="true">
-              <span />
-              <strong>Gear</strong>
-              <strong>Skills</strong>
-            </div>
-            {known.roster.map(([role, gear, skills], i) => (
-              <div className="playerKit" key={i} role="group" aria-label={role}>
-                <Icon id={"ui-" + icons[role]} />
-                {[gear, skills].map((ids, k) => (
-                  <div className="playerSlots" key={k}>
-                    {ids.map((id, slot) => {
-                      const name = k ? skillName(id) : product(id).name;
-                      return (
-                        <a
-                          key={slot}
-                          className="gameSlot"
-                          href={product(id).path}
-                          title={name}
-                          aria-label={name}
-                        >
-                          <PageIcon page={product(id)} />
-                        </a>
-                      );
-                    })}
-                    {Array.from({ length: 4 - ids.length }, (_, slot) => (
-                      <span key={"empty" + slot} className="gameSlot" />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </GameWindow>
+        <PartyWindow roster={known.roster} />
         <PartyComparison known={known} />
       </div>
       <button onClick={() => openInPlanner(known)}>Open in the planner</button>

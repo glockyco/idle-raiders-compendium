@@ -1,0 +1,42 @@
+.centuryGuide .toggle {
+  margin-block: var(--block-gap);
+}
+.centuryGuide .toggle button {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+}
+.centuryFight {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--block-gap) var(--section-gap);
+  align-items: start;
+}
+.centuryUpgrades {
+  display: grid;
+  gap: var(--icon-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.centuryUpgrades li {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .centuryFight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .centuryGuide .toggle button {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: var(--icon-gap);
+  }
+  .centuryGuide .toggle .icon {
+    display: none;
+  }
+}
