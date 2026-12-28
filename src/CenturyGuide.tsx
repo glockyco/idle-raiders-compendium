@@ -19,8 +19,14 @@ const upgrade = (id: string) => (
 const enchantment = (id: string, label: string) => (
   <Link plain page={get("Recipes", "Enchantment" + id)} label={label} />
 );
+const building = (id: string, label?: string) => (
+  <Link plain page={get("Buildings", id)} label={label} />
+);
+const wisdom = (n: string, label: string) => (
+  <Link plain page={product("PermanentUpgradeItem" + n)} label={label} />
+);
 // Wins in 20 fights each, played in the game from the raid's entrance. Both
-// parties had the same enchantments, and the town was fully upgraded.
+// parties had the same enchantments, town and Wisdom upgrades.
 const testFights = [
   { level: 60, wair: 7, wins: [19, 4] },
   { level: 65, wair: 7, wins: [20, 11] },
@@ -45,8 +51,14 @@ function TestFights({ names }: { names: string[] }) {
         ))}
       </Table>
       <p>
-        These are test fights in the game with a fully upgraded town. If yours
-        isn't finished, you need a higher level or WAIR.
+        These are test fights in the game. Both parties had the{" "}
+        {building("WeaponForge")} and {building("ArmorForge")} at level 10, five{" "}
+        {building("Inn", "Inns")}, five {building("Well", "Wells")}, the{" "}
+        {building("Obelisk")} and the {building("WarriorMonument")}. They also
+        had all ranks of {wisdom("7", "Longer buff duration")},{" "}
+        {wisdom("5", "Increased energy points")} and{" "}
+        {wisdom("3", "Increased movement speed")}. Without those, you need a
+        higher level or WAIR.
       </p>
     </div>
   );

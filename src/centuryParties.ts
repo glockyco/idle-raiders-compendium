@@ -4,8 +4,8 @@ import type { PlayerParty } from "./playerParties.ts";
 // gear. Add one only if it wins most fights in New Adventures and every item
 // drops before the fight. Test it from the raid's entrance, with books that
 // were learned long before, because a new book starts on cooldown. Don't name
-// the level or WAIR a player needs: the test uses a full town. Results of test
-// fights are fine if the page says so.
+// the level or WAIR a player needs: the test uses a good town and Wisdom
+// upgrades. Results of test fights are fine if the page names those.
 export type RaidParty = {
   name?: string;
   roster: PlayerParty["roster"];
