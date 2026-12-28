@@ -216,8 +216,8 @@ const borrowed: Record<string, ReactNode> = {
   ),
   BurningCave: (
     <>
-      The first party is from {source}, where it's for{" "}
-      {raid("GardensOfEternity")}. The second one is based on his party for{" "}
+      The first party is based on the one for {raid("GardensOfEternity")} in{" "}
+      {source}. The second one is based on his party for{" "}
       {raid("ChamberOfTheSeal")}, with gear you can get before Lavarock.
     </>
   ),
@@ -252,6 +252,18 @@ const tips: Record<string, Tip[]> = {
           Activate {upgrade("AvoidEnemyContactUpgrade")}, but not{" "}
           {upgrade("TankAheadUpgrade")} or {upgrade("AvoidAOEUpgrade")}. With
           other upgrades, the party lost 29 of 30 test runs.
+        </>
+      ),
+    },
+  ],
+  minor_devil: [
+    {
+      icon: book("SavingThrow"),
+      text: (
+        <>
+          The Minor Devils keep attacking your Priests, Archers and Mages. Your
+          tank pulls them back with {skill("SavingThrow", "Saving Throw")}. You
+          get the book from the {upgrade("SavingThrowUpgrade")} upgrade.
         </>
       ),
     },
@@ -383,11 +395,15 @@ const without: Record<string, string[]> = {
   machineDemon: ["SavingThrowUpgrade"],
   sawMonster: ["SavingThrowUpgrade"],
   blue_witch: ["RemoveBuffsActive", "AvoidAOEUpgrade", "TankAheadUpgrade"],
-  minor_devil: early,
-  puppy: early,
 };
+const cave = [
+  "SavingThrowUpgrade",
+  "AvoidEnemyContactUpgrade",
+  "AvoidAOEUpgrade",
+];
 function upgradesFor(setup: Setup, type: string) {
   if (setup === "tents") return [];
+  if (type === "minor_devil" || type === "puppy") return cave;
   const all =
     setup === "town" || setup === "smiths"
       ? early

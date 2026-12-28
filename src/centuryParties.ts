@@ -1800,7 +1800,7 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier1RareWarriorHelmet FarmMapGearShield FarmMapGearShield FarmMapGearShield",
-              "TauntActive",
+              "SavingThrow TauntActive",
             ],
             ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
             ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
@@ -1832,17 +1832,17 @@ export const centuryParties: Record<
             [
               "Mage",
               "MagicTwig MagicTwig MagicTwig LeatherArmor",
-              "FireballActiveLevel1 Ignite Ignite",
+              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "MagicTwig MagicTwig MagicTwig LeatherArmor",
-              "FireballActiveLevel1 Ignite Ignite",
+              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [45, 0, 4],
-            [50, 0, 8],
+            [45, 0, 18],
+            [50, 0, 20],
             [55, 0, 20],
           ],
         },
@@ -1853,7 +1853,7 @@ export const centuryParties: Record<
             [
               "Warrior",
               "BurningCaveWarriorShield BurningCaveWarriorShield BurningCaveWarriorShield BurningCaveWarriorArmor",
-              "TauntActive Bulwark Bulwark",
+              "SavingThrow TauntActive Bulwark Bulwark",
             ],
             [
               "Warrior",
@@ -1902,9 +1902,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [55, 0, 11],
+            [50, 0, 6],
+            [55, 0, 18],
             [60, 0, 20],
-            [65, 0, 20],
           ],
         },
       ],
