@@ -99,6 +99,16 @@ const zombie: Guide = {
         </>
       ),
     },
+    {
+      icon: book("HailOfArrows"),
+      text: (
+        <>
+          Give your Archers <Skill id="HailOfArrows" label="Hail of Arrows" />{" "}
+          and <Skill id="ExplosionArrow" label="Explosion Arrow" />. They hit
+          the boss and his zombies at the same time.
+        </>
+      ),
+    },
     wearBulwark,
   ],
 };
