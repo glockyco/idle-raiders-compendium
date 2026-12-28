@@ -170,7 +170,7 @@ export function ResetGuide() {
               levels, a reset lets you collect them all again.
             </p>
             <p>
-              Resets need you at the game, so let your party farm or climb while
+              You have to reset by hand, so let your party farm or climb while
               you're away and reset when you're back.{" "}
               <Link
                 plain

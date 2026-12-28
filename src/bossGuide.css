@@ -40,11 +40,8 @@
   height: 2.5rem;
   margin: 0;
 }
-.bossTips :is(h3, p) {
+.bossTips p {
   margin: 0;
-}
-.bossTips h3 {
-  font-size: var(--type-body);
 }
 @media (max-width: 860px) {
   .bossFight {

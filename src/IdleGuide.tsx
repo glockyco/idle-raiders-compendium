@@ -206,8 +206,8 @@ export function IdleGuide({ current }: { current: number }) {
           <p>
             For gold and drops, stay on{" "}
             <Link plain page={get("Farms", "desert1")} label="farm level 7" />.
-            It has ten weak enemies on a small map, so your raiders walk little
-            and kill a lot. Extract its staves for metals and some Obsidian.
+            It has ten weak enemies on a small map, so your raiders don't have
+            to walk far. Extract its staves for metals and some Obsidian.
           </p>
           <p>
             <Link
