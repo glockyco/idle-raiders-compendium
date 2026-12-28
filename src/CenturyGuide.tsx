@@ -65,6 +65,15 @@ const setups: Record<Setup, ReactNode> = {
       higher level or WAIR.
     </>
   ),
+  shield: (
+    <>
+      The party had all tents, {smiths}. It also had all ranks of{" "}
+      {wisdom("14", "Guardian Shield")}, {wisdom("7", "Longer buff duration")},{" "}
+      {wisdom("5", "Increased energy points")} and{" "}
+      {wisdom("3", "Increased movement speed")}. Without those, you need a
+      higher level or WAIR.
+    </>
+  ),
 };
 function TestFights({
   parties,
@@ -112,16 +121,22 @@ const boss = (raidId: string, id: string, label?: string) => (
 const skillNames: [id: string, name: string][] = [
   ["FlashHealLevel1", "Flash Heal"],
   ["CalmingShot", "Calming Shot"],
+  ["ShieldBlockLevel1", "Shield Block"],
+  ["SavingThrow", "Saving Throw"],
 ];
+const list = new Intl.ListFormat("en-GB");
 function enchantTip({ roster, enchants }: RaidParty): Tip[] {
   if (!enchants) return [];
   const blessing = <>{enchantment("Blessing", "Blessing")} on Bulwark</>;
-  const quick = skillNames
-    .filter(([id]) =>
-      roster.some(([, , skills]) => skills.includes("Skillbook" + id)),
-    )
-    .map(([, name]) => name)
-    .join(" and ");
+  const quick = list.format(
+    skillNames
+      .filter(
+        ([id]) =>
+          enchants["Skillbook" + id] === "EnchantmentQuckness" &&
+          roster.some(([, , skills]) => skills.includes("Skillbook" + id)),
+      )
+      .map(([, name]) => name),
+  );
   return [
     {
       icon: (
@@ -155,7 +170,51 @@ const swap = (drops: string, instead: string, who: string): Tip => ({
     </>
   ),
 });
+const guardian = (hit: string): Tip => ({
+  icon: <PageIcon page={product("PermanentUpgradeItem14")} />,
+  text: (
+    <>
+      Buy {wisdom("14", "Guardian Shield")}. {hit}
+    </>
+  ),
+});
+const collar: Tip = {
+  icon: <PageIcon page={product("AntiSporeCollar")} />,
+  text: (
+    <>
+      Keep {item("AntiSporeCollar")} on one Priest. It protects your whole party
+      from the spores, which hit everyone for 20,000 or more each second.
+    </>
+  ),
+};
+// Bosses that fight together.
+const groups: Record<string, string> = {
+  banishedOrc1: "Banished Orcs",
+  Kakto1Raid: "Cacti",
+  shroom1Raid: "Mushrooms",
+};
 const tips: Record<string, Tip[]> = {
+  Kakto1Raid: [collar],
+  shroom1Raid: [collar],
+  botanist: [collar],
+  banishedCow: [
+    guardian(
+      "His area attack hits everyone for about 10,000, and without it this party lost every test run.",
+    ),
+  ],
+  blue_witch: [
+    guardian("Their explosions hit everyone for about 47,000."),
+    {
+      icon: <Icon id="ai-AvoidEnemyContactUpgrade" />,
+      text: (
+        <>
+          Activate {upgrade("AvoidEnemyContactUpgrade")}, but not{" "}
+          {upgrade("TankAheadUpgrade")} or {upgrade("AvoidAOEUpgrade")}. The
+          party usually loses with any other setup.
+        </>
+      ),
+    },
+  ],
   magadom: [swap("BurningCaveMageCloak2", "BurningCaveMageCloak1", "Mages")],
   vampireboss: [
     swap("Tier6UncommonPriestCloak", "Tier5UncommonPriestPotion", "Priests"),
@@ -262,12 +321,21 @@ const later = [
   "ChallengingCryUpgrade",
   "TankAheadUpgrade",
 ];
+// What a party did differently from the others in its test runs.
+const without: Record<string, string[]> = {
+  pharao: ["RemoveBuffsActive"],
+  anubis: ["RemoveBuffsActive"],
+  metalElemental: ["RemoveBuffsActive"],
+  oneMouth: ["AvoidEnemyContactUpgrade"],
+  machineDemon: ["SavingThrowUpgrade"],
+  sawMonster: ["SavingThrowUpgrade"],
+  blue_witch: ["RemoveBuffsActive", "AvoidAOEUpgrade", "TankAheadUpgrade"],
+};
 function upgradesFor(setup: Setup, type: string) {
   if (setup === "tents") return [];
-  if (setup !== "wisdom") return early;
-  if (["pharao", "anubis", "metalElemental"].includes(type)) return later;
+  if (setup === "town" || setup === "smiths") return early;
   return ["RemoveBuffsActive", ...later].filter(
-    (id) => type !== "oneMouth" || id !== "AvoidEnemyContactUpgrade",
+    (id) => !without[type]?.includes(id),
   );
 }
 
@@ -280,7 +348,7 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
   const types = Object.keys(bosses);
   const choices = bosses[type];
   const party = choices[Math.min(choice, choices.length - 1)];
-  const upgrades = upgradesFor(setup, type);
+  const upgrades = upgradesFor(party.setup ?? setup, type);
   const source = (
     <a href={sources.centuryGuide.url}>Century's raid guide&nbsp;↗</a>
   );
@@ -313,7 +381,7 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
               onClick={() => choose(each)}
             >
               <Icon id={"enemy-" + each} />
-              {enemy(id, each).name}
+              {groups[each] ?? enemy(id, each).name}
             </button>
           ))}
         </div>
@@ -341,7 +409,7 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
         </div>
         <div>
           <BossTips tips={[...(tips[type] ?? []), ...enchantTip(party)]} />
-          <TestFights parties={choices} setup={setup} />
+          <TestFights parties={choices} setup={party.setup ?? setup} />
           {upgrades.length > 0 && (
             <>
               <h3>Raider Upgrades</h3>
