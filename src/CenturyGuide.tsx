@@ -15,7 +15,45 @@ const upgrade = (id: string) => (
   <Link plain page={get("Raider Upgrades", id)} />
 );
 
+const enchantment = (id: string, label: string) => (
+  <Link plain page={get("Recipes", "Enchantment" + id)} label={label} />
+);
+// For the party in uncommon gear only.
+const uncommon: Tip = {
+  icon: <PageIcon page={product("Tier6UncommonWarriorShield")} />,
+  text: (
+    <>
+      This gear is easier to get but weaker, so you need a few more levels or
+      WAIR than with Century's party. Put {enchantment("Impact", "Impact")} on
+      the damage skills and {enchantment("Quckness", "Quickness")} on Flash Heal
+      and Calming Shot.
+    </>
+  ),
+};
+
 const tips: Record<string, Tip[]> = {
+  sarkophagus: [
+    {
+      icon: book("CalmingShot"),
+      text: (
+        <>
+          When he's enraged, he attacks twice as fast and kills your tank. Your
+          Archers end that with {skill("CalmingShot", "Calming Shot")}. Activate{" "}
+          {upgrade("RemoveBuffsActive")}, so they save the shot for it.
+        </>
+      ),
+    },
+    {
+      icon: <PageIcon page={get("Buildings", "ArmorForge")} />,
+      text: (
+        <>
+          If you still lose, upgrade your{" "}
+          <Link plain page={get("Buildings", "ArmorForge")} /> and{" "}
+          <Link plain page={get("Buildings", "WeaponForge")} />.
+        </>
+      ),
+    },
+  ],
   pharao: [
     {
       icon: <Icon id="ai-AvoidAOEUpgrade" />,
@@ -24,17 +62,6 @@ const tips: Record<string, Tip[]> = {
           Activate {upgrade("AvoidAOEUpgrade")} before the fight. His beam deals
           up to 5,600 damage, and this party usually loses if the raiders don't
           walk out of it.
-        </>
-      ),
-    },
-    {
-      icon: book("ChallengingCry"),
-      text: (
-        <>
-          He calls four mummies every 30 seconds. Your tank pulls them with{" "}
-          {skill("ChallengingCry", "Challenging Cry")}, and{" "}
-          {skill("HailOfArrows", "Hail of Arrows")} and{" "}
-          {skill("AttackAOEPassive", "Cleave")} hit several at once.
         </>
       ),
     },
@@ -50,14 +77,11 @@ const tips: Record<string, Tip[]> = {
       ),
     },
     {
-      icon: <Icon id="ui-sword" />,
+      icon: <Icon id="merc-Necromancer" />,
       text: (
         <>
           Don't bring mercenaries with low damage, because Anubis heals for each
-          of them.{" "}
-          <a href={enemy("TombOfThePharao", "anubis").path + "#how-to-beat"}>
-            How to beat Anubis
-          </a>
+          of them.
         </>
       ),
     },
@@ -75,18 +99,21 @@ const active = [
 export function CenturyGuide({ raid }: { raid: string }) {
   const parties = centuryParties[raid];
   const [boss, choose] = useState(() => Object.keys(parties ?? {})[0]);
+  const [choice, pick] = useState(0);
   if (!parties) return null;
-  const roster = parties[boss];
+  const choices = parties[boss];
+  const party = choices[Math.min(choice, choices.length - 1)];
+  const upgrades = [
+    ...(boss === "sarkophagus" ? ["RemoveBuffsActive"] : []),
+    ...active,
+  ];
   return (
     <section className="playerParty centuryGuide" aria-labelledby="century">
       <h2 id="century" tabIndex={-1}>
-        Parties for{" "}
-        {Object.keys(parties)
-          .map((type) => enemy(raid, type).name)
-          .join(" and ")}
+        Parties for each boss
       </h2>
       <p>
-        These are from{" "}
+        Most of these are from{" "}
         <a href={sources.centuryGuide.url}>Century's raid guide&nbsp;↗</a>. He
         wrote it for the original game, but the parties still work in New
         Adventures.
@@ -106,16 +133,34 @@ export function CenturyGuide({ raid }: { raid: string }) {
       </div>
       <div className="centuryFight">
         <div>
-          <PartyWindow roster={roster} />
-          <button onClick={() => openInPlanner({ roster }, active)}>
+          {choices.length > 1 && (
+            <div className="toggle" role="group" aria-label="Gear">
+              {choices.map(({ name }, i) => (
+                <button
+                  key={name}
+                  className={i === choice ? "on" : ""}
+                  aria-pressed={i === choice}
+                  onClick={() => pick(i)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
+          <PartyWindow roster={party.roster} />
+          <button onClick={() => openInPlanner(party, upgrades)}>
             Open in the planner
           </button>
         </div>
         <div>
-          <BossTips tips={tips[boss]} />
+          <BossTips
+            tips={
+              choices.indexOf(party) ? [uncommon, ...tips[boss]] : tips[boss]
+            }
+          />
           <h3>Raider Upgrades</h3>
           <ul className="centuryUpgrades">
-            {active.map((id) => (
+            {upgrades.map((id) => (
               <li key={id}>
                 <Icon id={"ai-" + id} />
                 {upgrade(id)}

@@ -11,12 +11,14 @@ import { data, items } from "../src/rules.ts";
 const parties: PlayerParty[] = [
   ...Object.values(playerParties),
   ...Object.entries(centuryParties).flatMap(([raid, fights]) =>
-    Object.entries(fights).map(([beat, roster]) => ({
-      raid,
-      beat,
-      from: "centuryGuide" as const,
-      roster,
-    })),
+    Object.entries(fights).flatMap(([beat, choices]) =>
+      choices.map(({ roster }) => ({
+        raid,
+        beat,
+        from: "centuryGuide" as const,
+        roster,
+      })),
+    ),
   ),
 ];
 const recipes = new Set(data.recipes.map((r) => r.id));

@@ -53,7 +53,14 @@ const stories: Record<string, ReactNode> = {
 };
 
 export async function openInPlanner(
-  { level, wair, roster }: Pick<Known, "level" | "wair" | "roster">,
+  {
+    level,
+    wair,
+    roster,
+    enchants = {},
+  }: Pick<Known, "level" | "wair" | "roster"> & {
+    enchants?: Record<string, string>;
+  },
   upgrades: string[] = [],
 ) {
   const { fragment } = await import("./io.ts");
@@ -64,7 +71,10 @@ export async function openInPlanner(
     role,
     gear: [...gear],
     skills: [...skills],
-    variants: skills.map(() => ({ options: {}, enchants: [] })),
+    variants: skills.map((s) => ({
+      options: {},
+      enchants: enchants[s] ? [enchants[s]] : [],
+    })),
   }));
   // These books only work while their Raider Upgrade is active.
   party.ai = [
