@@ -15,8 +15,8 @@ The developer announced 2.2 for the end of 2026, as a patch with player suggesti
 
 The developer plans a large change to combat for 2.3 and starts its polls and test build in the new year. Until then, don't spend time on work that depends on how fights play out.
 
-3. **Review everything about combat.** Compare skills, roles, bosses and Boss Enrage with the test build, record the fight numbers again and check every tip in the [boss sections](src/BossGuide.tsx).
-4. **Explain more bosses.** Icy Caverns, Sarkophagus and Pharao come first.
+3. **Review everything about combat.** Compare skills, roles, bosses and Boss Enrage with the test build, record the fight numbers again and check every tip in the [boss sections](src/BossGuide.tsx). Test the [parties for the Tomb of the Pharao](src/centuryParties.ts) again.
+4. **Explain more bosses.** Icy Caverns comes first. Then test the parties from Century's raid guide for the other raids, and show those that win on the raid pages.
 5. **Decide whether to predict fights.** Two trials didn't match real fights well enough to base advice on. Try again only if the new combat code makes it easier.
 
 ## Later
