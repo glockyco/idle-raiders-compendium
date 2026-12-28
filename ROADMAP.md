@@ -13,7 +13,7 @@ The developer announced 2.2 for the end of 2026, as a patch with player suggesti
 
 ## When 2.3 is announced
 
-The developer plans a large change to combat for 2.3 and starts its polls and test build in the new year. Until then, don't spend time on work that depends on how fights play out.
+The developer plans a large change to combat for 2.3 and starts its polls and test build in the new year. Until it's out, keep improving the [tested parties](src/centuryParties.ts), because players use them now.
 
 3. **Review everything about combat.** Compare skills, roles, bosses and Boss Enrage with the test build, record the fight numbers again and check every tip in the [boss sections](src/BossGuide.tsx). Test the [parties from Century's guide](src/centuryParties.ts) again and replace their results.
 4. **Explain more bosses.** Icy Caverns comes first.
