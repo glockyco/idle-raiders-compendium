@@ -10,6 +10,7 @@ import { openInPlanner, PartyWindow } from "./PlayerParty";
 import { sources } from "./sources.ts";
 import { numericColumn, Table } from "./Table";
 import { Icon, Link, PageIcon } from "./ui";
+import { grants } from "./upgradeBooks.ts";
 import "./centuryGuide.css";
 
 const book = (id: string) => <PageIcon page={product("Skillbook" + id)} />;
@@ -401,14 +402,24 @@ const cave = [
   "AvoidEnemyContactUpgrade",
   "AvoidAOEUpgrade",
 ];
-function upgradesFor(setup: Setup, type: string) {
-  if (setup === "tents") return [];
-  if (type === "minor_devil" || type === "puppy") return cave;
+function upgradesFor(setup: Setup, type: string, { roster }: RaidParty) {
+  // Skillbooks that players only get from a Raider Upgrade.
+  const needed = roster.flatMap(([, , skills]) =>
+    skills.map((id) => grants[id]).filter(Boolean),
+  );
+  if (setup === "tents") return [...new Set(needed)];
   const all =
-    setup === "town" || setup === "smiths"
-      ? early
-      : ["RemoveBuffsActive", ...later];
-  return all.filter((id) => !without[type]?.includes(id));
+    type === "minor_devil" || type === "puppy"
+      ? cave
+      : setup === "town" || setup === "smiths"
+        ? early
+        : ["RemoveBuffsActive", ...later];
+  return [
+    ...new Set([
+      ...needed,
+      ...all.filter((id) => !without[type]?.includes(id)),
+    ]),
+  ];
 }
 
 export function CenturyGuide({ raid: id }: { raid: string }) {
@@ -420,7 +431,7 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
   const types = Object.keys(bosses);
   const choices = bosses[type];
   const party = choices[Math.min(choice, choices.length - 1)];
-  const upgrades = upgradesFor(party.setup ?? setup, type);
+  const upgrades = upgradesFor(party.setup ?? setup, type, party);
   return (
     <section className="playerParty centuryGuide" aria-labelledby="century">
       <h2 id="century" tabIndex={-1}>
