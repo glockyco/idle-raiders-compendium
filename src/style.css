@@ -457,6 +457,12 @@ dialog > button + button {
 .toggle {
   gap: 0;
 }
+.toggle button {
+  border-radius: 0;
+}
+.toggle button:not(:first-child) {
+  margin-left: -1px;
+}
 .toggle button:first-child {
   border-radius: var(--control-radius) 0 0 var(--control-radius);
 }
