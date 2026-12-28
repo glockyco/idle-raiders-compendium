@@ -3,8 +3,9 @@ import type { PlayerParty } from "./playerParties.ts";
 // Parties from Century's raid guide of 2017, and one of our own in uncommon
 // gear. Add one only if it wins most fights in New Adventures and every item
 // drops before the fight. Test it from the raid's entrance, with books that
-// were learned long before, because a new book starts on cooldown. Don't show
-// a level or WAIR: the test uses a full town, so it can't say what players need.
+// were learned long before, because a new book starts on cooldown. Don't name
+// the level or WAIR a player needs: the test uses a full town. Results of test
+// fights are fine if the page says so.
 export type RaidParty = {
   name?: string;
   roster: PlayerParty["roster"];
@@ -168,10 +169,17 @@ export const centuryParties: Record<string, Record<string, RaidParty[]>> = {
             ],
           ],
         ],
-        enchants: { SkillbookBulwark: "EnchantmentBlessing" },
+        enchants: {
+          SkillbookBulwark: "EnchantmentBlessing",
+          SkillbookMightyBlowLevel1: "EnchantmentImpact",
+          SkillbookFocusedShotLevel1: "EnchantmentImpact",
+          SkillbookFireballActiveLevel1: "EnchantmentImpact",
+          SkillbookFlashHealLevel1: "EnchantmentQuckness",
+          SkillbookCalmingShot: "EnchantmentQuckness",
+        },
       },
       {
-        name: "Uncommon gear",
+        name: "Easier to get",
         roster: [
           [
             "Warrior",

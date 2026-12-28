@@ -40,3 +40,9 @@
     display: none;
   }
 }
+.testFights {
+  margin-block: var(--block-gap);
+}
+.testFights p {
+  margin: var(--row-gap) 0 0;
+}

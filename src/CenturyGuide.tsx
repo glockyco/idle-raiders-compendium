@@ -4,6 +4,7 @@ import { BossTips, type Tip } from "./BossGuide";
 import { centuryParties } from "./centuryParties.ts";
 import { openInPlanner, PartyWindow } from "./PlayerParty";
 import { sources } from "./sources.ts";
+import { numericColumn, Table } from "./Table";
 import { Icon, Link, PageIcon } from "./ui";
 import "./centuryGuide.css";
 
@@ -18,18 +19,38 @@ const upgrade = (id: string) => (
 const enchantment = (id: string, label: string) => (
   <Link plain page={get("Recipes", "Enchantment" + id)} label={label} />
 );
-// For the party in uncommon gear only.
-const uncommon: Tip = {
-  icon: <PageIcon page={product("Tier6UncommonWarriorShield")} />,
-  text: (
-    <>
-      This gear is easier to get but weaker, so you need a few more levels or
-      WAIR than with Century's party. Put {enchantment("Impact", "Impact")} on
-      the damage skills and {enchantment("Quckness", "Quickness")} on Flash Heal
-      and Calming Shot.
-    </>
-  ),
-};
+// Wins in 20 fights each, played in the game from the raid's entrance. Both
+// parties had the same enchantments, and the town was fully upgraded.
+const testFights = [
+  { level: 60, wair: 7, wins: [19, 4] },
+  { level: 65, wair: 7, wins: [20, 11] },
+  { level: 70, wair: 8, wins: [20, 20] },
+];
+function TestFights({ names }: { names: string[] }) {
+  return (
+    <div className="testFights">
+      <h3>Which one wins more?</h3>
+      <Table cols={["Raiders", ...names.map(numericColumn)]}>
+        {testFights.map(({ level, wair, wins }) => (
+          <tr key={level}>
+            <th scope="row">
+              Level&nbsp;{level}, WAIR&nbsp;{wair}
+            </th>
+            {wins.map((n, i) => (
+              <td className="numericCell" key={i}>
+                {n} of 20
+              </td>
+            ))}
+          </tr>
+        ))}
+      </Table>
+      <p>
+        These are test fights in the game with a fully upgraded town. If yours
+        isn't finished, you need a higher level or WAIR.
+      </p>
+    </div>
+  );
+}
 
 const tips: Record<string, Tip[]> = {
   sarkophagus: [
@@ -40,6 +61,16 @@ const tips: Record<string, Tip[]> = {
           When he's enraged, he attacks twice as fast and kills your tank. Your
           Archers end that with {skill("CalmingShot", "Calming Shot")}. Activate{" "}
           {upgrade("RemoveBuffsActive")}, so they save the shot for it.
+        </>
+      ),
+    },
+    {
+      icon: <PageIcon page={get("Recipes", "EnchantmentImpact")} />,
+      text: (
+        <>
+          Put {enchantment("Impact", "Impact")} on the damage skills,{" "}
+          {enchantment("Quckness", "Quickness")} on Flash Heal and Calming Shot,
+          and {enchantment("Blessing", "Blessing")} on Bulwark.
         </>
       ),
     },
@@ -153,11 +184,10 @@ export function CenturyGuide({ raid }: { raid: string }) {
           </button>
         </div>
         <div>
-          <BossTips
-            tips={
-              choices.indexOf(party) ? [uncommon, ...tips[boss]] : tips[boss]
-            }
-          />
+          <BossTips tips={tips[boss]} />
+          {choices.length > 1 && (
+            <TestFights names={choices.map(({ name }) => name!)} />
+          )}
           <h3>Raider Upgrades</h3>
           <ul className="centuryUpgrades">
             {upgrades.map((id) => (
