@@ -7,6 +7,8 @@ import { farmsFor, productSources } from "../src/productSources.ts";
 import { raidSources } from "../src/raidSources.ts";
 import { rewardRaids, rewardsFor } from "../src/rewardOdds.ts";
 import { data, items } from "../src/rules.ts";
+import { offers } from "../src/tower.ts";
+import { grants } from "../src/upgradeBooks.ts";
 
 const parties: PlayerParty[] = [
   ...Object.values(playerParties),
@@ -70,6 +72,19 @@ test("Everything a party wears drops before the fight it won", () => {
     for (const [, gear] of party.roster)
       for (const id of gear)
         assert(dropsBefore(id, party), party.raid + " " + id);
+});
+test("Players can have every book of a tested party before the fight", () => {
+  for (const party of parties.filter((p) => p.from === "centuryGuide"))
+    for (const [, , skills] of party.roster)
+      for (const id of skills)
+        assert(
+          // New Priests start with Basic Heal.
+          id === "SkillbookBasicHeal" ||
+            offers.get(id)?.tiers.some((t) => t <= tierOf(party.raid)) ||
+            grants[id] ||
+            dropsBefore(id, party),
+          party.raid + " " + id,
+        );
 });
 // A party on a raid page has to win most fights at a strength the page names.
 test("Every tested party wins, and more often when it is stronger", () => {

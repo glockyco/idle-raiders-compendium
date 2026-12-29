@@ -243,6 +243,12 @@ const borrowed: Record<string, ReactNode> = {
       Here the tank wears gear with more HP and has two Bulwarks.
     </>
   ),
+  TheManlyRaid2: (
+    <>
+      This is the party for {raid("TheManlyRaid")}, based on the one in {source}
+      . It wins here too.
+    </>
+  ),
   HalloweenSpecial: (
     <>
       This party is based on the one for {raid("GreenHouseOfTheBotanist")} in{" "}
@@ -259,7 +265,43 @@ const quickShot = (copies: string): Tip => ({
     </>
   ),
 });
+const viking = (
+  <>
+    If your tank dies in the first 20 seconds, start the raid again. No test run
+    was won after that. He dies when three or four hits land within a second, so
+    it takes some luck.
+  </>
+);
 const tips: Record<string, Tip[]> = {
+  raid_viking_boss: [
+    { icon: <Icon id="enemy-raid_viking_boss" />, text: viking },
+    {
+      icon: book("StunCry"),
+      text: (
+        <>
+          After your first win, {boss("TheManlyRaid", "raid_viking_boss")} can
+          drop {skill("StunCry", "Stun Cry")}. Put it in place of one Cleave on
+          both damage Warriors. At level&nbsp;350, the party then won 18 of 20
+          test runs instead of 4.
+        </>
+      ),
+    },
+  ],
+  raid_woodLog: [{ icon: <Icon id="enemy-raid_viking_spear" />, text: viking }],
+  banishedOrc1: [
+    {
+      icon: <PageIcon page={product("Tier9ArtifactWarriorItem5")} />,
+      text: (
+        <>
+          A stronger second tank helps a lot. With four copies of{" "}
+          {item("Tier9ArtifactWarriorItem5")} and{" "}
+          {skill("ChallengingCry", "Challenging Cry")} instead of Disarm on the
+          third Warrior, the party won 38 of 40 test runs at level&nbsp;52
+          instead of 26.
+        </>
+      ),
+    },
+  ],
   witch: [quickShot("two")],
   brother1: [quickShot("three")],
   dragonling: [quickShot("three")],

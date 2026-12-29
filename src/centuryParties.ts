@@ -2274,4 +2274,148 @@ export const centuryParties: Record<
       ],
     },
   },
+  TheManlyRaid: {
+    setup: "shield",
+    bosses: {
+      raid_viking_boss: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorTaintedTriskull Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4 Tier9WarriorSetItem1",
+              "ChallengingCry Disarm WarCryLevel3",
+            ],
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorCarrotSword Tier14ArtifactWarriorMeatShield Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorKrampusCane Tier14ArtifactWarriorMeatShield Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Archer",
+              "Tier14ArtifactArcherFishHunter Tier14ArtifactArcherFishHunter Tier14ArtifactArcherSkullplate Tier14ArtifactArcherTriskull",
+              "HailOfArrows MarkEnemyLevel1 MultishotPassive Adrenaline",
+            ],
+            [
+              "Archer",
+              "Tier14ArtifactArcherFishHunter Tier14ArtifactArcherFishHunter Tier14ArtifactArcherSkullplate Tier14ArtifactArcherTriskull",
+              "HailOfArrows MultishotPassive Adrenaline Adrenaline",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
+              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
+              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+            ],
+            [
+              "Priest",
+              "Tier12ItemSetPriest Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
+              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+            ],
+            [
+              "Mage",
+              "Tier13ArtifactMageItem2 Tier14ArtifactMageIceShield Tier13ArtifactMageItem1 Tier9ArtifactMageItem1",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+            [
+              "Mage",
+              "Tier12ItemSetMage Tier11MageSetItem2 Tier11MageSetItem1 Tier9MageSetItem",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+          ),
+          wins: [
+            [400, 200, 2],
+            [450, 225, 18],
+            [500, 250, 17],
+          ],
+          enchants: {
+            SkillbookHailOfArrows: "EnchantmentImpact",
+            SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
+        },
+      ],
+    },
+  },
+  TheManlyRaid2: {
+    setup: "shield",
+    bosses: {
+      raid_woodLog: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorTaintedTriskull Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4 Tier9WarriorSetItem1",
+              "ChallengingCry Disarm WarCryLevel3",
+            ],
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorCarrotSword Tier14ArtifactWarriorMeatShield Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorKrampusCane Tier14ArtifactWarriorMeatShield Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Archer",
+              "Tier14ArtifactArcherFishHunter Tier14ArtifactArcherFishHunter Tier14ArtifactArcherSkullplate Tier14ArtifactArcherTriskull",
+              "HailOfArrows MarkEnemyLevel1 MultishotPassive Adrenaline",
+            ],
+            [
+              "Archer",
+              "Tier14ArtifactArcherFishHunter Tier14ArtifactArcherFishHunter Tier14ArtifactArcherSkullplate Tier14ArtifactArcherTriskull",
+              "HailOfArrows MultishotPassive Adrenaline Adrenaline",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
+              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
+              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+            ],
+            [
+              "Priest",
+              "Tier12ItemSetPriest Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
+              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+            ],
+            [
+              "Mage",
+              "Tier13ArtifactMageItem2 Tier14ArtifactMageIceShield Tier13ArtifactMageItem1 Tier9ArtifactMageItem1",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+            [
+              "Mage",
+              "Tier12ItemSetMage Tier11MageSetItem2 Tier11MageSetItem1 Tier9MageSetItem",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+          ),
+          wins: [
+            [500, 250, 11],
+            [550, 275, 14],
+            [600, 300, 20],
+          ],
+          enchants: {
+            SkillbookHailOfArrows: "EnchantmentImpact",
+            SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
+        },
+      ],
+    },
+  },
 };
