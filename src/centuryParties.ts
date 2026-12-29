@@ -57,12 +57,12 @@ export const centuryParties: Record<
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood",
-              "QuickShot QuickShot",
+              "QuickShot",
             ],
             [
               "Archer",
               "FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood",
-              "QuickShot QuickShot",
+              "QuickShot",
             ],
             [
               "Priest",
@@ -91,8 +91,8 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [30, 0, 1],
-            [35, 0, 20],
+            [30, 0, 7],
+            [35, 0, 17],
             [40, 0, 20],
           ],
         },
@@ -123,12 +123,12 @@ export const centuryParties: Record<
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot QuickShot QuickShot",
+              "QuickShot QuickShot",
             ],
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot QuickShot QuickShot",
+              "QuickShot QuickShot",
             ],
             [
               "Priest",
@@ -158,7 +158,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [50, 0, 0],
-            [55, 0, 14],
+            [55, 0, 15],
             [60, 0, 20],
           ],
         },
@@ -1810,12 +1810,12 @@ export const centuryParties: Record<
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot QuickShot QuickShot",
+              "QuickShot",
             ],
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot QuickShot QuickShot",
+              "QuickShot",
             ],
             [
               "Priest",
@@ -1844,9 +1844,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [25, 0, 9],
-            [30, 0, 17],
-            [35, 0, 20],
+            [25, 0, 10],
+            [30, 0, 18],
+            [35, 0, 19],
           ],
         },
       ],
@@ -1876,12 +1876,12 @@ export const centuryParties: Record<
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot QuickShot QuickShot",
+              "QuickShot QuickShot",
             ],
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot QuickShot QuickShot",
+              "QuickShot QuickShot",
             ],
             [
               "Priest",
@@ -1910,7 +1910,7 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [50, 0, 9],
+            [50, 0, 8],
             [55, 0, 20],
             [60, 0, 20],
           ],

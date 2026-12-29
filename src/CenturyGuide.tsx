@@ -218,7 +218,10 @@ const borrowed: Record<string, ReactNode> = {
     </>
   ),
   DawnFortress: (
-    <>This is the party for {raid("GardensOfEternity")}. It wins here too.</>
+    <>
+      This is the party for {raid("GardensOfEternity")}, but each Archer only
+      needs one {skill("QuickShot", "Quick Shot")} here.
+    </>
   ),
   BurningCave: (
     <>
@@ -255,15 +258,15 @@ const borrowed: Record<string, ReactNode> = {
     </>
   ),
 };
-const quickShot = (copies: string): Tip => ({
+const quickShot: Tip = {
   icon: book("QuickShot"),
   text: (
     <>
-      Give each Archer {copies} copies of {skill("QuickShot", "Quick Shot")}.
-      The {building("ScholarsTower")} sells it.
+      Give each Archer two copies of {skill("QuickShot", "Quick Shot")}. The{" "}
+      {building("ScholarsTower")} sells it.
     </>
   ),
-});
+};
 const viking = (
   <>
     If your tank dies in the first 20 seconds, start the raid again. No test run
@@ -301,9 +304,7 @@ const tips: Record<string, Tip[]> = {
       ),
     },
   ],
-  witch: [quickShot("two")],
-  brother1: [quickShot("three")],
-  dragonling: [quickShot("three")],
+  dragonling: [quickShot],
   Kakto1Raid: [collar],
   shroom1Raid: [collar],
   botanist: [collar],
@@ -314,7 +315,7 @@ const tips: Record<string, Tip[]> = {
   ],
   blue_witch: [guardian("Their explosions hit everyone for about 47,000.")],
   minor_devil: [
-    quickShot("three"),
+    quickShot,
     {
       icon: book("SavingThrow"),
       text: (
