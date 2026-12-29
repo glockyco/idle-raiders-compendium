@@ -11,6 +11,7 @@ import "./navigation.css";
 const sites = {
   afallon: "Afallon",
   "ancient-kingdoms": "Ancient Kingdoms",
+  ardenfall: "Ardenfall",
   erenshor: "Erenshor",
   "the-bloodline": "The Bloodline",
 };
