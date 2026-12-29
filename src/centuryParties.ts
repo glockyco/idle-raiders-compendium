@@ -91,7 +91,7 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [30, 0, 7],
+            [30, 0, 9, 40],
             [35, 0, 36, 40],
             [40, 0, 20],
           ],
@@ -290,7 +290,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [60, 0, 1],
-            [65, 0, 9],
+            [65, 0, 23, 60],
             [70, 0, 18],
           ],
         },
@@ -558,7 +558,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [60, 4, 0],
-            [65, 5, 13],
+            [65, 5, 48, 80],
             [70, 6, 19],
           ],
           enchants: {
@@ -851,6 +851,7 @@ export const centuryParties: Record<
       ],
       anubis: [
         {
+          name: "With WAIR",
           roster: party(
             [
               "Warrior",
@@ -904,16 +905,93 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [65, 7, 0],
-            [70, 8, 28, 64],
+            [65, 7, 2],
+            [70, 8, 19],
             [75, 9, 20],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
             SkillbookFocusedShotLevel1: "EnchantmentImpact",
             SkillbookMightyBlowLevel2: "EnchantmentImpact",
-            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookAttackAOEPassive: "EnchantmentImpact",
             SkillbookFireballActiveLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookPrayer: "EnchantmentQuckness",
+            SkillbookShieldBlockLevel2: "EnchantmentQuckness",
+            SkillbookAdrenaline: "EnchantmentLuck",
+          },
+        },
+        {
+          name: "WAIR 0",
+          roster: party(
+            [
+              "Warrior",
+              "ForgottenSanctuaryWarriorSword Tier7RareWarriorHelmet Tier7RareWarriorHelmet ForgottenSanctuaryWarriorShield",
+              "Bulwark TauntActive Disarm ShieldBlockLevel2",
+            ],
+            [
+              "Warrior",
+              "Tier5ArtifactWarriorSword Tier7RareWarriorHelmet Tier7RareWarriorHelmet Tier7UncommonWarriorTorso",
+              "AttackAOEPassive AttackAOEPassive MightyBlowLevel2 MightyBlowLevel2",
+            ],
+            [
+              "Warrior",
+              "SetOfUndyingWarriorTorso Tier7RareWarriorHelmet Tier7RareWarriorHelmet Tier7UncommonWarriorTorso",
+              "AttackAOEPassive AttackAOEPassive MightyBlowLevel2 MightyBlowLevel2",
+            ],
+            [
+              "Archer",
+              "Tier6ArtifactArcherBow Tier6ArtifactArcherBow Tier7UncommonArcherTorso Tier7UncommonArcherTorso",
+              "QuickShot QuickShot QuickShot Adrenaline",
+            ],
+            [
+              "Archer",
+              "Tier6ArtifactArcherBow ForgottenSanctuaryArtifactArcherCloak Tier7UncommonArcherTorso Tier7UncommonArcherTorso",
+              "QuickShot QuickShot QuickShot MarkEnemyLevel1",
+            ],
+            [
+              "Priest",
+              "ForgottenSanctuaryArtifactPriestStaff Tier7ArtifactPriestRobe Tier7ArtifactPriestRobe Tier7RarePriestCloak",
+              "RejuvenationLevel2 FlashHealLevel2 FlashHealLevel2 Prayer",
+            ],
+            [
+              "Priest",
+              "SetOfUndyingPriestAmulet Tier7ArtifactPriestRobe Tier7ArtifactPriestRobe Tier7RarePriestCloak",
+              "RejuvenationLevel2 FlashHealLevel2 FlashHealLevel2 Prayer",
+            ],
+            [
+              "Priest",
+              "Tier7ArtifactPriestRobe Tier7ArtifactPriestRobe Tier7ArtifactPriestRobe Tier7RarePriestCloak",
+              "RejuvenationLevel2 FlashHealLevel2 FlashHealLevel2 Prayer",
+            ],
+            [
+              "Mage",
+              "Tier6ArtifactMageStaff Tier6ArtifactMageStaff Tier6ArtifactMageStaff Tier6ArtifactMageStaff",
+              "FireballActiveLevel2 Ignite FireballActiveLevel2 InnerCombustion",
+            ],
+            [
+              "Mage",
+              "Tier6ArtifactMageStaff Tier6ArtifactMageStaff Tier6ArtifactMageStaff SetOfUndyingMageRobe",
+              "FireballActiveLevel2 Ignite FireballActiveLevel2 InnerCombustion",
+            ],
+          ),
+          wins: [
+            [160, 0, 3],
+            [183, 0, 17, 28],
+            [220, 0, 20],
+          ],
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookRejuvenationLevel2: "EnchantmentBlessing",
+            SkillbookMarkEnemyLevel1: "EnchantmentBlessing",
+            SkillbookQuickShot: "EnchantmentImpact",
+            SkillbookMightyBlowLevel2: "EnchantmentImpact",
+            SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookPrayer: "EnchantmentQuckness",
+            SkillbookShieldBlockLevel2: "EnchantmentQuckness",
+            SkillbookAdrenaline: "EnchantmentLuck",
           },
         },
       ],
@@ -1910,7 +1988,7 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [50, 0, 23, 40],
+            [50, 0, 37, 60],
             [55, 0, 20],
             [60, 0, 20],
           ],

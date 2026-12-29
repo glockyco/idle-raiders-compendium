@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { Fragment, type ReactNode, useState } from "react";
 import { enemy, get, product } from "./index.ts";
 import { BossTips, type Tip } from "./BossGuide";
 import {
@@ -85,7 +85,9 @@ function TestFights({
   parties: RaidParty[];
   setup: Setup;
 }) {
-  const names = parties.map(({ name }) => name ?? "Wins");
+  const names = parties.map(({ name }) =>
+    parties.length > 1 && name ? name : "Wins",
+  );
   return (
     <div className="testFights">
       <h3>
@@ -124,49 +126,86 @@ const source = (
 const boss = (raidId: string, id: string, label?: string) => (
   <Link plain page={enemy(raidId, id)} label={label} />
 );
+const merc = (id: string) => <Link plain page={get("Mercenaries", id)} />;
+// Skills whose enchantment the tip names one by one.
 const skillNames: [id: string, name: string][] = [
   ["FlashHeal", "Flash Heal"],
+  ["Prayer", "Prayer"],
   ["CalmingShot", "Calming Shot"],
   ["ShieldBlock", "Shield Block"],
   ["SavingThrow", "Saving Throw"],
+  ["Adrenaline", "Adrenaline"],
+  ["Bulwark", "Bulwark"],
+  ["Rejuvenation", "Rejuvenation"],
+  ["MarkEnemy", "Mark Enemy"],
 ];
 const list = new Intl.ListFormat("en-GB");
 function enchantTip({ roster, enchants }: RaidParty): Tip[] {
   if (!enchants) return [];
-  const blessing = <>{enchantment("Blessing", "Blessing")} on Bulwark</>;
   const books = new Set(roster.flatMap(([, , skills]) => skills));
-  const fast = Object.keys(enchants)
-    .filter((id) => enchants[id] === "EnchantmentQuckness" && books.has(id))
-    .map((id) => id.replace("Skillbook", "").replace(/Level\d$/, ""));
-  const quick = list.format(
-    skillNames.filter(([id]) => fast.includes(id)).map(([, name]) => name),
-  );
+  const used = Object.keys(enchants).filter((id) => books.has(id));
+  const on = (kind: string) => {
+    const ids = used
+      .filter((id) => enchants[id] === "Enchantment" + kind)
+      .map((id) => id.replace("Skillbook", "").replace(/Level\d$/, ""));
+    return list.format(
+      skillNames.filter(([id]) => ids.includes(id)).map(([, name]) => name),
+    );
+  };
+  const impact = used.some((id) => enchants[id] === "EnchantmentImpact");
+  const parts = [
+    ...(impact
+      ? [{ id: "Impact", label: "Impact", skills: "the damage skills" }]
+      : []),
+    { id: "Quckness", label: "Quickness", skills: on("Quckness") },
+    { id: "Luck", label: "Luck", skills: on("Luck") },
+    { id: "Blessing", label: "Blessing", skills: on("Blessing") },
+  ].filter(({ skills }) => skills);
   return [
     {
-      icon: (
-        <PageIcon
-          page={get(
-            "Recipes",
-            Object.keys(enchants).length > 1
-              ? "EnchantmentImpact"
-              : "EnchantmentBlessing",
-          )}
-        />
+      icon: <PageIcon page={get("Recipes", "Enchantment" + parts[0].id)} />,
+      text: (
+        <>
+          Put{" "}
+          {parts.map(({ id, label, skills }, i) => (
+            <Fragment key={id}>
+              {i > 0 &&
+                (i < parts.length - 1
+                  ? ", "
+                  : parts.length > 2
+                    ? ", and "
+                    : " and ")}
+              {enchantment(id, label)} on {skills}
+            </Fragment>
+          ))}
+          .
+        </>
       ),
-      text:
-        Object.keys(enchants).length > 1 ? (
-          <>
-            Put {enchantment("Impact", "Impact")} on the damage skills
-            {enchants.SkillbookBulwark ? ", " : " and "}
-            {enchantment("Quckness", "Quickness")} on {quick}
-            {enchants.SkillbookBulwark && <>, and {blessing}</>}.
-          </>
-        ) : (
-          <>Put {blessing}.</>
-        ),
     },
   ];
 }
+// Test runs with and without a mercenary who had no books.
+const helper = (
+  id: string,
+  level: number,
+  won: string,
+  alone: string,
+  expertise: number,
+): Tip => ({
+  icon: <Icon id={"merc-" + id} />,
+  text: (
+    <>
+      {/* Everyone can hire Mad Dog from the start. */}
+      {id === "Bandit" ? (
+        <>Hire {merc(id)}</>
+      ) : (
+        <>If you have {merc(id)}, bring him</>
+      )}
+      . At level&nbsp;{level}, the party won {won} test runs with him and{" "}
+      {alone} without. He was at Expertise&nbsp;{expertise} and had no books.
+    </>
+  ),
+});
 const swap = (drops: string, instead: string, who: string): Tip => ({
   icon: <PageIcon page={product(drops)} />,
   text: (
@@ -265,6 +304,15 @@ const viking = (
     it takes some luck.
   </>
 );
+const sanctuary: Tip = {
+  icon: <PageIcon page={product("ForgottenSanctuaryWarriorSword")} />,
+  text: (
+    <>
+      Clear the {raid("ForgottenSanctuary")} first. Four of these items only
+      drop there.
+    </>
+  ),
+};
 const tips: Record<string, Tip[]> = {
   raid_viking_boss: [
     { icon: <Icon id="enemy-raid_viking_boss" />, text: viking },
@@ -295,6 +343,7 @@ const tips: Record<string, Tip[]> = {
       ),
     },
   ],
+  witch: [helper("Bandit", 30, "12 of 20", "9 of 40", 1)],
   dragonling: [
     {
       icon: book("QuickShot"),
@@ -306,6 +355,7 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
+    helper("ExperiencedBandit", 53, "12 of 20", "none of 20", 1),
   ],
   Kakto1Raid: [collar],
   shroom1Raid: [collar],
@@ -327,6 +377,17 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
+    {
+      icon: <Icon id="merc-Bandit" />,
+      text: (
+        <>
+          {merc("Bandit")}, {merc("BlackKnight")}, {merc("Monk")} and{" "}
+          {merc("ExperiencedBandit")} all help here. At level&nbsp;50, the party
+          won 77 of 80 test runs with one of them and 37 of 60 without. They
+          were at Expertise&nbsp;1 and had no books.
+        </>
+      ),
+    },
   ],
   lavarock: [
     {
@@ -344,6 +405,7 @@ const tips: Record<string, Tip[]> = {
   magadom: [swap("BurningCaveMageCloak2", "BurningCaveMageCloak1", "Mages")],
   vampireboss: [
     swap("Tier6UncommonPriestCloak", "Tier5UncommonPriestPotion", "Priests"),
+    helper("Monk", 65, "52 of 60", "48 of 80", 25),
   ],
   ox3: [
     {
@@ -357,6 +419,7 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
+    helper("Monk", 65, "35 of 40", "23 of 60", 25),
   ],
   centaurboss: [
     {
@@ -368,6 +431,7 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
+    helper("Monk", 73, "40 of 40", "19 of 40", 35),
   ],
   metalElemental: [
     {
@@ -383,6 +447,7 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
+    helper("Monk", 68, "48 of 52", "36 of 52", 30),
   ],
   sarkophagus: [
     {
@@ -419,21 +484,36 @@ const tips: Record<string, Tip[]> = {
     },
   ],
   anubis: [
-    {
-      icon: <PageIcon page={product("ForgottenSanctuaryWarriorSword")} />,
-      text: (
-        <>
-          Clear the <Link plain page={get("Raids", "ForgottenSanctuary")} />{" "}
-          first. Four of these items only drop there.
-        </>
-      ),
-    },
+    sanctuary,
     {
       icon: <Icon id="merc-Necromancer" />,
       text: (
         <>
           Don't bring mercenaries with low damage, because Anubis heals for each
           of them.
+        </>
+      ),
+    },
+  ],
+  "anubis WAIR 0": [
+    {
+      icon: <PageIcon page={product("Tier7ArtifactPriestRobe")} />,
+      text: (
+        <>
+          This is a player's party for WAIR&nbsp;0. 22 of its 40 items are
+          artifacts, so it takes a long time to farm.
+        </>
+      ),
+    },
+    sanctuary,
+    {
+      icon: <Icon id="merc-HolyWarrior" />,
+      text: (
+        <>
+          Bring {merc("HolyWarrior")}, {merc("ExperiencedBandit")} and{" "}
+          {merc("BlackKnight")} once they are strong. At level&nbsp;160 and
+          Expertise&nbsp;100, with two rank&nbsp;III books each, the party won
+          all 20 test runs instead of 3.
         </>
       ),
     },
@@ -449,7 +529,6 @@ const useful = [
 // What a party did differently from the others in its test runs.
 const without: Record<string, string[]> = {
   pharao: ["RemoveBuffsActive"],
-  anubis: ["RemoveBuffsActive"],
   metalElemental: ["RemoveBuffsActive"],
   oneMouth: ["AvoidEnemyContactUpgrade"],
   blue_witch: ["RemoveBuffsActive", "AvoidAOEUpgrade", "TankAheadUpgrade"],
@@ -477,6 +556,10 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
   const types = Object.keys(bosses);
   const choices = bosses[type];
   const party = choices[Math.min(choice, choices.length - 1)];
+  // A WAIR 0 party was tested at other levels, so it gets its own table.
+  const strength = ({ wins }: RaidParty) =>
+    wins.map(([level, wair]) => level + "/" + wair).join();
+  const rivals = choices.filter((c) => strength(c) === strength(party));
   const upgrades = upgradesFor(party.setup ?? setup, type, party);
   return (
     <section className="playerParty centuryGuide" aria-labelledby="century">
@@ -505,7 +588,10 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
               key={each}
               className={each === type ? "on" : ""}
               aria-pressed={each === type}
-              onClick={() => choose(each)}
+              onClick={() => {
+                choose(each);
+                pick(0);
+              }}
             >
               <Icon id={"enemy-" + each} />
               {groups[each] ?? enemy(id, each).name}
@@ -535,8 +621,13 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
           </button>
         </div>
         <div>
-          <BossTips tips={[...(tips[type] ?? []), ...enchantTip(party)]} />
-          <TestFights parties={choices} setup={party.setup ?? setup} />
+          <BossTips
+            tips={[
+              ...(tips[type + " " + party.name] ?? tips[type] ?? []),
+              ...enchantTip(party),
+            ]}
+          />
+          <TestFights parties={rivals} setup={party.setup ?? setup} />
           {upgrades.length > 0 && (
             <>
               <h3>Raider Upgrades</h3>

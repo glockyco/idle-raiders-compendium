@@ -90,17 +90,19 @@ test("Players can have every book of a tested party before the fight", () => {
 test("Every tested party wins, and more often when it is stronger", () => {
   for (const [raid, { bosses }] of Object.entries(centuryParties))
     for (const [boss, choices] of Object.entries(bosses))
-      for (const { wins } of choices) {
+      for (const { name, wins } of choices) {
         assert.equal(wins.length, 3, raid + " " + boss);
         const share = wins.map(([, , won, fights = 20]) => won / fights);
         assert(share[2] >= 0.75, raid + " " + boss);
         // By chance, a stronger party can win a little less often.
         for (const i of [1, 2])
           assert(share[i] >= share[i - 1] - 0.151, raid + " " + boss);
-        assert.deepEqual(
-          wins.map(([level, wair]) => [level, wair]),
-          choices[0].wins.map(([level, wair]) => [level, wair]),
-        );
+        // Parties share a table, except one for WAIR 0.
+        if (name !== "WAIR 0")
+          assert.deepEqual(
+            wins.map(([level, wair]) => [level, wair]),
+            choices[0].wins.map(([level, wair]) => [level, wair]),
+          );
       }
 });
 test("Loot of the fight itself doesn't count as gear for it", () => {
