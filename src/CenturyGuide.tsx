@@ -88,6 +88,8 @@ function TestFights({
   const names = parties.map(({ name }) =>
     parties.length > 1 && name ? name : "Wins",
   );
+  // Only parties with a table of their own were tested with mercenaries.
+  const helped = parties.length === 1 ? parties[0].helped : undefined;
   return (
     <div className="testFights">
       <h3>
@@ -95,16 +97,31 @@ function TestFights({
       </h3>
       <Table cols={["Raiders", ...names.map(numericColumn)]}>
         {parties[0].wins.map(([level, wair], row) => (
-          <tr key={level}>
-            <th scope="row">
-              Level&nbsp;{level}, WAIR&nbsp;{wair}
-            </th>
-            {parties.map(({ wins }, i) => (
-              <td className="numericCell" key={i}>
-                {wins[row][2]} of {wins[row][3] ?? 20}
-              </td>
-            ))}
-          </tr>
+          <Fragment key={level}>
+            <tr>
+              <th scope="row">
+                Level&nbsp;{level}, WAIR&nbsp;{wair}
+              </th>
+              {parties.map(({ wins }, i) => (
+                <td className="numericCell" key={i}>
+                  {wins[row][2]} of {wins[row][3] ?? 20}
+                </td>
+              ))}
+            </tr>
+            {helped?.level === level && (
+              <tr>
+                <th scope="row">
+                  Level&nbsp;{level}, WAIR&nbsp;{wair}
+                  <small>
+                    with {helped.by} at Expertise&nbsp;{helped.expertise}
+                  </small>
+                </th>
+                <td className="numericCell">
+                  {helped.won} of {helped.fights}
+                </td>
+              </tr>
+            )}
+          </Fragment>
         ))}
       </Table>
       <p>
@@ -184,28 +201,20 @@ function enchantTip({ roster, enchants }: RaidParty): Tip[] {
     },
   ];
 }
-// Test runs with and without a mercenary who had no books.
-const helper = (
-  id: string,
-  level: number,
-  won: string,
-  alone: string,
-  expertise: number,
-): Tip => ({
-  icon: <Icon id={"merc-" + id} />,
-  text: (
-    <>
-      {/* Everyone can hire Mad Dog from the start. */}
-      {id === "Bandit" ? (
-        <>Hire {merc(id)}</>
-      ) : (
-        <>If you have {merc(id)}, bring him</>
-      )}
-      . At level&nbsp;{level}, the party won {won} test runs with him and{" "}
-      {alone} without. He was at Expertise&nbsp;{expertise} and had no books.
-    </>
-  ),
-});
+const mercBook = (id: string) => {
+  const book = product("MercBook" + id);
+  return (
+    <Link
+      plain
+      page={book}
+      label={book.name.replace("Mercenary skill: ", "")}
+    />
+  );
+};
+const orso: Tip = {
+  icon: <Icon id="merc-Monk" />,
+  text: <>Bring {merc("Monk")} as a fourth healer.</>,
+};
 const swap = (drops: string, instead: string, who: string): Tip => ({
   icon: <PageIcon page={product(drops)} />,
   text: (
@@ -334,16 +343,25 @@ const tips: Record<string, Tip[]> = {
       icon: <PageIcon page={product("Tier9ArtifactWarriorItem5")} />,
       text: (
         <>
-          A stronger second tank helps a lot. With four copies of{" "}
-          {item("Tier9ArtifactWarriorItem5")} and{" "}
-          {skill("ChallengingCry", "Challenging Cry")} instead of Disarm on the
-          third Warrior, the party won 38 of 40 test runs at level&nbsp;52
-          instead of 26.
+          Make your third Warrior a second tank. Give him four copies of{" "}
+          {item("Tier9ArtifactWarriorItem5")}, and{" "}
+          {skill("ChallengingCry", "Challenging Cry")} instead of Disarm. At
+          level&nbsp;55, that won 39 of 40 fights instead of 29.
         </>
       ),
     },
   ],
-  witch: [helper("Bandit", 30, "12 of 20", "9 of 40", 1)],
+  witch: [
+    {
+      icon: <Icon id="merc-Bandit" />,
+      text: (
+        <>
+          Hire {merc("Bandit")} if you keep losing. He helps a lot around
+          level&nbsp;30.
+        </>
+      ),
+    },
+  ],
   dragonling: [
     {
       icon: book("QuickShot"),
@@ -355,7 +373,10 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
-    helper("ExperiencedBandit", 53, "12 of 20", "none of 20", 1),
+    {
+      icon: <Icon id="merc-ExperiencedBandit" />,
+      text: <>Bring {merc("ExperiencedBandit")} if you already have him.</>,
+    },
   ],
   Kakto1Raid: [collar],
   shroom1Raid: [collar],
@@ -381,10 +402,8 @@ const tips: Record<string, Tip[]> = {
       icon: <Icon id="merc-Bandit" />,
       text: (
         <>
-          {merc("Bandit")}, {merc("BlackKnight")}, {merc("Monk")} and{" "}
-          {merc("ExperiencedBandit")} all help here. At level&nbsp;50, the party
-          won 77 of 80 test runs with one of them and 37 of 60 without. They
-          were at Expertise&nbsp;1 and had no books.
+          Hire a mercenary. {merc("Bandit")}, {merc("BlackKnight")},{" "}
+          {merc("Monk")} and {merc("ExperiencedBandit")} are all good here.
         </>
       ),
     },
@@ -405,7 +424,7 @@ const tips: Record<string, Tip[]> = {
   magadom: [swap("BurningCaveMageCloak2", "BurningCaveMageCloak1", "Mages")],
   vampireboss: [
     swap("Tier6UncommonPriestCloak", "Tier5UncommonPriestPotion", "Priests"),
-    helper("Monk", 65, "52 of 60", "48 of 80", 25),
+    orso,
   ],
   ox3: [
     {
@@ -419,7 +438,7 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
-    helper("Monk", 65, "35 of 40", "23 of 60", 25),
+    orso,
   ],
   centaurboss: [
     {
@@ -431,7 +450,7 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
-    helper("Monk", 73, "40 of 40", "19 of 40", 35),
+    orso,
   ],
   metalElemental: [
     {
@@ -447,7 +466,7 @@ const tips: Record<string, Tip[]> = {
         </>
       ),
     },
-    helper("Monk", 68, "48 of 52", "36 of 52", 30),
+    orso,
   ],
   sarkophagus: [
     {
@@ -500,8 +519,8 @@ const tips: Record<string, Tip[]> = {
       icon: <PageIcon page={product("Tier7ArtifactPriestRobe")} />,
       text: (
         <>
-          This is a player's party for WAIR&nbsp;0. 22 of its 40 items are
-          artifacts, so it takes a long time to farm.
+          Most of this gear is artifacts, so only farm it if you want to stay at
+          WAIR&nbsp;0.
         </>
       ),
     },
@@ -510,10 +529,11 @@ const tips: Record<string, Tip[]> = {
       icon: <Icon id="merc-HolyWarrior" />,
       text: (
         <>
-          Bring {merc("HolyWarrior")}, {merc("ExperiencedBandit")} and{" "}
-          {merc("BlackKnight")} once they are strong. At level&nbsp;160 and
-          Expertise&nbsp;100, with two rank&nbsp;III books each, the party won
-          all 20 test runs instead of 3.
+          Level up {merc("HolyWarrior")} and {merc("BlackKnight")} and bring
+          both. Give Brian {mercBook("AuraOfValorRare")} and{" "}
+          {mercBook("GuardianAuraRare")}, and Götz {mercBook("CleaveRare")} and{" "}
+          {mercBook("Cataclysm")}. You need{" "}
+          {wisdom("8", "Additional Mercenary Slot")} for the second one.
         </>
       ),
     },
@@ -578,6 +598,16 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
               {id === "TombOfThePharao" ? "Most of these" : "These"} are based
               on {source}. He wrote it for the original game, but the parties
               still work in New Adventures.
+              {id === "TombOfThePharao" && (
+                <>
+                  {" "}
+                  The WAIR&nbsp;0 party for Anubis is based on{" "}
+                  <a href={sources.kotaroParty.url}>
+                    Kotaro's post on Discord&nbsp;↗
+                  </a>
+                  .
+                </>
+              )}
             </>
           ))}
       </p>

@@ -13,6 +13,15 @@ export type RaidParty = {
   roster: Roster;
   // Level, WAIR, fights won and fights played, 20 unless given.
   wins: [level: number, wair: number, won: number, fights?: number][];
+  // Test runs with mercenaries, who had no books unless a tip names them.
+  helped?: {
+    by: string;
+    expertise: number;
+    level: number;
+    wair: number;
+    won: number;
+    fights: number;
+  };
   // Enchantments the party won with, for the planner.
   enchants?: Record<string, string>;
   // Only if it had something else than the other parties of the raid.
@@ -95,6 +104,14 @@ export const centuryParties: Record<
             [35, 0, 36, 40],
             [40, 0, 20],
           ],
+          helped: {
+            by: "Mad Dog",
+            expertise: 1,
+            level: 30,
+            wair: 0,
+            won: 12,
+            fights: 20,
+          },
         },
       ],
     },
@@ -161,6 +178,14 @@ export const centuryParties: Record<
             [55, 0, 48, 60],
             [60, 0, 20],
           ],
+          helped: {
+            by: "Mad Dog's Brother",
+            expertise: 1,
+            level: 55,
+            wair: 0,
+            won: 20,
+            fights: 20,
+          },
         },
       ],
     },
@@ -293,6 +318,14 @@ export const centuryParties: Record<
             [65, 0, 23, 60],
             [70, 0, 18],
           ],
+          helped: {
+            by: "Padre Orso",
+            expertise: 25,
+            level: 65,
+            wair: 0,
+            won: 35,
+            fights: 40,
+          },
         },
       ],
     },
@@ -359,6 +392,14 @@ export const centuryParties: Record<
             [75, 0, 16],
             [80, 0, 20],
           ],
+          helped: {
+            by: "Padre Orso",
+            expertise: 35,
+            level: 70,
+            wair: 0,
+            won: 20,
+            fights: 20,
+          },
         },
       ],
     },
@@ -425,6 +466,14 @@ export const centuryParties: Record<
             [70, 0, 17],
             [75, 0, 20],
           ],
+          helped: {
+            by: "Padre Orso",
+            expertise: 30,
+            level: 65,
+            wair: 0,
+            won: 14,
+            fights: 20,
+          },
           enchants: { SkillbookBulwark: "EnchantmentBlessing" },
         },
       ],
@@ -561,6 +610,14 @@ export const centuryParties: Record<
             [65, 5, 48, 80],
             [70, 6, 19],
           ],
+          helped: {
+            by: "Padre Orso",
+            expertise: 25,
+            level: 65,
+            wair: 5,
+            won: 52,
+            fights: 60,
+          },
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
             SkillbookFocusedShotLevel1: "EnchantmentImpact",
@@ -977,9 +1034,17 @@ export const centuryParties: Record<
           ),
           wins: [
             [160, 0, 3],
-            [183, 0, 17, 28],
-            [220, 0, 20],
+            [180, 0, 7],
+            [200, 0, 18],
           ],
+          helped: {
+            by: "Brian and Götz",
+            expertise: 100,
+            level: 160,
+            wair: 0,
+            won: 20,
+            fights: 20,
+          },
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
             SkillbookRejuvenationLevel2: "EnchantmentBlessing",
@@ -1269,7 +1334,7 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [52, 11, 42, 64],
+            [55, 11, 29, 40],
             [60, 12, 17],
             [70, 13, 19],
           ],
@@ -1992,6 +2057,14 @@ export const centuryParties: Record<
             [55, 0, 20],
             [60, 0, 20],
           ],
+          helped: {
+            by: "one mercenary",
+            expertise: 1,
+            level: 50,
+            wair: 0,
+            won: 77,
+            fights: 80,
+          },
         },
       ],
       lavarock: [

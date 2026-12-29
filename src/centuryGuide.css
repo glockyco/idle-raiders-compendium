@@ -46,3 +46,7 @@
 .testFights p {
   margin: var(--row-gap) 0 0;
 }
+.testFights th small {
+  display: block;
+  font-weight: var(--weight-regular);
+}
