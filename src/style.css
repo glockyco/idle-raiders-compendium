@@ -1218,6 +1218,7 @@ label {
 }
 select {
   max-width: 100%;
+  text-overflow: ellipsis;
 }
 .stats .entry {
   padding-block: var(--icon-gap);
@@ -2732,9 +2733,6 @@ table:has(.gearName) .linkList a {
   .farmMetric > span {
     grid-column: 1/-1;
   }
-}
-.farmMetric select {
-  text-overflow: ellipsis;
 }
 .stats .entry a[data-no-preview] {
   color: inherit;
