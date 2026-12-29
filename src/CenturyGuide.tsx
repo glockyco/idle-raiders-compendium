@@ -199,7 +199,6 @@ const groups: Record<string, string> = {
   Kakto1Raid: "Cacti",
   shroom1Raid: "Mushrooms",
   minor_devil: "Devils",
-  puppy: "Lavarock",
 };
 // Raids where the party isn't the one his guide has for them.
 const borrowed: Record<string, ReactNode> = {
@@ -327,7 +326,7 @@ const tips: Record<string, Tip[]> = {
       ),
     },
   ],
-  puppy: [
+  lavarock: [
     {
       icon: <PageIcon page={product("BurningCaveWarriorShield")} />,
       text: (

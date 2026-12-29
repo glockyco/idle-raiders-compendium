@@ -1916,7 +1916,7 @@ export const centuryParties: Record<
           ],
         },
       ],
-      puppy: [
+      lavarock: [
         {
           roster: party(
             [
