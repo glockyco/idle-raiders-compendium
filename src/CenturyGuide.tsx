@@ -258,15 +258,6 @@ const borrowed: Record<string, ReactNode> = {
     </>
   ),
 };
-const quickShot: Tip = {
-  icon: book("QuickShot"),
-  text: (
-    <>
-      Give each Archer two copies of {skill("QuickShot", "Quick Shot")}. The{" "}
-      {building("ScholarsTower")} sells it.
-    </>
-  ),
-};
 const viking = (
   <>
     If your tank dies in the first 20 seconds, start the raid again. No test run
@@ -304,7 +295,18 @@ const tips: Record<string, Tip[]> = {
       ),
     },
   ],
-  dragonling: [quickShot],
+  dragonling: [
+    {
+      icon: book("QuickShot"),
+      text: (
+        <>
+          Don't skip the second {skill("QuickShot", "Quick Shot")} on your
+          Archers. At level&nbsp;55, the party won 33 of 40 test runs with two
+          each and 2 of 40 with one. A third one doesn't help.
+        </>
+      ),
+    },
+  ],
   Kakto1Raid: [collar],
   shroom1Raid: [collar],
   botanist: [collar],
@@ -315,7 +317,6 @@ const tips: Record<string, Tip[]> = {
   ],
   blue_witch: [guardian("Their explosions hit everyone for about 47,000.")],
   minor_devil: [
-    quickShot,
     {
       icon: book("SavingThrow"),
       text: (
