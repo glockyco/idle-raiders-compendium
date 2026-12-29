@@ -123,23 +123,21 @@ const boss = (raidId: string, id: string, label?: string) => (
   <Link plain page={enemy(raidId, id)} label={label} />
 );
 const skillNames: [id: string, name: string][] = [
-  ["FlashHealLevel1", "Flash Heal"],
+  ["FlashHeal", "Flash Heal"],
   ["CalmingShot", "Calming Shot"],
-  ["ShieldBlockLevel1", "Shield Block"],
+  ["ShieldBlock", "Shield Block"],
   ["SavingThrow", "Saving Throw"],
 ];
 const list = new Intl.ListFormat("en-GB");
 function enchantTip({ roster, enchants }: RaidParty): Tip[] {
   if (!enchants) return [];
   const blessing = <>{enchantment("Blessing", "Blessing")} on Bulwark</>;
+  const books = new Set(roster.flatMap(([, , skills]) => skills));
+  const fast = Object.keys(enchants)
+    .filter((id) => enchants[id] === "EnchantmentQuckness" && books.has(id))
+    .map((id) => id.replace("Skillbook", "").replace(/Level\d$/, ""));
   const quick = list.format(
-    skillNames
-      .filter(
-        ([id]) =>
-          enchants["Skillbook" + id] === "EnchantmentQuckness" &&
-          roster.some(([, , skills]) => skills.includes("Skillbook" + id)),
-      )
-      .map(([, name]) => name),
+    skillNames.filter(([id]) => fast.includes(id)).map(([, name]) => name),
   );
   return [
     {
