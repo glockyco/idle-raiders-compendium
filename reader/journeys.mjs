@@ -1,5 +1,6 @@
 import { draftJourney } from "./draft-journey.mjs";
 import { savedJourney } from "./saved-journey.mjs";
+import { spawn } from "node:child_process";
 import { chromium, webkit } from "playwright-core";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -8,6 +9,11 @@ const origin = new URL(process.argv[2] || "http://127.0.0.1:4321").origin;
 const output = ".local/journeys";
 mkdirSync(output, { recursive: true });
 
+// WebKit drops every mouse click while a Mac's display is asleep.
+if (process.platform === "darwin")
+  spawn("caffeinate", ["-u", "-d", "-w", String(process.pid)], {
+    stdio: "ignore",
+  }).unref();
 for (const [engine, width] of [
   [chromium, 1280],
   [webkit, 390],
