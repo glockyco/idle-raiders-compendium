@@ -1,10 +1,12 @@
 import type { PlayerParty } from "./playerParties.ts";
 
-// Parties from Century's raid guide of 2017, and two of our own. Some are
-// for raids his guide skips, where his party for another raid wins. Add one only if it wins most fights in New Adventures and every item
-// drops before the fight. Test it from the raid's entrance, with books that
-// were learned long before, because a new book starts on cooldown. The key is
-// the boss the party was tested against. It also beat every boss before that.
+// Raid parties, most of them based on Century's raid guide of 2017. Early raids
+// up to the Sealer use gear and books that are easy to get and nothing in town
+// but tents. Add a party only if it wins most fights in New Adventures and every
+// item drops before the fight. Test it from the raid's entrance, with the book
+// levels the Scholar's Tower sells at that tier, learned long before, because a
+// new book starts on cooldown. The key is the boss the party was tested
+// against. It also beat every boss before that.
 type Roster = PlayerParty["roster"];
 export type RaidParty = {
   name?: string;
@@ -17,7 +19,7 @@ export type RaidParty = {
   setup?: Setup;
 };
 // What the test party had besides its level and WAIR.
-export type Setup = "tents" | "town" | "smiths" | "wisdom" | "shield";
+export type Setup = "tents" | "smiths" | "refuge" | "wisdom" | "shield";
 const party = (...raiders: [Roster[number][0], string, string][]): Roster =>
   raiders.map(([role, gear, skills]) => [
     role,
@@ -27,14 +29,6 @@ const party = (...raiders: [Roster[number][0], string, string][]): Roster =>
       .filter(Boolean)
       .map((skill) => "Skillbook" + skill),
   ]);
-const all = {
-  SkillbookBulwark: "EnchantmentBlessing",
-  SkillbookMightyBlowLevel1: "EnchantmentImpact",
-  SkillbookFocusedShotLevel1: "EnchantmentImpact",
-  SkillbookFireballActiveLevel1: "EnchantmentImpact",
-  SkillbookFlashHealLevel1: "EnchantmentQuckness",
-  SkillbookCalmingShot: "EnchantmentQuckness",
-};
 export const centuryParties: Record<
   string,
   { setup: Setup; bosses: Record<string, RaidParty[]> }
@@ -47,7 +41,7 @@ export const centuryParties: Record<
           roster: party(
             [
               "Warrior",
-              "Tier1RareWarriorHelmet FarmMapGearShield FarmMapGearShield FarmMapGearShield",
+              "FarmMapGearShield FarmMapGearShield FarmMapGearShield FarmMapGearShield",
               "TauntActive",
             ],
             [
@@ -63,12 +57,12 @@ export const centuryParties: Record<
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood",
-              "QuickShot",
+              "QuickShot QuickShot",
             ],
             [
               "Archer",
               "FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood FarmMapGearArcherHood",
-              "",
+              "QuickShot QuickShot",
             ],
             [
               "Priest",
@@ -97,9 +91,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [35, 0, 2],
-            [40, 0, 11],
-            [45, 0, 20],
+            [30, 0, 1],
+            [35, 0, 20],
+            [40, 0, 20],
           ],
         },
       ],
@@ -113,20 +107,28 @@ export const centuryParties: Record<
           roster: party(
             [
               "Warrior",
-              "Tier1RareWarriorHelmet FarmMapGearShield FarmMapGearShield FarmMapGearShield",
+              "FarmMapGearShield FarmMapGearShield FarmMapGearShield FarmMapGearShield",
               "TauntActive",
             ],
-            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
-            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
             [
-              "Archer",
-              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot FocusedShotLevel1",
+              "Warrior",
+              "AncientSword AncientSword AncientSword AncientSword",
+              "",
+            ],
+            [
+              "Warrior",
+              "AncientSword AncientSword AncientSword AncientSword",
+              "",
             ],
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "FocusedShotLevel1 FocusedShotLevel1 MultishotPassive",
+              "QuickShot QuickShot QuickShot",
+            ],
+            [
+              "Archer",
+              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
+              "QuickShot QuickShot QuickShot",
             ],
             [
               "Priest",
@@ -156,7 +158,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [50, 0, 0],
-            [55, 0, 8],
+            [55, 0, 14],
             [60, 0, 20],
           ],
         },
@@ -164,7 +166,7 @@ export const centuryParties: Record<
     },
   },
   ChamberOfTheSeal: {
-    setup: "town",
+    setup: "tents",
     bosses: {
       magadom: [
         {
@@ -221,8 +223,8 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [45, 0, 18],
-            [50, 0, 20],
+            [45, 0, 11],
+            [50, 0, 17],
             [55, 0, 20],
           ],
         },
@@ -287,9 +289,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [60, 0, 5],
-            [65, 0, 18],
-            [70, 0, 20],
+            [60, 0, 1],
+            [65, 0, 9],
+            [70, 0, 18],
           ],
         },
       ],
@@ -353,16 +355,16 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [65, 0, 2],
-            [70, 0, 14],
-            [75, 0, 20],
+            [70, 0, 2],
+            [75, 0, 16],
+            [80, 0, 20],
           ],
         },
       ],
     },
   },
   MountainRefuge: {
-    setup: "wisdom",
+    setup: "refuge",
     bosses: {
       metalElemental: [
         {
@@ -375,12 +377,12 @@ export const centuryParties: Record<
             [
               "Warrior",
               "SetOfTheSealerWarrior2hAxe Tier5UncommonWarriorSpear Tier5UncommonWarriorSpear SetOfTheFrozenWarriorArmor",
-              "PrimalRage UnrelentingAssault WarCryLevel1 MightyBlowLevel1",
+              "PrimalRage UnrelentingAssault WarCryLevel2 MightyBlowLevel2",
             ],
             [
               "Warrior",
               "SetOfTheFrozenWarriorAxe Tier5UncommonWarriorSpear Tier5UncommonWarriorSpear BurningCaveWarriorArmor",
-              "PrimalRage UnrelentingAssault SavingThrow MightyBlowLevel1",
+              "PrimalRage UnrelentingAssault SavingThrow MightyBlowLevel2",
             ],
             [
               "Archer",
@@ -395,32 +397,32 @@ export const centuryParties: Record<
             [
               "Priest",
               "SetOfTheSealerPriestStaff Tier5UncommonPriestPotion Tier5UncommonPriestTorso MountainRefugePriestTorso",
-              "SacredRite FlashHealLevel1 FlashHealLevel1 Prayer",
+              "SacredRite FlashHealLevel2 FlashHealLevel2 Prayer",
             ],
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier5UncommonPriestPotion Tier5UncommonPriestTorso MountainRefugePriestTorso",
-              "HealAOEPassive FlashHealLevel1 FlashHealLevel1 Prayer",
+              "HealAOEPassive FlashHealLevel2 FlashHealLevel2 Prayer",
             ],
             [
               "Priest",
               "Tier5RarePriestStaff Tier5UncommonPriestPotion Tier5UncommonPriestTorso MountainRefugePriestTorso",
-              "HealAOEPassive FlashHealLevel1 FlashHealLevel1 Prayer",
+              "HealAOEPassive FlashHealLevel2 FlashHealLevel2 Prayer",
             ],
             [
               "Mage",
               "SetOfTheFrozenMageStaff SetOfTheSealerMageTalisman Tier5UncommonMageTorso Tier5UncommonMageTorso",
-              "FireballActiveLevel1 Ignite Ignite Ignite",
+              "FireballActiveLevel2 Ignite Ignite Ignite",
             ],
             [
               "Mage",
               "SetOfTheSealerMageRing Tier5UncommonMageTorso Tier5UncommonMageTorso Tier5UncommonMageTorso",
-              "FireballActiveLevel1 Ignite Ignite Ignite",
+              "FireballActiveLevel2 Ignite Ignite Ignite",
             ],
           ),
           wins: [
-            [65, 0, 3],
-            [70, 0, 15],
+            [65, 0, 2],
+            [70, 0, 17],
             [75, 0, 20],
           ],
           enchants: { SkillbookBulwark: "EnchantmentBlessing" },
@@ -442,12 +444,12 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier5UncommonWarriorSpear Tier5UncommonWarriorSpear Tier5UncommonWarriorHelmet MountainRefugeWarriorShield",
-              "Bulwark WarCryLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark WarCryLevel2 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Warrior",
               "Tier5UncommonWarriorSpear Tier5UncommonWarriorSpear Tier5UncommonWarriorHelmet FrozenCoastWarriorFrozenShield",
-              "Bulwark SavingThrow MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark SavingThrow MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Archer",
@@ -462,35 +464,42 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier5RarePriestStaff Tier5UncommonPriestPotion FrozenCoastPriestNecklace MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier5UncommonPriestPotion FrozenCoastPriestNecklace MountainRefugePriestTorso",
-              "FlashHealLevel1 FlashHealLevel1 HealAOEActiveLevel1 RejuvenationLevel1",
+              "FlashHealLevel2 FlashHealLevel2 HealAOEActiveLevel2 RejuvenationLevel2",
             ],
             [
               "Priest",
               "Tier3RarePriestTorso Tier5UncommonPriestPotion FrozenCoastPriestNecklace MountainRefugePriestTorso",
-              "Cleanse FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Cleanse FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Mage",
               "Tier3RareMageTorso Tier4UncommonMageGem Tier4UncommonMageGem Tier4UncommonMageGem",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier3RareMageTorso Tier4UncommonMageGem Tier4UncommonMageGem Tier4UncommonMageGem",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [65, 5, 4],
-            [70, 6, 20],
+            [65, 5, 3],
+            [70, 6, 19],
             [75, 7, 20],
           ],
-          enchants: all,
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
         },
       ],
       vampireboss: [
@@ -504,12 +513,12 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark MightyBlowLevel2 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Warrior",
               "Tier5ArtifactWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
-              "Bulwark RallyingCryLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark RallyingCryLevel1 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Archer",
@@ -524,35 +533,42 @@ export const centuryParties: Record<
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier5UncommonPriestPotion Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier5UncommonPriestPotion Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier5UncommonPriestPotion Tier6RarePriestRing MountainRefugePriestTorso",
-              "Cleanse Prayer FlashHealLevel1 FlashHealLevel1",
+              "Cleanse Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Mage",
               "Tier6RareMageHelmet Tier6RareMageHelmet Tier6UncommonMagePotion Tier6UncommonMagePotion",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier6RareMageHelmet Tier6RareMageHelmet Tier6UncommonMagePotion Tier6UncommonMagePotion",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [65, 5, 12],
+            [60, 4, 0],
+            [65, 5, 13],
             [70, 6, 19],
-            [75, 7, 20],
           ],
-          enchants: all,
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
         },
       ],
       werewolfboss: [
@@ -566,12 +582,12 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark MightyBlowLevel2 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Warrior",
               "Tier5ArtifactWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
-              "Bulwark RallyingCryLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark RallyingCryLevel1 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Archer",
@@ -586,35 +602,41 @@ export const centuryParties: Record<
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 RejuvenationLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 RejuvenationLevel2",
             ],
             [
               "Mage",
               "Tier6RareMageHelmet Tier6RareMageHelmet Tier6UncommonMagePotion Tier6UncommonMagePotion",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier6RareMageHelmet Tier6RareMageHelmet Tier6UncommonMagePotion Tier6UncommonMagePotion",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [75, 7, 11],
-            [80, 8, 18],
-            [85, 9, 20],
+            [75, 7, 13],
+            [80, 8, 13],
+            [85, 9, 18],
           ],
-          enchants: all,
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookMightyBlowLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
         },
       ],
     },
@@ -634,12 +656,12 @@ export const centuryParties: Record<
             [
               "Warrior",
               "BurningSeal Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark MightyBlowLevel2 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Warrior",
               "Tier5ArtifactWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
-              "Bulwark RallyingCryLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark RallyingCryLevel1 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Archer",
@@ -654,35 +676,42 @@ export const centuryParties: Record<
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Mage",
               "Tier6RareMageHelmet Tier6RareMageHelmet Tier6RareMageHelmet Tier6RareMageHelmet",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier6RareMageHelmet Tier6RareMageHelmet Tier6RareMageHelmet Tier6RareMageHelmet",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [60, 7, 19],
+            [55, 6, 14],
+            [60, 7, 20],
             [65, 7, 20],
-            [70, 8, 20],
           ],
-          enchants: all,
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
         },
         {
           name: "Easier to get",
@@ -690,17 +719,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "SetOfUndyingWarriorTorso Tier6UncommonWarriorShield Tier6UncommonWarriorShield Tier6UncommonWarriorShield",
-              "Bulwark Bulwark ShieldBlockLevel1 TauntActive",
+              "Bulwark Bulwark ShieldBlockLevel2 TauntActive",
             ],
             [
               "Warrior",
               "Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorHelmet Tier6UncommonWarriorHelmet",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark MightyBlowLevel2 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Warrior",
               "Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorHelmet Tier6UncommonWarriorHelmet",
-              "Bulwark RallyingCryLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark RallyingCryLevel1 MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Archer",
@@ -715,35 +744,42 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak MountainRefugePriestTorso Tier6UncommonPriestCloak",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak MountainRefugePriestTorso Tier6UncommonPriestCloak",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak MountainRefugePriestTorso Tier6UncommonPriestCloak",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Mage",
               "Tier5UncommonMageCloak Tier5UncommonMageCloak Tier6UncommonMagePotion Tier6UncommonMagePotion",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier5UncommonMageCloak Tier5UncommonMageCloak Tier6UncommonMagePotion Tier6UncommonMagePotion",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [60, 7, 4],
-            [65, 7, 11],
-            [70, 8, 20],
+            [55, 6, 1],
+            [60, 7, 12],
+            [65, 7, 16],
           ],
-          enchants: all,
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
         },
       ],
       pharao: [
@@ -777,35 +813,40 @@ export const centuryParties: Record<
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier6UncommonPriestCloak Tier7RarePriestCloak Tier7RarePriestCloak",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier7UncommonPriestStar Tier6UncommonPriestCloak Tier7RarePriestCloak Tier7RarePriestCloak",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier7UncommonPriestStar Tier6UncommonPriestCloak Tier7RarePriestCloak Tier7RarePriestCloak",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Mage",
               "Tier7RareMageBook Tier7RareMageBook Tier7UncommonMageHelmet Tier7UncommonMageHelmet",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier7RareMageBook Tier7RareMageBook Tier7UncommonMageHelmet Tier7UncommonMageHelmet",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
+            [50, 5, 6],
+            [55, 6, 13],
             [60, 7, 19],
-            [65, 7, 19],
-            [70, 8, 20],
           ],
-          enchants: all,
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
         },
       ],
       anubis: [
@@ -814,17 +855,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "SetOfUndyingWarriorTorso ForgottenSanctuaryWarriorShield Tier6RareWarriorHelmet Tier6RareWarriorHelmet",
-              "Bulwark SavingThrow TauntActive ShieldBlockLevel1",
+              "Bulwark SavingThrow TauntActive ShieldBlockLevel2",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier7UncommonWarriorTorso Tier7UncommonWarriorTorso Tier7UncommonWarriorTorso",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel2 MightyBlowLevel2 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier5ArtifactWarriorSword Tier7UncommonWarriorTorso Tier7UncommonWarriorTorso Tier7UncommonWarriorTorso",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel2 MightyBlowLevel2 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Archer",
@@ -839,35 +880,41 @@ export const centuryParties: Record<
             [
               "Priest",
               "ForgottenSanctuaryArtifactPriestStaff Tier6RarePriestRing Tier6RarePriestRing Tier7RarePriestCloak",
-              "Prayer HealAOEActiveLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer HealAOEActiveLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier7UncommonPriestStar Tier6RarePriestRing Tier6RarePriestRing Tier7RarePriestCloak",
-              "Prayer HealAOEActiveLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer HealAOEActiveLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier7UncommonPriestStar Tier6RarePriestRing Tier7UncommonPriestHelmet Tier7UncommonPriestHelmet",
-              "Prayer HealAOEActiveLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer HealAOEActiveLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Mage",
               "Tier7UncommonMageRing Tier7UncommonMageRing Tier7RareMageBook Tier7RareMageBook",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier7UncommonMageRing Tier7UncommonMageRing Tier7RareMageBook Tier7RareMageBook",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
+            [65, 7, 0],
             [70, 8, 9],
-            [75, 9, 19],
-            [80, 10, 20],
+            [75, 9, 20],
           ],
-          enchants: all,
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookMightyBlowLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
         },
       ],
     },
@@ -881,17 +928,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "SetOfUndyingWarriorTorso ForgottenSanctuaryWarriorShield Tier6RareWarriorHelmet Tier6RareWarriorHelmet",
-              "Bulwark SavingThrow TauntActive ShieldBlockLevel1",
+              "Bulwark SavingThrow TauntActive ShieldBlockLevel3",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier7UncommonWarriorTorso Tier7UncommonWarriorTorso Tier7UncommonWarriorTorso",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier5ArtifactWarriorSword Tier7UncommonWarriorTorso Tier7UncommonWarriorTorso Tier7UncommonWarriorTorso",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Archer",
@@ -906,35 +953,41 @@ export const centuryParties: Record<
             [
               "Priest",
               "ForgottenSanctuaryArtifactPriestStaff Tier6RarePriestRing Tier6RarePriestRing Tier7RarePriestCloak",
-              "Prayer HealAOEActiveLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier7UncommonPriestStar Tier6RarePriestRing Tier6RarePriestRing Tier7RarePriestCloak",
-              "Prayer HealAOEActiveLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier7UncommonPriestStar Tier6RarePriestRing Tier7UncommonPriestHelmet Tier7UncommonPriestHelmet",
-              "Prayer HealAOEActiveLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier7UncommonMageRing Tier7UncommonMageRing Tier7RareMageBook Tier7RareMageBook",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier7UncommonMageRing Tier7UncommonMageRing Tier7RareMageBook Tier7RareMageBook",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [70, 9, 6],
-            [75, 10, 15],
-            [80, 11, 20],
+            [70, 9, 9],
+            [75, 10, 9],
+            [80, 11, 19],
           ],
-          enchants: all,
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookFocusedShotLevel1: "EnchantmentImpact",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
         },
       ],
     },
@@ -948,17 +1001,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "SetOfUndyingWarriorTorso Tier8RareWarriorHelmet ForgottenSanctuaryWarriorShield Tier8UncommonWarriorShield",
-              "Bulwark TauntActive ShieldBlockLevel1 Disarm",
+              "Bulwark TauntActive ShieldBlockLevel3 Disarm",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier8UncommonWarriorTorso Tier8UncommonWarriorTorso Tier8UncommonWarriorTorso",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive",
+              "Bulwark MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier5ArtifactWarriorSword Tier8UncommonWarriorTorso Tier8UncommonWarriorTorso Tier8UncommonWarriorTorso",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive",
+              "Bulwark MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive",
             ],
             [
               "Archer",
@@ -973,40 +1026,40 @@ export const centuryParties: Record<
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier8UncommonPriestStaff Tier5ArtifactPriestMask Tier7RarePriestCloak",
-              "HealAOEActiveLevel1 HealAOEActiveLevel1 SacredRite DivineIntervention",
+              "HealAOEActiveLevel3 HealAOEActiveLevel3 SacredRite DivineIntervention",
             ],
             [
               "Priest",
               "Tier8UncommonPriestGem Tier8UncommonPriestStaff ForgottenSanctuaryArtifactPriestStaff Tier7RarePriestCloak",
-              "Prayer Prayer HealAOEActiveLevel1 HealAOEActiveLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier8UncommonPriestGem Tier8UncommonPriestGem Tier4ArtifactPriestStaff Tier7UncommonPriestHelmet",
-              "Prayer HealAOEActiveLevel1 Cleanse FlashHealLevel1",
+              "Prayer HealAOEActiveLevel3 Cleanse FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier8RareMageMote",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier6UncommonMageCloak Tier8RareMageMote Tier8RareMageMote Tier8RareMageMote",
-              "FrostShardActiveLevel1 ChillLevel1 ChillLevel1 ChillLevel1",
+              "FrostShardActiveLevel3 ChillLevel3 ChillLevel3 ChillLevel3",
             ],
           ),
           wins: [
-            [100, 13, 2],
-            [110, 15, 20],
-            [120, 16, 20],
+            [70, 10, 0],
+            [75, 10, 8],
+            [80, 10, 17],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookQuickShot: "EnchantmentImpact",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1021,12 +1074,12 @@ export const centuryParties: Record<
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier8UncommonWarriorTorso Tier8UncommonWarriorTorso Tier8UncommonWarriorTorso",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark MightyBlowLevel3 MightyBlowLevel3 MightyBlowLevel3",
             ],
             [
               "Warrior",
               "Tier5ArtifactWarriorSword Tier8UncommonWarriorTorso Tier8UncommonWarriorTorso Tier8UncommonWarriorTorso",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark MightyBlowLevel3 MightyBlowLevel3 MightyBlowLevel3",
             ],
             [
               "Archer",
@@ -1041,40 +1094,40 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier9RarePriestItem3Bonus Tier9UncommonPriestItem2 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3",
-              "Prayer HealAOEActiveLevel1 HealAOEActiveLevel1 HealAOEPassive",
+              "Prayer HealAOEActiveLevel3 HealAOEActiveLevel3 HealAOEPassive",
             ],
             [
               "Priest",
               "Tier9RarePriestItem5 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3",
-              "Prayer HealAOEActiveLevel1 HealAOEActiveLevel1 HealAOEPassive",
+              "Prayer HealAOEActiveLevel3 HealAOEActiveLevel3 HealAOEPassive",
             ],
             [
               "Priest",
               "Tier9RarePriestItem5 Tier8UncommonPriestGem Tier9UncommonPriestItem3 Tier9UncommonPriestItem3",
-              "Prayer HealAOEActiveLevel1 HealAOEActiveLevel1 HealAOEPassive",
+              "Prayer HealAOEActiveLevel3 HealAOEActiveLevel3 HealAOEPassive",
             ],
             [
               "Mage",
               "Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier8RareMageMote Tier9UncommonMageItem2",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier8ArtifactMageStaff Tier8RareMageMote Tier8RareMageMote Tier9UncommonMageItem2",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [85, 11, 17],
-            [92, 13, 20],
-            [100, 14, 20],
+            [70, 10, 16],
+            [75, 10, 17],
+            [85, 11, 19],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
             SkillbookCalmingShot: "EnchantmentQuckness",
             SkillbookQuickShot: "EnchantmentImpact",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1089,17 +1142,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "SetOfUndyingWarriorTorso Tier9WarriorSetItem1 ForgottenSanctuaryWarriorShield Tier9ArtifactWarriorItem5",
-              "Bulwark ChallengingCry ShieldBlockLevel1 ShieldBlockLevel1",
+              "Bulwark ChallengingCry ShieldBlockLevel3 ShieldBlockLevel3",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier9ArtifactWarriorItem1 Tier9RareWarriorItem2 Tier8UncommonWarriorTorso",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier9ArtifactWarriorItem3 Tier9RareWarriorItem6 Tier9RareWarriorItem6 Tier9RareWarriorItem7",
-              "Bulwark Disarm ShieldBlockLevel1 ShieldBlockLevel1",
+              "Bulwark Disarm ShieldBlockLevel3 ShieldBlockLevel3",
             ],
             [
               "Archer",
@@ -1114,40 +1167,40 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier9UncommonPriestItem2 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3 Tier9RarePriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier9UncommonPriestItem2 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier9UncommonPriestItem2 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier9ArtifactMageItem3 Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier9RareMageItem1Bonus Tier9MageSetItem Tier8RareMageMote Tier8ArtifactMageStaff",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [70, 12, 5],
-            [80, 13, 17],
-            [90, 14, 20],
+            [52, 11, 12],
+            [60, 12, 17],
+            [70, 13, 19],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
           setup: "wisdom",
         },
@@ -1163,12 +1216,12 @@ export const centuryParties: Record<
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier9ArtifactWarriorItem1 Tier10RareWarriorItem2 Tier9RareWarriorItem1",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier9ArtifactWarriorItem3 Tier8RareWarriorHelmet Tier9RareWarriorItem7 Tier10UncommonWarriorItem5",
-              "ShieldBlockLevel1 ShieldBlockLevel1 ShieldBlockLevel1 AttackAOEPassive",
+              "ShieldBlockLevel3 ShieldBlockLevel3 ShieldBlockLevel3 AttackAOEPassive",
             ],
             [
               "Archer",
@@ -1183,40 +1236,40 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier10RarePriestItem1 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier10RarePriestItem3Bonus Tier9UncommonPriestItem3 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier10RarePriestItem5 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3 Tier9UncommonPriestItem3",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier9ArtifactMageItem3 Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier10RareMageItem7Bonus Tier8ArtifactMageStaff Tier9MageSetItem Tier10ArtifactMageItem1",
-              "FrostShardActiveLevel1 ChillLevel1 ChillLevel1 ChillLevel1",
+              "FrostShardActiveLevel3 ChillLevel3 ChillLevel3 ChillLevel3",
             ],
           ),
           wins: [
-            [95, 17, 15],
-            [105, 19, 19],
-            [115, 21, 20],
+            [90, 16, 18],
+            [100, 18, 16],
+            [110, 20, 20],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1231,17 +1284,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "SetOfUndyingWarriorTorso Tier9WarriorSetItem1 Tier9ArtifactWarriorItem5 ForgottenSanctuaryWarriorShield",
-              "Bulwark SavingThrow ChallengingCry",
+              "Bulwark SavingThrow ChallengingCry TauntActive",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier10ArtifactWarriorItem1 Tier9ArtifactWarriorItem1 Tier10RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier9ArtifactWarriorItem3 Tier8RareWarriorHelmet Tier10UncommonWarriorItem5 Tier10ArtifactWarriorItem6",
-              "ShieldBlockLevel1 ShieldBlockLevel1 ShieldBlockLevel1 AttackAOEPassive",
+              "ShieldBlockLevel3 ShieldBlockLevel3 ShieldBlockLevel3 AttackAOEPassive",
             ],
             [
               "Archer",
@@ -1256,43 +1309,43 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier10RarePriestItem1 Tier9UncommonPriestItem2 Tier10UncommonPriestItem1 Tier10ArtifactPriestItem3",
-              "Prayer Prayer FlashHealLevel1 HealAOEActiveLevel1",
+              "Prayer Prayer FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier10RarePriestItem1 Tier10RarePriestItem3Bonus Tier10UncommonPriestItem1 Tier10PriestSetItem",
-              "Prayer Prayer FlashHealLevel1 HealAOEActiveLevel1",
+              "Prayer Prayer FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier10RarePriestItem1 Tier10RarePriestItem3Bonus Tier10UncommonPriestItem1 Tier9RarePriestItem3",
-              "Prayer Prayer FlashHealLevel1 HealAOEActiveLevel1",
+              "Prayer Prayer FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Mage",
               "Tier9ArtifactMageItem3 Tier8ArtifactMageStaff Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier10RareMageItem7Bonus Tier10UncommonMageItem2 Tier10UncommonMageItem3 Tier9MageSetItem",
-              "FrostShardActiveLevel1 ChillLevel1 ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FrostShardActiveLevel3 ChillLevel3 ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [145, 28, 6],
-            [160, 31, 10],
-            [175, 34, 17],
+            [130, 26, 9],
+            [145, 28, 10],
+            [160, 31, 19],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
-            SkillbookShieldBlockLevel1: "EnchantmentQuckness",
             SkillbookSavingThrow: "EnchantmentQuckness",
             SkillbookExplosionArrow: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookShieldBlockLevel3: "EnchantmentQuckness",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1307,17 +1360,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier8RareWarriorHelmet Tier10ArtifactWarriorItem6 Tier9ArtifactWarriorItem5 Tier9WarriorSetItem1",
-              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel1",
+              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel3",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier11ArtifactWarriorItem3 Tier10ArtifactWarriorItem1 Tier11RareWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Archer",
@@ -1332,42 +1385,42 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier10ArtifactPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier11UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 AntiSporeCollar Tier11UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9MageSetItem",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [100, 28, 19],
-            [110, 29, 19],
-            [120, 30, 20],
+            [80, 24, 2],
+            [90, 26, 14],
+            [100, 28, 18],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookHailOfArrows: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
-            SkillbookShieldBlockLevel1: "EnchantmentQuckness",
+            SkillbookShieldBlockLevel3: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1377,17 +1430,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier8RareWarriorHelmet Tier10ArtifactWarriorItem6 Tier9ArtifactWarriorItem5 Tier9WarriorSetItem1",
-              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel1",
+              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel3",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier11ArtifactWarriorItem3 Tier10ArtifactWarriorItem1 Tier12UncommonWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Archer",
@@ -1402,42 +1455,42 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier10ArtifactPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier11UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 AntiSporeCollar Tier11UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9MageSetItem",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [160, 38, 9],
-            [180, 43, 16],
-            [200, 48, 20],
+            [145, 36, 4],
+            [160, 38, 13],
+            [180, 43, 18],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookHailOfArrows: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
-            SkillbookShieldBlockLevel1: "EnchantmentQuckness",
+            SkillbookShieldBlockLevel3: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1452,17 +1505,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier8RareWarriorHelmet Tier10ArtifactWarriorItem6 Tier9ArtifactWarriorItem5 Tier9WarriorSetItem1",
-              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel1",
+              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel3",
             ],
             [
               "Warrior",
-              "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier12UncommonWarriorItem5",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
-              "Tier11ArtifactWarriorItem3 Tier10ArtifactWarriorItem1 Tier12UncommonWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "Tier11ArtifactWarriorItem3 Tier10ArtifactWarriorItem1 Tier12UncommonWarriorItem1 Tier12UncommonWarriorItem5",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Archer",
@@ -1477,42 +1530,42 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier10ArtifactPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier11UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 AntiSporeCollar Tier11UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9MageSetItem",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [160, 40, 7],
-            [180, 45, 16],
-            [200, 50, 20],
+            [130, 35, 1],
+            [145, 38, 14],
+            [160, 40, 18],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookHailOfArrows: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
-            SkillbookShieldBlockLevel1: "EnchantmentQuckness",
+            SkillbookShieldBlockLevel3: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1527,17 +1580,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier8RareWarriorHelmet Tier10ArtifactWarriorItem6 Tier12RareWarriorItem3 Tier9WarriorSetItem1",
-              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel1",
+              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel3",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier12ArtifactWarriorItem2 Tier10ArtifactWarriorItem1 Tier12UncommonWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Archer",
@@ -1552,43 +1605,43 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier10ArtifactPriestItem3",
-              "Prayer FlashHealLevel1 HealAOEActiveLevel1 HealAOEActiveLevel1",
+              "Prayer FlashHealLevel3 HealAOEActiveLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier11UncommonPriestItem3",
-              "Prayer FlashHealLevel1 HealAOEActiveLevel1 HealAOEActiveLevel1",
+              "Prayer FlashHealLevel3 HealAOEActiveLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier11UncommonPriestItem3",
-              "Prayer FlashHealLevel1 HealAOEActiveLevel1 HealAOEActiveLevel1",
+              "Prayer FlashHealLevel3 HealAOEActiveLevel3 HealAOEActiveLevel3",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9MageSetItem",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [100, 32, 6],
-            [110, 34, 19],
-            [120, 35, 20],
+            [90, 31, 9],
+            [100, 32, 12],
+            [110, 34, 18],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookCalmingShot: "EnchantmentQuckness",
             SkillbookHailOfArrows: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
-            SkillbookShieldBlockLevel1: "EnchantmentQuckness",
+            SkillbookShieldBlockLevel3: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1602,18 +1655,18 @@ export const centuryParties: Record<
           roster: party(
             [
               "Warrior",
-              "Tier8RareWarriorHelmet Tier10ArtifactWarriorItem6 Tier12RareWarriorItem3 Tier9WarriorSetItem1",
-              "SavingThrow ChallengingCry WarCryLevel1 Disarm",
+              "Tier13UncommonWarriorItem3 Tier10ArtifactWarriorItem6 Tier12RareWarriorItem3 Tier9WarriorSetItem1",
+              "SavingThrow ChallengingCry WarCryLevel3 Disarm",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier11ArtifactWarriorItem3 Tier10ArtifactWarriorItem1 Tier12UncommonWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Archer",
@@ -1628,40 +1681,40 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier11RarePriestItem1 Tier12RarePriestItem2 Tier13UncommonWarriorHelmetEyepatchBlack Tier10ArtifactPriestItem3",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier12RarePriestItem2 Tier11UncommonPriestItem3 Tier13UncommonWarriorHelmetEyepatchBrown",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier13UncommonPriestItem1 Tier12RarePriestItem2 Tier11UncommonPriestItem3 Tier13UncommonWarriorHelmetEyepatchBrown",
-              "Prayer Prayer FlashHealLevel1 FlashHealLevel1",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9MageSetItem",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [160, 42, 10],
-            [180, 44, 17],
-            [200, 48, 17],
+            [120, 38, 12],
+            [130, 39, 12],
+            [145, 41, 16],
           ],
           enchants: {
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookCalmingShot: "EnchantmentQuckness",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1741,20 +1794,28 @@ export const centuryParties: Record<
           roster: party(
             [
               "Warrior",
-              "Tier1RareWarriorHelmet FarmMapGearShield FarmMapGearShield FarmMapGearShield",
+              "FarmMapGearShield FarmMapGearShield FarmMapGearShield FarmMapGearShield",
               "TauntActive",
             ],
-            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
-            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
             [
-              "Archer",
-              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot FocusedShotLevel1",
+              "Warrior",
+              "AncientSword AncientSword AncientSword AncientSword",
+              "",
+            ],
+            [
+              "Warrior",
+              "AncientSword AncientSword AncientSword AncientSword",
+              "",
             ],
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "FocusedShotLevel1 FocusedShotLevel1 MultishotPassive",
+              "QuickShot QuickShot QuickShot",
+            ],
+            [
+              "Archer",
+              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
+              "QuickShot QuickShot QuickShot",
             ],
             [
               "Priest",
@@ -1783,36 +1844,44 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [25, 0, 8],
+            [25, 0, 9],
+            [30, 0, 17],
             [35, 0, 20],
-            [45, 0, 20],
           ],
         },
       ],
     },
   },
   BurningCave: {
-    setup: "town",
+    setup: "tents",
     bosses: {
       minor_devil: [
         {
           roster: party(
             [
               "Warrior",
-              "Tier1RareWarriorHelmet FarmMapGearShield FarmMapGearShield FarmMapGearShield",
+              "FarmMapGearShield FarmMapGearShield FarmMapGearShield FarmMapGearShield",
               "SavingThrow TauntActive",
             ],
-            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
-            ["Warrior", "LordSword AncientSword AncientSword AncientSword", ""],
             [
-              "Archer",
-              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "QuickShot FocusedShotLevel1",
+              "Warrior",
+              "AncientSword AncientSword AncientSword AncientSword",
+              "",
+            ],
+            [
+              "Warrior",
+              "AncientSword AncientSword AncientSword AncientSword",
+              "",
             ],
             [
               "Archer",
               "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
-              "FocusedShotLevel1 FocusedShotLevel1 MultishotPassive",
+              "QuickShot QuickShot QuickShot",
+            ],
+            [
+              "Archer",
+              "AmuletofConcentration FarmMapGearArcherHood FarmMapGearArcherHood StylishHat",
+              "QuickShot QuickShot QuickShot",
             ],
             [
               "Priest",
@@ -1841,9 +1910,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [45, 0, 18],
-            [50, 0, 20],
+            [50, 0, 9],
             [55, 0, 20],
+            [60, 0, 20],
           ],
         },
       ],
@@ -1902,9 +1971,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [50, 0, 6],
-            [55, 0, 18],
-            [60, 0, 20],
+            [55, 0, 6],
+            [60, 0, 18],
+            [65, 0, 20],
           ],
         },
       ],
@@ -1919,65 +1988,66 @@ export const centuryParties: Record<
             [
               "Warrior",
               "BurningSeal Tier6RareWarriorHelmet Tier6RareWarriorHelmet Tier6RareWarriorHelmet",
-              "Bulwark Bulwark SavingThrow TauntActive",
+              "Bulwark Bulwark SavingThrow ChallengingCry",
             ],
             [
               "Warrior",
               "Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
-              "Bulwark MightyBlowLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark AttackAOEPassive MightyBlowLevel2 MightyBlowLevel2",
             ],
             [
               "Warrior",
               "Tier5ArtifactWarriorSword Tier6UncommonWarriorSword Tier6UncommonWarriorSword Tier5UncommonWarriorHelmet",
-              "Bulwark RallyingCryLevel1 MightyBlowLevel1 MightyBlowLevel1",
+              "Bulwark RallyingCryLevel1 AttackAOEPassive MightyBlowLevel2",
             ],
             [
               "Archer",
               "Tier6ArtifactArcherBow MountainRefugeArcherShoes MountainRefugeArcherShoes Tier6RareArcherArrow",
-              "MarkEnemyLevel1 FocusedShotLevel1 FocusedShotLevel1 FocusedShotLevel1",
+              "MarkEnemyLevel1 HailOfArrows FocusedShotLevel1 FocusedShotLevel1",
             ],
             [
               "Archer",
               "Tier6ArtifactArcherBow MountainRefugeArcherShoes MountainRefugeArcherShoes Tier6RareArcherArrow",
-              "MarkEnemyLevel1 FocusedShotLevel1 FocusedShotLevel1 FocusedShotLevel1",
+              "MarkEnemyLevel1 HailOfArrows FocusedShotLevel1 FocusedShotLevel1",
             ],
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel1 FlashHealLevel1 RejuvenationLevel1",
+              "Prayer FlashHealLevel2 FlashHealLevel2 RejuvenationLevel2",
             ],
             [
               "Mage",
               "Tier6RareMageHelmet Tier6RareMageHelmet Tier6UncommonMagePotion Tier6UncommonMagePotion",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
             [
               "Mage",
               "Tier6RareMageHelmet Tier6RareMageHelmet Tier6UncommonMagePotion Tier6UncommonMagePotion",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
           wins: [
-            [100, 11, 6],
-            [115, 13, 17],
-            [130, 15, 20],
+            [95, 11, 10],
+            [100, 12, 14],
+            [110, 13, 19],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
             SkillbookFocusedShotLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
+            SkillbookHailOfArrows: "EnchantmentImpact",
+            SkillbookMightyBlowLevel2: "EnchantmentImpact",
+            SkillbookFlashHealLevel2: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -1992,17 +2062,17 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier8RareWarriorHelmet Tier10ArtifactWarriorItem6 Tier9ArtifactWarriorItem5 Tier9WarriorSetItem1",
-              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel1",
+              "Bulwark SavingThrow ChallengingCry ShieldBlockLevel3",
             ],
             [
               "Warrior",
               "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Warrior",
               "Tier11ArtifactWarriorItem3 Tier10ArtifactWarriorItem1 Tier12UncommonWarriorItem1 Tier11RareWarriorItem2",
-              "MightyBlowLevel1 MightyBlowLevel1 AttackAOEPassive AttackAOEPassive",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
             ],
             [
               "Archer",
@@ -2017,42 +2087,42 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier10ArtifactPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 Tier11UncommonPriestItem3 Tier11UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier11RarePriestItem2 AntiSporeCollar Tier11UncommonPriestItem3",
-              "Prayer Prayer HealAOEActiveLevel1 FlashHealLevel1",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9MageSetItem",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [100, 24, 4],
-            [115, 27, 17],
-            [130, 30, 20],
+            [90, 22, 0],
+            [100, 24, 6],
+            [110, 26, 16],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
-            SkillbookMightyBlowLevel1: "EnchantmentImpact",
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookHailOfArrows: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
-            SkillbookShieldBlockLevel1: "EnchantmentQuckness",
+            SkillbookShieldBlockLevel3: "EnchantmentQuckness",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],
@@ -2067,7 +2137,7 @@ export const centuryParties: Record<
             [
               "Warrior",
               "Tier14ArtifactWarriorTaintedTriskull Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4 Tier9WarriorSetItem1",
-              "ChallengingCry SavingThrow Disarm WarCryLevel1",
+              "ChallengingCry SavingThrow Disarm WarCryLevel3",
             ],
             [
               "Warrior",
@@ -2092,39 +2162,113 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14RarePriestItem1 Tier14ArtifactPriestMonocle",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14RarePriestItem1 Tier13UncommonWarriorHelmetEyepatchBlack",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier14UncommonPriestItem5 Tier12ItemSetPriest Tier14RarePriestItem1 Tier13UncommonWarriorHelmetEyepatchBlack",
-              "Prayer FlashHealLevel1 FlashHealLevel1 FlashHealLevel1",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
               "Tier13ArtifactMageItem2 Tier14ArtifactMageIceShield Tier13ArtifactMageItem1 Tier9ArtifactMageItem1",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
             [
               "Mage",
               "Tier9MageSetItem Tier11MageSetItem1 Tier11MageSetItem2 Tier12ItemSetMage",
-              "FireballActiveLevel1 InnerCombustion ArcaneBombardmentLevel1 ArcaneBarrage",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
           wins: [
-            [250, 90, 8],
-            [300, 100, 15],
-            [350, 115, 18],
+            [230, 85, 0],
+            [250, 90, 12],
+            [280, 100, 20],
           ],
           enchants: {
-            SkillbookFireballActiveLevel1: "EnchantmentImpact",
-            SkillbookFlashHealLevel1: "EnchantmentQuckness",
             SkillbookHailOfArrows: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
+        },
+      ],
+    },
+  },
+  BanditCastle3: {
+    setup: "shield",
+    bosses: {
+      raid_banditCrown: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier13UncommonWarriorItem3 Tier13UncommonWarriorItem3 Tier12ArtifactWarriorItem3 Tier11ArtifactWarriorItem5",
+              "Bulwark Bulwark ChallengingCry SavingThrow",
+            ],
+            [
+              "Warrior",
+              "ForgottenSanctuaryWarriorSword Tier11ArtifactWarriorItem1 Tier11ArtifactWarriorItem1 Tier11RareWarriorItem2",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Warrior",
+              "Tier11ArtifactWarriorItem3 Tier10ArtifactWarriorItem1 Tier12UncommonWarriorItem1 Tier11RareWarriorItem2",
+              "MightyBlowLevel3 MightyBlowLevel3 AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Archer",
+              "Tier13UncommonWarriorHelmetEyepatchBlack Tier12ArtifactArcherItem1 Tier11ArtifactArcherItem1 Tier8ArtifactArcherBow",
+              "CalmingShot ExplosionArrow CripplingShot Adrenaline",
+            ],
+            [
+              "Archer",
+              "Tier13UncommonWarriorHelmetEyepatchBlack Tier11ArtifactArcherItem1 Tier10ArtifactArcherItem1 Tier8ArtifactArcherBow",
+              "CalmingShot ExplosionArrow MarkEnemyLevel1 Adrenaline",
+            ],
+            [
+              "Priest",
+              "Tier11RarePriestItem1 Tier12RarePriestItem2 Tier13UncommonWarriorHelmetEyepatchBlack Tier10ArtifactPriestItem3",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Priest",
+              "Tier11RarePriestItem1 Tier12RarePriestItem2 Tier11UncommonPriestItem3 Tier13UncommonWarriorHelmetEyepatchBrown",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Priest",
+              "Tier13UncommonPriestItem1 Tier12RarePriestItem2 Tier11UncommonPriestItem3 Tier13UncommonWarriorHelmetEyepatchBrown",
+              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Mage",
+              "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9ArtifactMageItem1",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+            [
+              "Mage",
+              "Tier11ArtifactMageItem3 Tier11RareMageItem2Bonus Tier10ArtifactMageItem1 Tier9MageSetItem",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+          ),
+          wins: [
+            [250, 90, 15],
+            [270, 100, 15],
+            [300, 110, 19],
+          ],
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookFlashHealLevel3: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
           },
         },
       ],

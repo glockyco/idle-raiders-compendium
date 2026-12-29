@@ -30,36 +30,38 @@ const building = (id: string, label?: string) => (
 const wisdom = (n: string, label: string) => (
   <Link plain page={product("PermanentUpgradeItem" + n)} label={label} />
 );
-const stats = (
+const smiths = (level: number) => (
   <>
+    the {building("WeaponForge")} and {building("ArmorForge")} at level {level},
     five {building("Inn", "Inns")}, five {building("Well", "Wells")}, the{" "}
     {building("Obelisk")} and the {building("WarriorMonument")}
   </>
 );
-const smiths = (
-  <>
-    the {building("WeaponForge")} and {building("ArmorForge")} at level 10,{" "}
-    {stats}
-  </>
-);
 const setups: Record<Setup, ReactNode> = {
   tents: (
-    <>The party had all tents, but no other buildings or Wisdom upgrades.</>
-  ),
-  town: (
     <>
-      The party had all tents, {stats}. Without those, you need a higher level.
+      The party had all tents, but no {building("Inn", "Inns")},{" "}
+      {building("Well", "Wells")} or {building("Obelisk")}. Those make it
+      easier.
     </>
   ),
   smiths: (
     <>
-      The party had all tents, {smiths}. Without those, you need a higher level
-      or WAIR.
+      The party had all tents, {smiths(5)}. Without those, you need a higher
+      level or WAIR.
+    </>
+  ),
+  refuge: (
+    <>
+      The party had all tents, {smiths(10)}. It also had all ranks of{" "}
+      {wisdom("7", "Longer buff duration")} and{" "}
+      {wisdom("3", "Increased movement speed")}. Without those, you need a
+      higher level or WAIR.
     </>
   ),
   wisdom: (
     <>
-      The party had all tents, {smiths}. It also had all ranks of{" "}
+      The party had all tents, {smiths(10)}. It also had all ranks of{" "}
       {wisdom("7", "Longer buff duration")},{" "}
       {wisdom("5", "Increased energy points")} and{" "}
       {wisdom("3", "Increased movement speed")}. Without those, you need a
@@ -68,7 +70,7 @@ const setups: Record<Setup, ReactNode> = {
   ),
   shield: (
     <>
-      The party had all tents, {smiths}. It also had all ranks of{" "}
+      The party had all tents, {smiths(10)}. It also had all ranks of{" "}
       {wisdom("14", "Guardian Shield")}, {wisdom("7", "Longer buff duration")},{" "}
       {wisdom("5", "Increased energy points")} and{" "}
       {wisdom("3", "Increased movement speed")}. Without those, you need a
@@ -199,7 +201,7 @@ const groups: Record<string, string> = {
   minor_devil: "Devils",
   puppy: "Lavarock",
 };
-// Raids his guide skips. These are his parties for other raids.
+// Raids where the party isn't the one his guide has for them.
 const borrowed: Record<string, ReactNode> = {
   Crypt: (
     <>
@@ -207,11 +209,17 @@ const borrowed: Record<string, ReactNode> = {
       helmet. It wins here too.
     </>
   ),
-  DawnFortress: (
+  WoodsRaid: (
+    <>This party is based on the one in {source}. It only wears common gear.</>
+  ),
+  GardensOfEternity: (
     <>
-      This is the party for {raid("GardensOfEternity")} from {source}. It wins
-      here too.
+      This party is based on the one in {source}, but it doesn't need his rare
+      items.
     </>
+  ),
+  DawnFortress: (
+    <>This is the party for {raid("GardensOfEternity")}. It wins here too.</>
   ),
   BurningCave: (
     <>
@@ -222,40 +230,50 @@ const borrowed: Record<string, ReactNode> = {
   ),
   ForgottenSanctuary: (
     <>
-      This is the party for the {boss("CastleOfTheUndying", "werewolfboss")}{" "}
-      from {source}. It wins here too.
+      This party is based on the one for the{" "}
+      {boss("CastleOfTheUndying", "werewolfboss")} in {source}. It has{" "}
+      {skill("ChallengingCry", "Challenging Cry")},{" "}
+      {skill("AttackAOEPassive", "Cleave")} and{" "}
+      {skill("HailOfArrows", "Hail of Arrows")} for the groups of enemies here.
+    </>
+  ),
+  BanditCastle3: (
+    <>
+      This party is based on the one for {raid("BanditCastle2")} in {source}.
+      Here the tank wears gear with more HP and has two Bulwarks.
     </>
   ),
   HalloweenSpecial: (
     <>
-      This is the party for {raid("GreenHouseOfTheBotanist")} from {source}. It
-      wins here too.
+      This party is based on the one for {raid("GreenHouseOfTheBotanist")} in{" "}
+      {source}. It wins here too.
     </>
   ),
 };
+const quickShot = (copies: string): Tip => ({
+  icon: book("QuickShot"),
+  text: (
+    <>
+      Give each Archer {copies} copies of {skill("QuickShot", "Quick Shot")}.
+      The {building("ScholarsTower")} sells it.
+    </>
+  ),
+});
 const tips: Record<string, Tip[]> = {
+  witch: [quickShot("two")],
+  brother1: [quickShot("three")],
+  dragonling: [quickShot("three")],
   Kakto1Raid: [collar],
   shroom1Raid: [collar],
   botanist: [collar],
   banishedCow: [
     guardian(
-      "His area attack hits everyone for about 10,000, and without it this party lost every test run.",
+      "His area attack hits everyone for about 10,000. Without it, this party lost half of its test runs.",
     ),
   ],
-  blue_witch: [
-    guardian("Their explosions hit everyone for about 47,000."),
-    {
-      icon: <Icon id="ai-AvoidEnemyContactUpgrade" />,
-      text: (
-        <>
-          Activate {upgrade("AvoidEnemyContactUpgrade")}, but not{" "}
-          {upgrade("TankAheadUpgrade")} or {upgrade("AvoidAOEUpgrade")}. With
-          other upgrades, the party lost 29 of 30 test runs.
-        </>
-      ),
-    },
-  ],
+  blue_witch: [guardian("Their explosions hit everyone for about 47,000.")],
   minor_devil: [
+    quickShot("three"),
     {
       icon: book("SavingThrow"),
       text: (
@@ -272,9 +290,10 @@ const tips: Record<string, Tip[]> = {
       icon: <PageIcon page={product("BurningCaveWarriorShield")} />,
       text: (
         <>
-          Start with the party for the devils and put on the new gear as it
-          drops. That's enough for {boss("BurningCave", "lavrador")} and{" "}
-          {boss("BurningCave", "fireal")} at level&nbsp;55.
+          For {boss("BurningCave", "lavrador")} and{" "}
+          {boss("BurningCave", "fireal")}, use the skillbooks shown here and put
+          on the new gear as it drops. In 10 test runs each at level&nbsp;55,
+          that party won 10 against Lavrador and 8 against Fireal.
         </>
       ),
     },
@@ -312,9 +331,12 @@ const tips: Record<string, Tip[]> = {
       icon: <PageIcon page={product("MountainRefugeWarriorShield")} />,
       text: (
         <>
-          This party is for the Metal Golem. Much of its gear drops from the
-          first three golems. The party for {raid("RavagedAbode")} won 10 of 10
-          test fights against those at level&nbsp;80 and WAIR&nbsp;3.
+          This party is for {boss("MountainRefuge", "metalElemental")}.{" "}
+          {boss("MountainRefuge", "lavaElemental")} drops{" "}
+          {item("MountainRefugeWarriorShield")} and{" "}
+          {item("Tier5UncommonPriestPotion")}. Wear the gear from the party for{" "}
+          {raid("RavagedAbode")} in their place until then. That won 10 of 10
+          test runs against the first three bosses at level&nbsp;75.
         </>
       ),
     },
@@ -374,14 +396,10 @@ const tips: Record<string, Tip[]> = {
     },
   ],
 };
-const early = [
-  "SavingThrowUpgrade",
-  "RainOfArrowsUpgrade",
-  "AvoidEnemyContactUpgrade",
-];
-const later = [
+const useful = [
+  "RemoveBuffsActive",
   "AvoidAOEUpgrade",
-  ...early,
+  "AvoidEnemyContactUpgrade",
   "ChallengingCryUpgrade",
   "TankAheadUpgrade",
 ];
@@ -391,27 +409,14 @@ const without: Record<string, string[]> = {
   anubis: ["RemoveBuffsActive"],
   metalElemental: ["RemoveBuffsActive"],
   oneMouth: ["AvoidEnemyContactUpgrade"],
-  machineDemon: ["SavingThrowUpgrade"],
-  sawMonster: ["SavingThrowUpgrade"],
   blue_witch: ["RemoveBuffsActive", "AvoidAOEUpgrade", "TankAheadUpgrade"],
 };
-const cave = [
-  "SavingThrowUpgrade",
-  "AvoidEnemyContactUpgrade",
-  "AvoidAOEUpgrade",
-];
 function upgradesFor(setup: Setup, type: string, { roster }: RaidParty) {
   // Skillbooks that players only get from a Raider Upgrade.
   const needed = roster.flatMap(([, , skills]) =>
     skills.map((id) => grants[id]).filter(Boolean),
   );
-  if (setup === "tents") return [...new Set(needed)];
-  const all =
-    type === "minor_devil" || type === "puppy"
-      ? cave
-      : setup === "town" || setup === "smiths"
-        ? early
-        : ["RemoveBuffsActive", ...later];
+  const all = setup === "tents" || setup === "smiths" ? [] : useful;
   return [
     ...new Set([
       ...needed,
@@ -439,14 +444,14 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
         {borrowed[id] ??
           (types.length === 1 ? (
             <>
-              This party is from {source}. He wrote it for the original game,
-              but the party still works in New Adventures.
+              This party is based on {source}. He wrote it for the original
+              game, but the party still works in New Adventures.
             </>
           ) : (
             <>
-              {id === "TombOfThePharao" ? "Most of these" : "These"} are from{" "}
-              {source}. He wrote it for the original game, but the parties still
-              work in New Adventures.
+              {id === "TombOfThePharao" ? "Most of these" : "These"} are based
+              on {source}. He wrote it for the original game, but the parties
+              still work in New Adventures.
             </>
           ))}
       </p>
