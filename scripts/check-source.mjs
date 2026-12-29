@@ -15,6 +15,8 @@ const branding = new Map(
       "2a0e31877ed6eb612af429fda6c57ecbd1c3c79d25244d1b61b7f97cdeb7e21c",
     "src/partners/ancient-kingdoms.webp":
       "581800f125b27e2fc505047ab9f805b2f4513aec89fb58d9446219cc11980f4d",
+    "src/partners/ardenfall.webp":
+      "7bddb0e2c41d6cac63fdee542fce9ff008250f3fef0456c163722c2214ba39e3",
     "src/partners/erenshor.webp":
       "05b40f3bea28ec7ad16812d552026d5b4b0cff6e5c4c124a81effe734dfe4dd8",
     "src/partners/the-bloodline.webp":
