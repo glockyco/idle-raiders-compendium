@@ -11,8 +11,8 @@ type Roster = PlayerParty["roster"];
 export type RaidParty = {
   name?: string;
   roster: Roster;
-  // Level, WAIR and how many of 20 fights it won.
-  wins: [level: number, wair: number, won: number][];
+  // Level, WAIR, fights won and fights played, 20 unless given.
+  wins: [level: number, wair: number, won: number, fights?: number][];
   // Enchantments the party won with, for the planner.
   enchants?: Record<string, string>;
   // Only if it had something else than the other parties of the raid.
@@ -92,7 +92,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [30, 0, 7],
-            [35, 0, 17],
+            [35, 0, 36, 40],
             [40, 0, 20],
           ],
         },
@@ -158,7 +158,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [50, 0, 0],
-            [55, 0, 15],
+            [55, 0, 48, 60],
             [60, 0, 20],
           ],
         },
@@ -905,7 +905,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [65, 7, 0],
-            [70, 8, 9],
+            [70, 8, 28, 64],
             [75, 9, 20],
           ],
           enchants: {
@@ -1051,7 +1051,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [70, 10, 0],
-            [75, 10, 8],
+            [75, 10, 21, 40],
             [80, 10, 17],
           ],
           enchants: {
@@ -1118,7 +1118,7 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [70, 10, 16],
+            [70, 10, 41, 64],
             [75, 10, 17],
             [85, 11, 19],
           ],
@@ -1191,7 +1191,7 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [52, 11, 12],
+            [52, 11, 42, 64],
             [60, 12, 17],
             [70, 13, 19],
           ],
@@ -1910,7 +1910,7 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [50, 0, 8],
+            [50, 0, 23, 40],
             [55, 0, 20],
             [60, 0, 20],
           ],

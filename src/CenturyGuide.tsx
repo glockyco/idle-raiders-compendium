@@ -99,7 +99,7 @@ function TestFights({
             </th>
             {parties.map(({ wins }, i) => (
               <td className="numericCell" key={i}>
-                {wins[row][2]} of 20
+                {wins[row][2]} of {wins[row][3] ?? 20}
               </td>
             ))}
           </tr>
