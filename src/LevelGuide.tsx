@@ -104,6 +104,10 @@ export function ExpertiseLevels() {
         They need <strong>{fmt(xpBetween(expertiseXp, from, to))} XP</strong> to
         get from Expertise {from} to {to}.
       </p>
+      <p>
+        Past Expertise 100, each level only adds 0.1% of the health and damage
+        they have at 100.
+      </p>
       <h2>How mercenaries earn Expertise</h2>
       <p>
         Mercenaries you've hired get XP for every enemy your party kills, as

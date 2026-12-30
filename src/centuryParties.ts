@@ -947,7 +947,7 @@ export const centuryParties: Record<
           ),
           wins: [
             [60, 6, 0],
-            [65, 7, 13],
+            [65, 7, 36, 60],
             [70, 8, 20],
           ],
           enchants: {
@@ -1318,10 +1318,10 @@ export const centuryParties: Record<
           ],
           helped: {
             by: "Brian and Mad Dog's Brother",
-            expertise: 290,
+            expertise: 100,
             level: 350,
             wair: 0,
-            won: 18,
+            won: 17,
             fights: 20,
           },
           enchants: {
