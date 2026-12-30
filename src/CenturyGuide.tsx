@@ -105,9 +105,7 @@ function TestFights({
   const helped = parties.length === 1 ? parties[0].helped : undefined;
   return (
     <div className="testFights">
-      <h3>
-        {parties.length > 1 ? "Which one wins more?" : "When does it win?"}
-      </h3>
+      <h3>Win rates</h3>
       <Table cols={["Raiders", ...names.map(numericColumn)]}>
         {parties[0].wins.map(([level, wair], row) => (
           <Fragment key={level}>
@@ -253,6 +251,9 @@ const groups: Record<string, string> = {
   Kakto1Raid: "Cacti",
   shroom1Raid: "Mushrooms",
   minor_devil: "Devils",
+  ox3: "Oxen",
+  brother1: "Brothers",
+  blue_witch: "Witches",
 };
 // Raids where the party isn't the one his guide has for them.
 const borrowed: Record<string, ReactNode> = {
@@ -583,20 +584,28 @@ export function BossParty({ raid: id, type }: { raid: string; type: string }) {
   if (!tested) return null;
   const [level, wair, won, fights = 20] =
     centuryParties[id].bosses[tested][0].wins.at(-1)!;
+  // The name of a whole fight, such as Oxen, already includes this enemy.
+  const covered =
+    type === tested || (tested in groups && sameFight(id, type, tested));
   return (
     <section aria-labelledby="boss-party">
       <h2 id="boss-party" tabIndex={-1}>
-        Which party wins?
+        Tested party
       </h2>
-      <p>
-        The{" "}
-        <a href={partyUrl(id, type)}>party for {bossName(id, tested)}&nbsp;→</a>{" "}
-        {!sameFight(id, type, tested) && (
-          <>kills {enemy(id, type).name} on the way. It </>
-        )}
-        won {won} of {fights} test runs at level&nbsp;{level} and WAIR&nbsp;
-        {wair}.
-      </p>
+      <Table cols={["Against", "Raiders", numericColumn("Wins")]}>
+        <tr>
+          <td>
+            <a href={partyUrl(id, type)}>
+              {!covered && enemy(id, type).name + " and "}
+              {bossName(id, tested)}&nbsp;→
+            </a>
+          </td>
+          <td>
+            Level&nbsp;{level}, WAIR&nbsp;{wair}
+          </td>
+          <Wins won={won} of={fights} />
+        </tr>
+      </Table>
     </section>
   );
 }
@@ -606,12 +615,9 @@ const unbeaten: Record<string, ReactNode> = {
   WorldsEnd: (
     <section aria-labelledby="century">
       <h2 id="century" tabIndex={-1}>
-        A party for this raid
+        Tested parties
       </h2>
-      <p>
-        No party has won this raid in test runs yet, not even at
-        level&nbsp;1,500 and WAIR&nbsp;575.
-      </p>
+      <p>All test runs were lost, up to level&nbsp;1,500 and WAIR&nbsp;575.</p>
     </section>
   ),
 };
