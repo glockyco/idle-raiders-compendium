@@ -12,7 +12,7 @@ Run `bun run extract` to verify an existing installation. Supplying an archive c
 
 ## What comes from players
 
-Check every tip in the game before you add it, by reading its code or running the fight. A post or guide is not enough. Only the parties on raid pages come from players. They name their posts with `Cite`, and [sources.ts](../src/sources.ts) holds the links. Discord links only open for members of the game's server, so keep a copy of the text and pictures outside Git. Don't name the players.
+Check every tip in the game before you add it, by reading its code or running the fight. A post or guide is not enough. Only the parties on raid pages come from players. They name their posts with `Cite`, and [sources.ts](../src/sources.ts) holds the links. Discord links only open for members of the game's server, so keep a copy of the text and pictures outside Git. Name only the authors of parties shown as a recommendation, Century and Kotaro, and other players only if they want it.
 
 ## Reviewing a Steam patch
 
