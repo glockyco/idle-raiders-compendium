@@ -100,9 +100,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [30, 0, 9, 40],
-            [35, 0, 36, 40],
-            [40, 0, 20],
+            [30, 0, 0, 40],
+            [35, 0, 31, 40],
+            [40, 0, 38, 40],
           ],
         },
       ],
@@ -922,17 +922,17 @@ export const centuryParties: Record<
             [
               "Priest",
               "ForgottenSanctuaryArtifactPriestStaff Tier6RarePriestRing Tier6RarePriestRing Tier7RarePriestCloak",
-              "Prayer HealAOEActiveLevel2 FlashHealLevel2 FlashHealLevel2",
+              "Prayer HealAOEActiveLevel2 HealAOEActiveLevel2 HealAOEActiveLevel2",
             ],
             [
               "Priest",
               "Tier7UncommonPriestStar Tier6RarePriestRing Tier6RarePriestRing Tier7RarePriestCloak",
-              "Prayer HealAOEActiveLevel2 FlashHealLevel2 FlashHealLevel2",
+              "Prayer HealAOEActiveLevel2 HealAOEActiveLevel2 HealAOEActiveLevel2",
             ],
             [
               "Priest",
               "Tier7UncommonPriestStar Tier6RarePriestRing Tier7UncommonPriestHelmet Tier7UncommonPriestHelmet",
-              "Prayer HealAOEActiveLevel2 FlashHealLevel2 FlashHealLevel2",
+              "Prayer HealAOEActiveLevel2 HealAOEActiveLevel2 HealAOEActiveLevel2",
             ],
             [
               "Mage",
@@ -946,9 +946,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [65, 7, 2],
-            [70, 8, 19],
-            [75, 9, 20],
+            [60, 6, 0],
+            [65, 7, 13],
+            [70, 8, 20],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -956,7 +956,6 @@ export const centuryParties: Record<
             SkillbookMightyBlowLevel2: "EnchantmentImpact",
             SkillbookAttackAOEPassive: "EnchantmentImpact",
             SkillbookFireballActiveLevel2: "EnchantmentImpact",
-            SkillbookFlashHealLevel2: "EnchantmentQuckness",
             SkillbookPrayer: "EnchantmentQuckness",
             SkillbookShieldBlockLevel2: "EnchantmentQuckness",
             SkillbookAdrenaline: "EnchantmentLuck",
