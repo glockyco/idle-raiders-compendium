@@ -350,8 +350,8 @@ const tips: Record<string, Tip[]> = {
         <>
           After your first win, {boss("TheManlyRaid", "raid_viking_boss")} can
           drop {skill("StunCry", "Stun Cry")}. Put it in place of one Cleave on
-          both damage Warriors. At level&nbsp;350, the party then won 18 of 20
-          test runs instead of 4.
+          both damage Warriors. At level&nbsp;350, the party then won all 20
+          test runs instead of 1.
         </>
       ),
     },
@@ -464,8 +464,8 @@ const tips: Record<string, Tip[]> = {
           {boss("MountainRefuge", "lavaElemental")} drops{" "}
           {item("MountainRefugeWarriorShield")} and{" "}
           {item("Tier5UncommonPriestPotion")}. Wear the gear from the party for{" "}
-          {raid("RavagedAbode")} in their place until then. That won 10 of 10
-          test runs against the first three bosses at level&nbsp;75.
+          {raid("RavagedAbode")} in their place until then. That won 19 of 20
+          test runs against the first three bosses at level&nbsp;70.
         </>
       ),
     },

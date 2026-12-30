@@ -422,17 +422,17 @@ export const centuryParties: Record<
             [
               "Priest",
               "SetOfTheSealerPriestStaff Tier5UncommonPriestPotion Tier5UncommonPriestTorso MountainRefugePriestTorso",
-              "SacredRite FlashHealLevel2 FlashHealLevel2 Prayer",
+              "SacredRite HealAOEActiveLevel2 FlashHealLevel2 Prayer",
             ],
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier5UncommonPriestPotion Tier5UncommonPriestTorso MountainRefugePriestTorso",
-              "HealAOEPassive FlashHealLevel2 FlashHealLevel2 Prayer",
+              "HealAOEPassive HealAOEActiveLevel2 FlashHealLevel2 Prayer",
             ],
             [
               "Priest",
               "Tier5RarePriestStaff Tier5UncommonPriestPotion Tier5UncommonPriestTorso MountainRefugePriestTorso",
-              "HealAOEPassive FlashHealLevel2 FlashHealLevel2 Prayer",
+              "HealAOEPassive HealAOEActiveLevel2 FlashHealLevel2 Prayer",
             ],
             [
               "Mage",
@@ -446,16 +446,16 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [65, 0, 2],
-            [70, 0, 17],
-            [75, 0, 20],
+            [60, 0, 0],
+            [65, 0, 24, 40],
+            [70, 0, 20],
           ],
           helped: {
             by: "Padre Orso",
             expertise: 30,
             level: 65,
             wair: 0,
-            won: 14,
+            won: 19,
             fights: 20,
           },
           enchants: { SkillbookBulwark: "EnchantmentBlessing" },
@@ -643,17 +643,17 @@ export const centuryParties: Record<
             [
               "Priest",
               "SetOfTheFrozenPriestTalisman Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
+              "Prayer HealAOEActiveLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel2 FlashHealLevel2 FlashHealLevel2",
+              "Prayer HealAOEActiveLevel2 FlashHealLevel2 FlashHealLevel2",
             ],
             [
               "Priest",
               "Tier6UncommonPriestRing Tier6UncommonPriestCloak Tier6RarePriestRing MountainRefugePriestTorso",
-              "Prayer FlashHealLevel2 FlashHealLevel2 RejuvenationLevel2",
+              "Prayer HealAOEActiveLevel2 FlashHealLevel2 RejuvenationLevel2",
             ],
             [
               "Mage",
@@ -667,9 +667,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [75, 7, 13],
-            [80, 8, 13],
-            [85, 9, 18],
+            [65, 5, 0],
+            [70, 6, 8],
+            [75, 7, 37, 40],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -2452,17 +2452,17 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier11RarePriestItem1 Tier12RarePriestItem2 Tier13UncommonWarriorHelmetEyepatchBlack Tier10ArtifactPriestItem3",
-              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier11RarePriestItem1 Tier12RarePriestItem2 Tier11UncommonPriestItem3 Tier13UncommonWarriorHelmetEyepatchBrown",
-              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Priest",
               "Tier13UncommonPriestItem1 Tier12RarePriestItem2 Tier11UncommonPriestItem3 Tier13UncommonWarriorHelmetEyepatchBrown",
-              "Prayer Prayer FlashHealLevel3 FlashHealLevel3",
+              "Prayer Prayer HealAOEActiveLevel3 FlashHealLevel3",
             ],
             [
               "Mage",
@@ -2476,9 +2476,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [250, 90, 15],
-            [270, 100, 15],
-            [300, 110, 19],
+            [200, 70, 4],
+            [230, 80, 11],
+            [250, 90, 36, 40],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -2526,17 +2526,17 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier14UncommonPriestItem5 Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
-              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+              "HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier14UncommonPriestItem5 Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
-              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+              "HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier12ItemSetPriest Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
-              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+              "HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Mage",
@@ -2550,9 +2550,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [400, 200, 2],
-            [450, 225, 18],
-            [500, 250, 17],
+            [350, 175, 1],
+            [375, 190, 13],
+            [400, 200, 35, 40],
           ],
           enchants: {
             SkillbookHailOfArrows: "EnchantmentImpact",
@@ -2598,17 +2598,17 @@ export const centuryParties: Record<
             [
               "Priest",
               "Tier14UncommonPriestItem5 Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
-              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+              "HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier14UncommonPriestItem5 Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
-              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+              "HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Priest",
               "Tier12ItemSetPriest Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14ArtifactPriestMonocle",
-              "FlashHealLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
+              "HealAOEActiveLevel3 FlashHealLevel3 FlashHealLevel3 HealAOEActiveLevel3",
             ],
             [
               "Mage",
@@ -2622,9 +2622,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [500, 250, 11],
-            [550, 275, 14],
-            [600, 300, 20],
+            [450, 225, 0],
+            [500, 250, 13],
+            [550, 275, 38, 40],
           ],
           enchants: {
             SkillbookHailOfArrows: "EnchantmentImpact",
