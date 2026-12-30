@@ -9,7 +9,7 @@ import {
 import { openInPlanner, PartyWindow } from "./PlayerParty";
 import { sources } from "./sources.ts";
 import { numericColumn, Table } from "./Table";
-import { partyUrl, testedBoss } from "./testedParty.ts";
+import { partyUrl, sameFight, testedBoss } from "./testedParty.ts";
 import { Icon, Link, PageIcon } from "./ui";
 import { grants } from "./upgradeBooks.ts";
 import "./centuryGuide.css";
@@ -591,6 +591,9 @@ export function BossParty({ raid: id, type }: { raid: string; type: string }) {
       <p>
         The{" "}
         <a href={partyUrl(id, type)}>party for {bossName(id, tested)}&nbsp;→</a>{" "}
+        {!sameFight(id, type, tested) && (
+          <>kills {enemy(id, type).name} on the way. It </>
+        )}
         won {won} of {fights} test runs at level&nbsp;{level} and WAIR&nbsp;
         {wair}.
       </p>
