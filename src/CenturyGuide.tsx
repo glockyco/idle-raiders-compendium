@@ -463,9 +463,10 @@ const tips: Record<string, Tip[]> = {
           This party is for {boss("MountainRefuge", "metalElemental")}.{" "}
           {boss("MountainRefuge", "lavaElemental")} drops{" "}
           {item("MountainRefugeWarriorShield")} and{" "}
-          {item("Tier5UncommonPriestPotion")}. Wear the gear from the party for{" "}
-          {raid("RavagedAbode")} in their place until then. That won 19 of 20
-          test runs against the first three bosses at level&nbsp;70.
+          {item("Tier5UncommonPriestPotion")}. Until then, wear{" "}
+          {item("FrozenCoastWarriorFrozenShield")} and{" "}
+          {item("BurningCavePriestStaff")} in their place. That won 34 of 40
+          test runs against the first three bosses at level&nbsp;65.
         </>
       ),
     },
