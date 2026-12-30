@@ -261,7 +261,7 @@ export function MapView({ r }: { r: Raid }) {
       </div>
       {current.type === "pharao" && <Brian />}
       <RaidFights raid={r} />
-      <CenturyGuide raid={r.id} />
+      <CenturyGuide raid={r.id} focus={current.type} />
       <PlayerParty raid={r.id} />
       <GoalDrops place={get("Raids", r.id)} />
       <RaidProgress id={r.id} />

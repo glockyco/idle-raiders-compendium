@@ -1,3 +1,24 @@
+/** What players call a set of raiders, gear and skills for a fight. */
+export const partyWords = [
+  "party",
+  "setup",
+  "build",
+  "team",
+  "comp",
+  "strategy",
+  "strat",
+];
+/** The boss or raid in "anubis setup" or "party for the penguin raid". */
+export function partySubject(query: string) {
+  const words = partyWords.join("|");
+  const subject =
+    query.match(new RegExp(`^(?:${words}) (?:for|against|vs) (.+)$`))?.[1] ??
+    query.match(new RegExp(`^(.+?)(?: (?:${words}))+$`))?.[1];
+  const name = subject
+    ?.replace(/^the /, "")
+    .replace(/ (?:raid|boss|fight)$/, "");
+  return name && name.length > 2 ? name : undefined;
+}
 // Inputs are already normalized. Stop at a known name or shortcut so that
 // "global drops", "tier 1 loot" and named events keep their own destinations.
 export function searchSubject(
@@ -49,5 +70,8 @@ export function searchSubject(
   if (known(bare)) return bare;
   // Only fold a plural if it resolves to an indexed name.
   const singular = bare.replace(/([^s])s$/, "$1");
-  return known(singular) ? singular : bare;
+  if (known(singular)) return singular;
+  // "bulwark uptime" asks about the skill.
+  const skill = bare.replace(/ (?:uptime|duration|cooldown)$/, "");
+  return known(skill) ? skill : bare;
 }

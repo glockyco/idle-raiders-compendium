@@ -13,7 +13,7 @@ import { statKeys, statUrl } from "./statGuide.ts";
 import { templeId } from "./buildingRequirements.ts";
 import { switchesTarget } from "./targetChanges.ts";
 import { closestPages } from "./closestPages.ts";
-import { searchSubject } from "./searchIntent.ts";
+import { partySubject, partyWords, searchSubject } from "./searchIntent.ts";
 import { normalize } from "./matchText.ts";
 import { searchDetails } from "./searchDetails.ts";
 import { catalogUrl } from "./catalogRoute.ts";
@@ -25,8 +25,14 @@ import {
   equipmentUrl,
 } from "./equipment.ts";
 import { abilityDetails } from "./abilityPresentation.ts";
-import { encounterTypes, orderedRaids as raids } from "./fightOrder.ts";
+import {
+  bossTypes,
+  encounterTypes,
+  orderedRaids as raids,
+} from "./fightOrder.ts";
 import { responses } from "./counters.ts";
+import { playerParties } from "./playerParties.ts";
+import { partyUrl, testedBoss } from "./testedParty.ts";
 
 // Keep ambiguous symptoms linked to every relevant ability. "Ice storm" could describe either
 // persistent shards or the Yeti's party-wide storm.
@@ -544,6 +550,36 @@ export function createSearch(
   // Keep symptoms scoped to a move. A raid name alone must not suggest
   // every counter to every ability in the raid.
   const encounters: { page: Page; names: string[][]; clues: string[] }[] = [];
+  // "anubis setup" and "castle of the undying party" lead to the parties.
+  const parties: {
+    page: Page;
+    names: string[][];
+    key: string;
+    main: boolean;
+  }[] = [];
+  for (const r of raids) {
+    const raid = get("Raids", r.id);
+    const own = Object.values(playerParties).some((p) => p.raid === r.id);
+    for (const [i, type] of bossTypes(r).entries()) {
+      const tested = testedBoss(r.id, type);
+      if (!own && !tested) continue;
+      const boss = get("Enemies", r.id + "-" + type);
+      parties.push({
+        page: {
+          ...raid,
+          section: "Party",
+          icon: boss.icon,
+          name: "Party for " + boss.name,
+          context: r.name,
+          path: own ? raid.path + "#player-party" : partyUrl(r.id, type),
+        },
+        names: [boss.name, r.name].map((name) => normalize(name).split(" ")),
+        key: r.id + "/" + tested,
+        // A raid's name lists each of its parties once.
+        main: own ? i === 0 : tested === type,
+      });
+    }
+  }
   const aggro = [
     "aggro",
     "losing aggro",
@@ -721,14 +757,13 @@ export function createSearch(
       subject(
         page,
         tier,
-        tier + " raid",
-        tier + " raids",
-        tier + " boss",
-        tier + " bosses",
-        tier + " map",
-        tier + " help",
-        tier + " party",
-        "party for " + tier,
+        ...["raid", "raids", "boss", "bosses", "map", "help"].map(
+          (word) => tier + " " + word,
+        ),
+        ...partyWords.map((word) => tier + " " + word),
+        ...partyWords.map((word) => word + " for " + tier),
+        "stuck on " + tier,
+        "stuck at " + tier,
       );
     }
   }
@@ -828,6 +863,17 @@ export function createSearch(
       }
     }
     ranks[1].push(...raidMatches);
+    const team = shortcuts.has(phrase) ? undefined : partySubject(phrase);
+    if (team) {
+      const tokens = team.split(" ");
+      const bosses = parties.filter((p) => matchesAlias(p.names[0], tokens));
+      const found = bosses.length
+        ? bosses
+        : parties.filter((p) => p.main && matchesAlias(p.names[1], tokens));
+      // Lizards 1 to 3 are one fight.
+      const once = new Map(found.toReversed().map((p) => [p.key, p.page]));
+      ranks[1].unshift(...[...once.values()].reverse());
+    }
     const tier = phrase.match(/(?:^| )(?:tier |t)([1-9]\d*)(?= |$)/);
     const equipmentPhrase = tier ? phrase.replace(tier[0], "").trim() : phrase;
     if (

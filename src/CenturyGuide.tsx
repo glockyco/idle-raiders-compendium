@@ -9,6 +9,7 @@ import {
 import { openInPlanner, PartyWindow } from "./PlayerParty";
 import { sources } from "./sources.ts";
 import { numericColumn, Table } from "./Table";
+import { partyUrl, testedBoss } from "./testedParty.ts";
 import { Icon, Link, PageIcon } from "./ui";
 import { grants } from "./upgradeBooks.ts";
 import "./centuryGuide.css";
@@ -573,15 +574,65 @@ function upgradesFor(setup: Setup, type: string, { roster }: RaidParty) {
   ];
 }
 
-export function CenturyGuide({ raid: id }: { raid: string }) {
+const bossName = (raidId: string, type: string) =>
+  groups[type] ?? enemy(raidId, type).name;
+
+/** On an enemy's own page: which tested party beats it. */
+export function BossParty({ raid: id, type }: { raid: string; type: string }) {
+  const tested = testedBoss(id, type);
+  if (!tested) return null;
+  const [level, wair, won, fights = 20] =
+    centuryParties[id].bosses[tested][0].wins.at(-1)!;
+  return (
+    <section aria-labelledby="boss-party">
+      <h2 id="boss-party" tabIndex={-1}>
+        Which party wins?
+      </h2>
+      <p>
+        The{" "}
+        <a href={partyUrl(id, type)}>party for {bossName(id, tested)}&nbsp;→</a>{" "}
+        won {won} of {fights} test runs at level&nbsp;{level} and WAIR&nbsp;
+        {wair}.
+      </p>
+    </section>
+  );
+}
+
+// Raids that no party has won in the fight test.
+const unbeaten: Record<string, ReactNode> = {
+  WorldsEnd: (
+    <section aria-labelledby="century">
+      <h2 id="century" tabIndex={-1}>
+        A party for this raid
+      </h2>
+      <p>
+        No party has won this raid in test runs yet, not even at
+        level&nbsp;1,500 and WAIR&nbsp;575.
+      </p>
+    </section>
+  ),
+};
+
+export function CenturyGuide({
+  raid: id,
+  focus,
+}: {
+  raid: string;
+  focus: string;
+}) {
   const found = centuryParties[id];
-  const [type, choose] = useState(() => Object.keys(found?.bosses ?? {})[0]);
-  const [choice, pick] = useState(0);
-  if (!found) return null;
+  // Show the party for the enemy selected on the map, until the reader picks
+  // another one here.
+  const [picked, pick] = useState({ focus: "", type: "", choice: 0 });
+  if (!found) return unbeaten[id] ?? null;
   const { setup, bosses } = found;
   const types = Object.keys(bosses);
+  const { type, choice } =
+    picked.focus === focus
+      ? picked
+      : { type: testedBoss(id, focus) ?? types[0], choice: 0 };
   const choices = bosses[type];
-  const party = choices[Math.min(choice, choices.length - 1)];
+  const party = choices[choice];
   // A WAIR 0 party was tested at other levels, so it gets its own table.
   const strength = ({ wins }: RaidParty) =>
     wins.map(([level, wair]) => level + "/" + wair).join();
@@ -621,13 +672,10 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
               key={each}
               className={each === type ? "on" : ""}
               aria-pressed={each === type}
-              onClick={() => {
-                choose(each);
-                pick(0);
-              }}
+              onClick={() => pick({ focus, type: each, choice: 0 })}
             >
               <Icon id={"enemy-" + each} />
-              {groups[each] ?? enemy(id, each).name}
+              {bossName(id, each)}
             </button>
           ))}
         </div>
@@ -639,7 +687,7 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
               key={name}
               className={i === choice ? "on" : ""}
               aria-pressed={i === choice}
-              onClick={() => pick(i)}
+              onClick={() => pick({ focus, type, choice: i })}
             >
               {name}
             </button>
