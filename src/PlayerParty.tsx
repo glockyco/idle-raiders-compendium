@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { get, icons, product } from "./index.ts";
+import { icons, product } from "./index.ts";
 import { Cite } from "./Cite";
 import { PartyComparison } from "./PartyComparison";
 import { GameWindow } from "./GameWindow";
@@ -10,36 +10,12 @@ import { Icon, Link, PageIcon } from "./ui";
 import "./playerParty.css";
 
 const skillName = (id: string) => product(id).name.replace("Skillbook: ", "");
-const merc = (id: string) => <Link plain page={get("Mercenaries", id)} />;
 const stories: Record<string, ReactNode> = {
-  LastBotanicum: (
-    <>
-      A player beat this raid with this party in December 2026, at level 271 and
-      WAIR 22. It was close. They also brought {merc("HolyWarrior")} with Battle
-      Hymn II and Aura of Valor II, and {merc("Bandit")} with Pocket Sand III
-      and Blade Breaker I.
-    </>
-  ),
   icy_caverns_r1: (
     <>
       A player finally killed the Blue Witch, the last boss of this raid, with
       this party in December 2026. They didn't say which level and WAIR they
       had. Two raiders still had an empty skill slot.
-    </>
-  ),
-  MountainRefuge: (
-    <>
-      A player killed the Metal Golem with this party in December 2026, at level
-      59 and WAIR 1. The fight took a little over three minutes. They think the
-      next big hit would have killed everyone.
-    </>
-  ),
-  BanishedWarriors: (
-    <>
-      A player killed the twin orcs, the first fight of this raid, with this
-      party in December 2026, at level 52 and WAIR 11. The fight took 2:53. They
-      swapped a few items before the screenshot. The items here are the ones
-      they said they wore in the fight.
     </>
   ),
   Penguin1: (
