@@ -2622,9 +2622,9 @@ export const centuryParties: Record<
             ],
           ),
           wins: [
-            [450, 225, 0],
-            [500, 250, 13],
-            [550, 275, 38, 40],
+            [500, 250, 16, 40],
+            [550, 275, 26, 40],
+            [600, 300, 40, 40],
           ],
           enchants: {
             SkillbookHailOfArrows: "EnchantmentImpact",
