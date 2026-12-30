@@ -184,6 +184,7 @@ function enchantTip({ roster, enchants }: RaidParty): Tip[] {
       : []),
     { id: "Quckness", label: "Quickness", skills: on("Quckness") },
     { id: "Luck", label: "Luck", skills: on("Luck") },
+    { id: "Grace", label: "Grace", skills: on("Grace") },
     { id: "Blessing", label: "Blessing", skills: on("Blessing") },
   ].filter(({ skills }) => skills);
   return [
@@ -325,6 +326,20 @@ const sanctuary: Tip = {
       drop there.
     </>
   ),
+};
+const farmed: Tip = {
+  icon: <PageIcon page={product("Tier7ArtifactPriestRobe")} />,
+  text: (
+    <>
+      Most of this gear is artifacts, so only farm it if you want to stay at
+      WAIR&nbsp;0.
+    </>
+  ),
+};
+// Raids with a WAIR 0 party of his.
+const kotaro: Record<string, { boss: string; url: string }> = {
+  TombOfThePharao: { boss: "Anubis", url: sources.kotaroParty.url },
+  ArcaneManufactory: { boss: "the Saw Monster", url: sources.kotaroSaw.url },
 };
 const tips: Record<string, Tip[]> = {
   raid_viking_boss: [
@@ -503,15 +518,7 @@ const tips: Record<string, Tip[]> = {
     },
   ],
   "anubis WAIR 0": [
-    {
-      icon: <PageIcon page={product("Tier7ArtifactPriestRobe")} />,
-      text: (
-        <>
-          Most of this gear is artifacts, so only farm it if you want to stay at
-          WAIR&nbsp;0.
-        </>
-      ),
-    },
+    farmed,
     sanctuary,
     {
       icon: <Icon id="merc-HolyWarrior" />,
@@ -520,6 +527,18 @@ const tips: Record<string, Tip[]> = {
           Bring {merc("HolyWarrior")} and {merc("BlackKnight")} once they are
           around Expertise&nbsp;100. They don't need books. You need{" "}
           {wisdom("8", "Additional Mercenary Slot")} for the second one.
+        </>
+      ),
+    },
+  ],
+  "sawMonster WAIR 0": [
+    farmed,
+    {
+      icon: <Icon id="merc-HolyWarrior" />,
+      text: (
+        <>
+          Bring {merc("HolyWarrior")} and {merc("ExperiencedBandit")}. They save
+          you more than 100 levels, even without books.
         </>
       ),
     },
@@ -581,17 +600,14 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
             </>
           ) : (
             <>
-              {id === "TombOfThePharao" ? "Most of these" : "These"} are based
-              on {source}. He wrote it for the original game, but the parties
-              still work in New Adventures.
-              {id === "TombOfThePharao" && (
+              {kotaro[id] ? "Most of these" : "These"} are based on {source}. He
+              wrote it for the original game, but the parties still work in New
+              Adventures.
+              {kotaro[id] && (
                 <>
                   {" "}
-                  The WAIR&nbsp;0 party for Anubis is based on{" "}
-                  <a href={sources.kotaroParty.url}>
-                    Kotaro's post on Discord&nbsp;↗
-                  </a>
-                  .
+                  The WAIR&nbsp;0 party for {kotaro[id].boss} is based on{" "}
+                  <a href={kotaro[id].url}>Kotaro's post on Discord&nbsp;↗</a>.
                 </>
               )}
             </>

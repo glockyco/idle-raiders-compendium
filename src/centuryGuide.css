@@ -48,6 +48,7 @@
   margin: var(--row-gap) 0 0;
 }
 .winRate {
+  white-space: nowrap;
   display: inline-flex;
   flex-direction: row-reverse;
   align-items: baseline;

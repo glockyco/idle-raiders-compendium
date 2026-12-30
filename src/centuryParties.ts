@@ -1192,6 +1192,7 @@ export const centuryParties: Record<
       ],
       sawMonster: [
         {
+          name: "With WAIR",
           roster: party(
             [
               "Warrior",
@@ -1255,6 +1256,89 @@ export const centuryParties: Record<
             SkillbookQuickShot: "EnchantmentImpact",
             SkillbookMightyBlowLevel3: "EnchantmentImpact",
             SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
+        },
+        {
+          name: "WAIR 0",
+          roster: party(
+            [
+              "Warrior",
+              "Tier9ArtifactWarriorItem3 Tier9ArtifactWarriorItem5 Tier8RareWarriorHelmet Tier8RareWarriorHelmet",
+              "TauntActive Bulwark Disarm ShieldBlockLevel3",
+            ],
+            [
+              "Warrior",
+              "ForgottenSanctuaryWarriorSword Tier9ArtifactWarriorItem5 Tier8RareWarriorHelmet Tier9ArtifactWarriorItem1",
+              "AttackAOEPassive AttackAOEPassive MightyBlowLevel3 ShieldBlockLevel3",
+            ],
+            [
+              "Warrior",
+              "Tier9ArtifactWarriorItem3 Tier9ArtifactWarriorItem5 Tier8RareWarriorHelmet Tier8RareWarriorHelmet",
+              "AttackAOEPassive AttackAOEPassive MightyBlowLevel3 ShieldBlockLevel3",
+            ],
+            [
+              "Archer",
+              "Tier8ArtifactArcherBow Tier8UncommonArcherHelmet Tier9ArtifactArcherItem3 Tier9ArtifactArcherItem3",
+              "QuickShot QuickShot CalmingShot MarkEnemyLevel1",
+            ],
+            [
+              "Archer",
+              "Tier8ArtifactArcherBow Tier8UncommonArcherHelmet Tier9ArtifactArcherItem3 Tier9ArtifactArcherItem3",
+              "QuickShot QuickShot CalmingShot Adrenaline",
+            ],
+            [
+              "Priest",
+              "ForgottenSanctuaryArtifactPriestStaff Tier7ArtifactPriestRobe Tier7ArtifactPriestRobe Tier7RarePriestCloak",
+              "RejuvenationLevel2 FlashHealLevel3 FlashHealLevel3 Prayer",
+            ],
+            [
+              "Priest",
+              "Tier9ArtifactPriestItem4 Tier7ArtifactPriestRobe Tier7ArtifactPriestRobe Tier7RarePriestCloak",
+              "RejuvenationLevel2 FlashHealLevel3 FlashHealLevel3 Prayer",
+            ],
+            [
+              "Priest",
+              "Tier7ArtifactPriestRobe Tier7ArtifactPriestRobe Tier7ArtifactPriestRobe Tier7RarePriestCloak",
+              "RejuvenationLevel2 FlashHealLevel3 FlashHealLevel3 Prayer",
+            ],
+            [
+              "Mage",
+              "Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier9ArtifactMageItem1",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
+            ],
+            [
+              "Mage",
+              "Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier8ArtifactMageStaff Tier9ArtifactMageItem1",
+              "FireballActiveLevel2 Ignite Ignite InnerCombustion",
+            ],
+          ),
+          wins: [
+            [350, 0, 0],
+            [450, 0, 7],
+            [500, 0, 19],
+          ],
+          helped: {
+            by: "Brian and Mad Dog's Brother",
+            expertise: 290,
+            level: 350,
+            wair: 0,
+            won: 18,
+            fights: 20,
+          },
+          enchants: {
+            SkillbookBulwark: "EnchantmentBlessing",
+            SkillbookRejuvenationLevel2: "EnchantmentBlessing",
+            SkillbookMarkEnemyLevel1: "EnchantmentBlessing",
+            SkillbookQuickShot: "EnchantmentImpact",
+            SkillbookIgnite: "EnchantmentImpact",
+            SkillbookMightyBlowLevel3: "EnchantmentImpact",
+            SkillbookAttackAOEPassive: "EnchantmentImpact",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+            SkillbookCalmingShot: "EnchantmentQuckness",
+            SkillbookPrayer: "EnchantmentQuckness",
+            SkillbookShieldBlockLevel3: "EnchantmentQuckness",
+            SkillbookAdrenaline: "EnchantmentLuck",
+            SkillbookFlashHealLevel3: "EnchantmentGrace",
           },
         },
       ],
