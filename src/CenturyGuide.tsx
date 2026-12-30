@@ -78,6 +78,18 @@ const setups: Record<Setup, ReactNode> = {
     </>
   ),
 };
+function Wins({ won, of = 20 }: { won: number; of?: number }) {
+  return (
+    <td className="numericCell">
+      <span className="winRate">
+        {Math.round((100 * won) / of)}%{" "}
+        <small>
+          {won} of {of}
+        </small>
+      </span>
+    </td>
+  );
+}
 function TestFights({
   parties,
   setup,
@@ -103,9 +115,7 @@ function TestFights({
                 Level&nbsp;{level}, WAIR&nbsp;{wair}
               </th>
               {parties.map(({ wins }, i) => (
-                <td className="numericCell" key={i}>
-                  {wins[row][2]} of {wins[row][3] ?? 20}
-                </td>
+                <Wins key={i} won={wins[row][2]} of={wins[row][3]} />
               ))}
             </tr>
             {helped?.level === level && (
@@ -116,9 +126,7 @@ function TestFights({
                     with {helped.by} at Expertise&nbsp;{helped.expertise}
                   </small>
                 </th>
-                <td className="numericCell">
-                  {helped.won} of {helped.fights}
-                </td>
+                <Wins won={helped.won} of={helped.fights} />
               </tr>
             )}
           </Fragment>
@@ -201,19 +209,15 @@ function enchantTip({ roster, enchants }: RaidParty): Tip[] {
     },
   ];
 }
-const mercBook = (id: string) => {
-  const book = product("MercBook" + id);
-  return (
-    <Link
-      plain
-      page={book}
-      label={book.name.replace("Mercenary skill: ", "")}
-    />
-  );
-};
+// The Mercenary Guild opens after Gardens of Eternity, so earlier raids have no such tip.
 const orso: Tip = {
   icon: <Icon id="merc-Monk" />,
-  text: <>Bring {merc("Monk")} as a fourth healer.</>,
+  text: (
+    <>
+      Bring {merc("Monk")} as a fourth healer. The{" "}
+      <Link plain page={get("Traders", "Merchant")} /> sells his contract.
+    </>
+  ),
 };
 const swap = (drops: string, instead: string, who: string): Tip => ({
   icon: <PageIcon page={product(drops)} />,
@@ -351,17 +355,6 @@ const tips: Record<string, Tip[]> = {
       ),
     },
   ],
-  witch: [
-    {
-      icon: <Icon id="merc-Bandit" />,
-      text: (
-        <>
-          Hire {merc("Bandit")} if you keep losing. He helps a lot around
-          level&nbsp;30.
-        </>
-      ),
-    },
-  ],
   dragonling: [
     {
       icon: book("QuickShot"),
@@ -372,10 +365,6 @@ const tips: Record<string, Tip[]> = {
           each and 2 of 40 with one. A third one doesn't help.
         </>
       ),
-    },
-    {
-      icon: <Icon id="merc-ExperiencedBandit" />,
-      text: <>Bring {merc("ExperiencedBandit")} if you already have him.</>,
     },
   ],
   Kakto1Raid: [collar],
@@ -402,8 +391,7 @@ const tips: Record<string, Tip[]> = {
       icon: <Icon id="merc-Bandit" />,
       text: (
         <>
-          Hire a mercenary. {merc("Bandit")}, {merc("BlackKnight")},{" "}
-          {merc("Monk")} and {merc("ExperiencedBandit")} are all good here.
+          Hire {merc("Bandit")} or {merc("BlackKnight")}.
         </>
       ),
     },
@@ -529,10 +517,8 @@ const tips: Record<string, Tip[]> = {
       icon: <Icon id="merc-HolyWarrior" />,
       text: (
         <>
-          Level up {merc("HolyWarrior")} and {merc("BlackKnight")} and bring
-          both. Give Brian {mercBook("AuraOfValorRare")} and{" "}
-          {mercBook("GuardianAuraRare")}, and Götz {mercBook("CleaveRare")} and{" "}
-          {mercBook("Cataclysm")}. You need{" "}
+          Bring {merc("HolyWarrior")} and {merc("BlackKnight")} once they are
+          around Expertise&nbsp;100. They don't need books. You need{" "}
           {wisdom("8", "Additional Mercenary Slot")} for the second one.
         </>
       ),
@@ -629,35 +615,26 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
           ))}
         </div>
       )}
+      {choices.length > 1 && (
+        <div className="toggle" role="group" aria-label="Gear">
+          {choices.map(({ name }, i) => (
+            <button
+              key={name}
+              className={i === choice ? "on" : ""}
+              aria-pressed={i === choice}
+              onClick={() => pick(i)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="centuryFight">
         <div>
-          {choices.length > 1 && (
-            <div className="toggle" role="group" aria-label="Gear">
-              {choices.map(({ name }, i) => (
-                <button
-                  key={name}
-                  className={i === choice ? "on" : ""}
-                  aria-pressed={i === choice}
-                  onClick={() => pick(i)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          )}
           <PartyWindow roster={party.roster} />
           <button onClick={() => openInPlanner(party, upgrades)}>
             Open in the planner
           </button>
-        </div>
-        <div>
-          <BossTips
-            tips={[
-              ...(tips[type + " " + party.name] ?? tips[type] ?? []),
-              ...enchantTip(party),
-            ]}
-          />
-          <TestFights parties={rivals} setup={party.setup ?? setup} />
           {upgrades.length > 0 && (
             <>
               <h3>Raider Upgrades</h3>
@@ -671,6 +648,15 @@ export function CenturyGuide({ raid: id }: { raid: string }) {
               </ul>
             </>
           )}
+        </div>
+        <div>
+          <BossTips
+            tips={[
+              ...(tips[type + " " + party.name] ?? tips[type] ?? []),
+              ...enchantTip(party),
+            ]}
+          />
+          <TestFights parties={rivals} setup={party.setup ?? setup} />
         </div>
       </div>
     </section>

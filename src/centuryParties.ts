@@ -13,7 +13,7 @@ export type RaidParty = {
   roster: Roster;
   // Level, WAIR, fights won and fights played, 20 unless given.
   wins: [level: number, wair: number, won: number, fights?: number][];
-  // Test runs with mercenaries, who had no books unless a tip names them.
+  // Test runs with mercenaries, who had no books.
   helped?: {
     by: string;
     expertise: number;
@@ -104,14 +104,6 @@ export const centuryParties: Record<
             [35, 0, 36, 40],
             [40, 0, 20],
           ],
-          helped: {
-            by: "Mad Dog",
-            expertise: 1,
-            level: 30,
-            wair: 0,
-            won: 12,
-            fights: 20,
-          },
         },
       ],
     },
@@ -178,14 +170,6 @@ export const centuryParties: Record<
             [55, 0, 48, 60],
             [60, 0, 20],
           ],
-          helped: {
-            by: "Mad Dog's Brother",
-            expertise: 1,
-            level: 55,
-            wair: 0,
-            won: 20,
-            fights: 20,
-          },
         },
       ],
     },
@@ -2058,12 +2042,12 @@ export const centuryParties: Record<
             [60, 0, 20],
           ],
           helped: {
-            by: "one mercenary",
+            by: "Mad Dog or Götz",
             expertise: 1,
             level: 50,
             wair: 0,
-            won: 77,
-            fights: 80,
+            won: 37,
+            fights: 40,
           },
         },
       ],

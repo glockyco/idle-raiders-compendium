@@ -14,6 +14,7 @@
 }
 .centuryUpgrades {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
   gap: var(--icon-gap);
   margin: 0;
   padding: 0;
@@ -46,7 +47,40 @@
 .testFights p {
   margin: var(--row-gap) 0 0;
 }
+.winRate {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: var(--icon-gap);
+}
+.winRate small {
+  font-weight: var(--weight-regular);
+}
 .testFights th small {
   display: block;
   font-weight: var(--weight-regular);
+}
+/* The tips start level with the window's frame. Half of its title sits above that. */
+@media (min-width: 861px) {
+  .centuryFight {
+    --title-half: calc(0.5lh + var(--icon-gap));
+  }
+  .centuryFight .gameWindow {
+    margin-top: var(--title-half);
+  }
+  .centuryFight > :last-child {
+    padding-top: var(--title-half);
+  }
+  .bossTips:empty + .testFights,
+  .bossTips:empty + .testFights > h3 {
+    margin-top: 0;
+  }
+}
+/* Two parties side by side leave no room for the count beside the percentage. */
+@media (max-width: 480px) {
+  tr:has(td + td) .winRate {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
 }
