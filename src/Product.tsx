@@ -2,7 +2,6 @@ import { CompatibleSkills } from "./CompatibleSkills";
 import { ritualUnavailable } from "./crafting.ts";
 import { bonusBookChance, bonusBooks } from "./tower.ts";
 import { ownedCopies, reservedCopies } from "./inventory.ts";
-import { draftCopies } from "./upgradeBooks.ts";
 import { PeltSource } from "./PeltSource";
 import { ItemSource, SourceRow } from "./ItemSource";
 import { RaidDrops } from "./RaidDrops";
@@ -39,7 +38,9 @@ import {
   damageTakenFloor,
   raids,
   enemyName,
+  gearCopies,
 } from "./rules.ts";
+import { towerTab } from "./TowerEditor";
 import { get, product, enemy, cleaver, sources } from "./index.ts";
 import {
   Link,
@@ -899,8 +900,10 @@ function ProductCopies({ id, rank }: { id: string; rank: number }) {
     ),
   );
   const reserved = stock ? reservedCopies(stock, id) : 0;
-  const supply = stock && draftCopies(p, stock, id);
-  const missing = supply === undefined ? 0 : slots.length - supply;
+  const onTower = p.towerPieces?.includes(id) ?? false;
+  const equipped = slots.length + Number(onTower);
+  const supply = stock && gearCopies(p, stock, id);
+  const missing = supply === undefined ? 0 : equipped - supply;
   return (
     <section>
       <h2 id="in-party" tabIndex={-1}>
@@ -915,7 +918,7 @@ function ProductCopies({ id, rank }: { id: string; rank: number }) {
           </>
         )}
         {hasDraft ? "Equipped in draft" : "Equipped"} ·{" "}
-        <strong>{slots.length}</strong>
+        <strong>{equipped}</strong>
       </p>
       {stock && grants[id] && supply !== saved && (
         <p>
@@ -926,7 +929,8 @@ function ProductCopies({ id, rank }: { id: string; rank: number }) {
       {missing > 0 && (
         <p>
           Your draft needs {missing} more {missing === 1 ? "copy" : "copies"}.
-          {reserved > 0 &&
+          {supply === saved &&
+            reserved > 0 &&
             " To use gear from God’s Finger, unequip it in the game and import your updated save."}
         </p>
       )}
@@ -950,6 +954,24 @@ function ProductCopies({ id, rank }: { id: string; rank: number }) {
           </a>
         </p>
       ))}
+      {onTower && (
+        <p>
+          <a
+            href="/party/"
+            data-focus-target="selected-slot"
+            onClick={() =>
+              focusEditor({
+                tab: towerTab,
+                slot: p.towerPieces!.indexOf(id),
+                term: "",
+              })
+            }
+          >
+            <Icon id={get("Buildings", "GodsFingerTower").icon} />
+            God’s Finger
+          </a>
+        </p>
+      )}
       <TryItem id={id} rank={rank} />
     </section>
   );

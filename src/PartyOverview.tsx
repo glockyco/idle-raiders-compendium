@@ -20,14 +20,14 @@ import {
   items,
   skillSource,
   bookFamilies,
-  sets,
-  pieces,
   data,
   stats,
   fmt,
 } from "./rules.ts";
 import { product, get, icons } from "./index.ts";
 import { SkillChanges, Compare } from "./PartyPreview";
+import { PartySets } from "./PartySets";
+import { towerSlots, towerTab } from "./TowerEditor";
 import { activeGrants } from "./setSkills.ts";
 import { mercRequirement } from "./mercRequirements.ts";
 
@@ -45,7 +45,8 @@ function navigateParty(event: React.KeyboardEvent<HTMLDivElement>) {
   if (!next?.classList.contains("squadRow")) return;
   const cell = from.closest(".squadSlots") ?? from;
   const col = Array.from(row.children).indexOf(cell);
-  const dest = next.children[col];
+  // God's Finger has gear, but no skills.
+  const dest = next.children[Math.min(col, next.children.length - 1)];
   if (dest instanceof HTMLButtonElement) dest.focus();
   else {
     const choices = Array.from(dest.querySelectorAll("button"));
@@ -237,8 +238,9 @@ export function LoadoutRules({
           <p>
             Only one raider or God’s Finger can equip a particular unique item
             at a time. A second copy doesn’t lift that restriction. In Owned
-            mode, items equipped on God’s Finger in your imported save are
-            unavailable to raiders.
+            mode, you can move set pieces between raiders and God’s Finger. To
+            use other gear from God’s Finger, unequip it in the game and import
+            your save again.
           </p>
         )}
       </details>
@@ -291,7 +293,6 @@ export function PartyOverview() {
       return [{ index, slot, id, required: bookFamilies.get(base)![0] }];
     }),
   );
-  const active = Object.entries(sets).filter(([, set]) => pieces(p, set) > 0);
   const next = useFight();
   const idle = new Set(
     next.idle.flatMap((s) => s.slots.map((a) => a.index + "-" + a.slot)),
@@ -435,30 +436,44 @@ export function PartyOverview() {
               </div>
             );
           })}
-        </div>
-        <section className="partySets">
-          <h3>Party sets</h3>
-          {active.length ? (
-            <ul>
-              {active.map(([id, set]) => {
-                const n = pieces(p, set);
+          <div className="squadRow squadTower">
+            <button
+              className="squadActor"
+              onClick={() => open(index, towerTab, p.towerPieces?.length ?? 0)}
+            >
+              <PageIcon page={get("Buildings", "GodsFingerTower")} />
+              God’s Finger
+            </button>
+            <div
+              className="squadSlots"
+              role="group"
+              aria-label="God’s Finger Equipment"
+            >
+              {Array.from({ length: towerSlots(p) }, (_, k) => {
+                const id = p.towerPieces?.[k];
                 return (
-                  <li key={id}>
-                    <Link plain page={get("Sets", id)} />
-                    <span className="setBar" aria-hidden="true">
-                      {set.ids.map((_, k) => (
-                        <i key={k} data-on={k < n || undefined} />
-                      ))}
-                    </span>
-                    {n}/{set.ids.length}
-                  </li>
+                  <button
+                    key={k}
+                    aria-label={
+                      "God’s Finger slot " +
+                      (k + 1) +
+                      (id ? ", " + product(id).name : ", empty")
+                    }
+                    data-product={id}
+                    onClick={() => open(index, towerTab, k)}
+                  >
+                    {id ? (
+                      <PageIcon page={product(id)} />
+                    ) : (
+                      <span aria-hidden="true">+</span>
+                    )}
+                  </button>
                 );
               })}
-            </ul>
-          ) : (
-            <p>No set pieces equipped.</p>
-          )}
-        </section>
+            </div>
+          </div>
+        </div>
+        <PartySets />
         <FightCheck {...next} />
       </GameWindow>
       <p className="muted">
