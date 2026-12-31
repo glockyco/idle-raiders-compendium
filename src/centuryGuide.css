@@ -47,8 +47,9 @@
 .partyEnchants {
   margin-block: var(--block-gap);
 }
-.partyEnchants th {
+.partyEnchants th a {
   white-space: nowrap;
+  overflow-wrap: normal;
 }
 /* The same tiles as in the party window beside it. */
 .enchantedSkills {
