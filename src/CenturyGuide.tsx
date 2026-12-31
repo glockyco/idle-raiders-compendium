@@ -278,69 +278,18 @@ const groups: Record<string, string> = {
   brother1: "Brothers",
   blue_witch: "Witches",
 };
-// Raids where the party isn't the one his guide has for them.
-const borrowed: Record<string, ReactNode> = {
-  Crypt: (
-    <>
-      This is the party for {raid("WoodsRaid")} from {source}, without its rare
-      helmet. It wins here too.
-    </>
-  ),
-  WoodsRaid: (
-    <>This party is based on the one in {source}. It only wears common gear.</>
-  ),
-  GardensOfEternity: (
-    <>
-      This party is based on the one in {source}, but it doesn't need his rare
-      items.
-    </>
-  ),
-  DawnFortress: (
-    <>
-      This is the party for {raid("GardensOfEternity")}, but each Archer only
-      needs one {skill("QuickShot", "Quick Shot")} here.
-    </>
-  ),
-  BurningCave: (
-    <>
-      The first party is based on the one for {raid("GardensOfEternity")} in{" "}
-      {source}. The second one is based on his party for{" "}
-      {raid("ChamberOfTheSeal")}, with gear you can get before Lavarock.
-    </>
-  ),
-  icy_caverns_r1: (
-    <>
-      This is the party for {raid("ChamberOfTheSeal")}, based on the one in{" "}
-      {source}. It wins here too.
-    </>
-  ),
+// What players can reuse from an earlier raid, or what a skill is for.
+const reuse: Record<string, ReactNode> = {
+  icy_caverns_r1: <>Use the same party as for {raid("ChamberOfTheSeal")}.</>,
   ForgottenSanctuary: (
     <>
-      This party is based on the one for the{" "}
-      {boss("CastleOfTheUndying", "werewolfboss")} in {source}. It has{" "}
       {skill("ChallengingCry", "Challenging Cry")},{" "}
       {skill("AttackAOEPassive", "Cleave")} and{" "}
-      {skill("HailOfArrows", "Hail of Arrows")} for the groups of enemies here.
+      {skill("HailOfArrows", "Hail of Arrows")} are for the groups of enemies in
+      this raid.
     </>
   ),
-  BanditCastle3: (
-    <>
-      This party is based on the one for {raid("BanditCastle2")} in {source}.
-      Here the tank wears gear with more HP and has two Bulwarks.
-    </>
-  ),
-  TheManlyRaid2: (
-    <>
-      This is the party for {raid("TheManlyRaid")}, based on the one in {source}
-      . It wins here too.
-    </>
-  ),
-  HalloweenSpecial: (
-    <>
-      This party is based on the one for {raid("GreenHouseOfTheBotanist")} in{" "}
-      {source}. It wins here too.
-    </>
-  ),
+  TheManlyRaid2: <>Use the same party as for {raid("TheManlyRaid")}.</>,
 };
 const viking = (
   <>
@@ -719,26 +668,14 @@ export function CenturyGuide({
         {types.length > 1 ? "Parties for each boss" : "A party for this raid"}
       </h2>
       <p>
-        {borrowed[id] ??
-          (types.length === 1 ? (
-            <>
-              This party is based on {source}. He wrote it for the original
-              game, but the party still works in New Adventures.
-            </>
-          ) : (
-            <>
-              {kotaro[id] ? "Most of these" : "These"} are based on {source}. He
-              wrote it for the original game, but the parties still work in New
-              Adventures.
-              {kotaro[id] && (
-                <>
-                  {" "}
-                  The WAIR&nbsp;0 party for {kotaro[id].boss} is based on{" "}
-                  <a href={kotaro[id].url}>Kotaro's post on Discord&nbsp;↗</a>.
-                </>
-              )}
-            </>
-          ))}
+        {reuse[id]} Based on {source}.
+        {kotaro[id] && (
+          <>
+            {" "}
+            The WAIR&nbsp;0 party for {kotaro[id].boss} is based on{" "}
+            <a href={kotaro[id].url}>Kotaro's post on Discord&nbsp;↗</a>.
+          </>
+        )}
       </p>
       {types.length > 1 && (
         <div className="toggle" role="group" aria-label="Boss">
