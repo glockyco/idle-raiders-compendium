@@ -123,14 +123,6 @@ function unpack(
   } as Party;
   return project(keepKnownParty(party, removed));
 }
-export function syncTower(plan: Plan, stock: Stock): Plan {
-  return {
-    party: withTower(plan.party, stock),
-    loadouts: Object.fromEntries(
-      Object.entries(plan.loadouts).map(([k, p]) => [k, withTower(p, stock)]),
-    ),
-  };
-}
 export function encode(plan: Plan) {
   return serialize(plan, data.version);
 }
@@ -490,6 +482,8 @@ export function fromSave(s: any): SavedGame {
     );
     const next = structuredClone(party);
     next.roster = next.roster.slice(0, set.snapshots.length);
+    // Loadouts don't change God's Finger, which can hold one of their pieces.
+    delete next.towerPieces;
     for (const [j, snapshot] of set.snapshots.entries()) {
       const a = next.roster[j];
       check(
@@ -676,7 +670,6 @@ export function restore(text: string) {
   for (const name of plan.skipped ?? []) removed.add(name);
   return {
     ...plan,
-    ...(stock ? syncTower(plan, stock) : {}),
     ...(removed.size && { skipped: [...removed] }),
     stock,
     snapshot,

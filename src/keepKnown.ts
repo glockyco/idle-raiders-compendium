@@ -45,6 +45,7 @@ const isKind = (id: string, kind: string) =>
 // A stored party can name things that a later game version removed or changed.
 // Leave those out, so that the rest of the party still opens.
 export function keepKnownParty(party: Party, removed: Removed): Party {
+  const gear = new Set(party.roster.flatMap((actor) => actor.gear));
   return {
     ...party,
     roster: party.roster.map((actor) => {
@@ -72,8 +73,12 @@ export function keepKnownParty(party: Party, removed: Removed): Party {
     mercs: known(party.mercs, mercs, removed),
     ai: known(party.ai, ai, removed),
     kits: keepKits(party.kits, removed),
+    // Older drafts can have the same unique piece on a raider and on God's
+    // Finger. It only counts once for the set, so nothing is lost.
     ...(party.towerPieces && {
-      towerPieces: party.towerPieces.filter((id) => isKind(id, "Equipment")),
+      towerPieces: party.towerPieces.filter(
+        (id) => isKind(id, "Equipment") && !(items[id].unique && gear.has(id)),
+      ),
     }),
   };
 }

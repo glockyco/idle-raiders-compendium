@@ -42,6 +42,7 @@ import {
   skillType,
   sets,
   pieces,
+  gearCopies,
 } from "./rules.ts";
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { matchesSkillEffect } from "./skillEffects.ts";
@@ -55,6 +56,7 @@ import { Choices } from "./PartyChoices";
 import { WairImpact } from "./PartyImpact";
 import { UpgradeEditor } from "./UpgradeEditor";
 import { RosterEditor } from "./RosterEditor";
+import { TowerEditor, towerTab } from "./TowerEditor";
 import {
   SkillPairing,
   stockVariants,
@@ -145,6 +147,8 @@ export function PartyEditor() {
   const target = (slot: number) => focusEditor({ slot });
   const filter = (term: string) => focusEditor({ term });
   const setTown = (town: boolean) => focusEditor({ town });
+  // God's Finger is part of the Equipment tab.
+  const current = tab === towerTab ? "Equipment" : tab;
   const i = Math.min(index, p.roster.length - 1),
     a = p.roster[i],
     s = stats(p, a, town),
@@ -176,7 +180,7 @@ export function PartyEditor() {
     );
   });
   const available = matches
-    .filter((id) => !owned || (stock && draftCopies(p, stock, id)))
+    .filter((id) => !owned || (stock && gearCopies(p, stock, id)))
     .sort((a, b) =>
       !skill && keys.length
         ? gearOrder(a, b, keys[0], p.wair)
@@ -299,8 +303,8 @@ export function PartyEditor() {
         ].map((t) => (
           <button
             key={t}
-            aria-pressed={tab === t}
-            className={tab === t ? "active" : ""}
+            aria-pressed={current === t}
+            className={current === t ? "active" : ""}
             onClick={() => {
               choose(t);
               target(0);
@@ -311,7 +315,7 @@ export function PartyEditor() {
           </button>
         ))}
       </div>
-      {["Equipment", "Skills", "Roster"].includes(tab) && (
+      {["Equipment", "Skills", "Roster", towerTab].includes(tab) && (
         <div className="partyStrip">
           <div className="between">
             <strong>Raiders</strong>
@@ -331,8 +335,8 @@ export function PartyEditor() {
             {p.roster.map((v, k) => (
               <button
                 key={k}
-                aria-pressed={k === i}
-                className={k === i ? "picked" : ""}
+                aria-pressed={k === i && tab !== towerTab}
+                className={k === i && tab !== towerTab ? "picked" : ""}
                 onClick={() => {
                   select(k);
                   if (!["Roster", "Skills", "Equipment"].includes(tab))
@@ -345,11 +349,29 @@ export function PartyEditor() {
                 {label(p, k)}
               </button>
             ))}
+            {current === "Equipment" && (
+              <button
+                aria-pressed={tab === towerTab}
+                className={"towerTile" + (tab === towerTab ? " picked" : "")}
+                onClick={() =>
+                  focusEditor({
+                    tab: towerTab,
+                    slot: p.towerPieces?.length ?? 0,
+                    term: "",
+                  })
+                }
+              >
+                <PageIcon page={get("Buildings", "GodsFingerTower")} />
+                God’s Finger
+              </button>
+            )}
           </div>
         </div>
       )}
       {tab === "Overview" ? (
         <PartyOverview />
+      ) : tab === towerTab ? (
+        <TowerEditor />
       ) : tab === "Loadouts" ? (
         <GameWindow title="Tactics" className="wideWindow">
           <Loadouts key={encounter?.key} encounter={encounter} />

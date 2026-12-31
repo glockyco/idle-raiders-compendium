@@ -2204,6 +2204,11 @@ table:has(.gearName) .linkList a {
   height: 36px;
   margin: 0;
 }
+.partyStrip .roster .towerTile {
+  grid-column: 1/-1;
+  flex-direction: row;
+  gap: var(--icon-gap);
+}
 .partyStrip ~ .gameWindow > .editor {
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 }

@@ -13,7 +13,7 @@ const site = resolve(
   process.argv[2] ?? fileURLToPath(new URL("../../", import.meta.url)),
 );
 const load = (file) => import(pathToFileURL(join(site, "src", file)));
-const { classes, conflicts, data, fields, items, mercs, stats } =
+const { classes, conflicts, data, fields, items, mercs, pieces, sets, stats } =
   await load("rules.ts");
 const { encode, parseSave } = await load("io.ts");
 
@@ -151,8 +151,9 @@ const [start, exported] = await inspect(async (page) => {
 if (!exported.startsWith("IRPTR"))
   assert.equal(encode(parseSave(exported)), encode(plan(start)));
 
-// Runs in the page. Reads the party, then swaps gear and reads it again.
-function play([attributes, gear, seed, swaps]) {
+// Runs in the page. Reads the party, then swaps gear on the raiders and on
+// God's Finger and reads it again.
+function play([attributes, gear, towers, seed, swaps]) {
   const s = lab.scene,
     g = s.gameSystem;
   const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
@@ -171,6 +172,14 @@ function play([attributes, gear, seed, swaps]) {
   const rounds = [look()];
   for (let i = 0; i < swaps; i++) {
     const refused = [];
+    // Three pieces of one set and one of another. The game skips a piece that
+    // a raider wears.
+    const [set, other] = [0, 0].map(
+      () => towers[Math.floor(random() * towers.length)],
+    );
+    [...set.slice(0, 3), other.at(-1)].forEach((id, slot) =>
+      g.equipItem(s.clicker.entity, s.loadout.createItemByName(id), slot, true),
+    );
     for (const [raider, { creature }] of s.raiders.entries())
       for (let slot = 0; slot < 4; slot++) {
         const party = worn(),
@@ -194,7 +203,13 @@ for (const [n, setup] of setups.entries()) {
   const visit = (save, swaps) =>
     inspect(
       (page) =>
-        page.evaluate(play, [Object.keys(attributes), gear, n + 1, swaps]),
+        page.evaluate(play, [
+          Object.keys(attributes),
+          gear,
+          towers,
+          n + 1,
+          swaps,
+        ]),
       undefined,
       save,
     );
@@ -221,7 +236,11 @@ for (const [n, rounds] of games.entries()) {
     for (const [i, actor] of party.roster.slice(0, 10).entries()) {
       actor.gear.forEach((id) => id && tested.add(id));
       const planned = stats(party, actor, true);
+      // The full set gives a random raider more damage every minute. The
+      // planner says that it leaves this out.
+      const boosted = pieces(party, sets.SetOfTheBotanist) === 4;
       for (const [attribute, key] of Object.entries(attributes)) {
+        if (boosted && key === "DAMAGE") continue;
         const real = round.stats[i][attribute];
         if (Math.abs(real - planned[key]) > 1e-6 * Math.max(1, Math.abs(real)))
           differences.set(key, [

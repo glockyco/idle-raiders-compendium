@@ -1,5 +1,5 @@
 import { classes, pretty } from "./rules.ts";
-import { syncTower, targets, type Entry } from "./io.ts";
+import { targets, type Entry } from "./io.ts";
 import { keepKnownParty, keepKnownStock } from "./keepKnown.ts";
 
 export class LibraryBlocked extends Error {
@@ -69,10 +69,7 @@ function repairDraft(entry: Entry) {
       })
       .map(([target, party]) => [target, keepKnownParty(party, removed)]),
   );
-  if (entry.stock) {
-    entry.stock = keepKnownStock(entry.stock, removed);
-    Object.assign(entry, syncTower(entry, entry.stock));
-  }
+  if (entry.stock) entry.stock = keepKnownStock(entry.stock, removed);
   if (removed.size) entry.skipped = [...removed];
   return true;
 }

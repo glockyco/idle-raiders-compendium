@@ -1,4 +1,4 @@
-import { ownedCopies } from "./inventory.ts";
+import { ownedCopies, reservedCopies } from "./inventory.ts";
 import {
   grants,
   grantLimit,
@@ -222,7 +222,7 @@ export function guildKit(owner: string, input?: GuildKit): GuildKit {
 }
 export type Party = Record<keyof typeof fields, number> & {
   roster: Actor[];
-  // Only the distinct set pieces are relevant to a shared build.
+  // The set pieces on God's Finger. Its other gear only raises click damage.
   towerPieces?: string[];
   kits: Record<string, GuildKit>;
   mercs: string[];
@@ -302,6 +302,13 @@ export function withTower(p: Party, stock: Stock): Party {
   if (ids.length) next.towerPieces = ids;
   else delete next.towerPieces;
   return next;
+}
+// Set pieces can move between raiders and God's Finger in the planner. The
+// save's other God's Finger gear stays there.
+export function gearCopies(p: Party, stock: Stock, id: string) {
+  return (
+    draftCopies(p, stock, id) + (isSetPiece(id) ? reservedCopies(stock, id) : 0)
+  );
 }
 export function setEquipment(p: Party) {
   return new Set([...worn(p), ...(p.towerPieces ?? [])]);
@@ -518,7 +525,7 @@ export function conflicts(
         raiderLabel(p, index) +
         (skill < 0 ? " · Equipment " + (pos + 1) : " · Skill " + (skill + 1)) +
         " · ";
-      const reserved = stock?.reserved.includes(id);
+      const reserved = !isSetPiece(id) && stock?.reserved.includes(id);
       if (checkGrants && grants[id] && n > grantLimit(p, id)) {
         const upgrade = data.automation.find((a) => a.id === grants[id])!.title;
         issues.push(
@@ -539,7 +546,7 @@ export function conflicts(
         issues.push(where() + item.name + " is unique and already equipped.");
       else if (
         stock &&
-        (n > draftCopies(p, stock, id) || (item.unique && reserved))
+        (n > gearCopies(p, stock, id) || (item.unique && reserved))
       )
         issues.push(
           where() +
@@ -567,6 +574,15 @@ export function conflicts(
           );
       }
     }
+  }
+  for (const id of p.towerPieces ?? []) {
+    const n = (used[id] = (used[id] ?? 0) + 1);
+    if (items[id].unique && n > 1)
+      issues.push(
+        "God’s Finger · " + items[id].name + " is unique and already equipped.",
+      );
+    else if (stock && n > gearCopies(p, stock, id))
+      issues.push("God’s Finger · Missing copy of " + items[id].name + ".");
   }
   if (stock) {
     for (const key of ["slots", "armory", "aiSlots", "mercSlots"] as const)

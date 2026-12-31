@@ -20,14 +20,7 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { InventoryChanges } from "./InventoryChanges";
 import { data, fmt, conflicts, gameVersion, type Stock } from "./rules.ts";
-import {
-  type Plan,
-  type Entry,
-  encode,
-  fragment,
-  backup,
-  syncTower,
-} from "./io.ts";
+import { type Plan, type Entry, encode, fragment, backup } from "./io.ts";
 import { initial, openEntry, usePartyDraft } from "./usePartyDraft";
 import { revision, sharedBuild, useLibrary } from "./useLibrary";
 import { usePartyImport } from "./usePartyImport";
@@ -135,9 +128,8 @@ export default function App({
     setSaving(true);
     recover(null);
     const e = {
-      ...(v.stock
-        ? syncTower(v, v.stock)
-        : { party: v.party, loadouts: v.loadouts }),
+      party: v.party,
+      loadouts: v.loadouts,
       stock: v.stock,
       id: crypto.randomUUID(),
       savedAt: Date.now(),
@@ -553,7 +545,6 @@ export default function App({
                       close();
                       update({
                         ...session,
-                        ...syncTower(session, compare.stock!),
                         stock: compare.stock,
                         inventorySource: { name: compare.name, id: compare.id },
                         owned: !conflicts(p, compare.stock).length,

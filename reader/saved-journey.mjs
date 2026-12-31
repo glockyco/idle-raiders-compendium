@@ -107,7 +107,8 @@ export async function savedJourney(page, origin, ready, capture) {
   await load("reset", true);
   await visit(set);
   await context(50, 3);
-  await page.getByText("1 of 6 distinct pieces equipped").waitFor();
+  // The draft keeps its gear on God's Finger too.
+  await page.getByText("2 of 6 distinct pieces equipped").waitFor();
   await load("reset");
   await visit("/buildings/Armory/");
   await context(1, 0);
