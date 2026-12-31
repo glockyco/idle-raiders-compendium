@@ -251,8 +251,9 @@ export async function playRaid({ test, realTime }) {
     slain = new Set();
   let start,
     sum = 0;
-  // The raid itself ends after an hour.
-  for (let n = 1; n < 3700 / step; n++) {
+  // The game has no time limit, and some fights never end. A party that hasn't
+  // won after an hour counts as lost.
+  for (let n = 1; n <= 3600 / step; n++) {
     await run(step);
     const time = n * step;
     look();
@@ -279,7 +280,7 @@ export async function playRaid({ test, realTime }) {
       look();
       won = slain.size === bosses.size;
     }
-    if (won || lost)
+    if (won || lost || time >= 3600)
       return {
         won,
         seconds: Math.round(time - (start ?? time)),
@@ -291,5 +292,4 @@ export async function playRaid({ test, realTime }) {
         trace,
       };
   }
-  throw Error("The raid didn't end");
 }
