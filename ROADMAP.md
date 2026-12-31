@@ -13,23 +13,19 @@ The developer announced 2.2 for the end of 2026, as a patch with player suggesti
 
 ## Now
 
-3. **Bring the fight test into the project.** Parties, setups and mercenaries become data that the page and the test both read. Only the test writes results, with the date, game version and test version, and a test fails when a result is outdated. Then play every row again with 40 fights.
-   Done when no win count is typed by hand and the old scripts are deleted.
-4. **Cover Icy Caverns.** Test a party from the entrance and add tips for its bosses.
+3. **Cover Icy Caverns.** Test a party from the entrance and add tips for its bosses.
    Done when its page shows a party with win rates.
-5. **Show what the win tables assume.** From the Castle of the Undying on, the parties have three Wisdom upgrades at every rank. Say what they cost.
-   Done when a player can see that cost beside the table.
 
 ## When 2.3 is announced
 
 The developer plans a large change to combat for 2.3 and starts its polls and test build in the new year. It will make much of the work on late raids obsolete, so don't look for better parties there until it's out.
 
-6. **Review everything about combat.** Compare skills, roles, bosses and Boss Enrage with the test build, record the fight numbers again and check every tip in the [boss sections](src/BossGuide.tsx). Test the [parties](src/centuryParties.ts) again and replace their results.
+4. **Review everything about combat.** Compare skills, roles, bosses and Boss Enrage with the test build, record the fight numbers again and check every tip in the [boss sections](src/BossGuide.tsx). Test the [parties](src/centuryParties.ts) again and replace their results.
 
 ## Later
 
-7. **Write a guide for after the first reset.** Cover which raid comes next, what to buy first and when the first WAIR pays off. The beginner's guide stops at the first reset.
-8. **Show players their next steps.** Suggest what to do next from an imported save. Start with facts, such as the next raid and its tested party. A draft is on the local branch `ideas`.
+5. **Write a guide for after the first reset.** Cover which raid comes next, what to buy first and when the first WAIR pays off. The beginner's guide stops at the first reset.
+6. **Show players their next steps.** Suggest what to do next from an imported save. Start with facts, such as the next raid and its tested party. A draft is on the local branch `ideas`.
 
 ## Not planned
 

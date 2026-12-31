@@ -8,7 +8,9 @@ import { raidSources } from "../src/raidSources.ts";
 import { rewardRaids, rewardsFor } from "../src/rewardOdds.ts";
 import { data, items } from "../src/rules.ts";
 import { offers } from "../src/tower.ts";
+import { testSetups, type TestSetup } from "../src/testSetups.ts";
 import { grants } from "../src/upgradeBooks.ts";
+import { costBetween, wisdom } from "../src/wisdom.ts";
 
 const parties: PlayerParty[] = [
   ...Object.values(playerParties),
@@ -86,28 +88,18 @@ test("Players can have every book of a tested party before the fight", () => {
           party.raid + " " + id,
         );
 });
-// A party on a raid page has to win most fights at a strength the page names.
-test("Every tested party wins, and more often when it is stronger", () => {
-  for (const [raid, { bosses }] of Object.entries(centuryParties))
-    for (const [boss, choices] of Object.entries(bosses))
-      for (const { name, wins } of choices) {
-        assert.equal(wins.length, 3, raid + " " + boss);
-        const share = wins.map(([, , won, fights = 20]) => won / fights);
-        assert(share[2] >= 0.75, raid + " " + boss);
-        // By chance, a stronger party can win a little less often.
-        for (const i of [1, 2])
-          assert(share[i] >= share[i - 1] - 0.151, raid + " " + boss);
-        // Parties share a table, except one for WAIR 0.
-        if (name !== "WAIR 0")
-          assert.deepEqual(
-            wins.map(([level, wair]) => [level, wair]),
-            choices[0].wins.map(([level, wair]) => [level, wair]),
-          );
-      }
-});
 test("Loot of the fight itself doesn't count as gear for it", () => {
   const seer = { ...parties[0], raid: "LairOfTheSeer", beat: "oneMouth" };
   assert(!dropsBefore("Tier8UncommonWarriorTorso", seer));
   assert(!dropsBefore("SetOfTheAncientsMageStaff", seer));
   assert(dropsBefore("Tier7ArtifactWarriorTorso", seer));
+});
+// The raid pages say that a party had all ranks of its Wisdom upgrades.
+test("Test parties have the highest rank of each Wisdom upgrade", () => {
+  for (const { wisdom: ranks } of Object.values<TestSetup>(testSetups))
+    for (const [id, rank] of Object.entries(ranks)) {
+      const rule = wisdom["PermanentUpgradeItem" + id];
+      assert(costBetween(rule, 0, rank), rule.name);
+      assert.equal(costBetween(rule, 0, rank + 1), undefined, rule.name);
+    }
 });

@@ -1,17 +1,20 @@
 import { Fragment, type ReactNode, useState } from "react";
 import { enemy, get, product } from "./index.ts";
 import { BossTips, type Tip } from "./BossGuide";
-import {
-  centuryParties,
-  type RaidParty,
-  type Setup,
-} from "./centuryParties.ts";
+import { centuryParties, type RaidParty } from "./centuryParties.ts";
 import { openInPlanner, PartyWindow } from "./PlayerParty";
 import { sources } from "./sources.ts";
 import { numericColumn, Table } from "./Table";
+import { partyWins, trialWins } from "./partyTests.ts";
+import {
+  type Setup,
+  testSetups,
+  type TestSetup,
+  upgradesFor,
+} from "./testSetups.ts";
 import { partyUrl, sameFight, testedBoss } from "./testedParty.ts";
 import { Icon, Link, PageIcon } from "./ui";
-import { grants } from "./upgradeBooks.ts";
+import { costBetween, wisdom as rules } from "./wisdom.ts";
 import "./centuryGuide.css";
 
 const book = (id: string) => <PageIcon page={product("Skillbook" + id)} />;
@@ -31,55 +34,53 @@ const building = (id: string, label?: string) => (
 const wisdom = (n: string, label: string) => (
   <Link plain page={product("PermanentUpgradeItem" + n)} label={label} />
 );
-const smiths = (level: number) => (
-  <>
-    the {building("WeaponForge")} and {building("ArmorForge")} at level {level},
-    five {building("Inn", "Inns")}, five {building("Well", "Wells")}, the{" "}
-    {building("Obelisk")} and the {building("WarriorMonument")}
-  </>
-);
-const setups: Record<Setup, ReactNode> = {
-  tents: (
+const list = new Intl.ListFormat("en-GB");
+// Every rank a party had is the highest one, which a test checks.
+function SetupText({ setup }: { setup: Setup }) {
+  const { town, smiths, wisdom: ranks }: TestSetup = testSetups[setup];
+  if (!town)
+    return (
+      <>
+        The party had all tents, but no {building("Inn", "Inns")},{" "}
+        {building("Well", "Wells")} or {building("Obelisk")}. Those make it
+        easier.
+      </>
+    );
+  const bought = Object.entries(ranks);
+  const cost = bought.reduce(
+    (sum, [id, rank]) =>
+      sum + costBetween(rules["PermanentUpgradeItem" + id], 0, rank)!,
+    0,
+  );
+  return (
     <>
-      The party had all tents, but no {building("Inn", "Inns")},{" "}
-      {building("Well", "Wells")} or {building("Obelisk")}. Those make it
-      easier.
+      The party had all tents, the {building("WeaponForge")} and{" "}
+      {building("ArmorForge")} at level {smiths}, five {building("Inn", "Inns")}
+      , five {building("Well", "Wells")}, the {building("Obelisk")} and the{" "}
+      {building("WarriorMonument")}.{" "}
+      {bought.length > 0 && (
+        <>
+          It also had all ranks of{" "}
+          {list
+            .formatToParts(bought.map(([id]) => id))
+            .map(({ type, value }, i) =>
+              type === "element" ? (
+                <Fragment key={i}>
+                  {wisdom(value, rules["PermanentUpgradeItem" + value].name)}
+                </Fragment>
+              ) : (
+                value
+              ),
+            )}
+          , which cost {cost.toLocaleString("en-US")} Ancient Wisdom
+          together.{" "}
+        </>
+      )}
+      Without those, you need a higher level or WAIR.
     </>
-  ),
-  smiths: (
-    <>
-      The party had all tents, {smiths(5)}. Without those, you need a higher
-      level or WAIR.
-    </>
-  ),
-  refuge: (
-    <>
-      The party had all tents, {smiths(10)}. It also had all ranks of{" "}
-      {wisdom("7", "Longer buff duration")} and{" "}
-      {wisdom("3", "Increased movement speed")}. Without those, you need a
-      higher level or WAIR.
-    </>
-  ),
-  wisdom: (
-    <>
-      The party had all tents, {smiths(10)}. It also had all ranks of{" "}
-      {wisdom("7", "Longer buff duration")},{" "}
-      {wisdom("5", "Increased energy points")} and{" "}
-      {wisdom("3", "Increased movement speed")}. Without those, you need a
-      higher level or WAIR.
-    </>
-  ),
-  shield: (
-    <>
-      The party had all tents, {smiths(10)}. It also had all ranks of{" "}
-      {wisdom("14", "Guardian Shield")}, {wisdom("7", "Longer buff duration")},{" "}
-      {wisdom("5", "Increased energy points")} and{" "}
-      {wisdom("3", "Increased movement speed")}. Without those, you need a
-      higher level or WAIR.
-    </>
-  ),
-};
-function Wins({ won, of = 20 }: { won: number; of?: number }) {
+  );
+}
+function Wins({ won, runs: of }: { won: number; runs: number }) {
   return (
     <td className="numericCell">
       <span className="winRate">
@@ -92,9 +93,13 @@ function Wins({ won, of = 20 }: { won: number; of?: number }) {
   );
 }
 function TestFights({
+  raid,
+  boss,
   parties,
   setup,
 }: {
+  raid: string;
+  boss: string;
   parties: RaidParty[];
   setup: Setup;
 }) {
@@ -107,14 +112,17 @@ function TestFights({
     <div className="testFights">
       <h3>Win rates</h3>
       <Table cols={["Raiders", ...names.map(numericColumn)]}>
-        {parties[0].wins.map(([level, wair], row) => (
+        {parties[0].levels.map(([level, wair]) => (
           <Fragment key={level}>
             <tr>
               <th scope="row">
                 Level&nbsp;{level}, WAIR&nbsp;{wair}
               </th>
-              {parties.map(({ wins }, i) => (
-                <Wins key={i} won={wins[row][2]} of={wins[row][3]} />
+              {parties.map((party, i) => (
+                <Wins
+                  key={i}
+                  {...partyWins(raid, boss, party, { level, wair })}
+                />
               ))}
             </tr>
             {helped?.level === level && (
@@ -122,10 +130,22 @@ function TestFights({
                 <th scope="row">
                   Level&nbsp;{level}, WAIR&nbsp;{wair}
                   <small>
-                    with {helped.by} at Expertise&nbsp;{helped.expertise}
+                    with{" "}
+                    {list.format(
+                      helped.mercenaries.map(
+                        (id) => get("Mercenaries", id).name,
+                      ),
+                    )}{" "}
+                    at Expertise&nbsp;{helped.expertise}
                   </small>
                 </th>
-                <Wins won={helped.won} of={helped.fights} />
+                <Wins
+                  {...partyWins(raid, boss, parties[0], {
+                    level,
+                    wair,
+                    helped: true,
+                  })}
+                />
               </tr>
             )}
           </Fragment>
@@ -133,7 +153,7 @@ function TestFights({
       </Table>
       <p>
         These are test runs in the game, from the entrance to this boss.{" "}
-        {setups[setup]}
+        <SetupText setup={setup} />
       </p>
     </div>
   );
@@ -163,7 +183,6 @@ const skillNames: [id: string, name: string][] = [
   ["Rejuvenation", "Rejuvenation"],
   ["MarkEnemy", "Mark Enemy"],
 ];
-const list = new Intl.ListFormat("en-GB");
 function enchantTip({ roster, enchants }: RaidParty): Tip[] {
   if (!enchants) return [];
   const books = new Set(roster.flatMap(([, , skills]) => skills));
@@ -209,6 +228,10 @@ function enchantTip({ roster, enchants }: RaidParty): Tip[] {
     },
   ];
 }
+const tried = (id: Parameters<typeof trialWins>[0]) => {
+  const { won, runs } = trialWins(id);
+  return won + " of " + runs;
+};
 // The Mercenary Guild opens after Gardens of Eternity, so earlier raids have no such tip.
 const orso: Tip = {
   icon: <Icon id="merc-Monk" />,
@@ -228,7 +251,7 @@ const swap = (drops: string, instead: string, who: string): Tip => ({
     </>
   ),
 });
-const guardian = (hit: string): Tip => ({
+const guardian = (hit: ReactNode): Tip => ({
   icon: <PageIcon page={product("PermanentUpgradeItem14")} />,
   text: (
     <>
@@ -352,8 +375,17 @@ const tips: Record<string, Tip[]> = {
         <>
           After your first win, {boss("TheManlyRaid", "raid_viking_boss")} can
           drop {skill("StunCry", "Stun Cry")}. Put it in place of one Cleave on
-          both damage Warriors. At level&nbsp;350, the party then won all 20
-          test runs instead of 1.
+          both damage Warriors. At level&nbsp;350, the party then won{" "}
+          {tried("stunCry")} test runs instead of{" "}
+          {
+            partyWins(
+              "TheManlyRaid",
+              "raid_viking_boss",
+              {},
+              { level: 350, wair: 175 },
+            ).won
+          }
+          .
         </>
       ),
     },
@@ -367,7 +399,16 @@ const tips: Record<string, Tip[]> = {
           Make your third Warrior a second tank. Give him four copies of{" "}
           {item("Tier9ArtifactWarriorItem5")}, and{" "}
           {skill("ChallengingCry", "Challenging Cry")} instead of Disarm. At
-          level&nbsp;55, that won 39 of 40 fights instead of 29.
+          level&nbsp;55, that won {tried("secondTank")} test runs instead of{" "}
+          {
+            partyWins(
+              "BanishedWarriors",
+              "banishedOrc1",
+              {},
+              { level: 55, wair: 11 },
+            ).won
+          }
+          .
         </>
       ),
     },
@@ -378,8 +419,17 @@ const tips: Record<string, Tip[]> = {
       text: (
         <>
           Don't skip the second {skill("QuickShot", "Quick Shot")} on your
-          Archers. At level&nbsp;55, the party won 33 of 40 test runs with two
-          each and 2 of 40 with one. A third one doesn't help.
+          Archers. At level&nbsp;55, the party won{" "}
+          {
+            partyWins(
+              "GardensOfEternity",
+              "dragonling",
+              {},
+              { level: 55, wair: 0 },
+            ).won
+          }{" "}
+          of 40 test runs with two each and {trialWins("oneQuickShot").won} with
+          one. A third one doesn't help.
         </>
       ),
     },
@@ -389,7 +439,19 @@ const tips: Record<string, Tip[]> = {
   botanist: [collar],
   banishedCow: [
     guardian(
-      "His area attack hits everyone for about 10,000. Without it, this party lost half of its test runs.",
+      <>
+        His area attack hits everyone for about 10,000. At level&nbsp;100, this
+        party won {tried("noGuardianShield")} test runs without it, instead of{" "}
+        {
+          partyWins(
+            "BanishedWarriors",
+            "banishedCow",
+            {},
+            { level: 100, wair: 18 },
+          ).won
+        }
+        .
+      </>,
     ),
   ],
   blue_witch: [guardian("Their explosions hit everyone for about 47,000.")],
@@ -420,8 +482,9 @@ const tips: Record<string, Tip[]> = {
         <>
           For {boss("BurningCave", "lavrador")} and{" "}
           {boss("BurningCave", "fireal")}, use the skillbooks shown here and put
-          on the new gear as it drops. In 10 test runs each at level&nbsp;55,
-          that party won 10 against Lavrador and 8 against Fireal.
+          on the new gear as it drops. At level&nbsp;55, that party won{" "}
+          {tried("lavrador")} test runs against Lavrador and {tried("fireal")}{" "}
+          against Fireal.
         </>
       ),
     },
@@ -467,8 +530,9 @@ const tips: Record<string, Tip[]> = {
           {item("MountainRefugeWarriorShield")} and{" "}
           {item("Tier5UncommonPriestPotion")}. Until then, wear{" "}
           {item("FrozenCoastWarriorFrozenShield")} and{" "}
-          {item("BurningCavePriestStaff")} in their place. That won 34 of 40
-          test runs against the first three bosses at level&nbsp;65.
+          {item("BurningCavePriestStaff")} in their place. That won{" "}
+          {tried("firstGolems")} test runs against the first three bosses at
+          level&nbsp;70.
         </>
       ),
     },
@@ -547,34 +611,6 @@ const tips: Record<string, Tip[]> = {
     },
   ],
 };
-const useful = [
-  "RemoveBuffsActive",
-  "AvoidAOEUpgrade",
-  "AvoidEnemyContactUpgrade",
-  "ChallengingCryUpgrade",
-  "TankAheadUpgrade",
-];
-// What a party did differently from the others in its test runs.
-const without: Record<string, string[]> = {
-  pharao: ["RemoveBuffsActive"],
-  metalElemental: ["RemoveBuffsActive"],
-  oneMouth: ["AvoidEnemyContactUpgrade"],
-  blue_witch: ["RemoveBuffsActive", "AvoidAOEUpgrade", "TankAheadUpgrade"],
-};
-function upgradesFor(setup: Setup, type: string, { roster }: RaidParty) {
-  // Skillbooks that players only get from a Raider Upgrade.
-  const needed = roster.flatMap(([, , skills]) =>
-    skills.map((id) => grants[id]).filter(Boolean),
-  );
-  const all = setup === "tents" || setup === "smiths" ? [] : useful;
-  return [
-    ...new Set([
-      ...needed,
-      ...all.filter((id) => !without[type]?.includes(id)),
-    ]),
-  ];
-}
-
 const bossName = (raidId: string, type: string) =>
   groups[type] ?? enemy(raidId, type).name;
 
@@ -582,8 +618,8 @@ const bossName = (raidId: string, type: string) =>
 export function BossParty({ raid: id, type }: { raid: string; type: string }) {
   const tested = testedBoss(id, type);
   if (!tested) return null;
-  const [level, wair, won, fights = 20] =
-    centuryParties[id].bosses[tested][0].wins.at(-1)!;
+  const party = centuryParties[id].bosses[tested][0];
+  const [level, wair] = party.levels.at(-1)!;
   // The name of a whole fight, such as Oxen, already includes this enemy.
   const covered =
     type === tested || (tested in groups && sameFight(id, type, tested));
@@ -603,7 +639,7 @@ export function BossParty({ raid: id, type }: { raid: string; type: string }) {
           <td>
             Level&nbsp;{level}, WAIR&nbsp;{wair}
           </td>
-          <Wins won={won} of={fights} />
+          <Wins {...partyWins(id, tested, party, { level, wair })} />
         </tr>
       </Table>
     </section>
@@ -643,10 +679,13 @@ export function CenturyGuide({
   const choices = bosses[type];
   const party = choices[choice];
   // A WAIR 0 party was tested at other levels, so it gets its own table.
-  const strength = ({ wins }: RaidParty) =>
-    wins.map(([level, wair]) => level + "/" + wair).join();
+  const strength = ({ levels }: RaidParty) => levels.join(" ");
   const rivals = choices.filter((c) => strength(c) === strength(party));
-  const upgrades = upgradesFor(party.setup ?? setup, type, party);
+  const upgrades = upgradesFor(
+    party.setup ?? setup,
+    party.roster,
+    party.without,
+  );
   return (
     <section className="playerParty centuryGuide" aria-labelledby="century">
       <h2 id="century" tabIndex={-1}>
@@ -730,7 +769,12 @@ export function CenturyGuide({
               ...enchantTip(party),
             ]}
           />
-          <TestFights parties={rivals} setup={party.setup ?? setup} />
+          <TestFights
+            raid={id}
+            boss={type}
+            parties={rivals}
+            setup={party.setup ?? setup}
+          />
         </div>
       </div>
     </section>

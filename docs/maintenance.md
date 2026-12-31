@@ -30,6 +30,7 @@ Check every tip in the game before you add it, by reading its code or running th
 
    If a boss or the combat rules changed, record the numbers on the boss and raid pages again with `STEAM_ARCHIVE=<archive> node reader/engine/key-numbers.mjs`. It takes about ten minutes for all raids. If a [test](../tests/fightNumbers.test.ts) finds an ability that hits harder than the recorded hit, the boss rarely used it. Enter the ability's damage as the hardest hit.
    If a boss with a section in [BossGuide.tsx](../src/BossGuide.tsx) or a skill it recommends changed, record the fights again with `STEAM_ARCHIVE=<archive> node reader/engine/boss-fights.mjs` and correct the numbers. The same fight varies a little, so repeat a result that is close to a limit.
+   Then play the test runs of the [raid parties](../src/centuryParties.ts) again, as described under [Test runs](#test-runs). A [test](../tests/partyResults.test.ts) fails until every result comes from the new build.
    If the combat rules or one of the skills in [idleSkills.ts](../src/idleSkills.ts) changed, run `STEAM_ARCHIVE=<archive> node reader/engine/idle-skills.mjs`. It fails when a skill the party planner marks as useless hits in the game.
 
    Run `node scripts/compare-release.mjs previous-checkout candidate-checkout` locally. The candidate may also be the staged compendium directory. The report lists additions (+), removals (-) and changed fields (~). Check changed drops, enemy abilities and names against the affected pages and search terms. For format and save changes replay the synthetic imports and shared builds. If the report says source is missing, compare the reader bindings and save parser in Git. Review game code separately even when the data matches. The report cannot detect a change in behavior from identical tables.
@@ -39,6 +40,20 @@ Check every tip in the game before you add it, by reading its code or running th
    Then read the posts in [sources.ts](../src/sources.ts) again. Remove parties for fights that work differently now, check the tips in [BossGuide.tsx](../src/BossGuide.tsx) against the new code, and set `sourcesReadFor` to the new version. A [test](../tests/sources.test.ts) fails until you do.
 
 5. Keep game archives, generated catalogs, artwork, debug logs and player saves out of Git. Run the source check against the staged files before committing.
+
+## Test runs
+
+The win rates on the raid pages come from test runs in the game. The parties and their levels are in [centuryParties.ts](../src/centuryParties.ts), the town and Wisdom upgrades in [testSetups.ts](../src/testSetups.ts), and tests for tips that name a number of wins in [partyTests.ts](../src/partyTests.ts). [partyResults.ts](../src/partyResults.ts) is written by the test. When you change one of the others, play the changed tests again:
+
+```sh
+STEAM_ARCHIVE=<archive> node reader/engine/party-tests.mjs --at-once 4
+```
+
+It plays 40 runs of every test that has no current result, at about one run per second. Add a part of a name, such as `Pharao`, to play only those. You can stop it at any time, because every finished run is kept in `.local/party-tests`.
+
+To compare changes to a party without touching the pages, write the variants to a JSON file in the format of `PartyTest` and pass it with `--trial`. Trial runs never count towards the pages, because the best of many variants also had luck.
+
+Run the test with `--check` for a new build and after every change to [party-fight.js](../reader/engine/party-fight.js). It plays the same fights at normal and at slowed speed, which must match exactly, and then compares win rates with the game at its own speed. If a change makes fights play differently, raise `version` in [party-setups.ts](../reader/engine/party-setups.ts), so that all results count as outdated.
 
 ## Release checks
 

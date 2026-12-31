@@ -1,4 +1,5 @@
 import type { PlayerParty } from "./playerParties.ts";
+import type { Setup } from "./testSetups.ts";
 
 // Raid parties, most of them based on Century's raid guide of 2017. Early raids
 // up to the Sealer use gear and books that are easy to get and nothing in town
@@ -6,29 +7,28 @@ import type { PlayerParty } from "./playerParties.ts";
 // item drops before the fight. Test it from the raid's entrance, with the book
 // levels the Scholar's Tower sells at that tier, learned long before, because a
 // new book starts on cooldown. The key is the boss the party was tested
-// against. It also beat every boss before that.
-type Roster = PlayerParty["roster"];
+// against. It also beat every boss before that. The fight test plays every level
+// given here and writes the wins to partyResults.ts, see docs/maintenance.md.
+export type Roster = PlayerParty["roster"];
 export type RaidParty = {
   name?: string;
   roster: Roster;
-  // Level, WAIR, fights won and fights played, 20 unless given.
-  wins: [level: number, wair: number, won: number, fights?: number][];
-  // Test runs with mercenaries, who had no books.
+  // Levels and WAIR to test it at.
+  levels: [level: number, wair: number][];
+  // One more test at one of these levels, with mercenaries who have no books.
   helped?: {
-    by: string;
+    mercenaries: string[];
     expertise: number;
     level: number;
     wair: number;
-    won: number;
-    fights: number;
   };
-  // Enchantments the party won with, for the planner.
+  // Enchantments of its books.
   enchants?: Record<string, string>;
   // Only if it had something else than the other parties of the raid.
   setup?: Setup;
+  // Raider Upgrades of its setup that it didn't have active.
+  without?: string[];
 };
-// What the test party had besides its level and WAIR.
-export type Setup = "tents" | "smiths" | "refuge" | "wisdom" | "shield";
 const party = (...raiders: [Roster[number][0], string, string][]): Roster =>
   raiders.map(([role, gear, skills]) => [
     role,
@@ -99,10 +99,10 @@ export const centuryParties: Record<
               "FireballActiveLevel1",
             ],
           ),
-          wins: [
-            [30, 0, 0, 40],
-            [35, 0, 31, 40],
-            [40, 0, 38, 40],
+          levels: [
+            [30, 0],
+            [35, 0],
+            [40, 0],
           ],
         },
       ],
@@ -165,10 +165,10 @@ export const centuryParties: Record<
               "FireballActiveLevel1 Ignite Ignite",
             ],
           ),
-          wins: [
-            [50, 0, 0],
-            [55, 0, 48, 60],
-            [60, 0, 20],
+          levels: [
+            [50, 0],
+            [55, 0],
+            [60, 0],
           ],
         },
       ],
@@ -231,10 +231,10 @@ export const centuryParties: Record<
               "FireballActiveLevel1 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [45, 0, 11],
-            [50, 0, 17],
-            [55, 0, 20],
+          levels: [
+            [45, 0],
+            [50, 0],
+            [55, 0],
           ],
         },
       ],
@@ -297,18 +297,16 @@ export const centuryParties: Record<
               "FireballActiveLevel1 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [60, 0, 1],
-            [65, 0, 23, 60],
-            [70, 0, 18],
+          levels: [
+            [60, 0],
+            [65, 0],
+            [70, 0],
           ],
           helped: {
-            by: "Padre Orso",
+            mercenaries: ["Monk"],
             expertise: 25,
             level: 65,
             wair: 0,
-            won: 35,
-            fights: 40,
           },
         },
       ],
@@ -371,18 +369,16 @@ export const centuryParties: Record<
               "FireballActiveLevel1 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [70, 0, 2],
-            [75, 0, 16],
-            [80, 0, 20],
+          levels: [
+            [70, 0],
+            [75, 0],
+            [80, 0],
           ],
           helped: {
-            by: "Padre Orso",
+            mercenaries: ["Monk"],
             expertise: 35,
             level: 70,
             wair: 0,
-            won: 20,
-            fights: 20,
           },
         },
       ],
@@ -393,6 +389,7 @@ export const centuryParties: Record<
     bosses: {
       metalElemental: [
         {
+          without: ["RemoveBuffsActive"],
           roster: party(
             [
               "Warrior",
@@ -445,18 +442,16 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite Ignite",
             ],
           ),
-          wins: [
-            [60, 0, 1, 40],
-            [65, 0, 30, 40],
-            [70, 0, 40, 40],
+          levels: [
+            [60, 0],
+            [65, 0],
+            [70, 0],
           ],
           helped: {
-            by: "Padre Orso",
+            mercenaries: ["Monk"],
             expertise: 30,
             level: 65,
             wair: 0,
-            won: 38,
-            fights: 40,
           },
           enchants: { SkillbookBulwark: "EnchantmentBlessing" },
         },
@@ -520,10 +515,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [65, 5, 3],
-            [70, 6, 19],
-            [75, 7, 20],
+          levels: [
+            [65, 5],
+            [70, 6],
+            [75, 7],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -589,18 +584,16 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [60, 4, 0],
-            [65, 5, 48, 80],
-            [70, 6, 19],
+          levels: [
+            [60, 4],
+            [65, 5],
+            [70, 6],
           ],
           helped: {
-            by: "Padre Orso",
+            mercenaries: ["Monk"],
             expertise: 25,
             level: 65,
             wair: 5,
-            won: 52,
-            fights: 60,
           },
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -666,10 +659,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [65, 5, 0],
-            [70, 6, 8],
-            [75, 7, 37, 40],
+          levels: [
+            [65, 5],
+            [70, 6],
+            [75, 7],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -740,10 +733,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [55, 6, 14],
-            [60, 7, 20],
-            [65, 7, 20],
+          levels: [
+            [55, 6],
+            [60, 7],
+            [70, 8],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -808,10 +801,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [55, 6, 1],
-            [60, 7, 12],
-            [65, 7, 16],
+          levels: [
+            [55, 6],
+            [60, 7],
+            [70, 8],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -825,6 +818,7 @@ export const centuryParties: Record<
       ],
       pharao: [
         {
+          without: ["RemoveBuffsActive"],
           roster: party(
             [
               "Warrior",
@@ -877,10 +871,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [50, 5, 6],
-            [55, 6, 13],
-            [60, 7, 19],
+          levels: [
+            [50, 5],
+            [55, 6],
+            [60, 7],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -945,10 +939,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [60, 6, 0],
-            [65, 7, 36, 60],
-            [70, 8, 20],
+          levels: [
+            [60, 6],
+            [65, 7],
+            [70, 8],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1015,18 +1009,16 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite FireballActiveLevel2 InnerCombustion",
             ],
           ),
-          wins: [
-            [160, 0, 3],
-            [180, 0, 7],
-            [200, 0, 18],
+          levels: [
+            [160, 0],
+            [200, 0],
+            [220, 0],
           ],
           helped: {
-            by: "Brian and Götz",
+            mercenaries: ["HolyWarrior", "BlackKnight"],
             expertise: 100,
             level: 160,
             wair: 0,
-            won: 20,
-            fights: 20,
           },
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1050,6 +1042,7 @@ export const centuryParties: Record<
     bosses: {
       oneMouth: [
         {
+          without: ["AvoidEnemyContactUpgrade"],
           roster: party(
             [
               "Warrior",
@@ -1102,10 +1095,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [70, 9, 9],
-            [75, 10, 9],
-            [80, 11, 19],
+          levels: [
+            [70, 9],
+            [80, 11],
+            [85, 12],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1175,10 +1168,10 @@ export const centuryParties: Record<
               "FrostShardActiveLevel3 ChillLevel3 ChillLevel3 ChillLevel3",
             ],
           ),
-          wins: [
-            [70, 10, 0],
-            [75, 10, 21, 40],
-            [80, 10, 17],
+          levels: [
+            [70, 10],
+            [75, 10],
+            [80, 10],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1244,10 +1237,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [70, 10, 41, 64],
-            [75, 10, 17],
-            [85, 11, 19],
+          levels: [
+            [70, 10],
+            [75, 10],
+            [85, 11],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1311,18 +1304,16 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [350, 0, 0],
-            [450, 0, 7],
-            [500, 0, 19],
+          levels: [
+            [350, 0],
+            [450, 0],
+            [500, 0],
           ],
           helped: {
-            by: "Brian and Mad Dog's Brother",
+            mercenaries: ["HolyWarrior", "ExperiencedBandit"],
             expertise: 100,
             level: 350,
             wair: 0,
-            won: 17,
-            fights: 20,
           },
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1400,10 +1391,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [55, 11, 29, 40],
-            [60, 12, 17],
-            [70, 13, 19],
+          levels: [
+            [55, 11],
+            [60, 12],
+            [70, 13],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1469,10 +1460,10 @@ export const centuryParties: Record<
               "FrostShardActiveLevel3 ChillLevel3 ChillLevel3 ChillLevel3",
             ],
           ),
-          wins: [
-            [90, 16, 18],
-            [100, 18, 16],
-            [110, 20, 20],
+          levels: [
+            [90, 16],
+            [100, 18],
+            [110, 20],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1490,6 +1481,7 @@ export const centuryParties: Record<
     bosses: {
       blue_witch: [
         {
+          without: ["RemoveBuffsActive", "AvoidAOEUpgrade", "TankAheadUpgrade"],
           roster: party(
             [
               "Warrior",
@@ -1542,10 +1534,10 @@ export const centuryParties: Record<
               "FrostShardActiveLevel3 ChillLevel3 ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [130, 26, 9],
-            [145, 28, 10],
-            [160, 31, 19],
+          levels: [
+            [130, 26],
+            [145, 28],
+            [160, 31],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1618,10 +1610,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [80, 24, 2],
-            [90, 26, 14],
-            [100, 28, 18],
+          levels: [
+            [80, 24],
+            [90, 26],
+            [100, 28],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1688,10 +1680,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [145, 36, 4],
-            [160, 38, 13],
-            [180, 43, 18],
+          levels: [
+            [145, 36],
+            [160, 38],
+            [180, 43],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1763,10 +1755,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [130, 35, 1],
-            [145, 38, 14],
-            [160, 40, 18],
+          levels: [
+            [130, 35],
+            [145, 38],
+            [160, 40],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1838,10 +1830,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [90, 31, 9],
-            [100, 32, 12],
-            [110, 34, 18],
+          levels: [
+            [90, 31],
+            [100, 32],
+            [110, 34],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -1914,10 +1906,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [120, 38, 12],
-            [130, 39, 12],
-            [145, 41, 16],
+          levels: [
+            [120, 38],
+            [130, 39],
+            [145, 41],
           ],
           enchants: {
             SkillbookCalmingShot: "EnchantmentQuckness",
@@ -1987,10 +1979,10 @@ export const centuryParties: Record<
               "FireballActiveLevel1",
             ],
           ),
-          wins: [
-            [1, 0, 20],
-            [5, 0, 20],
-            [10, 0, 20],
+          levels: [
+            [1, 0],
+            [5, 0],
+            [10, 0],
           ],
         },
       ],
@@ -2053,10 +2045,10 @@ export const centuryParties: Record<
               "FireballActiveLevel1 Ignite Ignite",
             ],
           ),
-          wins: [
-            [25, 0, 10],
-            [30, 0, 18],
-            [35, 0, 19],
+          levels: [
+            [25, 0],
+            [30, 0],
+            [35, 0],
           ],
         },
       ],
@@ -2119,18 +2111,16 @@ export const centuryParties: Record<
               "FireballActiveLevel1 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [50, 0, 37, 60],
-            [55, 0, 20],
-            [60, 0, 20],
+          levels: [
+            [50, 0],
+            [55, 0],
+            [60, 0],
           ],
           helped: {
-            by: "Mad Dog or Götz",
+            mercenaries: ["Bandit"],
             expertise: 1,
             level: 50,
             wair: 0,
-            won: 37,
-            fights: 40,
           },
         },
       ],
@@ -2188,10 +2178,10 @@ export const centuryParties: Record<
               "FireballActiveLevel1 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [55, 0, 6],
-            [60, 0, 18],
-            [65, 0, 20],
+          levels: [
+            [55, 0],
+            [60, 0],
+            [65, 0],
           ],
         },
       ],
@@ -2254,10 +2244,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 Ignite Ignite InnerCombustion",
             ],
           ),
-          wins: [
-            [95, 11, 10],
-            [100, 12, 14],
-            [110, 13, 19],
+          levels: [
+            [95, 11],
+            [100, 12],
+            [110, 13],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -2328,10 +2318,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [90, 22, 0],
-            [100, 24, 6],
-            [110, 26, 16],
+          levels: [
+            [90, 22],
+            [100, 24],
+            [110, 26],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -2403,10 +2393,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [230, 85, 0],
-            [250, 90, 12],
-            [280, 100, 20],
+          levels: [
+            [230, 85],
+            [250, 90],
+            [280, 100],
           ],
           enchants: {
             SkillbookHailOfArrows: "EnchantmentImpact",
@@ -2475,10 +2465,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [200, 70, 7],
-            [230, 80, 11],
-            [250, 90, 36, 40],
+          levels: [
+            [200, 70],
+            [230, 80],
+            [250, 90],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",
@@ -2549,10 +2539,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [350, 175, 1],
-            [375, 190, 13],
-            [400, 200, 35, 40],
+          levels: [
+            [350, 175],
+            [400, 200],
+            [450, 225],
           ],
           enchants: {
             SkillbookHailOfArrows: "EnchantmentImpact",
@@ -2621,10 +2611,10 @@ export const centuryParties: Record<
               "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
             ],
           ),
-          wins: [
-            [500, 250, 16, 40],
-            [550, 275, 26, 40],
-            [600, 300, 40, 40],
+          levels: [
+            [500, 250],
+            [550, 275],
+            [600, 300],
           ],
           enchants: {
             SkillbookHailOfArrows: "EnchantmentImpact",
