@@ -44,6 +44,33 @@
 .testFights {
   margin-block: var(--block-gap);
 }
+.partyEnchants {
+  margin-block: var(--block-gap);
+}
+.partyEnchants th {
+  white-space: nowrap;
+}
+/* The same tiles as in the party window beside it. */
+.enchantedSkills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--field-gap);
+}
+.enchantedSkills a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.enchantedSkills .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  object-fit: contain;
+}
+.enchantedSkills a:hover {
+  outline: 2px solid var(--game-bright);
+}
 .testFights p {
   margin: var(--row-gap) 0 0;
 }
@@ -72,8 +99,8 @@
   .centuryFight > :last-child {
     padding-top: var(--title-half);
   }
-  .bossTips:empty + .testFights,
-  .bossTips:empty + .testFights > h3 {
+  .bossTips:empty + div,
+  .bossTips:empty + div > h3 {
     margin-top: 0;
   }
 }

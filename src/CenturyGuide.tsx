@@ -170,47 +170,58 @@ const boss = (raidId: string, id: string, label?: string) => (
 const merc = (id: string) => <Link plain page={get("Mercenaries", id)} />;
 // Every enchantment a tested party used, with the skills it was on.
 const enchantments = ["Impact", "Quckness", "Luck", "Grace", "Blessing"];
-function enchantTip({ roster, enchants }: RaidParty): Tip[] {
-  if (!enchants) return [];
+function Enchantments({ party: { roster, enchants } }: { party: RaidParty }) {
+  if (!enchants) return null;
   const books = new Set(roster.flatMap(([, , skills]) => skills));
   const used = Object.keys(enchants).filter((id) => books.has(id));
   const rows = enchantments
-    .map((kind) => ({
-      page: get("Recipes", "Enchantment" + kind),
-      skills: [
-        ...new Set(
-          used
-            .filter((id) => enchants[id] === "Enchantment" + kind)
-            .map((id) =>
-              product(id)
-                .name.replace("Skillbook: ", "")
-                .replace(/ Level \d$/, ""),
-            ),
-        ),
-      ],
-    }))
-    .filter(({ skills }) => skills.length);
-  return [
-    {
-      icon: <PageIcon page={rows[0].page} />,
-      text: (
-        <>
-          Enchantments:
-          {rows.map(({ page, skills }) => (
-            <Fragment key={page.id}>
-              <br />
+    .map((kind) => {
+      // Two levels of a skill share a name and need only one entry.
+      const skills = new Map(
+        used
+          .filter((id) => enchants[id] === "Enchantment" + kind)
+          .map((id) => [
+            product(id)
+              .name.replace("Skillbook: ", "")
+              .replace(/ Level \d$/, ""),
+            product(id),
+          ]),
+      );
+      return { page: get("Recipes", "Enchantment" + kind), skills };
+    })
+    .filter(({ skills }) => skills.size);
+  return (
+    <div className="partyEnchants">
+      <h3>Enchantments</h3>
+      <Table cols={["Enchantment", "Skills"]}>
+        {rows.map(({ page, skills }) => (
+          <tr key={page.id}>
+            <th scope="row">
               <Link
-                plain
                 page={page}
                 label={page.name.replace("Enchantment: ", "")}
-              />{" "}
-              on {list.format(skills)}
-            </Fragment>
-          ))}
-        </>
-      ),
-    },
-  ];
+              />
+            </th>
+            <td>
+              <div className="enchantedSkills">
+                {[...skills].map(([name, book]) => (
+                  <a
+                    key={name}
+                    className="gameSlot"
+                    href={book.path}
+                    title={name}
+                    aria-label={name}
+                  >
+                    <PageIcon page={book} />
+                  </a>
+                ))}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </Table>
+    </div>
+  );
 }
 const tried = (id: Parameters<typeof trialWins>[0]) => {
   const { won, runs } = trialWins(id);
@@ -748,12 +759,8 @@ export function CenturyGuide({
           )}
         </div>
         <div>
-          <BossTips
-            tips={[
-              ...(tips[type + " " + party.name] ?? tips[type] ?? []),
-              ...enchantTip(party),
-            ]}
-          />
+          <BossTips tips={tips[type + " " + party.name] ?? tips[type] ?? []} />
+          <Enchantments party={party} />
           <TestFights
             raid={id}
             boss={type}
