@@ -389,7 +389,7 @@ export function createSearch(
     "halloween soul",
     "town ghosts",
   );
-  add(get("Loot", "0"), "world drops without a tier", "untiered drops");
+  add(get("Loot", "0"), "drops without a tier", "untiered drops");
   for (const pool of pages.filter(
     (p) => p.section === "Loot" && Number(p.id) > 0,
   )) {

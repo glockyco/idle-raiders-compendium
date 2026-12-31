@@ -140,7 +140,7 @@ export function farmGuidance(id: string, stock?: Stock) {
     return {
       note: "All enemies except bosses can drop Great Heal. You have a better chance on farm levels 36–39.",
       step: {
-        label: "World drops without a tier",
+        label: "Drops without a tier",
         page: get("Loot", "0"),
       },
     };

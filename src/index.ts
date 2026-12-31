@@ -246,7 +246,7 @@ for (let n = 0; n <= 16; n++)
   add(
     "Loot",
     String(n),
-    n ? "Tier " + n + " world drops" : "World drops without a tier",
+    n ? "Tier " + n + " world drops" : "Drops without a tier",
     "ui-coin",
   );
 for (const t of data.traders)

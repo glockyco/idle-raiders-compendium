@@ -14,7 +14,7 @@ import { Link, ItemLink, useSite } from "./ui";
 import { get } from "./index.ts";
 import { Table } from "./Table";
 
-// When world drops of each tier drop, for the top of the list of tiers.
+// Which tier enemies drop, for the top of the list of tiers.
 export function LootTiers() {
   const { stock } = useSite();
   const current = stock?.progress && rewardProgress(stock.progress).current;
@@ -22,14 +22,43 @@ export function LootTiers() {
     <section>
       <h2>How do you get world drops?</h2>
       <p>
-        World drops are also called global drops. Every enemy on every farm and
-        in every raid can drop the ones of your loot tier, on top of its own
-        drops. The farm doesn't matter, so farm where you kill the most enemies.
-        You start at loot tier 1.
+        World drops (global drops) come from every enemy, on every farm and in
+        every raid. The tier depends on your raids, not on the farm:
+      </p>
+      <Table cols={["Example", "Tier that enemies drop"]}>
+        <tr>
+          <td>You start the game</td>
+          <td>Tier 1</td>
+        </tr>
+        <tr>
+          <td>
+            You win the first boss fight in{" "}
+            <Link plain page={get("Raids", "BurningCave")} /> (tier 2)
+          </td>
+          <td>Tier 2 instead of tier 1</td>
+        </tr>
+        <tr>
+          <td>
+            You win the first boss fight in{" "}
+            <Link plain page={get("Raids", "icy_caverns_r1")} /> (tier 3)
+          </td>
+          <td>Tier 3 instead of tier 2</td>
+        </tr>
+        <tr>
+          <td>
+            You do a{" "}
+            <Link plain page={get("Mechanics", "Reset")} label="soft reset" />
+          </td>
+          <td>Tier 1 again</td>
+        </tr>
+      </Table>
+      <p>
+        If you still need a tier 1 item at tier 3, kill bosses in tier 1 raids,
+        such as Skeletor in the <Link plain page={get("Raids", "Crypt")} />.
       </p>
       {!!current && (
         <p>
-          <strong>In your save</strong> · You get{" "}
+          <strong>In your save</strong> · Enemies drop{" "}
           <Link
             page={get("Loot", String(current))}
             label={"tier " + current + " world drops"}
@@ -37,34 +66,6 @@ export function LootTiers() {
           .
         </p>
       )}
-      <Table cols={["What you want", "What to do"]}>
-        <tr>
-          <td>Next tier</td>
-          <td>
-            Win one boss fight in a raid of that tier. If there are several
-            bosses, kill all of them. The new tier then replaces the old one. In
-            tier 12, <Link plain page={get("Raids", "HalloweenSpecial")} />{" "}
-            doesn't count.
-          </td>
-        </tr>
-        <tr>
-          <td>Older tier</td>
-          <td>
-            Kill bosses in raids of that tier. Other enemies no longer drop
-            these items. A{" "}
-            <Link plain page={get("Mechanics", "Reset")} label="soft reset" />{" "}
-            puts you back to loot tier 1.
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <Link plain page={get("Loot", "0")} label="No tier" />
-          </td>
-          <td>
-            Kill any enemies that aren't bosses. Your loot tier doesn't matter.
-          </td>
-        </tr>
-      </Table>
     </section>
   );
 }

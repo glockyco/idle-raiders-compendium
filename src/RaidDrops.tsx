@@ -10,7 +10,7 @@ export function RaidDrops({ id }: { id: string }) {
   if (!routes.length) return null;
   return (
     <>
-      {routes.map(({ area, drops, step, open, seasonal, remaining }) => {
+      {routes.map(({ area, drops, open, seasonal, remaining }) => {
         return (
           <ItemSource
             key={area.id}
@@ -24,21 +24,6 @@ export function RaidDrops({ id }: { id: string }) {
                   (open ? " · Raid unlocked" : " · Raid locked")}
                 {remaining > 1 && ` · ${remaining} raids to clear`}
               </>
-            }
-            note={
-              !blocked &&
-              step && (
-                <span>
-                  To unlock this raid,{" "}
-                  {step.page.section === "Raids"
-                    ? "clear"
-                    : step.label.startsWith("Use")
-                      ? "use"
-                      : "find"}{" "}
-                  <Link plain page={step.page} />
-                  {remaining > 1 && " first"}.
-                </span>
-              )
             }
           >
             {drops.map(({ boss, p }) => (
