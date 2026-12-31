@@ -1,6 +1,6 @@
 import { CompatibleSkills } from "./CompatibleSkills";
 import { ritualUnavailable } from "./crafting.ts";
-import { bonusBookChance, bonusBooks } from "./tower.ts";
+import { bonusBookChance, bonusBooks, tiers } from "./tower.ts";
 import { ownedCopies, reservedCopies } from "./inventory.ts";
 import { PeltSource } from "./PeltSource";
 import { ItemSource, SourceRow } from "./ItemSource";
@@ -11,6 +11,7 @@ import { mercRequirement, mercSkillTitles } from "./mercRequirements.ts";
 import { smiteBookNote } from "./smite.ts";
 import { stockHint, shopMaterials } from "./traderStock.ts";
 import {
+  rewardRaids,
   rewardsFor,
   rewardBlock,
   tierAccess,
@@ -977,6 +978,35 @@ function ProductCopies({ id, rank }: { id: string; rank: number }) {
   );
 }
 
+const names = new Intl.ListFormat("en", { type: "disjunction" });
+// Who drops the rewards of a tier, for players without an imported save.
+function WorldDrop({ level }: { level: number }) {
+  if (!level) return <span>Drops from any enemy that isn't a boss.</span>;
+  const unlock = rewardRaids(level);
+  return (
+    <span>
+      Drops from any enemy
+      {level > 1 && (
+        <>
+          {" "}
+          once you've killed a boss in{" "}
+          {names
+            .formatToParts(unlock.map((r) => r.id))
+            .map(({ type, value }, i) =>
+              type === "element" ? (
+                <Link key={i} plain page={get("Raids", value)} />
+              ) : (
+                value
+              ),
+            )}
+        </>
+      )}
+      .
+      {level < tiers.length &&
+        ` From tier ${level + 1} on, only tier ${level} bosses drop it.`}
+    </span>
+  );
+}
 function DropSources({ id, sharedShop }: { id: string; sharedShop: boolean }) {
   const { stock } = useSite();
   const rewards = rewardsFor(id);
@@ -999,14 +1029,8 @@ function DropSources({ id, sharedShop }: { id: string; sharedShop: boolean }) {
           <ItemSource
             key={level}
             page={get("Loot", String(level))}
-            status={
-              level
-                ? access && !blocked
-                  ? "Base odds"
-                  : "Per kill at this tier, before bonuses"
-                : "Per check, before bonuses"
-            }
-            note={!blocked && access?.note}
+            status="World drop"
+            note={!blocked && (access?.note ?? <WorldDrop level={level} />)}
           >
             {rewards
               .filter((b) => b.level === level)
@@ -1017,10 +1041,8 @@ function DropSources({ id, sharedShop }: { id: string; sharedShop: boolean }) {
                     value={baseOdds(b, extra)}
                     unit={
                       extra
-                        ? "per extra boss roll"
-                        : access && !blocked
-                          ? "per kill"
-                          : undefined
+                        ? "per extra boss roll, before bonuses"
+                        : "per kill, before bonuses"
                     }
                   >
                     <span>{rewardListName(b.rarity)}</span>
