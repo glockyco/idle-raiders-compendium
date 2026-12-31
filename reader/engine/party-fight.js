@@ -35,12 +35,16 @@ const tents = {
   "Mage Tent": 2,
 };
 const town = { Inn: 5, Well: 5, Obelisk: 1, "Warrior Monument": 1 };
-/** Gives that save the level, WAIR, town and Wisdom upgrades of a test. */
-export function setUp(save, { level, wair, setup }) {
+/**
+ * Gives that save the level, WAIR, town and Wisdom upgrades of a test. `now` is
+ * the time the game will see. An older save would get XP for the time since.
+ */
+export function setUp(save, { level, wair, setup }, now) {
   const next = structuredClone(save),
     { meta, buildings, permUpgrades } = next.s_subsystems;
   let { placedBuildings } = next.s_subsystems;
   next.s_raiderLevel = level;
+  next.s_subsystems.lastSeenTime = next.s_subsystems.maxSeenTime = now;
   const build = (name, count, x) => {
     // A new raider already brings a tent.
     next.s_subsystems.placedBuildings = placedBuildings =
@@ -124,6 +128,8 @@ export async function playRaid({ test, realTime }) {
   const refuse = (what) => {
     throw Error("The game refused " + what);
   };
+  if (g.raiderLevel !== test.level)
+    throw Error(`The party has level ${g.raiderLevel}, not ${test.level}`);
   const left = [...s.raiders];
   const party = test.roster.map(([role, gear, books]) => {
     const i = left.findIndex((r) => r.creature.type === role);

@@ -48,8 +48,8 @@ function saveFor(page, { roster }) {
   if (!saves.has(roles)) saves.set(roles, newSave(page, roster));
   return saves.get(roles);
 }
-async function fight(page, test, { realTime, seed } = {}) {
-  const save = setUp(await saveFor(page, test), test);
+async function fight(page, test, { realTime, seed, now } = {}) {
+  const save = setUp(await saveFor(page, test), test, now ?? Date.now());
   const raid = raids.find((r) => r.id === test.raid);
   const bosses = fightGroups(raid).find((group) => group.includes(test.boss));
   return page.play(
@@ -175,14 +175,17 @@ const checked = [
   .filter((key) => key.includes(positionals[0] ?? ""))
   .map((key) => partyTests.find((test) => test.key === key));
 async function check() {
+  // Runs can only be the same if the game sees the same time.
+  const now = Date.now();
   for (const test of checked) {
     const traces = [];
     for (const slower of [1, 5]) {
       const page = await openPage(browser, game, {
         slower,
-        importTime: "2026-01-01T12:00:00Z",
+        importTime: now,
       });
-      for (const seed of [1, 2]) traces.push(await fight(page, test, { seed }));
+      for (const seed of [1, 2])
+        traces.push(await fight(page, test, { seed, now }));
       await page.close();
     }
     for (const n of [0, 1]) {

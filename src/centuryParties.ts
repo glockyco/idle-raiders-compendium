@@ -2319,9 +2319,9 @@ export const centuryParties: Record<
             ],
           ),
           levels: [
-            [90, 22],
             [100, 24],
             [110, 26],
+            [120, 28],
           ],
           enchants: {
             SkillbookBulwark: "EnchantmentBlessing",

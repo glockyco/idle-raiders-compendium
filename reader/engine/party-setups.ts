@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import type { PartyTest } from "../../src/partyTests.ts";
 
 /** Raise this when party-fight.js plays a fight differently. */
-export const version = 1;
+export const version = 2;
 export const runs = 40;
 
 /** Changes with everything that affects the fight, but not with its name. */
