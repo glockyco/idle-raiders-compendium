@@ -2372,6 +2372,162 @@ export const centuryParties: Record<
       ],
     },
   },
+  Penguin1: {
+    setup: "shield",
+    bosses: {
+      raid_penguinBaby: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4 Tier12RareWarriorItem3",
+              "ChallengingCry RallyingCryLevel1 Disarm WarCryLevel3",
+            ],
+            [
+              "Warrior",
+              "Tier13ItemSetWarriorAxe Tier13ArtifactWarriorItem1 Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Warrior",
+              "Tier13ArtifactWarriorItem3 Tier13ArtifactWarriorItem1 Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Archer",
+              "Tier13ArtifactArcherItem1 Tier12ArtifactArcherItem1 Tier12ArtifactArcherItem1 Tier8ArtifactArcherBow",
+              "HailOfArrows MarkEnemyLevel1 Adrenaline Adrenaline",
+            ],
+            [
+              "Archer",
+              "Tier13ArtifactArcherItem1 Tier12ArtifactArcherItem1 Tier12ArtifactArcherItem1 Tier8ArtifactArcherBow",
+              "HailOfArrows MarkEnemyLevel1 Adrenaline Adrenaline",
+            ],
+            [
+              "Priest",
+              "Tier9UncommonPriestItem2 Tier9UncommonPriestItem2 Tier8UncommonPriestGem Tier13UncommonWarriorHelmetEyepatchBlack",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Priest",
+              "Tier9UncommonPriestItem2 Tier9UncommonPriestItem2 Tier8UncommonPriestGem Tier13UncommonWarriorHelmetEyepatchBlack",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Priest",
+              "Tier9UncommonPriestItem2 Tier12ItemSetPriest Tier8UncommonPriestGem Tier13UncommonWarriorHelmetEyepatchBlack",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Mage",
+              "Tier10RareMageItem7Bonus Tier13ItemSetMageStaff Tier11MageSetItem1 Tier11MageSetItem2",
+              "MagicMissilesLevel3 ArcaneBombardmentLevel2 ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+            [
+              "Mage",
+              "Tier10RareMageItem7Bonus Tier13ArtifactMageItem2 Tier12ItemSetMage Tier9ArtifactMageItem1",
+              "MagicMissilesLevel3 ArcaneBombardmentLevel2 ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+          ),
+          levels: [
+            [200, 70],
+            [200, 75],
+            [230, 80],
+          ],
+          enchants: {
+            SkillbookHailOfArrows: "EnchantmentGrace",
+            SkillbookFlashHealLevel3: "EnchantmentGrace",
+            SkillbookMagicMissilesLevel3: "EnchantmentGrace",
+            SkillbookArcaneBombardmentLevel2: "EnchantmentGrace",
+            SkillbookAttackAOEPassive: "EnchantmentLuck",
+            SkillbookAdrenaline: "EnchantmentLuck",
+            SkillbookMarkEnemyLevel1: "EnchantmentBlessing",
+            SkillbookDisarm: "EnchantmentBlessing",
+            SkillbookWarCryLevel3: "EnchantmentBlessing",
+            SkillbookRallyingCryLevel1: "EnchantmentQuckness",
+            SkillbookPrayer: "EnchantmentQuckness",
+            SkillbookChallengingCry: "EnchantmentQuckness",
+          },
+        },
+      ],
+      raid_penguinM: [
+        {
+          roster: party(
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorTaintedTriskull Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4 Tier9WarriorSetItem1",
+              "ChallengingCry SavingThrow WarCryLevel3 Disarm",
+            ],
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorCarrotSword Tier14ArtifactWarriorMeatShield Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Warrior",
+              "Tier14ArtifactWarriorKrampusCane Tier13ArtifactWarriorItem1 Tier13ArtifactWarriorItem2 Tier13ArtifactWarriorItem2",
+              "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive",
+            ],
+            [
+              "Archer",
+              "Tier14ArtifactArcherFishHunter Tier12ArtifactArcherItem1 Tier14ArtifactArcherTriskull Tier14ArtifactArcherSkullplate",
+              "CharmingShot HailOfArrows Adrenaline Adrenaline",
+            ],
+            [
+              "Archer",
+              "Tier14ArtifactArcherFishHunter Tier12ArtifactArcherItem1 Tier14ArtifactArcherTriskull Tier8ArtifactArcherBow",
+              "CharmingShot MultishotPassive Adrenaline Adrenaline",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14RarePriestItem1 Tier14ArtifactPriestMonocle",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier8UncommonPriestGem Tier14RarePriestItem1 Tier13ArtifactPriestItem1",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Priest",
+              "Tier14UncommonPriestItem5 Tier12ItemSetPriest Tier13UncommonPriestItem3 Tier13UncommonWarriorHelmetEyepatchBlack",
+              "Prayer FlashHealLevel3 FlashHealLevel3 FlashHealLevel3",
+            ],
+            [
+              "Mage",
+              "Tier13ArtifactMageItem2 Tier14ArtifactMageIceShield Tier13ArtifactMageItem1 Tier13ArtifactMageItem1",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+            [
+              "Mage",
+              "Tier13ArtifactMageItem2 Tier12ItemSetMage Tier9MageSetItem Tier9ArtifactMageItem1",
+              "FireballActiveLevel2 InnerCombustion ArcaneBombardmentLevel2 ArcaneBarrage",
+            ],
+          ),
+          levels: [
+            [250, 90],
+            [280, 100],
+            [300, 110],
+          ],
+          enchants: {
+            SkillbookHailOfArrows: "EnchantmentGrace",
+            SkillbookFlashHealLevel3: "EnchantmentGrace",
+            SkillbookArcaneBombardmentLevel2: "EnchantmentGrace",
+            SkillbookAttackAOEPassive: "EnchantmentLuck",
+            SkillbookAdrenaline: "EnchantmentLuck",
+            SkillbookMultishotPassive: "EnchantmentLuck",
+            SkillbookDisarm: "EnchantmentBlessing",
+            SkillbookWarCryLevel3: "EnchantmentBlessing",
+            SkillbookCharmingShot: "EnchantmentBlessing",
+            SkillbookPrayer: "EnchantmentQuckness",
+            SkillbookSavingThrow: "EnchantmentQuckness",
+            SkillbookChallengingCry: "EnchantmentQuckness",
+            SkillbookFireballActiveLevel2: "EnchantmentImpact",
+          },
+        },
+      ],
+    },
+  },
   Penguin2: {
     setup: "shield",
     bosses: {

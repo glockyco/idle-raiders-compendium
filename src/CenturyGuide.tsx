@@ -25,9 +25,6 @@ const upgrade = (id: string) => (
   <Link plain page={get("Raider Upgrades", id)} />
 );
 
-const enchantment = (id: string, label: string) => (
-  <Link plain page={get("Recipes", "Enchantment" + id)} label={label} />
-);
 const building = (id: string, label?: string) => (
   <Link plain page={get("Buildings", id)} label={label} />
 );
@@ -113,7 +110,7 @@ function TestFights({
       <h3>Win rates</h3>
       <Table cols={["Raiders", ...names.map(numericColumn)]}>
         {parties[0].levels.map(([level, wair]) => (
-          <Fragment key={level}>
+          <Fragment key={level + " " + wair}>
             <tr>
               <th scope="row">
                 Level&nbsp;{level}, WAIR&nbsp;{wair}
@@ -125,7 +122,7 @@ function TestFights({
                 />
               ))}
             </tr>
-            {helped?.level === level && (
+            {helped?.level === level && helped.wair === wair && (
               <tr>
                 <th scope="row">
                   Level&nbsp;{level}, WAIR&nbsp;{wair}
@@ -171,58 +168,45 @@ const boss = (raidId: string, id: string, label?: string) => (
   <Link plain page={enemy(raidId, id)} label={label} />
 );
 const merc = (id: string) => <Link plain page={get("Mercenaries", id)} />;
-// Skills whose enchantment the tip names one by one.
-const skillNames: [id: string, name: string][] = [
-  ["FlashHeal", "Flash Heal"],
-  ["Prayer", "Prayer"],
-  ["CalmingShot", "Calming Shot"],
-  ["ShieldBlock", "Shield Block"],
-  ["SavingThrow", "Saving Throw"],
-  ["Adrenaline", "Adrenaline"],
-  ["Bulwark", "Bulwark"],
-  ["Rejuvenation", "Rejuvenation"],
-  ["MarkEnemy", "Mark Enemy"],
-];
+// Every enchantment a tested party used, with the skills it was on.
+const enchantments = ["Impact", "Quckness", "Luck", "Grace", "Blessing"];
 function enchantTip({ roster, enchants }: RaidParty): Tip[] {
   if (!enchants) return [];
   const books = new Set(roster.flatMap(([, , skills]) => skills));
   const used = Object.keys(enchants).filter((id) => books.has(id));
-  const on = (kind: string) => {
-    const ids = used
-      .filter((id) => enchants[id] === "Enchantment" + kind)
-      .map((id) => id.replace("Skillbook", "").replace(/Level\d$/, ""));
-    return list.format(
-      skillNames.filter(([id]) => ids.includes(id)).map(([, name]) => name),
-    );
-  };
-  const impact = used.some((id) => enchants[id] === "EnchantmentImpact");
-  const parts = [
-    ...(impact
-      ? [{ id: "Impact", label: "Impact", skills: "the damage skills" }]
-      : []),
-    { id: "Quckness", label: "Quickness", skills: on("Quckness") },
-    { id: "Luck", label: "Luck", skills: on("Luck") },
-    { id: "Grace", label: "Grace", skills: on("Grace") },
-    { id: "Blessing", label: "Blessing", skills: on("Blessing") },
-  ].filter(({ skills }) => skills);
+  const rows = enchantments
+    .map((kind) => ({
+      page: get("Recipes", "Enchantment" + kind),
+      skills: [
+        ...new Set(
+          used
+            .filter((id) => enchants[id] === "Enchantment" + kind)
+            .map((id) =>
+              product(id)
+                .name.replace("Skillbook: ", "")
+                .replace(/ Level \d$/, ""),
+            ),
+        ),
+      ],
+    }))
+    .filter(({ skills }) => skills.length);
   return [
     {
-      icon: <PageIcon page={get("Recipes", "Enchantment" + parts[0].id)} />,
+      icon: <PageIcon page={rows[0].page} />,
       text: (
         <>
-          Put{" "}
-          {parts.map(({ id, label, skills }, i) => (
-            <Fragment key={id}>
-              {i > 0 &&
-                (i < parts.length - 1
-                  ? ", "
-                  : parts.length > 2
-                    ? ", and "
-                    : " and ")}
-              {enchantment(id, label)} on {skills}
+          Enchantments:
+          {rows.map(({ page, skills }) => (
+            <Fragment key={page.id}>
+              <br />
+              <Link
+                plain
+                page={page}
+                label={page.name.replace("Enchantment: ", "")}
+              />{" "}
+              on {list.format(skills)}
             </Fragment>
           ))}
-          .
         </>
       ),
     },
@@ -277,6 +261,8 @@ const groups: Record<string, string> = {
   ox3: "Oxen",
   brother1: "Brothers",
   blue_witch: "Witches",
+  raid_penguinBaby: "Small penguins",
+  raid_penguinM: "Big penguins and nest",
 };
 // What players can reuse from an earlier raid, or what a skill is for.
 const reuse: Record<string, ReactNode> = {
@@ -322,6 +308,41 @@ const kotaro: Record<string, { boss: string; url: string }> = {
   ArcaneManufactory: { boss: "the Saw Monster", url: sources.kotaroSaw.url },
 };
 const tips: Record<string, Tip[]> = {
+  raid_penguinBaby: [
+    {
+      icon: <PageIcon page={product("Tier13ArtifactWarriorItem4")} />,
+      text: (
+        <>
+          If you only have one {item("Tier13ArtifactWarriorItem4")}, use{" "}
+          {item("Tier13ItemSetWarriorBlade")} and{" "}
+          {item("Tier13ItemSetWarriorHelmet")} instead of the other two. At
+          level&nbsp;230, that won {tried("oneSamuelsAxe")} test runs.
+        </>
+      ),
+    },
+  ],
+  raid_penguinM: [
+    {
+      icon: <Icon id="enemy-raid_penguinBaby" />,
+      text: (
+        <>
+          Kill the six small penguins with the other party first. After that,
+          every enemy can drop the <a href="/loot/14/">tier 14 items</a> you
+          need here.
+        </>
+      ),
+    },
+    {
+      icon: <PageIcon page={product("Tier9WarriorSetItem1")} />,
+      text: (
+        <>
+          Keep {item("Tier9WarriorSetItem1")} on your tank. With another{" "}
+          {item("Tier13ArtifactWarriorItem4")} instead, the party won{" "}
+          {tried("noShieldCore")} test runs at level&nbsp;280.
+        </>
+      ),
+    },
+  ],
   raid_viking_boss: [
     { icon: <Icon id="enemy-raid_viking_boss" />, text: viking },
     {

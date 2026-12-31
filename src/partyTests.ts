@@ -84,6 +84,8 @@ const dragonling = raidParty("GardensOfEternity", "dragonling");
 const orcs = raidParty("BanishedWarriors", "banishedOrc1");
 const cow = raidParty("BanishedWarriors", "banishedCow");
 const pharao = raidParty("TombOfThePharao", "pharao");
+const smallPenguins = raidParty("Penguin1", "raid_penguinBaby");
+const penguinM = raidParty("Penguin1", "raid_penguinM");
 const vikings = raidParty("TheManlyRaid", "raid_viking_boss");
 const golem = raidParty("MountainRefuge", "metalElemental");
 const devils = raidParty("BurningCave", "minor_devil");
@@ -161,6 +163,26 @@ const trials = {
     }),
     350,
     175,
+  ),
+  oneSamuelsAxe: partyTest(
+    "tips/one Samuels Axe against the small penguins",
+    change(smallPenguins, {
+      0: {
+        gear: "Tier13ItemSetWarriorBlade Tier13ItemSetWarriorHelmet Tier13ArtifactWarriorItem4 Tier12RareWarriorItem3",
+      },
+    }),
+    230,
+    80,
+  ),
+  noShieldCore: partyTest(
+    "tips/no Arcane Shield Core against Penguin M",
+    change(penguinM, {
+      0: {
+        gear: "Tier14ArtifactWarriorTaintedTriskull Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4 Tier13ArtifactWarriorItem4",
+      },
+    }),
+    280,
+    100,
   ),
   firstGolems: partyTest(
     "tips/first three golems",
