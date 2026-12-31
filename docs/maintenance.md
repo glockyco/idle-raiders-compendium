@@ -16,7 +16,7 @@ Check every tip in the game before you add it, by reading its code or running th
 
 ## Reviewing a Steam patch
 
-[A scheduled workflow](../.github/workflows/game-version.yml) opens an issue when a new Steam build or web version appears.
+The Creator Dashboard posts a Discord message when a new Steam build or web version appears.
 
 1. Keep the previous release's archive, because Steam overwrites it and the next steps compare with it. To prepare before a release, pack the public test build or web version with `node reader/fetch-web.mjs <game URL> <output.asar>`. Test builds change often, so repeat the comparison on the released build.
 2. Run `node reader/engine/rebind.mjs <27427371 archive> <new archive> [Steam build]`. It adds the build to the [release table](../reader/releases.json) with the new names of the game functions that the [bindings](../reader/engine/bindings.js) use. Read the functions it lists for review in both builds before you run the game's code. If it can't find one, look it up and add its name to the table.
