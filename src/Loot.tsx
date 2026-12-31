@@ -53,8 +53,8 @@ export function LootTiers() {
         </tr>
       </Table>
       <p>
-        If you still need a tier 1 item at tier 3, kill bosses in tier 1 raids,
-        such as Skeletor in the <Link plain page={get("Raids", "Crypt")} />.
+        If you still need items from an older tier, do a soft reset and don't
+        fight the next tier's bosses until you have them.
       </p>
       {!!current && (
         <p>
@@ -111,11 +111,13 @@ export function Loot({ level }: { level: number }) {
               )}
             </p>
           )}
-          <div className="row">
-            {route.map((r) => (
-              <Link page={get("Raids", r.id)} key={r.id} />
-            ))}
-          </div>
+          {(level > 1 || earlier) && (
+            <div className="row">
+              {route.map((r) => (
+                <Link page={get("Raids", r.id)} key={r.id} />
+              ))}
+            </div>
+          )}
         </>
       ) : (
         <p>

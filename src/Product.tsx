@@ -988,11 +988,11 @@ function WorldDrop({ level }: { level: number }) {
   const unlock = rewardRaids(level);
   return (
     <span>
-      Drops from any enemy
+      All enemies can drop it
       {level > 1 && (
         <>
           {" "}
-          once you've won a boss fight in{" "}
+          after you win a boss fight in{" "}
           {names
             .formatToParts(unlock.map((r) => r.id))
             .map(({ type, value }, i) =>
@@ -1004,9 +1004,9 @@ function WorldDrop({ level }: { level: number }) {
             )}
         </>
       )}
-      .
       {level < tiers.length &&
-        ` From tier ${level + 1} on, only tier ${level} bosses drop it.`}
+        `${level > 1 ? "," : ""} until you win a boss fight in tier ${level + 1}`}
+      .
     </span>
   );
 }

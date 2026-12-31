@@ -35,7 +35,7 @@ function columnsFor(section: string, wair: number): Column[] {
     ],
     Loot: [
       "Drops",
-      "Raids in this tier",
+      "Unlocked by a boss fight in",
       { label: "Possible drops", kind: "dropCell" },
       numericColumn("Items"),
     ],
@@ -191,7 +191,9 @@ export function CatalogRows({
         const group = rewardRaids(+id);
         return [
           +id === 0 ? (
-            "Every enemy except bosses"
+            "None needed, but bosses don't drop these"
+          ) : +id === 1 ? (
+            "None needed, you start with these"
           ) : group.length ? (
             <span className="linkList">
               {group.map((r) => (

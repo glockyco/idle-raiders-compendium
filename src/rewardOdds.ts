@@ -191,7 +191,7 @@ export function tierAccess(level: number, p?: Progress) {
     : extra
       ? current === undefined && progression === level + 1
         ? "Bosses in this tier get an extra roll. Import a fresh save to check your regular drops."
-        : "Only bosses in this tier still drop these."
+        : "Normal enemies now drop a higher tier. Do a soft reset to get these from all enemies again."
       : progression === level
         ? current === undefined
           ? "Import a fresh save to check your current world drops."
