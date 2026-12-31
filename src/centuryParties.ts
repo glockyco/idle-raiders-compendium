@@ -38,6 +38,58 @@ const party = (...raiders: [Roster[number][0], string, string][]): Roster =>
       .filter(Boolean)
       .map((skill) => "Skillbook" + skill),
   ]);
+const sealerParty = party(
+  [
+    "Warrior",
+    "BurningCaveWarriorShield BurningCaveWarriorShield BurningCaveWarriorShield BurningCaveWarriorArmor",
+    "SavingThrow TauntActive Bulwark Bulwark",
+  ],
+  [
+    "Warrior",
+    "SetOfTheSealerWarrior2hAxe BurningCaveWarriorHatchet BurningCaveWarriorHatchet BurningCaveWarriorArmor",
+    "PrimalRage PrimalRage PrimalRage UnrelentingAssault",
+  ],
+  [
+    "Warrior",
+    "BurningCaveWarriorHatchet BurningCaveWarriorHatchet BurningCaveWarriorHatchet BurningCaveWarriorArmor",
+    "PrimalRage PrimalRage PrimalRage UnrelentingAssault",
+  ],
+  [
+    "Archer",
+    "SetOfTheSealerArcherBow BurningCaveArcherRing BurningCaveArcherTorso BurningCaveArcherTorso",
+    "HailOfArrows QuickShot FocusedShotLevel1 FocusedShotLevel1",
+  ],
+  [
+    "Archer",
+    "BurningCaveArcherRing BurningCaveArcherRing BurningCaveArcherTorso BurningCaveArcherTorso",
+    "HailOfArrows QuickShot FocusedShotLevel1 FocusedShotLevel1",
+  ],
+  [
+    "Priest",
+    "SetOfTheSealerPriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
+    "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
+  ],
+  [
+    "Priest",
+    "BurningCavePriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
+    "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
+  ],
+  [
+    "Priest",
+    "BurningCavePriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
+    "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
+  ],
+  [
+    "Mage",
+    "SetOfTheSealerMageRing BurningCaveMageStaff BurningCaveMageCloak1 BurningCaveMageCloak1",
+    "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+  ],
+  [
+    "Mage",
+    "BurningCaveMageStaff BurningCaveMageStaff BurningCaveMageCloak1 BurningCaveMageCloak1",
+    "FireballActiveLevel1 Ignite Ignite InnerCombustion",
+  ],
+);
 export const centuryParties: Record<
   string,
   { setup: Setup; bosses: Record<string, RaidParty[]> }
@@ -179,62 +231,46 @@ export const centuryParties: Record<
     bosses: {
       magadom: [
         {
-          roster: party(
-            [
-              "Warrior",
-              "BurningCaveWarriorShield BurningCaveWarriorShield BurningCaveWarriorShield BurningCaveWarriorArmor",
-              "SavingThrow TauntActive Bulwark Bulwark",
-            ],
-            [
-              "Warrior",
-              "SetOfTheSealerWarrior2hAxe BurningCaveWarriorHatchet BurningCaveWarriorHatchet BurningCaveWarriorArmor",
-              "PrimalRage PrimalRage PrimalRage UnrelentingAssault",
-            ],
-            [
-              "Warrior",
-              "BurningCaveWarriorHatchet BurningCaveWarriorHatchet BurningCaveWarriorHatchet BurningCaveWarriorArmor",
-              "PrimalRage PrimalRage PrimalRage UnrelentingAssault",
-            ],
-            [
-              "Archer",
-              "SetOfTheSealerArcherBow BurningCaveArcherRing BurningCaveArcherTorso BurningCaveArcherTorso",
-              "HailOfArrows QuickShot FocusedShotLevel1 FocusedShotLevel1",
-            ],
-            [
-              "Archer",
-              "BurningCaveArcherRing BurningCaveArcherRing BurningCaveArcherTorso BurningCaveArcherTorso",
-              "HailOfArrows QuickShot FocusedShotLevel1 FocusedShotLevel1",
-            ],
-            [
-              "Priest",
-              "SetOfTheSealerPriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
-              "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
-            ],
-            [
-              "Priest",
-              "BurningCavePriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
-              "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
-            ],
-            [
-              "Priest",
-              "BurningCavePriestStaff BurningCavePriestStaff BurningCavePriestTorso BurningCavePriestTorso",
-              "BasicHeal HealstreakPassive HealstreakPassive HealstreakPassive",
-            ],
-            [
-              "Mage",
-              "SetOfTheSealerMageRing BurningCaveMageStaff BurningCaveMageCloak1 BurningCaveMageCloak1",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
-            ],
-            [
-              "Mage",
-              "BurningCaveMageStaff BurningCaveMageStaff BurningCaveMageCloak1 BurningCaveMageCloak1",
-              "FireballActiveLevel1 Ignite Ignite InnerCombustion",
-            ],
-          ),
+          roster: sealerParty,
           levels: [
             [45, 0],
             [50, 0],
             [55, 0],
+          ],
+        },
+      ],
+    },
+  },
+  icy_caverns_r1: {
+    setup: "tents",
+    bosses: {
+      little_white_wolf_copy1: [
+        {
+          roster: sealerParty,
+          levels: [
+            [40, 0],
+            [45, 0],
+            [50, 0],
+          ],
+        },
+      ],
+      slimey_copy1: [
+        {
+          roster: sealerParty,
+          levels: [
+            [55, 0],
+            [60, 0],
+            [65, 0],
+          ],
+        },
+      ],
+      blue_witch_copy1: [
+        {
+          roster: sealerParty,
+          levels: [
+            [60, 0],
+            [65, 0],
+            [70, 0],
           ],
         },
       ],

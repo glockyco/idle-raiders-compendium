@@ -11,13 +11,6 @@ import "./playerParty.css";
 
 const skillName = (id: string) => product(id).name.replace("Skillbook: ", "");
 const stories: Record<string, ReactNode> = {
-  icy_caverns_r1: (
-    <>
-      A player finally killed the Blue Witch, the last boss of this raid, with
-      this party in December 2026. They didn't say which level and WAIR they
-      had. Two raiders still had an empty skill slot.
-    </>
-  ),
   Penguin1: (
     <>
       A player killed the six penguins, the first fight of this raid, with this

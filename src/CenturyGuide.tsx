@@ -308,6 +308,12 @@ const borrowed: Record<string, ReactNode> = {
       {raid("ChamberOfTheSeal")}, with gear you can get before Lavarock.
     </>
   ),
+  icy_caverns_r1: (
+    <>
+      This is the party for {raid("ChamberOfTheSeal")}, based on the one in{" "}
+      {source}. It wins here too.
+    </>
+  ),
   ForgottenSanctuary: (
     <>
       This party is based on the one for the{" "}
@@ -490,6 +496,27 @@ const tips: Record<string, Tip[]> = {
     },
   ],
   magadom: [swap("BurningCaveMageCloak2", "BurningCaveMageCloak1", "Mages")],
+  blue_witch_copy1: [
+    {
+      icon: book("FlashHealLevel1"),
+      text: (
+        <>
+          Give your Priests the skillbooks from the party for{" "}
+          {raid("FrozenCoast")}. At level&nbsp;65, that won{" "}
+          {tried("coastPriests")} test runs instead of{" "}
+          {
+            partyWins(
+              "icy_caverns_r1",
+              "blue_witch_copy1",
+              {},
+              { level: 65, wair: 0 },
+            ).won
+          }
+          .
+        </>
+      ),
+    },
+  ],
   vampireboss: [
     swap("Tier6UncommonPriestCloak", "Tier5UncommonPriestPotion", "Priests"),
     orso,

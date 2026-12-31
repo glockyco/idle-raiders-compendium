@@ -88,6 +88,11 @@ const vikings = raidParty("TheManlyRaid", "raid_viking_boss");
 const golem = raidParty("MountainRefuge", "metalElemental");
 const devils = raidParty("BurningCave", "minor_devil");
 const lavarock = raidParty("BurningCave", "lavarock");
+const icyWitch = raidParty("icy_caverns_r1", "blue_witch_copy1");
+const coastPriests = centuryParties.FrozenCoast.bosses.ox3[0].roster;
+const sameBooks = (i: number) => ({
+  skills: coastPriests[i][2].map((id) => id.replace("Skillbook", "")).join(" "),
+});
 const fourMeatShields = Array(4).fill("Tier9ArtifactWarriorItem5").join(" ");
 const cleaves =
   "AttackAOEPassive AttackAOEPassive AttackAOEPassive AttackAOEPassive";
@@ -211,6 +216,16 @@ const trials = {
       },
     ),
     55,
+    0,
+  ),
+  coastPriests: partyTest(
+    "tips/Frozen Coast Priests against the Blue Witch",
+    change(icyWitch, {
+      5: sameBooks(5),
+      6: sameBooks(6),
+      7: sameBooks(7),
+    }),
+    65,
     0,
   ),
 };
