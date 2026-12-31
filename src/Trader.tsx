@@ -31,7 +31,7 @@ function SavedStock({ market = false }: { market?: boolean }) {
   if (!known.length && (market || ids.length)) return null;
   return (
     <section className="towerStock">
-      <h2>{market ? "Tier rewards in stock" : "In stock in your save"}</h2>
+      <h2>{market ? "World drops in stock" : "In stock in your save"}</h2>
       {known.length ? (
         <Table numeric cols={[market ? "Item" : "Book", "Price"]}>
           {known.map((id) => (
@@ -201,16 +201,16 @@ export function Trader({ id }: { id: string }) {
           </p>
           <SavedStock market />
           <details>
-            <summary>Which tier rewards can appear?</summary>
+            <summary>Which world drops can appear?</summary>
             <p>
               The Market can also add one item from your{" "}
               {rewardTier ? (
                 <Link
                   page={get("Loot", String(rewardTier))}
-                  label={"current reward tier (" + rewardTier + ")"}
+                  label={"current loot tier (" + rewardTier + ")"}
                 />
               ) : (
-                <a href="/loot/">current reward tier</a>
+                <a href="/loot/">current loot tier</a>
               )}
               . Every 45 minutes, there's a 2.5% chance for an uncommon item for
               250 gold.

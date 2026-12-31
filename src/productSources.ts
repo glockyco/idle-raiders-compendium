@@ -140,7 +140,7 @@ export function farmGuidance(id: string, stock?: Stock) {
     return {
       note: "All enemies except bosses can drop Great Heal. You have a better chance on farm levels 36–39.",
       step: {
-        label: "Global rewards",
+        label: "World drops without a tier",
         page: get("Loot", "0"),
       },
     };
@@ -209,8 +209,8 @@ export function productSources(id: string, stock?: Stock) {
         ? "Unlock at raider level " + buildingLevels[t.id] + "."
         : current !== undefined
           ? eligible
-            ? "Can appear in shipments at your current reward tier."
-            : "No new shipments of this item at your current reward tier (" +
+            ? "Can appear in shipments at your current loot tier."
+            : "No new shipments of this item at your current loot tier (" +
               current +
               ")."
           : tier && offer?.tiers.length !== tiers.length

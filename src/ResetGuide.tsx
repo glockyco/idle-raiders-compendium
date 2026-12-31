@@ -155,8 +155,9 @@ export function ResetGuide() {
             <h2>What changes?</h2>
             <p>
               Raiders and farms <strong>return to level 1</strong>. You also
-              lose your XP and farm kills. Enemies drop tier 1 gear again until
-              you beat higher raids, and bosses give Artifacts again.
+              lose your XP and farm kills. You get{" "}
+              <a href="/loot/">tier 1 world drops</a> again until you win a boss
+              fight in a higher tier, and bosses give Artifacts again.
             </p>
             <p>
               <strong>You keep</strong> your gear, inventory, buildings, gold,

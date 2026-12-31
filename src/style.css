@@ -2857,6 +2857,9 @@ table:has(.gearName) .linkList a {
   flex-wrap: wrap;
   margin: 0 0 var(--block-gap);
 }
+section + .bookNav {
+  margin-top: var(--block-gap);
+}
 .bookNav a {
   display: inline-flex;
   align-items: center;

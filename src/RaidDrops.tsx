@@ -27,7 +27,18 @@ export function RaidDrops({ id }: { id: string }) {
             }
             note={
               !blocked &&
-              step && <a href={step.page.path}>{step.label}&nbsp;→</a>
+              step && (
+                <span>
+                  To unlock this raid,{" "}
+                  {step.page.section === "Raids"
+                    ? "clear"
+                    : step.label.startsWith("Use")
+                      ? "use"
+                      : "find"}{" "}
+                  <Link plain page={step.page} />
+                  {remaining > 1 && " first"}.
+                </span>
+              )
             }
           >
             {drops.map(({ boss, p }) => (

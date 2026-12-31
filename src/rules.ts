@@ -261,8 +261,8 @@ export function fresh(): Party {
 export const fmt = (n: number) =>
   n.toLocaleString("en-US", { maximumFractionDigits: 4 });
 const rewardLists: Record<string, string> = {
-  globals: "Global rewards",
-  rareGlobals: "Rare global rewards",
+  globals: "Items",
+  rareGlobals: "Rare items",
   recipeDrops: "Recipes",
   rareRecipeDrops: "Rare recipes",
   artifact: "Artifacts",

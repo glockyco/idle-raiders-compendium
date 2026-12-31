@@ -4,6 +4,7 @@ import {
   tierAccess,
   rewardBlock,
   oneIn,
+  rewardProgress,
   rewardRaids,
   rewardRates,
   dropRequirement,
@@ -12,6 +13,61 @@ import { data, rewardListName } from "./rules.ts";
 import { Link, ItemLink, useSite } from "./ui";
 import { get } from "./index.ts";
 import { Table } from "./Table";
+
+// When world drops of each tier drop, for the top of the list of tiers.
+export function LootTiers() {
+  const { stock } = useSite();
+  const current = stock?.progress && rewardProgress(stock.progress).current;
+  return (
+    <section>
+      <h2>How do you get world drops?</h2>
+      <p>
+        World drops are also called global drops. Every enemy on every farm and
+        in every raid can drop the ones of your loot tier, on top of its own
+        drops. The farm doesn't matter, so farm where you kill the most enemies.
+        You start at loot tier 1.
+      </p>
+      {!!current && (
+        <p>
+          <strong>In your save</strong> · You get{" "}
+          <Link
+            page={get("Loot", String(current))}
+            label={"tier " + current + " world drops"}
+          />
+          .
+        </p>
+      )}
+      <Table cols={["What you want", "What to do"]}>
+        <tr>
+          <td>Next tier</td>
+          <td>
+            Win one boss fight in a raid of that tier. If there are several
+            bosses, kill all of them. The new tier then replaces the old one. In
+            tier 12, <Link plain page={get("Raids", "HalloweenSpecial")} />{" "}
+            doesn't count.
+          </td>
+        </tr>
+        <tr>
+          <td>Older tier</td>
+          <td>
+            Kill bosses in raids of that tier. Other enemies no longer drop
+            these items. A{" "}
+            <Link plain page={get("Mechanics", "Reset")} label="soft reset" />{" "}
+            puts you back to loot tier 1.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <Link plain page={get("Loot", "0")} label="No tier" />
+          </td>
+          <td>
+            Kill any enemies that aren't bosses. Your loot tier doesn't matter.
+          </td>
+        </tr>
+      </Table>
+    </section>
+  );
+}
 
 export function Loot({ level }: { level: number }) {
   const rows = data.buckets.filter((b) => b.level === level);
@@ -40,15 +96,16 @@ export function Loot({ level }: { level: number }) {
           {!access && !earlier && (
             <p>
               {level === 1 ? (
-                "Tier 1 rewards are available from the start."
+                "You get tier 1 world drops from the start."
               ) : (
                 <>
                   You get{" "}
                   <Link
                     page={get("Loot", String(level - 1))}
-                    label={"tier " + (level - 1) + " rewards"}
+                    label={"tier " + (level - 1) + " world drops"}
                   />{" "}
-                  until you kill a boss in one of these raids.
+                  until you win a boss fight in one of these raids. If there are
+                  several bosses, kill all of them.
                 </>
               )}
             </p>
@@ -62,8 +119,9 @@ export function Loot({ level }: { level: number }) {
       ) : (
         <p>
           Every enemy that isn't a boss can drop these, on all farms and in all
-          raids. Enemies can also drop <a href="/loot/">tier rewards</a>, which
-          depend on your raid progress.
+          raids. Enemies can also drop{" "}
+          <a href="/loot/">world drops of your loot tier</a>, which depend on
+          your raid progress.
         </p>
       )}
       {!!level && hasLaterTier && (

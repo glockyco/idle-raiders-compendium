@@ -221,7 +221,7 @@ export function RaidProgress({ id }: { id: string }) {
               <Link
                 plain
                 page={get("Loot", String(tier.lootTier))}
-                label={"tier " + tier.lootTier + " rewards"}
+                label={"tier " + tier.lootTier + " world drops"}
               />
               . From tier {tier.lootTier + 1}, they get an extra chance to drop
               them.

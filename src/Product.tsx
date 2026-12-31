@@ -613,7 +613,7 @@ export function Product({ id }: { id: string }) {
               </p>
               <p>
                 Every 100th town ghost you kill drops a soul. Ghosts can also
-                drop <Link page={get("Loot", "0")} label="global rewards" />.
+                drop <Link page={get("Loot", "0")} label="world drops" />.
               </p>
             </>
           )}
@@ -759,7 +759,10 @@ export function Product({ id }: { id: string }) {
             </ItemSource>
           ))}
           {id === "OldCane" && (
-            <p>{caneDrop} It's also one of the global rewards below.</p>
+            <p>
+              {caneDrop} Any enemy that isn't a boss can also drop it, see
+              below.
+            </p>
           )}
           <DropSources id={id} sharedShop={sharedShop} />
           {id.startsWith("ProphecyScroll") && (
@@ -989,7 +992,7 @@ function WorldDrop({ level }: { level: number }) {
       {level > 1 && (
         <>
           {" "}
-          once you've killed a boss in{" "}
+          once you've won a boss fight in{" "}
           {names
             .formatToParts(unlock.map((r) => r.id))
             .map(({ type, value }, i) =>
@@ -1029,7 +1032,6 @@ function DropSources({ id, sharedShop }: { id: string; sharedShop: boolean }) {
           <ItemSource
             key={level}
             page={get("Loot", String(level))}
-            status="World drop"
             note={!blocked && (access?.note ?? <WorldDrop level={level} />)}
           >
             {rewards

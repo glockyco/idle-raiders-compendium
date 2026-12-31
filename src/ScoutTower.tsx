@@ -94,7 +94,7 @@ export function ScoutTower() {
       <p>
         <Link
           page={get("Loot", String(tier))}
-          label={"See the drop chances of tier " + tier + " rewards\u00a0→"}
+          label={"See the drop chances of tier " + tier + " world drops\u00a0→"}
         />
       </p>
     </>

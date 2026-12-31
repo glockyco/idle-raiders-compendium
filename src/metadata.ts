@@ -37,7 +37,7 @@ const sections: Record<string, string> = {
   "/equipment/":
     "Filter Idle Raiders equipment by class, source or effect. Compare bonuses on up to three items at your chosen WAIR rank.",
   "/loot/":
-    "Compare global drops and raid tier rewards. Check base chances per kill and which items stop dropping.",
+    "When world drops of each tier drop, which items they are and how likely each one is per kill.",
   "/skills/":
     "Find skillbooks by class and effect. Compare levels, check enchantments and see where books drop.",
   "/mercenary-books/":
@@ -112,8 +112,8 @@ function details({ section, id, name }: Page): string {
       return "Check stock and item sources in Idle Raiders: Second Run.";
     case "Loot":
       return id === "0"
-        ? "Check which items can drop across maps and how often they appear."
-        : "Check the common, uncommon and rare reward lists and base chances per kill.";
+        ? "Items that enemies drop at every loot tier, and how likely each one is per kill."
+        : "Items that every enemy drops at this loot tier, and how likely each one is per kill.";
     case "Farms": {
       const level = data.farms.findIndex((f) => f.mapKey === id) + 1;
       const farm = data.farms[level - 1];

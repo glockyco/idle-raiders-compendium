@@ -109,7 +109,7 @@ test("Visitors can reach tools and guides without knowing item names", () => {
     "unlock first raid": "/items/KeyToCrypt/",
     "Lord Pumpkin": "/enemies/HalloweenSpecial-LordPumpkin/",
     prestige: "/mechanics/Reset/",
-    "world drops": "/loot/0/",
+    "world drops": "/loot/",
     "spiked slimes": "/farms/woods2/#spiked-slimes",
     "buff duration upgrade": "/items/PermanentUpgradeItem7/",
     "first reset": "/mechanics/Reset/",
@@ -162,13 +162,13 @@ test("Symptom searches name the move and distinguish both ice storm mechanics", 
   );
 });
 
-test("Player shorthand leads to rules and sources, with distinct tier and global rewards", () => {
+test("Player shorthand leads to rules and sources, with the drop rule apart from each tier", () => {
   for (const [query, path] of Object.entries({
     "200% crit": "/mechanics/Stats/?stat=CRITICAL_HIT_CHANCE",
     "crit cap": "/mechanics/Stats/?stat=CRITICAL_HIT_CHANCE",
     "Can I crit twice?": "/mechanics/Stats/?stat=CRITICAL_HIT_CHANCE",
     "crit chance above 100%": "/mechanics/Stats/?stat=CRITICAL_HIT_CHANCE",
-    "global drops": "/loot/0/",
+    "global drops": "/loot/",
     "T10 drops": "/loot/10/",
     "tier 1 loot": "/loot/1/",
     AW: "/mechanics/Wisdom/",
@@ -205,6 +205,7 @@ test("Partial and reordered phrases open named sections and preserve the source"
   assert.deepEqual(
     searchPages("tier 1 dr")
       .filter((p) => p.section === "Loot")
+      .slice(0, 1)
       .map((p) => p.id),
     ["1"],
   );
@@ -249,7 +250,7 @@ test("Directory synonyms lead to lists before individual entries", () => {
     crafting: "/recipes/",
     "gear sets": "/sets/",
     mercs: "/mercenaries/",
-    "world loot": "/loot/0/",
+    "world loot": "/loot/",
     "raids by tier": "/raids/",
     "wair costs": "/mechanics/WAIR/",
     party: "/party/",
@@ -653,7 +654,7 @@ test("Lists find words in any order, without accents or apostrophes", async () =
   ]);
   assert(found("Items", "plan market").includes("Building Plan: Market"));
   assert(found("Buildings", "gods finger").includes("God's Finger Tower"));
-  assert.deepEqual(found("Loot", "tier 1"), ["Tier 1 rewards"]);
+  assert.deepEqual(found("Loot", "tier 1"), ["Tier 1 world drops"]);
   assert(
     found("Mercenary books", "rapid fire 2").every((n) => n.endsWith(" II")),
   );

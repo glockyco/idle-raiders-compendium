@@ -56,6 +56,7 @@ import {
 } from "./DirectoryCards";
 import { numericColumn, Table } from "./Table";
 import { CatalogRows } from "./CatalogRows";
+import { LootTiers } from "./Loot";
 import { SetCards } from "./SetCards";
 
 export function Directory({
@@ -387,13 +388,16 @@ export function Directory({
         </small>
       </h1>
       {section === "Loot" && (
-        <nav className="bookNav" aria-label="Artifact sources">
-          <a href="/equipment/?rarity=artifact">
-            <Icon id={symbols.Equipment} />
-            Artifact equipment
-          </a>
-          <Link page={get("Mechanics", "Reset")} label="Ancient Artifacts" />
-        </nav>
+        <>
+          <LootTiers />
+          <nav className="bookNav" aria-label="Artifact sources">
+            <a href="/equipment/?rarity=artifact">
+              <Icon id={symbols.Equipment} />
+              Artifact equipment
+            </a>
+            <Link page={get("Mechanics", "Reset")} label="Ancient Artifacts" />
+          </nav>
+        </>
       )}
       {section === "Raider Upgrades" && (
         <>

@@ -186,21 +186,21 @@ export function tierAccess(level: number, p?: Progress) {
     extra = progression > level;
   const note = ordinary
     ? extra
-      ? "Every kill can drop these rewards. Bosses in this tier get a second roll."
-      : "Every kill can drop these rewards, even outside this tier."
+      ? "Every enemy can drop these. Bosses in this tier get a second roll."
+      : "Every enemy can drop these, on all farms and in all raids."
     : extra
       ? current === undefined && progression === level + 1
         ? "Bosses in this tier get an extra roll. Import a fresh save to check your regular drops."
-        : "Only bosses in this tier still roll for these rewards."
+        : "Only bosses in this tier still drop these."
       : progression === level
         ? current === undefined
-          ? "Import a fresh save to check your current rewards."
-          : "Defeat a boss in this tier to switch from tier " +
+          ? "Import a fresh save to check your current world drops."
+          : "Win a boss fight in this tier to switch from tier " +
             current +
-            " rewards."
+            " world drops."
         : "Reach tier " +
           level +
-          " and defeat a boss there to unlock these rewards.";
+          " and win a boss fight there to get these world drops.";
   return { ordinary, extra, note };
 }
 

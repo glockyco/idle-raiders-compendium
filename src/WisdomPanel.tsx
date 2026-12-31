@@ -56,7 +56,7 @@ export function WisdomPanel({ id }: { id: string }) {
         {id === "PermanentUpgradeItem2" && (
           <p>
             For example, a 1% drop becomes 1.5% at rank 1 and 2% at rank 2. This
-            also works for <a href="/loot/">tier rewards</a>, but not for boss
+            also works for <a href="/loot/">world drops</a>, but not for boss
             drops, Prophecy scrolls or the Old Cane.
           </p>
         )}
@@ -71,7 +71,7 @@ export function WisdomPanel({ id }: { id: string }) {
                 to 1% after 1,000 kills.
               </li>
               <li>
-                The Eternal Archive also improves the extra tier reward from
+                The Eternal Archive also improves the extra world drops from
                 bosses below your current tier, up to twice the chance.
               </li>
               <li>

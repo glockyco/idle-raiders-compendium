@@ -51,9 +51,9 @@ export function Mastery() {
           </p>
           <p>
             Bosses below your current tier have an extra chance to drop a{" "}
-            <a href="/loot/">tier reward</a>. It improves by 5% for every 50
-            kills, or every 100 if the raid has two of the boss. At most, it
-            doubles.
+            <a href="/loot/">world drop of its own tier</a>. It improves by 5%
+            for every 50 kills, or every 100 if the raid has two of the boss. At
+            most, it doubles.
           </p>
           <p>
             The Extra drops switch is for other mastery rewards, such as gold
