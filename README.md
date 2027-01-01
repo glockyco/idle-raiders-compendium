@@ -32,7 +32,7 @@ bun run dev
 
 The first run takes a few minutes. Some of the numbers on the wiki come from test fights, so the extractor runs the game in a fresh Chromium session with a synthetic party. It checks the archive before running any game code. It doesn’t need your save.
 
-After that, just run `bun run dev`. If Steam updates the game, you can keep working with the files you already generated. See [maintenance](docs/maintenance.md) for how to check a new build, run the tests and make a release.
+After that, just run `bun run dev`. If Steam updates the game, you can keep working with the files you already generated. The [game-update skill](.agents/skills/game-update/SKILL.md) explains how to check a new build, and [maintenance](docs/maintenance.md) how to run the tests and make a release.
 
 If you only want the items, skills, icons and map dimensions, run `node reader/read.mjs "/path/to/resources/app.asar"` instead of the full extraction. That [reader](reader/read.mjs) works without launching Chromium.
 

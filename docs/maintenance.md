@@ -14,32 +14,9 @@ Run `bun run extract` to verify an existing installation. Supplying an archive c
 
 Check every tip in the game before you add it, by reading its code or running the fight. A post or guide is not enough. Only the parties on raid pages come from players. They name their posts with `Cite`, and [sources.ts](../src/sources.ts) holds the links. Discord links only open for members of the game's server, so keep a copy of the text and pictures outside Git. Name only the authors of parties shown as a recommendation, Century and Kotaro, and other players only if they want it.
 
-## Reviewing a Steam patch
+## After a game update
 
-The Creator Dashboard posts a Discord message when a new Steam build or web version appears.
-
-1. Keep the previous release's archive, because Steam overwrites it and the next steps compare with it. To prepare before a release, pack the public test build or web version with `node reader/fetch-web.mjs <game URL> <output.asar>`. Test builds change often, so repeat the comparison on the released build.
-2. Run `node reader/engine/rebind.mjs <27427371 archive> <new archive> [Steam build]`. It adds the build to the [release table](../reader/releases.json) with the new names of the game functions that the [bindings](../reader/engine/bindings.js) use. Read the functions it lists for review in both builds before you run the game's code. If it can't find one, look it up and add its name to the table.
-
-   Then run `node reader/generate.mjs --draft <new archive>`. A draft leaves the installed data alone, keeps going after a failed check and prints every step that needs review. If the build refuses to export saves, pass an older archive as the second one.
-
-3. Review changes in item IDs, maps, eligibility, combat and save fields. The [save importer](../src/io.ts) keeps working while the save format number is unchanged. It leaves out records the catalog doesn't know. If the format number changes, it refuses the save until you update it. Keep the existing positions in the [shared party format](../reader/layout.mjs) stable. Test links made with the previous version before shipping.
-4. Extract into an empty checkout. When the inventory changes, installation stops. Inspect the staged compendium/manifest.json and changed records against the previous release. Verify player-facing explanations and add tests for changed rules. Update game-data.sha256 only after reviewing the differences, then reproduce from scratch.
-
-   If the build says that a `.d.json.ts` file is out of date, run `bun run types`. These files describe the fields of the generated data, so that GitHub can run the type check without the game's files. They must not contain IDs or text from the game. When a field is new, also give it a value in `tests/fictional/data.ts`, the small invented game that the tests on GitHub use.
-
-   If a boss or the combat rules changed, record the numbers on the boss and raid pages again with `STEAM_ARCHIVE=<archive> node reader/engine/key-numbers.mjs`. It takes about ten minutes for all raids. If a [test](../tests/fightNumbers.test.ts) finds an ability that hits harder than the recorded hit, the boss rarely used it. Enter the ability's damage as the hardest hit.
-   If a boss with a section in [BossGuide.tsx](../src/BossGuide.tsx) or a skill it recommends changed, record the fights again with `STEAM_ARCHIVE=<archive> node reader/engine/boss-fights.mjs` and correct the numbers. The same fight varies a little, so repeat a result that is close to a limit.
-   Then play the test runs of the [raid parties](../src/centuryParties.ts) again, as described under [Test runs](#test-runs). A [test](../tests/partyResults.test.ts) fails until every result comes from the new build.
-   If the combat rules or one of the skills in [idleSkills.ts](../src/idleSkills.ts) changed, run `STEAM_ARCHIVE=<archive> node reader/engine/idle-skills.mjs`. It fails when a skill the party planner marks as useless hits in the game.
-
-   Run `node scripts/compare-release.mjs previous-checkout candidate-checkout` locally. The candidate may also be the staged compendium directory. The report lists additions (+), removals (-) and changed fields (~). Check changed drops, enemy abilities and names against the affected pages and search terms. For format and save changes replay the synthetic imports and shared builds. If the report says source is missing, compare the reader bindings and save parser in Git. Review game code separately even when the data matches. The report cannot detect a change in behavior from identical tables.
-
-   Run `node scripts/achievement-share.mjs` to update how many Steam players have each achievement and have cleared each raid. The deployment refuses numbers that are older than 30 days.
-
-   Then read the posts in [sources.ts](../src/sources.ts) again. Remove parties for fights that work differently now, check the tips in [BossGuide.tsx](../src/BossGuide.tsx) against the new code, and set `sourcesReadFor` to the new version. A [test](../tests/sources.test.ts) fails until you do.
-
-5. Keep game archives, generated catalogs, artwork, debug logs and player saves out of Git. Run the source check against the staged files before committing.
+Follow the [game-update skill](../.agents/skills/game-update/SKILL.md), from saving the old archive to publishing.
 
 ## Test runs
 
