@@ -3,6 +3,7 @@
   "type": "module",
   "scripts": {
     "extract": "node reader/generate.mjs",
+    "save-data": "node scripts/save-data.mjs",
     "dev": "bun --bun astro dev",
     "example": "bun --bun astro dev --config example/astro.config.mjs",
     "example:build": "bun --bun astro build --config example/astro.config.mjs",
