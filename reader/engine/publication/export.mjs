@@ -295,14 +295,14 @@ for (const key of ["up_max_energy", "up_raider_runspeed"]) {
 }
 for (const t of town.ai) await icon(t.texture, "ai-" + t.id);
 const farmLoot = Object.values(r.atlas.items).flatMap((t) =>
-  t.sources
-    .filter((s) => s.farm)
-    .map((s) => ({
+  t.sources.flatMap((s) =>
+    s.farms.map((level) => ({
       id: t.id,
-      level: s.farm,
+      level,
       creature: s.creature,
       weight: s.perDrawAllEligible,
     })),
+  ),
 );
 const portraits = JSON.parse(
   fs.readFileSync("private/publication-portraits.json"),

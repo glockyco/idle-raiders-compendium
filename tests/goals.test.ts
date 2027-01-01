@@ -306,7 +306,7 @@ test("Mixed goals distinguish chosen rewards and draft edits from saved ownershi
     ).length,
     10,
   );
-  assert.equal(mixed.length, 18);
+  assert.equal(mixed.length, 19);
   assert.deepEqual(
     unconfirmedChoices("SkillbookIgnite").map((q) => q.id),
     ["RallyYourRaiders"],
