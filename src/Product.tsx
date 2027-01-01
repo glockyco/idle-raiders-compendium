@@ -102,7 +102,7 @@ const targetNotes: Record<string, string> = {
     "At least two Archers need this book, and they only use it against three or more enemies.",
 };
 const hailPressure =
-  "Every enemy that Hail of Arrows hits can trigger Time Pressure. With ten enemies on a farm, three copies of Time Pressure take about 6 seconds off Hail of Arrows each time you use it.";
+  "Every enemy that Hail of Arrows hits can trigger Time Pressure, and so can every normal attack. In a test on a farm with ten enemies, three copies of Time Pressure cut the time between two Hails of Arrows from 46 to 33 seconds.";
 const nothing = "A second copy does nothing.";
 // What a raider gets from more than one copy of a book.
 const copyNotes: Record<string, string> = {
