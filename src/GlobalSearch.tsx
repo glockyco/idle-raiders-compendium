@@ -40,6 +40,10 @@ export function GlobalSearch({
   }
 
   useEffect(warmSearch, []);
+  // Keep what somebody typed before this script was loaded.
+  useEffect(() => {
+    if (input.current?.value) search(input.current.value);
+  }, []);
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (

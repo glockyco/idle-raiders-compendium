@@ -46,6 +46,18 @@ try {
     expand107: list,
     back: Date.now() - back,
   });
+  // What somebody types before the scripts are loaded has to stay.
+  let load;
+  const loaded = new Promise((done) => (load = done));
+  await page.route("**/_astro/*.js", async (route) => {
+    await loaded;
+    await route.fallback();
+  });
+  await page.goto(origin + "/", { waitUntil: "commit" });
+  await input.fill("T10 bosses");
+  load();
+  await page.locator('[role="option"]').first().waitFor();
+  assert.equal(await input.inputValue(), "T10 bosses");
   await page.goto(origin + "/library/");
   await ready();
   stale = true;
