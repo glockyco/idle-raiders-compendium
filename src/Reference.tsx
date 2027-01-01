@@ -1,6 +1,7 @@
 import { ClearShare } from "./ClearShare";
 import { LoadoutGuide } from "./LoadoutGuide";
 import { ScoutTower } from "./ScoutTower";
+import { enchantNotes } from "./enchantNotes.ts";
 import { Mastery } from "./Mastery";
 import { MineGuide } from "./MineGuide";
 import {
@@ -384,6 +385,7 @@ function Detail({ page }: { page: Page }) {
                 gear?.description ||
                 bookDescription(id)}
           </p>
+          {enchantNotes[id] && <p>{enchantNotes[id]}</p>}
           <div className="linkList">
             <Link page={product(id)} label="View crafted item" />
             {id === "EnchantmentLuck" ? (

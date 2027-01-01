@@ -2,6 +2,10 @@
 // they would type. Each lists the pages that answer it. An empty list marks a
 // question the site doesn't answer yet.
 export const playerQuestions: Record<string, string[]> = {
+  "what does G mean": ["/mechanics/Meters/#numbers"],
+  "zero cooldown enchant": ["/items/EnchantmentQuckness/"],
+  "loot penalty": ["/loot/"],
+  "pushing maps": ["/mechanics/Reset/#run"],
   "what happens over 100% crit": ["/mechanics/Stats/?stat=CRITICAL_HIT_CHANCE"],
   "is there a bigger town": ["/buildings/#bigger-towns"],
   "where is my save": ["/mechanics/MovingSaves/#backups"],

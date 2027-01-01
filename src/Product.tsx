@@ -79,6 +79,7 @@ import {
   summon,
   woodRaid,
 } from "./progression.ts";
+import { enchantNotes } from "./enchantNotes.ts";
 import { ExtractionSources, Extraction } from "./ExtractionPanel";
 import { BuildingAccess, Leather } from "./BuildingAccess";
 import { TowerBooks } from "./Expertise";
@@ -100,6 +101,8 @@ const targetNotes: Record<string, string> = {
   RainOfArrows:
     "At least two Archers need this book, and they only use it against three or more enemies.",
 };
+const hailPressure =
+  "Every enemy that Hail of Arrows hits can trigger Time Pressure. With ten enemies on a farm, three copies of Time Pressure take about 6 seconds off Hail of Arrows each time you use it.";
 const nothing = "A second copy does nothing.";
 // What a raider gets from more than one copy of a book.
 const copyNotes: Record<string, string> = {
@@ -212,6 +215,10 @@ export function Product({ id }: { id: string }) {
           )}
           {i?.skill && targetNotes[i.skill] && <p>{targetNotes[i.skill]}</p>}
           {i?.skill && copyNotes[i.skill] && <p>{copyNotes[i.skill]}</p>}
+          {(i?.skill === "TimePressure" || i?.skill === "RainOfArrows") && (
+            <p>{hailPressure}</p>
+          )}
+          {enchantNotes[id] && <p>{enchantNotes[id]}</p>}
           {i?.skill && <SkillLinks id={id} />}
           {wisdom[id] && (
             <WisdomPanel key={id + stock?.discoveries?.[id]?.rank} id={id} />

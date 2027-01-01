@@ -39,7 +39,7 @@ export function RunArtifacts() {
           name="Farm level you unlock"
           n={farm}
           min={1}
-          max={10000}
+          max={100000}
           set={setFarm}
         />
         <strong aria-live="polite">
@@ -58,6 +58,11 @@ export function RunArtifacts() {
               fmt(Math.ceil(cost(0).Wisdom / total)) +
               " runs like this."
           : "this run doesn't get you there."}
+      </p>
+      <p>
+        High farm levels make the next reset expensive. Farm level 1,000 brings{" "}
+        {fmt(farmArtifacts(1000))} Artifacts in total, and they cost{" "}
+        {fmt(resetCost(farmArtifacts(1000)))} gold.
       </p>
     </section>
   );

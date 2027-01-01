@@ -413,6 +413,35 @@ export function createSearch(
     "75 seconds",
   );
   add(
+    { ...get("Mechanics", "Meters"), path: "/mechanics/Meters/#numbers" },
+    "g mean",
+    "what does g mean",
+    "what does t mean",
+    "what does m mean",
+    "big numbers",
+    "number letters",
+  );
+  add(
+    { ...get("Mechanics", "Reset"), path: "/mechanics/Reset/#run" },
+    "artifacts from farms",
+    "push farms",
+    "pushing maps",
+  );
+  for (const page of pages.filter((p) =>
+    ["EnchantmentQuckness", "EnchantmentGrace"].includes(p.id),
+  ))
+    if (page.section === "Items")
+      add(
+        page,
+        ...(page.id === "EnchantmentGrace"
+          ? ["zero cost", "free skills"]
+          : ["zero cooldown", "no cooldown", "zero cooldown enchant"]),
+      );
+  add(
+    navigation.find((p) => p.name === "Loot")!,
+    "loot penalty",
+  );
+  add(
     {
       ...navigation.find((p) => p.name === "Buildings")!,
       path: "/buildings/#bigger-towns",

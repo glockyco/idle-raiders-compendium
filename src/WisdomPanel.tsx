@@ -53,6 +53,17 @@ export function WisdomPanel({ id }: { id: string }) {
             once, plus once for each rank. With rank 2, that’s three rolls.
           </p>
         )}
+        {id === "PermanentUpgradeItem1" && (
+          <p>
+            It doesn't increase the gold from{" "}
+            <Link
+              plain
+              page={get("Mechanics", "Adventures")}
+              label="mercenary adventures"
+            />
+            .
+          </p>
+        )}
         {id === "PermanentUpgradeItem20" && (
           <p>
             The bonus goes up when you reach raider level 51, 101, 151 and so

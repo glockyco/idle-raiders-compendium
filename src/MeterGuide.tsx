@@ -67,6 +67,23 @@ export function MeterGuide() {
         or hour. Click <strong>Maps</strong> to compare your last 10 farms and
         find the one that earns you the most.
       </p>
+      <h2 id="numbers">What do k, M and G mean?</h2>
+      <p>The game shortens big numbers with a letter.</p>
+      <Table cols={["Letter", "Number"]}>
+        {[
+          ["k", "Thousand"],
+          ["M", "Million"],
+          ["G", "Billion"],
+          ["T", "Trillion"],
+          ["P", "Quadrillion"],
+          ["E", "Quintillion"],
+        ].map(([letter, number]) => (
+          <tr key={letter}>
+            <td>{letter}</td>
+            <td>{number}</td>
+          </tr>
+        ))}
+      </Table>
     </>
   );
 }

@@ -63,6 +63,11 @@ export function Mechanic({ id }: { id: string }) {
               Trips never use gold from your reserve. With a reserve of 1,000
               gold, you need 1,500 gold to start a trip that costs 500.
             </p>
+            <p>
+              A trip costs 500 gold at Expertise&nbsp;1, 6,095 at
+              Expertise&nbsp;50 and 29,166 at Expertise&nbsp;100. After that,
+              the price stays the same.
+            </p>
             <h2 id="heist" tabIndex={-1}>
               Heist and adventure gold
             </h2>
@@ -71,6 +76,14 @@ export function Mechanic({ id }: { id: string }) {
               <Link page={get("Mercenaries", "ExperiencedBandit")} /> both have
               Heist. It increases the gold from Heist events by 30% at rank 1
               and 75% at rank 10. It doesn't help with other events.
+            </p>
+            <p>
+              <Link
+                plain
+                page={get("Items", "PermanentUpgradeItem1")}
+                label="More Gold"
+              />{" "}
+              doesn't increase the gold from adventures.
             </p>
             <p>
               Both brothers also get +1 on adventure dice rolls, up to 20. A
