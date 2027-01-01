@@ -370,8 +370,14 @@ header
   }
   header nav .brand {
     margin-right: auto;
-    gap: var(--icon-gap);
-    flex-shrink: 0;
+    /* A name that does not fit beside the logo wraps below it, out of sight. */
+    flex-wrap: wrap;
+    gap: max(40px, 2.5rem) var(--icon-gap);
+    flex-shrink: 1;
+    min-width: 40px;
+    box-sizing: content-box;
+    height: max(40px, 2.5rem);
+    overflow: hidden;
     font-size: var(--type-body);
   }
   header nav .brand img {
