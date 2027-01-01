@@ -55,12 +55,14 @@ for (const [engine, width] of [
     }
     async function capture(name) {
       await page.evaluate(() => document.fonts.ready);
-      assert(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-        name,
+      const wide = await page.evaluate(() =>
+        document.documentElement.scrollWidth <= innerWidth
+          ? []
+          : [...document.querySelectorAll("body *")]
+              .filter((el) => el.getBoundingClientRect().right > innerWidth)
+              .map((el) => el.outerHTML.slice(0, 120)),
       );
+      assert.deepEqual(wide, [], name + " is wider than the screen");
       await page.screenshot({
         path: output + "/" + name + "-" + width + ".png",
       });
@@ -126,8 +128,7 @@ for (const [engine, width] of [
       await page.keyboard.type("T10 bosses");
     } else await input.fill("T10 bosses");
     const option = page.getByRole("option").first();
-    // This step failed twice without a known cause. The state shows whether
-    // the search never got the focus or lost it while typing.
+    // The state shows whether the search never got the focus or lost the text.
     await option.waitFor().catch(async (error) => {
       const state = await input.evaluate((el) => ({
         text: el.value,
