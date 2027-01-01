@@ -26,3 +26,7 @@ jobs:
         run: |
           bun install --frozen-lockfile
           node --test read.test.mjs
+
+  site:
+    name: Site
+    uses: ./.github/workflows/build-site.yml

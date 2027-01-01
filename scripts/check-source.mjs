@@ -36,6 +36,7 @@ const special = new Set([
   "bun.lock",
   "reader/bun.lock",
   "game-data.sha256",
+  "published-data.json",
   "public/_redirects",
   "tsconfig.json",
   "wrangler.production.jsonc",

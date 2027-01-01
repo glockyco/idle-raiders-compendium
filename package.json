@@ -4,6 +4,8 @@
   "scripts": {
     "extract": "node reader/generate.mjs",
     "save-data": "node scripts/save-data.mjs",
+    "release-data": "node scripts/published-data.mjs release",
+    "install-data": "node scripts/published-data.mjs install",
     "dev": "bun --bun astro dev",
     "example": "bun --bun astro dev --config example/astro.config.mjs",
     "example:build": "bun --bun astro build --config example/astro.config.mjs",

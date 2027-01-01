@@ -1,64 +1,39 @@
-// Publish dist in two steps. The new files go up beside the current pages
-// first, so no visitor gets a page whose files haven't reached their location.
+// Publishes the newest commit of main, then checks the live site. GitHub builds
+// and uploads it in .github/workflows/deploy.yml.
+//
+//   bun run deploy             GitHub builds and uploads
+//   bun run deploy --direct    builds and uploads from here, for a day on which
+//                              GitHub's workflows don't work
+//   bun run deploy --dry-run   the same as --direct without uploading
 import { execFileSync } from "node:child_process";
-import {
-  cpSync,
-  existsSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
+import { fetchLive, forever, scripts, stage } from "./stage-release.mjs";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(repo);
 const origin = "https://idle-raiders.compendiums.org";
-const config = join(repo, "wrangler.production.jsonc");
-// The previous release's own files. Kept after every deployment.
-const live = ".local/live";
-const dry = process.argv.includes("--dry-run");
-const args = process.argv.slice(2).filter((a) => a !== "--dry-run");
-assert(args.length === 1, 'Usage: deploy.mjs [--dry-run] "<what changed>"');
+const [flag, ...others] = process.argv.slice(2);
+assert(
+  others.length === 0 && [undefined, "--direct", "--dry-run"].includes(flag),
+  "Usage: deploy.mjs [--direct | --dry-run]",
+);
+const dry = flag === "--dry-run";
 
 const run = (command, list, options = {}) =>
   execFileSync(command, list, { encoding: "utf8", ...options });
+const shown = { stdio: ["ignore", "inherit", "inherit"] };
 const git = (...list) => run("git", list).trim();
 const wrangler = (...list) =>
-  run("bun", ["x", "wrangler@4.175.0", ...list, "--config", config], {
+  run("bun", ["x", "wrangler@4.175.0", ...list], {
     env: { ...process.env, WRANGLER_HIDE_BANNER: "true" },
   });
 const files = (dir) =>
   readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((f) => f.isFile())
     .map((f) => join(f.parentPath, f.name).slice(dir.length + 1));
-
-assert.equal(git("status", "--porcelain"), "", "Commit your changes first");
-// Steam's percentages change slowly, but shouldn't get old.
-const { readOn } = await import("../src/achievementShare.ts");
-assert(
-  Date.now() - Date.parse(readOn) < 30 * 24 * 60 * 60 * 1000,
-  "The Steam percentages are from " +
-    readOn +
-    ". Run node scripts/achievement-share.mjs and commit the result.",
-);
-const commit = git("rev-parse", "--short", "HEAD");
-if (!dry) {
-  git("fetch", "origin", "main");
-  assert.equal(
-    git("rev-parse", "HEAD"),
-    git("rev-parse", "origin/main"),
-    "Push main first, so the published source is public",
-  );
-}
-run("bun", ["run", "build"], {
-  env: { ...process.env, COMPENDIUM_ORIGIN: origin },
-  stdio: ["ignore", "ignore", "inherit"],
-});
 
 async function get(path) {
   // A new file can take a moment to reach this location.
@@ -79,108 +54,125 @@ async function serves(dir, list) {
     assert(body.equals(readFileSync(join(dir, file))), file + " differs");
   }
 }
-const scripts = (dir) =>
-  readdirSync(join(dir, "_astro")).map((name) => "_astro/" + name);
-// Browsers can keep hashed files, because a change gives them a new name. Every
-// file has its own rule: a rule for the folder would also keep the error for a
-// missing file. Cloudflare allows 100 rules.
-const forever = "public, max-age=31536000, immutable";
-function keepScripts(dir) {
-  const list = scripts(dir);
-  assert(list.length <= 100, "Too many files for _headers");
-  writeFileSync(
-    join(dir, "_headers"),
-    list.map((f) => "/" + f + "\n  Cache-Control: " + forever + "\n").join(""),
+
+/** Checks the live site against the files of its release, and `before` holds the release it replaced. */
+async function check(site, before) {
+  // An edge can still answer with the previous page for a moment.
+  const wanted = assets(readFileSync(join(site, "index.html")));
+  for (let attempt = 1; ; attempt++) {
+    const found = assets((await get("/")).body);
+    if (found.join() === wanted.join()) break;
+    assert(attempt < 24, "The home page isn't the one of this release");
+    await new Promise((done) => setTimeout(done, 5000));
+  }
+  // Pages that were open before still ask for their scripts.
+  await serves(site, scripts(site));
+  await serves(before, scripts(before));
+  const added = files(site).filter(
+    (f) => /^(art|guide)\//.test(f) && !existsSync(join(before, f)),
+  );
+  await serves(site, ["sitemap.xml", ...added]);
+  // Cloudflare adds its own lines to robots.txt.
+  assert(
+    (await get("/robots.txt")).body
+      .toString()
+      .includes("Sitemap: " + origin + "/sitemap.xml"),
+    "robots.txt",
+  );
+  for (const line of readFileSync(join(site, "_redirects"), "utf8")
+    .trim()
+    .split("\n")) {
+    const [from, to, status] = line.split(" ");
+    const { status: found, headers } = await get(from);
+    assert.equal(found, Number(status), from);
+    assert.equal(new URL(headers.get("location"), origin).pathname, to);
+  }
+  const cached = async (path) => {
+    const { status, headers } = await fetch(origin + path);
+    return [status, headers.get("cache-control") === forever];
+  };
+  assert.deepEqual(await cached("/" + scripts(site)[0]), [200, true]);
+  for (const path of ["/no-such-page/", "/_astro/no-such-file.js"])
+    assert.deepEqual(await cached(path), [404, false], path);
+  run("node", ["journeys.mjs", origin], {
+    cwd: "reader",
+    stdio: ["ignore", "ignore", "inherit"],
+  });
+}
+
+assert.equal(git("status", "--porcelain"), "", "Commit your changes first");
+// Steam's percentages change slowly, but shouldn't get old.
+const { readOn } = await import("../src/achievementShare.ts");
+assert(
+  Date.now() - Date.parse(readOn) < 30 * 24 * 60 * 60 * 1000,
+  "The Steam percentages are from " +
+    readOn +
+    ". Run node scripts/achievement-share.mjs and commit the result.",
+);
+const commit = git("rev-parse", "HEAD");
+if (!dry) {
+  git("fetch", "origin", "main");
+  assert.equal(
+    commit,
+    git("rev-parse", "origin/main"),
+    "Push main first, so the published source is public",
   );
 }
 
-assert(existsSync(live), "Rebuild the published commit into " + live);
+const before = ".local/live";
+await fetchLive(before);
 assert.deepEqual(
   assets((await get("/")).body),
-  assets(readFileSync(join(live, "index.html"))),
-  live + " isn't the published release. Rebuild the published commit into it.",
+  assets(readFileSync(join(before, "index.html"))),
+  "The release live-site isn't the published site. docs/maintenance.md says how to repair it.",
 );
 
-const temp = mkdtempSync(join(tmpdir(), "compendium-deploy-"));
-const upload = (name, dir, message) => {
-  const list = ["deploy", "--assets", dir, "--message", message];
-  if (dry) list.push("--dry-run");
-  wrangler(...list);
-  console.log((dry ? "Would publish " : "Published ") + name);
-};
-const { versions } = JSON.parse(
-  wrangler("deployments", "status", "--json").replace(/^[^{]*/, ""),
-);
-const rollback =
-  "bun x wrangler@4.175.0 rollback " +
-  versions[0].version_id +
-  " --config wrangler.production.jsonc";
-console.log("To go back: " + rollback);
-try {
-  // Hashed names never clash. Other files keep the version their pages expect.
-  const first = join(temp, "first"),
-    second = join(temp, "second");
-  const beside = { recursive: true, force: false };
-  cpSync(live, first, { recursive: true });
-  for (const dir of ["_astro", "art", "guide"])
-    cpSync(join("dist", dir), join(first, dir), beside);
-  cpSync("dist", second, { recursive: true });
-  cpSync(join(live, "_astro"), join(second, "_astro"), beside);
-  keepScripts(first);
-  keepScripts(second);
-
-  upload("new files", first, "Files for " + commit);
+if (!flag) {
+  const started = run("gh", [
+    ...["workflow", "run", "deploy.yml", "--ref", "main"],
+    ...["-f", "commit=" + commit],
+  ]);
+  const [address, id] = /https:\S+\/actions\/runs\/(\d+)/.exec(started) ?? [];
+  assert(id, "GitHub didn't start the deployment:\n" + started);
+  console.log("GitHub builds and uploads the site: " + address);
+  console.log("Its summary names the way back.");
+  const watch = ["--exit-status", "--compact", "--interval", "15"];
+  run("gh", ["run", "watch", id, ...watch], shown);
+  const site = ".local/published";
+  await fetchLive(site);
+  await check(site, before);
+} else {
+  run("bun", ["run", "build"], {
+    env: { ...process.env, COMPENDIUM_ORIGIN: origin },
+    stdio: ["ignore", "ignore", "inherit"],
+  });
+  const uploads = ".local/uploads";
+  const { first } = stage(before, "dist", uploads);
+  const config = ["--config", "wrangler.production.jsonc"];
+  const status = wrangler("deployments", "status", "--json", ...config);
+  const { versions } = JSON.parse(status.replace(/^[^{]*/, ""));
+  console.log(
+    "To go back: bun x wrangler@4.175.0 rollback " +
+      versions[0].version_id +
+      " --name idle-raiders-compendium",
+  );
+  const upload = (name) =>
+    wrangler(
+      ...["deploy", "--config", join(uploads, name, "wrangler.jsonc")],
+      ...["--message", commit, ...(dry ? ["--dry-run"] : [])],
+    );
+  upload("first");
   if (!dry) await serves(first, scripts(first));
-  upload("new pages", second, args[0] + " (" + commit + ")");
+  upload("second");
   if (!dry) {
-    await serves(second, scripts(second));
-    // An edge can still answer with the previous page for a moment.
-    const wanted = assets(readFileSync("dist/index.html"));
-    for (let attempt = 1; ; attempt++) {
-      const found = assets((await get("/")).body);
-      if (found.join() === wanted.join()) break;
-      assert(attempt < 6, "The home page is still the previous one");
-      await new Promise((done) => setTimeout(done, 5000));
-    }
-    const added = files("dist").filter(
-      (f) => /^(art|guide)\//.test(f) && !existsSync(join(live, f)),
-    );
-    await serves("dist", ["sitemap.xml", ...added]);
-    // Cloudflare adds its own lines to robots.txt.
-    assert(
-      (await get("/robots.txt")).body
-        .toString()
-        .includes("Sitemap: " + origin + "/sitemap.xml"),
-      "robots.txt",
-    );
-    for (const line of readFileSync("dist/_redirects", "utf8")
-      .trim()
-      .split("\n")) {
-      const [from, to, status] = line.split(" ");
-      const { status: found, headers } = await get(from);
-      assert.equal(found, Number(status), from);
-      assert.equal(new URL(headers.get("location"), origin).pathname, to);
-    }
-    const cached = async (path) => {
-      const { status, headers } = await fetch(origin + path);
-      return [status, headers.get("cache-control") === forever];
-    };
-    assert.deepEqual(await cached("/" + scripts("dist")[0]), [200, true]);
-    for (const path of ["/no-such-page/", "/_astro/no-such-file.js"])
-      assert.deepEqual(await cached(path), [404, false], path);
     // The browser journeys test this release even if one of them fails, so
     // the next deployment must build on it.
-    rmSync(live, { recursive: true });
-    cpSync("dist", live, { recursive: true });
-    run("node", ["journeys.mjs", origin], {
-      cwd: "reader",
-      stdio: ["ignore", "ignore", "inherit"],
+    run("tar", ["-czf", ".local/site.tar.gz", "-C", "dist", "."], {
+      env: { ...process.env, COPYFILE_DISABLE: "1" },
     });
-    console.log("Live checks passed for " + commit);
+    const keep = ["release", "upload", "live-site", ".local/site.tar.gz"];
+    run("gh", [...keep, "--clobber"], shown);
+    await check("dist", before);
   }
-} catch (error) {
-  if (!dry) console.error("Deployment failed. To go back: " + rollback);
-  throw error;
-} finally {
-  rmSync(temp, { recursive: true, force: true });
 }
+console.log((dry ? "Dry run passed for " : "Live checks passed for ") + commit);

@@ -97,10 +97,10 @@ Run the [release checks](../../../docs/maintenance.md#release-checks), and `node
 
 ## 6. Show one card
 
-Show the card that the common rules describe. Add a table of the parties whose win rates changed, with the old and the new wins, and name the exact commits. Pushing and publishing need the maintainer's yes.
+Show the card that the common rules describe. Add a table of the parties whose win rates changed, with the old and the new wins, and name the exact commits. Pushing, uploading the data with `bun run release-data` and publishing need the maintainer's yes.
 
 ## 7. Publish and say that it is up to date
 
-Follow [Publishing](../../../docs/maintenance.md#publishing). Players see the version on the home page and at the bottom of every page. Both come from the extracted data, so check on the live site that they name the new version.
+Run `bun run release-data` and commit `published-data.json`. Then follow [Publishing](../../../docs/maintenance.md#publishing). Players see the version on the home page and at the bottom of every page. Both come from the extracted data, so check on the live site that they name the new version.
 
 Keep the archive of every published version. Of the extracted data, keep the published version and the one before it. Delete older data only when the new version is public and checked, and name it on the card first.

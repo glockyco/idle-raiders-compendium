@@ -1,0 +1,81 @@
+name: Build the site
+
+# Builds the site from the data that published-data.json names and runs every
+# check that needs no copy of the game. Source checks and Deploy both use this.
+on:
+  workflow_call:
+    inputs:
+      keep:
+        description: Whether to keep the site and its two uploads for Deploy
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - name: Download the published data
+        run: node scripts/published-data.mjs install
+      - run: bun run test
+      - name: Build the site
+        env:
+          COMPENDIUM_ORIGIN: https://idle-raiders.compendiums.org
+        run: bun run build
+      - run: node tests/rehearse.mjs
+      - name: Install the browsers
+        working-directory: reader
+        run: |
+          bun install --frozen-lockfile
+          ./node_modules/.bin/playwright-core install --with-deps chromium webkit
+          # Chromium's sandbox needs this on Ubuntu 24.04.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Use the site in the browsers
+        run: |
+          python3 -m http.server 4321 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 &
+          for check in journeys accessibility readiness; do node "reader/$check.mjs"; done
+      - name: Pack the site
+        if: inputs.keep
+        run: |
+          node scripts/stage-release.mjs .local/uploads
+          tar -cf site.tar -C .local/uploads first second
+          tar -czf site.tar.gz -C dist .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.keep
+        with:
+          name: site
+          path: site.tar
+          compression-level: 1
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.keep
+        with:
+          name: live-site
+          path: site.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: journeys
+          path: .local/journeys
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

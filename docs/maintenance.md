@@ -50,11 +50,28 @@ With the server running, run `node reader/journeys.mjs`, `node reader/accessibil
 
 ## Publishing
 
-Get approval first, then push `main` and run `bun run deploy "<what changed>"`. [The command](../scripts/deploy.mjs) builds the site and uploads the new files beside the current pages before it uploads the new pages. It then checks the live files, redirects and a missing page, and runs the browser journeys on the live site. Add `--dry-run` to rehearse without publishing.
+Get approval first, then push `main` and run `bun run deploy`. It needs a signed-in `gh`. [The command](../scripts/deploy.mjs) starts the workflow [`deploy.yml`](../.github/workflows/deploy.yml). GitHub builds the site, runs the tests and the browser checks, and uploads the new files beside the current pages before it uploads the new pages. Then the command checks the live files, redirects and a missing page, and runs the browser journeys on the live site.
 
-It prints the command that restores the previous version. If a check fails, run that command and look for the cause.
+The summary of the workflow run has the command that restores the previous version. If a check fails, run that command and look for the cause.
 
-The command keeps the published release in `.local/live`, because the next deployment needs its files. If that folder is missing or doesn't match the live site, build the published commit in a separate checkout and copy its `dist` there. The live version's message in `bun x wrangler@4.175.0 deployments status --config wrangler.production.jsonc` names the commit.
+When GitHub's workflows don't work, `bun run deploy --direct` builds and uploads from your computer, which needs `bun x wrangler login` once. Add `--dry-run` instead to rehearse that without publishing.
+
+The upload reads the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID` from the GitHub environment `cloudflare`, which only `main` may use. The token may only edit the Worker `idle-raiders-compendium`.
+
+### The data of a commit
+
+[`published-data.json`](../published-data.json) names the GitHub release with the game data and pictures that the site is built from. After an extraction, run `bun run release-data`, which uploads the new data, and commit that file. Get approval first, because anyone can download it. Keep the old releases, because older commits are built from them.
+
+`bun run install-data` downloads the data of a commit into a fresh checkout, so `bun run build` works there without the game.
+
+### The published site
+
+The release [`live-site`](https://github.com/glockyco/idle-raiders-compendium/releases/tag/live-site) holds the files of the published site, because the next deployment needs them. Each deployment replaces them. After a rollback they no longer match, and `deploy` stops. Then build the published commit in a fresh checkout and run this there:
+
+```sh
+tar -czf site.tar.gz -C dist .
+gh release upload live-site site.tar.gz --clobber
+```
 
 ## What the checks cover
 
