@@ -5,7 +5,8 @@
 //   bun run deploy --direct    builds and uploads from here, for a day on which
 //                              GitHub's workflows don't work
 //   bun run deploy --dry-run   the same as --direct without uploading
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
+import { once } from "node:events";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -137,7 +138,10 @@ if (!flag) {
   console.log("GitHub builds and uploads the site: " + address);
   console.log("Its summary names the way back.");
   const watch = ["--exit-status", "--compact", "--interval", "15"];
-  run("gh", ["run", "watch", id, ...watch], shown);
+  // Waiting must not block Node, or it keeps using connections that the other side has closed meanwhile.
+  const waiting = spawn("gh", ["run", "watch", id, ...watch], shown);
+  const [code] = await once(waiting, "exit");
+  assert.equal(code, 0, "The deployment failed: " + address);
   const site = ".local/published";
   await fetchLive(site);
   await check(site, before);
