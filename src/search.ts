@@ -412,6 +412,30 @@ export function createSearch(
     "farm timer",
     "75 seconds",
   );
+  add(
+    {
+      ...navigation.find((p) => p.name === "Buildings")!,
+      path: "/buildings/#bigger-towns",
+    },
+    "bigger town",
+    "move town",
+    "town size",
+    "expanded hometown",
+    "meadowglade",
+  );
+  add(
+    {
+      ...get("Mechanics", "MovingSaves"),
+      path: "/mechanics/MovingSaves/#backups",
+    },
+    "backup",
+    "backups",
+    "lost save",
+    "restore save",
+    "my save",
+    "my save file",
+    "save backup",
+  );
   add(get("Loot", "0"), "drops without a tier", "untiered drops");
   for (const pool of pages.filter(
     (p) => p.section === "Loot" && Number(p.id) > 0,
@@ -845,7 +869,7 @@ export function createSearch(
       ];
     }
     const critChance =
-      /^(?:\d+ (?:crit|critical)(?: chance)?|(?:crit|critical) chance (?:above|over) \d+)$/.test(
+      /^(?:\d+ (?:crit|critical)(?: chance)?|(?:crit|critical)(?: chance)? (?:above|over) \d+|(?:what happens )?(?:above|over) \d+ (?:crit|critical)(?: chance)?)$/.test(
         task,
       );
     const phrase = critChance ? "crit chance" : task;

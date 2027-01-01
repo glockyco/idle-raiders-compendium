@@ -2,6 +2,10 @@
 // they would type. Each lists the pages that answer it. An empty list marks a
 // question the site doesn't answer yet.
 export const playerQuestions: Record<string, string[]> = {
+  "what happens over 100% crit": ["/mechanics/Stats/?stat=CRITICAL_HIT_CHANCE"],
+  "is there a bigger town": ["/buildings/#bigger-towns"],
+  "where is my save": ["/mechanics/MovingSaves/#backups"],
+  "is there a backup": ["/mechanics/MovingSaves/#backups"],
   "what drops on map 96": ["/farms/wayOfTheRed1/"],
   "farm time limit": ["/farms/#above-67"],
   "where is my gold going": ["/mechanics/Adventures/"],

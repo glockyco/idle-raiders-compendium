@@ -1,4 +1,6 @@
+import { get } from "./index.ts";
 import { Table } from "./Table";
+import { Link } from "./ui";
 
 export function Mastery() {
   return (
@@ -55,9 +57,32 @@ export function Mastery() {
             for every 50 kills, or every 100 if the raid has two of the boss. At
             most, it doubles.
           </p>
+          <h3 id="obsidian">Obsidian from bosses</h3>
           <p>
-            The Extra drops switch is for other mastery rewards, such as gold
-            and Obsidian.
+            Once you've killed a boss 100 times, every kill can also give{" "}
+            <Link plain page={get("Items", "Obsidian")} />. If the raid has two
+            of the boss, you need twice as many kills.
+          </p>
+          <Table cols={["Kills", "Obsidian per kill"]}>
+            {[
+              [100, "10% chance of 1"],
+              [200, "20% chance of 1"],
+              [300, "30% chance of 1"],
+              [400, "40% chance of 1"],
+              [500, "50% chance of 2"],
+              [700, "70% chance of 2"],
+              [1000, "Always 2"],
+            ].map(([kills, drop]) => (
+              <tr key={kills}>
+                <td>{kills.toLocaleString("en-US")}</td>
+                <td>{drop}</td>
+              </tr>
+            ))}
+          </Table>
+          <p>
+            Guards have a 10% chance of 1 Obsidian from level 100, and 5% more
+            for every 100 levels after that. The Extra drops switch turns this
+            off.
           </p>
           <h3>Raid knowledge</h3>
           <p>

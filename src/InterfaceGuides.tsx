@@ -87,6 +87,13 @@ export function MovingSaves() {
           <td>Yes</td>
         </tr>
       </Table>
+      <h2 id="backups">Get a lost save back</h2>
+      <p>
+        Click <strong>Backups...</strong> on the title screen. The game keeps
+        copies of your save from before an update, from before an import that
+        overwrote it, and from after a crash. <strong>Restore as...</strong>{" "}
+        brings one back.
+      </p>
       <h2>Use your save on this site</h2>
       <p>
         Import a New Adventures save into the{" "}

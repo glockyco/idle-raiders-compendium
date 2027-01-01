@@ -44,6 +44,7 @@ import { matchesRank, levelLabel } from "./bookRank.ts";
 import { symbols } from "./SectionLinks";
 import { clearRewards } from "./farms.ts";
 import { HighFarms } from "./HighFarms";
+import { TownMaps } from "./TownMaps";
 import { FarmComparison } from "./FarmComparison";
 import { WairPreview } from "./WairPreview";
 import { GearCompare } from "./GearCompare";
@@ -481,6 +482,7 @@ export function Directory({
         </details>
       )}
       {section === "Classes" && <Link page={get("Mechanics", "Roster")} />}
+      {section === "Buildings" && <TownMaps />}
       {section === "Farms" && (
         <>
           <p>
