@@ -70,27 +70,24 @@ export function MeterGuide() {
       <h2 id="numbers">What do k, M and G mean?</h2>
       <p>
         The game shortens big numbers with the letters from the metric system.
-        Many other games use B for a billion, and some write powers of ten, such
-        as 5e9 for 5 billion.
       </p>
-      <Table cols={["Letter", "Number", "Power of ten", "Other games"]}>
+      <Table cols={["Letter", "Number", "Power of ten"]}>
         {(
           [
-            ["k", "Thousand", 3, "K"],
-            ["M", "Million", 6, "M"],
-            ["G", "Billion", 9, "B"],
-            ["T", "Trillion", 12, "T"],
-            ["P", "Quadrillion", 15, "Qa"],
-            ["E", "Quintillion", 18, "Qi"],
+            ["k", "Thousand", 3],
+            ["M", "Million", 6],
+            ["G", "Billion", 9],
+            ["T", "Trillion", 12],
+            ["P", "Quadrillion", 15],
+            ["E", "Quintillion", 18],
           ] as const
-        ).map(([letter, number, power, other]) => (
+        ).map(([letter, number, power]) => (
           <tr key={letter}>
             <td>{letter}</td>
             <td>{number}</td>
             <td>
               10<sup>{power}</sup>
             </td>
-            <td>{other}</td>
           </tr>
         ))}
       </Table>
