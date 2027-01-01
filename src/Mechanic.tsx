@@ -58,7 +58,6 @@ export function Mechanic({ id }: { id: string }) {
             <p>
               With <strong>Auto send again</strong> on, a mercenary leaves again
               as soon as they are home and healed, and you pay for every trip.
-              If you lose gold, turn it off.
             </p>
             <p>
               Trips never use gold from your reserve. With a reserve of 1,000
@@ -242,7 +241,9 @@ export function Mechanic({ id }: { id: string }) {
           />
           . Each book needs a new enchantment.{" "}
         </p>
-        <p>A WAIR&nbsp;0 party wins without any WAIR ranks.</p>
+        <p>
+          Some players never buy WAIR, as a challenge. They call it WAIR&nbsp;0.
+        </p>
         <Screenshot
           name="renew"
           size={[1191, 563]}
