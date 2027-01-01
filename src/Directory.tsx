@@ -43,6 +43,7 @@ import { matchesSkillEffect } from "./skillEffects.ts";
 import { matchesRank, levelLabel } from "./bookRank.ts";
 import { symbols } from "./SectionLinks";
 import { clearRewards } from "./farms.ts";
+import { HighFarms } from "./HighFarms";
 import { FarmComparison } from "./FarmComparison";
 import { WairPreview } from "./WairPreview";
 import { GearCompare } from "./GearCompare";
@@ -486,6 +487,7 @@ export function Directory({
             Enter the level number beside <strong>Go</strong> in the game to
             jump to an unlocked farm.
           </p>
+          <HighFarms />
           <FarmComparison ready={ready} />
         </>
       )}

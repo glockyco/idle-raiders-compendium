@@ -53,6 +53,12 @@ export function WisdomPanel({ id }: { id: string }) {
             once, plus once for each rank. With rank 2, that’s three rolls.
           </p>
         )}
+        {id === "PermanentUpgradeItem20" && (
+          <p>
+            The bonus goes up when you reach raider level 51, 101, 151 and so
+            on.
+          </p>
+        )}
         {id === "PermanentUpgradeItem2" && (
           <p>
             For example, a 1% drop becomes 1.5% at rank 1 and 2% at rank 2. This

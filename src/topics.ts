@@ -42,6 +42,9 @@ export const topics = [
     summary: "Costs and rewards, such as books, building plans and pelts.",
     aliases: [
       "adventures",
+      "auto send again",
+      "my gold going",
+      "losing gold",
       "adventure rewards",
       "adventure cost",
       "adventure costs",
@@ -120,6 +123,7 @@ export const topics = [
     summary: "What each rank costs in gold, Wisdom and materials.",
     aliases: [
       "wair",
+      "wair 0",
       "wair cost",
       "wair costs",
       "upgrade equipment",

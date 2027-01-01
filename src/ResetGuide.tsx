@@ -141,7 +141,7 @@ export function ResetGuide() {
                 label="Forbidden Knowledge"
               />
               , every enemy you kill has a 5% chance to give 1 Artifact. Enemies
-              on farm levels 29 to 32 can drop a{" "}
+              on farm levels 29 to 32 and 96 to 99 can drop a{" "}
               <Link plain page={product("Offering")} />. It costs 25,000 gold to
               use and gives you 1,000 Wisdom right away, without a reset.
             </p>

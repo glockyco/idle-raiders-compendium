@@ -2,6 +2,13 @@
 // they would type. Each lists the pages that answer it. An empty list marks a
 // question the site doesn't answer yet.
 export const playerQuestions: Record<string, string[]> = {
+  "what drops on map 96": ["/farms/wayOfTheRed1/"],
+  "farm time limit": ["/farms/#above-67"],
+  "where is my gold going": ["/mechanics/Adventures/"],
+  "what is WAIR 0": ["/mechanics/WAIR/"],
+  "how to get rid of ghosts": ["/buildings/Graveyard/"],
+  "t12 mushrooms": ["/raids/LastBotanicum/"],
+  "t11 witches": ["/raids/CovensSeat/"],
   "hidden achievements": ["/mechanics/Achievements/"],
   "How do I get Heavy Purse?": ["/mechanics/Achievements/"],
   "Why does my gear give no stats?": ["/mechanics/Cosmetics/"],

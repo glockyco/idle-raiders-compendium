@@ -157,6 +157,11 @@ function Detail({ page }: { page: Page }) {
                 {n + 1}.
               </p>
             </details>
+            <p>
+              This map returns on farm levels {n + 1 + data.farms.length},{" "}
+              {n + 1 + 2 * data.farms.length} and so on, with stronger enemies.{" "}
+              <a href="/farms/#above-67">Farm levels above 67</a>
+            </p>
             <h2>Clear rewards</h2>
             <p>
               First clear · <FirstClear level={n + 1} />

@@ -330,13 +330,10 @@ test("The event and its consumable point to different destinations", () => {
     searchPages("graveyard raid")[0]?.path,
     "/raids/HalloweenSpecial/",
   );
-  for (const phrase of [
-    "graveyard ghosts",
-    "town ghosts",
-    "ghost drops",
-    "halloween soul",
-  ])
+  for (const phrase of ["ghost drops", "halloween soul"])
     assert.equal(searchPages(phrase)[0]?.path, "/items/HalloweenSoulOfGirl/");
+  for (const phrase of ["graveyard ghosts", "town ghosts"])
+    assert.equal(searchPages(phrase)[0]?.path, "/buildings/Graveyard/");
   assert.equal(
     searchPages("Halloween raid")[0]?.path,
     "/raids/HalloweenSpecial/",
@@ -354,6 +351,9 @@ test("Map numbers refer to farms, separate from loot tiers and item sources", ()
       assert.equal(searchPages(q)[0]?.path, "/farms/" + f.mapKey + "/", q);
     }
   }
+  // The maps repeat after the last one.
+  assert.equal(searchPages("map 68")[0]?.path, "/farms/woods2/");
+  assert.equal(searchPages("map 141")[0]?.path, "/farms/desert1/");
   assert.equal(searchPages("tier 9")[0]?.path, "/loot/9/");
   assert.equal(searchPages("farm obsidian")[0]?.path, "/items/Obsidian/");
   for (const q of ["aa", "aa farming", "reset farming"])

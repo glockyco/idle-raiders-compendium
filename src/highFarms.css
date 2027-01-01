@@ -1,0 +1,7 @@
+.highFarms input {
+  margin-bottom: var(--row-gap);
+}
+.highFarms td a {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}

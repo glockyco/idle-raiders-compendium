@@ -74,7 +74,7 @@ const resource = (name: string) => ({
 // The search links these pages by their ID, so they have to exist.
 const linked = {
   structures:
-    "Armory WarTent ScoutTower RedChurchCathedral TownHall MercenaryGuild MiningCave EternalArchive TempleoftheAncients GodsFingerTower Leatherworker",
+    "Armory WarTent ScoutTower RedChurchCathedral TownHall MercenaryGuild MiningCave EternalArchive TempleoftheAncients GodsFingerTower Leatherworker Graveyard",
   smiths: "WeaponForge ArmorForge",
   resources:
     "KeyToCrypt MysteryStone PermanentUpgradeItem2 PermanentUpgradeItem13 BuildingPlanMiningCave HalloweenSoulOfGirl",

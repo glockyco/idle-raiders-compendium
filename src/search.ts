@@ -9,6 +9,7 @@ import { skillName } from "./skillName.ts";
 import type { Page } from "./index.ts";
 import { skillEffects, matchesSkillEffect } from "./skillEffects.ts";
 import { data, items } from "./rules.ts";
+import { farmAt } from "./farms.ts";
 import { statKeys, statUrl } from "./statGuide.ts";
 import { templeId } from "./buildingRequirements.ts";
 import { switchesTarget } from "./targetChanges.ts";
@@ -66,6 +67,12 @@ function matchesAlias(tokens: string[], words: string[]) {
   }
   return true;
 }
+
+// Players name these raids after their tier and enemies, such as "t11 witches".
+const raidEnemies: Record<string, string[]> = {
+  CovensSeat: ["witches"],
+  LastBotanicum: ["mushrooms"],
+};
 
 export function createSearch(
   pages: Page[],
@@ -382,12 +389,28 @@ export function createSearch(
     "pumpkin raid",
     "graveyard raid",
   );
+  add(get("Items", "HalloweenSoulOfGirl"), "ghost drops", "halloween soul");
   add(
-    get("Items", "HalloweenSoulOfGirl"),
+    get("Buildings", "Graveyard"),
     "graveyard ghosts",
-    "ghost drops",
-    "halloween soul",
     "town ghosts",
+    "ghosts in town",
+    "get rid of ghosts",
+  );
+  for (const r of data.raids)
+    for (const tier of ["t" + r.tier, "tier " + r.tier])
+      for (const enemies of raidEnemies[r.id] ?? [])
+        add(get("Raids", r.id), tier + " " + enemies);
+  add(
+    {
+      ...navigation.find((p) => p.name === "Farms")!,
+      path: "/farms/#above-67",
+    },
+    "farms above 67",
+    "maps above 67",
+    "farm time limit",
+    "farm timer",
+    "75 seconds",
   );
   add(get("Loot", "0"), "drops without a tier", "untiered drops");
   for (const pool of pages.filter(
@@ -817,10 +840,9 @@ export function createSearch(
     const numberedFarm = task.match(farmNumber);
     if (numberedFarm) {
       const level = Number(numberedFarm[1]);
-      const farm = data.farms[level - 1];
-      return farm
-        ? [{ ...get("Farms", farm.mapKey), context: "Level " + level }]
-        : [];
+      return [
+        { ...get("Farms", farmAt(level).mapKey), context: "Level " + level },
+      ];
     }
     const critChance =
       /^(?:\d+ (?:crit|critical)(?: chance)?|(?:crit|critical) chance (?:above|over) \d+)$/.test(

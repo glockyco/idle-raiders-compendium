@@ -14,7 +14,10 @@ export function baseRates(farm: (typeof data.farms)[number], input: string) {
   return { xp: rate * 60 * farm.xpBounty, gold: rate * 60 * farm.goldBounty };
 }
 
-// The farm level can grow beyond the map rotation. Only the original levels have item rewards.
+/** After the last map, the maps start over with stronger enemies. */
+export const farmAt = (level: number) =>
+  data.farms[(level - 1) % data.farms.length];
+// Only the first round of maps has item rewards.
 export function clearRewards(level: number) {
   const item = data.farms[level - 1]?.rewardItem;
   const immediate = !item && level >= 46 && level % 2 === 0;
