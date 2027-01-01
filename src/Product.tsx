@@ -100,29 +100,30 @@ const targetNotes: Record<string, string> = {
   RainOfArrows:
     "At least two Archers need this book, and they only use it against three or more enemies.",
 };
-const several = "Each copy has its own chance";
-const nothing = "One copy is enough. More copies add nothing.";
+const nothing = "A second copy does nothing.";
 // What a raider gets from more than one copy of a book.
 const copyNotes: Record<string, string> = {
-  HitStreakPassive: several + ", but a hit gives at most one extra attack.",
-  HealStreakPassive: several + ", but a heal gives at most one extra heal.",
-  PrimalRage: several + ", but you only have one Enrage at a time.",
+  HitStreakPassive:
+    "Each copy you equip can trigger, but you get at most one extra attack per hit.",
+  HealStreakPassive:
+    "Each copy you equip can trigger, but you get at most one extra heal at a time.",
+  PrimalRage: "Each copy you equip can trigger Enrage, but it doesn't stack.",
   UnrelentingAssault: nothing,
   InnerCombustion: nothing,
   ArcaneBarrage: nothing,
-  AOEDamagePassive: several + ", so one attack can cleave more than once.",
+  AOEDamagePassive: "Each copy you equip can trigger on the same attack.",
   MultipleProjectilesPassive:
-    several + ", so one attack can shoot extra arrows more than once.",
-  AOEHealPassive: several + ", so one heal can spread more than once.",
-  TimePressure: several + ", so one hit can shorten cooldowns more than once.",
-  ColdFocus: several + " to add a stack.",
-  ArcaneFrenzy: several + " to add a stack.",
-  Chill: several + ", but the slow doesn't stack.",
+    "Each copy you equip can trigger on the same attack.",
+  AOEHealPassive: "Each copy you equip can trigger on the same heal.",
+  TimePressure: "Each copy you equip can trigger on the same hit.",
+  ColdFocus: "Each copy you equip can add a stack.",
+  ArcaneFrenzy: "Each copy you equip can add a stack.",
+  Chill: "Each copy you equip can trigger, but the slow doesn't stack.",
   Ignite:
-    "More copies raise the critical hit chance of Fireball further, but don't add a second burn.",
-  ArcaneBombardment: "Each copy adds its missiles and its mana cost.",
-  SacredRite: "Each copy heals the target again.",
-  DivineIntervention: "Each copy restores mana.",
+    "Each copy you equip adds its critical hit chance to Fireball. The burn doesn't stack.",
+  ArcaneBombardment: "Each copy you equip adds its missiles and its mana cost.",
+  SacredRite: "Each copy you equip heals the target again.",
+  DivineIntervention: "Each copy you equip restores mana.",
 };
 export function Product({ id }: { id: string }) {
   const { p, stock } = useSite(),
@@ -210,11 +211,7 @@ export function Product({ id }: { id: string }) {
             </p>
           )}
           {i?.skill && targetNotes[i.skill] && <p>{targetNotes[i.skill]}</p>}
-          {i?.skill && copyNotes[i.skill] && (
-            <p>
-              <strong>Several copies:</strong> {copyNotes[i.skill]}
-            </p>
-          )}
+          {i?.skill && copyNotes[i.skill] && <p>{copyNotes[i.skill]}</p>}
           {i?.skill && <SkillLinks id={id} />}
           {wisdom[id] && (
             <WisdomPanel key={id + stock?.discoveries?.[id]?.rank} id={id} />
