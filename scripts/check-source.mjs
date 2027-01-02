@@ -4,9 +4,12 @@ import assert from "node:assert/strict";
 
 import { createHash } from "node:crypto";
 
-// The only tracked images are original site branding and project links.
+// The only tracked images are original site branding, project links and the
+// picture of the published wiki in the README.
 const branding = new Map(
   Object.entries({
+    "assets/raid.webp":
+      "97285718867b6ee587c58475278e934a7f1e5de264415666ae7aa3278230839c",
     "public/dragon-16.png":
       "37220f65f00c953e77ae834661d14bc6ad72342efb6e42de99e860ed094c4b44",
     "public/dragon-book.png":

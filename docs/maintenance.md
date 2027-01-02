@@ -1,6 +1,6 @@
 # Maintaining the compendium
 
-The [main repository](https://github.com/glockyco/idle-raiders-compendium) contains the website, the extraction tools and the tests used for the current release. Start in a fresh clone with [the Windows Steam archive](../README.md#running-the-full-wiki). The build has been tested on macOS with Node 24 and Bun 1.4.5.
+The [main repository](https://github.com/glockyco/idle-raiders-compendium) contains the website, the extraction tools and the tests used for the current release. Start in a fresh clone with [the Windows Steam archive](../README.md#reading-the-data-from-the-game). The build has been tested on macOS with Node 24 and Bun 1.4.5.
 
 ## What comes from the game
 
